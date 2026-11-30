@@ -738,14 +738,14 @@ export default async function Home() {
                 <a className="link" href={site.slashieUrl} target="_blank" rel="noopener noreferrer">
                   Slashie Ltd
                 </a>
-                . Dan Partners is a trading name of Slashie Ltd, registered in England and Wales, company no. 17276315.
+                . Dan Partners is a trading name of Slashie Ltd, registered in England and Wales, company no. 17276315. Registered office: 66 Paul Street, London, EC2A 4NA.
               </span>
               <span data-l="zh" lang="zh-Hant">
                 由{" "}
                 <a className="link" href={site.slashieUrl} target="_blank" rel="noopener noreferrer">
                   Slashie Ltd
                 </a>{" "}
-                開發。Dan Partners 是 Slashie Ltd 的商號，於英格蘭及威爾斯註冊，公司編號 17276315。
+                開發。Dan Partners 是 Slashie Ltd 的商號，於英格蘭及威爾斯註冊，公司編號 17276315。註冊辦事處：66 Paul Street, London, EC2A 4NA。
               </span>
             </p>
             <p className="mb-0 mt-2">
