@@ -135,7 +135,10 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     title: <L en="Sales and staff" zh="銷售和員工" />,
     body: (
       <p className="m-0">
-        <L en="Sales reports are available to the owner. Staff sign in with a PIN." zh="銷售報告供店主查閱。員工以 PIN 碼登入。" />
+        <L
+          en="Sales reports are available to the owner. With the Duo setup, staff sign in with a PIN on the tablets in the shop."
+          zh="銷售報告供店主查閱。配合雙系統設置，員工可在店內的平板以 PIN 碼登入。"
+        />
       </p>
     ),
   },
