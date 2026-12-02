@@ -66,14 +66,15 @@ If `STRIPE_PRICING_KEY` is unset, or Stripe returns an error or an incomplete ca
 All links live in `src/site.ts`:
 
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
-- `demoUrl`: where "View the demonstration" goes (`https://online.dan.partners/shop/orders?demo=1`, the demonstration on the orders board).
-- `orderDemoUrl`: the Takoyaki Party demonstration (`https://order.dan.partners/demo`). The QR code in the Demonstration section points here; it is drawn at build time (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
-- `orderOrigin`: the ordering site. The home page's demonstration list (`src/lib/demos.ts`) builds each shop link and photo URL from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
-- `slashieUrl`: the footer's link to Slashie Ltd.
+- `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
+- `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). The QR code in the demo section points here; it is drawn at build time (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
+- `orderOrigin`: the ordering site. Demo shops in `src/lib/demos.ts` build each shop link and photo URL from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
+- `slashieUrl`: Slashie Ltd, named in the footer small print.
+- `contactEmail`: where `/contact` sends a shop's message (`join@dan.partners`), by opening the visitor's email app.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
 - `email`: an address. Empty hides the button.
 
-While both contact values are empty, the Contact section's button goes to Slashie Ltd (`slashieUrl`), of which Dan Partners is a trading name. Set `whatsapp` or `email` and it shows those instead.
+The contact button goes to `/contact`. Company details stay in the footer small print.
 
 ## Language
 

@@ -424,6 +424,67 @@
     font-family: var(--ss-font);
   }
 
+  .dc-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 4px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    color: #fff;
+  }
+
+  .dc-brand img {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 10px;
+    background: #fff;
+    object-fit: cover;
+  }
+
+  .dc-brand span {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dc-shot {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #f4efe4;
+  }
+
+  .dc-mini {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 3px;
+    object-fit: cover;
+    background: #f4efe4;
+  }
+
+  .dc-card__dish {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dc-shop__line .ss-row__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .dc-shop__head {
     display: grid;
     gap: 12px;
@@ -662,6 +723,13 @@
     width: 26px;
     color: #b83a2e;
     font-weight: 600;
+  }
+
+  .dc-ticket__line > :last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .dc-ticket__foot {

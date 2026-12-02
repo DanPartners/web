@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
-import { DemoQr } from "@/components/demo-qr";
-import { BrandBar, DeskFrame, MenuPhoto, PhoneFrame } from "@/components/devices";
+import QRCode from "qrcode";
+import { BoardScene, OrderScene, PayScene, ScanScene } from "@/components/faux-ui";
 import { L } from "@/components/l";
 import { SectionHead, section, wrap } from "@/components/site-frame";
-import { demoHostPath, demos, gbp } from "@/lib/demos";
-import { site } from "@/site";
+import { demos } from "@/lib/demos";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
@@ -28,12 +27,11 @@ function StepCopy({ n, title, children }: { n: number; title: ReactNode; childre
 
 export async function OrderFlow() {
   const shop = shopForFlow();
-  const first = shop.items[0];
-  const second = shop.items[1];
-  const price = gbp(first.pricePence);
-  const serve = shop.id === "takoyaki-party" ? { en: "6 pieces", zh: "6粒" } : null;
-  const boardUrl = demoHostPath(site.demoUrl);
-  const tone = { ["--shop" as string]: shop.colour };
+  const qr = await QRCode.toString(shop.href, {
+    type: "svg",
+    margin: 1,
+    color: { dark: "#1B1916", light: "#FFFFFF" },
+  });
 
   return (
     <section id="how" className={`border-y border-line bg-paper-deep ${section}`}>
@@ -56,17 +54,7 @@ export async function OrderFlow() {
               />
             </StepCopy>
             <div className="flow__visual" aria-hidden>
-              <PhoneFrame>
-                <div className="cam">
-                  <div className="cam__finder">
-                    <DemoQr url={shop.href} label={`QR code for ${shop.nameEn}`} className="size-40" />
-                  </div>
-                  <p className="cam__name">
-                    <L en={shop.nameEn} zh={shop.nameZh} />
-                  </p>
-                  <p className="cam__path">{demoHostPath(shop.href)}</p>
-                </div>
-              </PhoneFrame>
+              <ScanScene qr={qr} />
             </div>
           </li>
 
@@ -77,31 +65,8 @@ export async function OrderFlow() {
                 zh="顧客在店舖網頁的餐牌上選擇食品。餐牌可以英文、中文或兩者並列。"
               />
             </StepCopy>
-            <div className="flow__visual" aria-hidden style={tone}>
-              <PhoneFrame>
-                <BrandBar shop={shop} />
-                <p className="show-screen__mode">
-                  <L en="Collection" zh="自取" />
-                </p>
-                <ul className="show-lines">
-                  {[first, second].map((item, index) => (
-                    <li key={item.number} className={index === 0 ? "show-line show-line--on" : "show-line"}>
-                      <MenuPhoto src={item.thumb} sizes="72px" />
-                      <span>
-                        <span className="show-line__name">
-                          <L en={item.nameEn} zh={item.nameZh} />
-                        </span>
-                        {index === 0 && serve ? (
-                          <span className="show-line__opt">
-                            <L en={serve.en} zh={serve.zh} />
-                          </span>
-                        ) : null}
-                        <span className="show-line__price">{gbp(item.pricePence)}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </PhoneFrame>
+            <div className="flow__visual" aria-hidden>
+              <OrderScene />
             </div>
           </li>
 
@@ -112,41 +77,8 @@ export async function OrderFlow() {
                 zh="自取訂單在同一頁面付款。信用卡付款經 Stripe Connect 記入店舖自己的帳戶。Dan 不代管款項。"
               />
             </StepCopy>
-            <div className="flow__visual" aria-hidden style={tone}>
-              <PhoneFrame>
-                <BrandBar shop={shop} />
-                <div className="show-pay">
-                  <p className="show-pay__k">
-                    <L en="To pay" zh="待付款" />
-                  </p>
-                  <p className="show-pay__row">
-                    <span>
-                      1 × <L en={first.nameEn} zh={first.nameZh} />
-                    </span>
-                    <span>{price}</span>
-                  </p>
-                  {serve ? (
-                    <p className="show-line__opt">
-                      <L en={serve.en} zh={serve.zh} />
-                    </p>
-                  ) : null}
-                  <p className="show-pay__total">
-                    <span>
-                      <L en="Total" zh="合計" />
-                    </span>
-                    <span>{price}</span>
-                  </p>
-                  <div className="show-pay__btn">
-                    <L en={`Pay ${price}`} zh={`付款 ${price}`} />
-                  </div>
-                  <p className="show-pay__fine">
-                    <L
-                      en="Card payment to the shop's own Stripe account. Dan does not hold the money."
-                      zh="信用卡付款記入店舖自己的 Stripe 帳戶。Dan 不代管款項。"
-                    />
-                  </p>
-                </div>
-              </PhoneFrame>
+            <div className="flow__visual" aria-hidden>
+              <PayScene />
             </div>
           </li>
 
@@ -158,57 +90,14 @@ export async function OrderFlow() {
               />
             </StepCopy>
             <div className="flow__visual" aria-hidden>
-              <DeskFrame url={boardUrl}>
-                <div className="desk">
-                  <h4 className="desk__title">
-                    <L en="Orders" zh="訂單" />
-                  </h4>
-                  <div className="desk__board">
-                    <section className="desk__col desk__col--new">
-                      <h5 className="desk__label">
-                        <L en="New" zh="新單" />
-                      </h5>
-                      <div className="desk__card">
-                        <p className="desk__where">
-                          <L en="Collection" zh="自取" />
-                        </p>
-                        <p>
-                          <span className="desk__pill">
-                            <L en="Paid by card" zh="已以信用卡付款" />
-                          </span>
-                        </p>
-                        <p className="desk__dish">
-                          1 × <L en={first.nameEn} zh={first.nameZh} />
-                        </p>
-                        <p className="desk__sum">{price}</p>
-                      </div>
-                    </section>
-                    <section className="desk__col">
-                      <h5 className="desk__label">
-                        <L en="Preparing" zh="準備中" />
-                      </h5>
-                      <p className="desk__empty">
-                        <L en="None" zh="暫無" />
-                      </p>
-                    </section>
-                    <section className="desk__col">
-                      <h5 className="desk__label">
-                        <L en="Ready" zh="可取" />
-                      </h5>
-                      <p className="desk__empty">
-                        <L en="None" zh="暫無" />
-                      </p>
-                    </section>
-                  </div>
-                </div>
-              </DeskFrame>
+              <BoardScene />
             </div>
           </li>
         </ol>
 
         <p className="reveal mb-0 mt-8 max-w-3xl text-sm leading-relaxed text-ink-soft">
           <L
-            en={`These pictures use the ${shop.nameEn} demonstration menu. They are not a live order, and nothing is charged.`}
+            en={`These pictures use the ${shop.nameEn} demo menu. They are not a live order, and nothing is charged.`}
             zh={`以下畫面使用${shop.nameZh}的示範餐牌。此並非真實訂單，亦不會扣款。`}
           />
         </p>
