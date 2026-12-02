@@ -1,9 +1,10 @@
 import { site } from "../site.ts";
 
 /**
- * Demonstration shops for the home page switcher.
+ * Demonstration shops for the home page hero.
  *
- * Add a shop here and the switcher, its link and its photos follow.
+ * Add a shop here and the hero's shop chips, its QR code, its link and its
+ * photos follow.
  * Names, prices and colours are copied from the public ordering demos
  * (DanPartners/order: src/lib/demo/takoyaki.ts and pearl-party.ts).
  * Photos are the files on that site under /_demo/. The host is site.orderOrigin.
@@ -23,6 +24,8 @@ export type DemoItem = {
   thumb: string;
 };
 
+export type DemoTab = { en: string; zh: string };
+
 export type DemoShop = {
   id: string;
   nameEn: string;
@@ -32,6 +35,10 @@ export type DemoShop = {
   colour: string;
   logo: string;
   href: string;
+  /** The first two categories of the live menu, as its tabs show them. */
+  tabs: readonly [DemoTab, DemoTab];
+  /** How many items the first category holds on the live menu. */
+  firstCount: number;
   items: DemoItem[];
 };
 
@@ -61,6 +68,11 @@ export const demos: readonly DemoShop[] = [
     colour: "#d9480f",
     logo: `${site.orderOrigin}/_demo/logo.svg`,
     href: site.orderDemoUrl,
+    tabs: [
+      { en: "Classics", zh: "經典口味" },
+      { en: "Cheesy & Molten", zh: "芝士流心" },
+    ],
+    firstCount: 3,
     items: items(
       [
         [1, "Original Osaka", "元祖大阪", 700],
@@ -85,6 +97,11 @@ export const demos: readonly DemoShop[] = [
     colour: "#7b4fa6",
     logo: `${site.orderOrigin}/_demo/pearl-party/logo.svg`,
     href: `${site.orderOrigin}/pearl-party`,
+    tabs: [
+      { en: "Milk tea", zh: "奶茶" },
+      { en: "Fruit tea", zh: "水果茶" },
+    ],
+    firstCount: 4,
     items: items(
       [
         [1, "Classic Pearl Milk Tea", "珍珠奶茶", 450],

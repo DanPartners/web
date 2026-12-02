@@ -7,8 +7,8 @@ import { SectionHead, section, wrap } from "@/components/site-frame";
 
 const points: { en: string; zh: string }[] = [
   {
-    en: "The online menu, in English, Chinese or both.",
-    zh: "網上餐牌，可以英文、中文或兩者並列。",
+    en: "The online menu, built from the one you send.",
+    zh: "根據你提供的餐牌建立網上餐牌。",
   },
   {
     en: "A professional photograph for every item.",

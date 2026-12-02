@@ -4,7 +4,7 @@ The public site for Dan. Dan takes orders and payments online for small UK busin
 
 The home page and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. No forms, analytics, trackers or cookies. Prices are rendered on the server from Stripe.
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, IBM Plex Mono, Noto Sans TC) come from `next/font/google` and are self-hosted at build. Icons are Lucide.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque, Noto Sans TC) come from `next/font/google` and are self-hosted at build. Icons are Lucide.
 
 ## Run
 
@@ -26,11 +26,13 @@ npm test
 
 ## The hero demo
 
-The hero is a live, looping demo of Dan in use (`src/components/counter-demo`): a customer pays on their phone, and the order lands on the orders board, already paid. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. The illustration still shows an order slip beside the board. The copy does not call that slip a kitchen printer.
+The hero is a live, looping demo of Dan in use (`src/components/counter-demo`): a customer adds a dish on the shop's ordering page, opens the paper bill and pays; the bill is stamped PAID, leaves the phone and lands on the shop's pile of order slips. On a wide screen the order also lands on the orders board. The phone is drawn after the real ordering site (DanPartners/order). It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. The copy does not call the slips a kitchen printer.
+
+Above the demo, the shop chips switch shops, and a card holds the shown shop's real QR code (drawn on the server by `src/lib/qr.ts`, npm `qrcode`), so a visitor can order at the demo shop on their own phone.
 
 It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` beside the component records how the demo was filmed and checked, what is unresolved, and how to film it again.
 
-The demo has three designs and picks one from the width of its column: wide from 940px, mid from 560px, compact below. The page's side padding and the demo's own gutter are tied together in two places: `wrap` in `src/app/page.tsx` and `.hero-demo` in `src/app/globals.css`.
+The demo has three designs and picks one from the width of its column: wide from 940px (the phone, the board and the slips), mid from 560px (the phone beside the slips), compact below (the phone over the slips; the bill moves down). The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.hero-demo` in `src/app/globals.css` keeps the wide design from starting before the page's wide padding.
 
 The skill itself is not in the repo. `skills-lock.json` records its source and commit; `npx skills add benjitaylor/skills --skill stageshow` installs it into `.agents/` (ignored by git).
 
@@ -67,7 +69,7 @@ All links live in `src/site.ts`:
 
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
-- `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). The QR code in the demo section points here; it is drawn at build time (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
+- `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the first shop in the hero, whose QR code is drawn on the server (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
 - `orderOrigin`: the ordering site. Demo shops in `src/lib/demos.ts` build each shop link and photo URL from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
 - `contactEmail`: where `/contact` sends a shop's message (`join@dan.partners`), by opening the visitor's email app.

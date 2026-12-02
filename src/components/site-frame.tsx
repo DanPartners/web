@@ -9,9 +9,9 @@ export const wrap = "mx-auto w-full max-w-[77.5rem] px-5 sm:px-6 min-[63.75rem]:
 export const section = "py-20 lg:py-28";
 
 const nav = [
-  { hash: "product", en: "Product", zh: "產品" },
-  { hash: "business", en: "Your business", zh: "你的業務" },
+  { hash: "uses", en: "Use cases", zh: "使用方式" },
   { hash: "how", en: "How it works", zh: "運作方式" },
+  { hash: "business", en: "Your business", zh: "你的業務" },
   { hash: "pricing", en: "Pricing", zh: "價錢" },
   { hash: "contact", en: "Contact", zh: "聯絡" },
 ] as const;
@@ -80,8 +80,8 @@ export function SiteShell({ home = false, children }: { home?: boolean; children
               <span className="wordmark text-2xl leading-none">Dan</span>
             </Link>
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] font-medium">
-              <Link className="link" href={href(home, "product")}>
-                <L en="Product" zh="產品" />
+              <Link className="link" href={href(home, "how")}>
+                <L en="How it works" zh="運作方式" />
               </Link>
               <Link className="link" href={href(home, "business")}>
                 <L en="Your business" zh="你的業務" />

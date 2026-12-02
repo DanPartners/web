@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Bodoni_Moda, DM_Sans, IBM_Plex_Mono, Noto_Sans_TC } from "next/font/google";
+import { Bodoni_Moda, Bricolage_Grotesque, DM_Sans, Noto_Sans_TC } from "next/font/google";
 import { Motion } from "@/components/motion";
 import { getPricing } from "@/lib/get-pricing";
 import { LANG_BOOT_SCRIPT } from "@/lib/lang";
@@ -24,11 +24,10 @@ const bodoni = Bodoni_Moda({
   display: "swap",
 });
 
-// Order slips and kitchen tickets.
-const plexMono = IBM_Plex_Mono({
+// The ordering site's display face, for the hero demo's phone and paper bill.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -69,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${bodoni.variable} ${plexMono.variable} ${notoTc.variable}`}
+      className={`${dmSans.variable} ${bodoni.variable} ${bricolage.variable} ${notoTc.variable}`}
       suppressHydrationWarning
     >
       <head>

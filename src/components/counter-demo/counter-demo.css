@@ -4,9 +4,7 @@
  * demo's own edges sit on the column's edges at any scale:
  *   wide     940px and up   a 40px gutter each side of 1160
  *   mid      560 to 940     an 18px gutter each side of 680
- *   compact  under 560      a 12px gutter on the left of 358; on the right the
- *                           stage runs out to the screen's edge (--dc-pad is
- *                           the page's own side padding, set by the page)
+ *   compact  under 560      a 12px gutter each side of 366
  */
 .dc-frame {
   container: dc / inline-size;
@@ -14,15 +12,15 @@
 
 .dc-host {
   --dc-font: var(--font-dm-sans, 'DM Sans'), system-ui, -apple-system, sans-serif;
-  --dc-mono: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace;
+  /* The ordering site's face for what is read at a glance: names, prices, totals */
+  --dc-display: var(--font-bricolage, 'Bricolage Grotesque'), var(--font-dm-sans, 'DM Sans'), system-ui, sans-serif;
   position: relative;
-  margin-left: calc((100% + var(--dc-pad, 0px)) * -12 / 378);
-  margin-right: calc(-1 * var(--dc-pad, 0px));
+  margin-inline: calc(-12 / 366 * 100%);
 }
 
 /* The stage's size, held until it is measured and its faces have loaded */
 .dc-hold {
-  aspect-ratio: 390 / 350;
+  aspect-ratio: 390 / 710;
 }
 
 @container dc (min-width: 560px) {
@@ -31,7 +29,7 @@
   }
 
   .dc-hold {
-    aspect-ratio: 716 / 540;
+    aspect-ratio: 716 / 600;
   }
 }
 
@@ -41,7 +39,7 @@
   }
 
   .dc-hold {
-    aspect-ratio: 1240 / 560;
+    aspect-ratio: 1240 / 620;
   }
 }
 
@@ -54,12 +52,36 @@
 }
 
 .dc-faces > b { font-weight: 600; }
-.dc-faces > i { font: normal 500 12px var(--dc-mono); }
-.dc-faces > em { font: normal 600 12px var(--dc-mono); }
+.dc-faces > i { font: normal 700 13px var(--dc-display); }
+.dc-faces > em { font: normal 800 13px var(--dc-display); }
 
 @keyframes dc-carry {
   35% { transform: scale(1.03); filter: drop-shadow(0 14px 18px rgba(74, 52, 28, 0.22)); }
   90%, 100% { transform: none; filter: none; }
+}
+
+/* The bill lifts off the phone, turns a little as it travels, and settles at
+   the pile's own angle */
+@keyframes dc-send {
+  0% { transform: none; filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 6px 10px rgba(74, 52, 28, 0.16)); }
+  35% { transform: rotate(-5deg) scale(1.05); filter: drop-shadow(0 2px 0 rgba(27, 25, 22, 0.12)) drop-shadow(0 26px 30px rgba(74, 52, 28, 0.3)); }
+  100% { transform: rotate(var(--dc-turn)); filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 8px 10px rgba(74, 52, 28, 0.2)); }
+}
+
+/* The stamp lands as the ordering site's does */
+@keyframes dc-stamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) scale(2.6); }
+  55% { opacity: 0.95; transform: translate(-50%, -50%) rotate(-14deg) scale(0.9); }
+}
+
+@keyframes dc-tap {
+  0% { opacity: 0; transform: scale(0.55); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes dc-print {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(-6px); opacity: 0.35; }
 }
 
 /* All rules belong to this demo, in each of its three designs. */
@@ -86,7 +108,6 @@
     --ss-ink-5: rgba(27, 25, 22, 0.17);
     --ss-success: #1f9d55;
     --ss-font: var(--dc-font);
-    --ss-mono: var(--dc-mono);
     --ss-radius-sm: 5px;
     --ss-radius-md: 7px;
     /* Every shadow falls inside the gutter: none is cut by the stage's edge */
@@ -97,15 +118,19 @@
     --dc-prep: #2f6fdb;
     --dc-ready: #c8402f;
     --dc-paper: #fffdf8;
-    /* One gutter: the window's top, the phone's left, the tickets' right */
+    --dc-slip: #fffef8;
+    --dc-slip-ink: #1a1612;
     --gutter: 40px;
-    /* The stage's height: a ticket waits just below it before it prints */
-    --dc-h: 560px;
-    /* Where the kitchen's tickets lie: half over the window's right margin,
-       half on the page */
-    --dc-tx: 992px;
-    --dc-ty: 352px;
-    --dc-tw: 208px;
+    --dc-h: 620px;
+    /* The phone: where it sits */
+    --dc-phone-x: var(--gutter);
+    --dc-phone-y: 16px;
+    /* The pile of slips: where it lies, how wide, and its slips' font size
+       (a slip is 208/12 em wide, so the font size sets the width) */
+    --dc-px: 992px;
+    --dc-py: 362px;
+    --dc-pf: 12px;
+    --dc-turn: -1.5deg;
 
     /* The page is the ground: no plate, and the crop at the foot is where the
        section ends */
@@ -114,13 +139,13 @@
     color: var(--ss-text-strong);
   }
 
-  /* ---- The counter: whole across, off the bottom ---- */
+  /* ---- The counter: the orders board, whole across, off the bottom ---- */
 
   .dc-window {
     position: absolute;
     top: var(--gutter);
-    left: 160px;
-    width: 936px;
+    left: 120px;
+    width: 976px;
     height: 1200px;
     background: var(--ss-canvas);
     box-shadow: var(--ss-shadow-hero);
@@ -179,7 +204,7 @@
     width: 132px;
   }
 
-  /* The right margin is where the tickets lie: the board stops short of it */
+  /* The right margin is where the slips lie: the board stops short of it */
   .dc-board {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -209,10 +234,19 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .dc-col {
+    min-width: 0;
+  }
+
   .dc-col__list {
     display: flex;
     flex-direction: column;
     padding-top: 12px;
+  }
+
+  /* A card in an opening slot is as wide as its column, not as its longest line */
+  .dc-col .ss-collapse {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dc-col__list > .dc-slip {
@@ -228,23 +262,20 @@
     visibility: hidden;
   }
 
-  /* An order opens its space first and is then simply there: it is not seen
-     through while the orders below are still on their way down */
+  /* An order opens its space first and is then simply there */
   .ss-collapse[data-reveal='drop'][data-open] {
     transition: grid-template-rows 0.5s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.18s ease 0.36s;
   }
 
-  /* ---- An order slip: a paper ticket, torn along its foot ---- */
-
   .dc-slip {
     filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 5px 9px rgba(74, 52, 28, 0.09));
-    /* Pushed down as a new order opens above: a layer keeps the text with its box */
     will-change: transform;
   }
 
   .dc-card {
     --tooth: 8px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     padding: 11px 14px 20px;
     border-top: 3px solid var(--tone);
@@ -302,7 +333,6 @@
     font-weight: 600;
   }
 
-  /* On the orders the story is not about it is a quiet tag: the ink is the story's */
   .dc-paid--quiet {
     background: var(--ss-ink-2);
     color: var(--ss-text);
@@ -318,12 +348,10 @@
     line-height: 18px;
   }
 
-  /* The lines of one order sit closer to each other than to the rest of the card */
   .dc-card__line + .dc-card__line {
     margin-top: -5px;
   }
 
-  /* The figure in a track of its own, so every × sits on one line down the card */
   .dc-qty {
     display: inline-flex;
     flex: none;
@@ -343,7 +371,6 @@
     min-height: 22px;
   }
 
-  /* The amount is the chip that flew in: it shows the instant the flyer goes */
   .dc-amount {
     font-size: 15px;
     font-weight: 600;
@@ -353,37 +380,6 @@
     white-space: nowrap;
   }
 
-  /* Hidden until the chip lands; shown, it follows its card (a card that has
-     lifted off takes its amount with it) */
-  .dc-amount:not([data-shown]) {
-    visibility: hidden;
-  }
-
-  /* In flight the words ride a white chip lifted off the page. The flyer's
-     box is the words' own, so it leaves the button and lands on the card's
-     total at exactly their sizes; the chip's surface is spread around them
-     and has lowered into the slip before it reaches the card */
-  .dc-chip {
-    --chip: #fff;
-    --lift: rgba(74, 52, 28, 0.32);
-    display: block;
-    border-radius: 999px;
-    background: var(--chip);
-    box-shadow: -0.42em 0 0 0.2em var(--chip), 0.42em 0 0 0.2em var(--chip), 0 0.5em 1.1em 0.1em var(--lift);
-    color: var(--ss-text-strong);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .ss-fly[data-go] .dc-chip {
-    background: rgba(255, 253, 248, 0);
-    box-shadow: -0.42em 0 0 0.2em rgba(255, 253, 248, 0), 0.42em 0 0 0.2em rgba(255, 253, 248, 0), 0 0.5em 1.1em 0.1em rgba(74, 52, 28, 0);
-    transition: background-color 0.28s ease 0.4s, box-shadow 0.28s ease 0.4s;
-  }
-
   .dc-card__actions {
     display: flex;
     align-items: center;
@@ -391,76 +387,17 @@
     margin-top: 2px;
   }
 
-  /* The card in flight between columns: one slip, carried */
   .dc-carry {
     z-index: 20;
   }
 
-  /* A card is carried, not thrown: a small lift and a deeper shadow */
   .dc-carry[data-go] .ss-fly__lift {
     animation-name: dc-carry;
     animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
   }
 
-  /* It takes its new column's colour as it arrives, not as it leaves */
   .dc-carry .dc-card {
     transition: border-color 0.3s ease 0.5s;
-  }
-
-  /* ---- The customer's phone: straddles the counter's sidebar ---- */
-
-  .dc-phone {
-    position: absolute;
-    top: 96px;
-    left: var(--gutter);
-    box-shadow: var(--ss-shadow-satellite), 0 30px 50px -24px rgba(74, 52, 28, 0.42);
-  }
-
-  .dc-shop {
-    display: flex;
-    flex-direction: column;
-    padding: 6px 20px 0;
-    color: #1b1916;
-    font-family: var(--ss-font);
-  }
-
-  .dc-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0 4px;
-    padding: 10px 12px;
-    border-radius: 16px;
-    color: #fff;
-  }
-
-  .dc-brand img {
-    width: 36px;
-    height: 36px;
-    flex: none;
-    border-radius: 10px;
-    background: #fff;
-    object-fit: cover;
-  }
-
-  .dc-brand span {
-    min-width: 0;
-    overflow: hidden;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .dc-shot {
-    display: block;
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    object-fit: cover;
-    background: #f4efe4;
   }
 
   .dc-mini {
@@ -479,372 +416,835 @@
     white-space: nowrap;
   }
 
-  .dc-shop__line .ss-row__title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .dc-shop__head {
-    display: grid;
-    gap: 12px;
-    padding-bottom: 2px;
-  }
-
-  .dc-shop__name {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 34px;
-  }
-
-  /* The kit's segmented control at iOS size */
-  .dc-shop__mode {
-    --ss-row: 34px;
-    --ss-radius-md: 11px;
-    --ss-radius-sm: 9px;
-    --ss-ink-2: #efe9dc;
-    --ss-raised: #fffdf8;
-    --ss-text: #6f6a60;
-    --ss-text-strong: #1b1916;
-  }
-
-  .dc-shop__mode .ss-seg__option {
-    font-size: 15px;
-  }
-
-  .dc-shop__when {
-    font-size: 15px;
-    line-height: 20px;
-    color: #6f6a60;
-  }
-
-  .dc-shop__label {
-    padding: 20px 0 4px;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 20px;
-    color: #6f6a60;
-  }
-
-  .dc-shop__line {
-    padding: 11px 0;
-    border-bottom: 1px solid rgba(27, 25, 22, 0.08);
-  }
-
-  .dc-shop__price {
-    color: #1b1916;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .dc-shop__qty {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    background: #f4efe4;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .dc-shop__total {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 14px 0 18px;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 24px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .dc-pay {
-    display: grid;
-    place-items: center;
-    height: 52px;
-    border-radius: 14px;
-    background: #b83a2e;
-    color: #fff;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.3;
-    /* Red to green is a long way round: quick, so it never rests in between */
-    transition: background-color 0.18s ease;
-  }
-
-  .dc-pay[data-state='paid'],
-  .dc-pay[data-state='done'] {
-    background: #1f9d55;
-  }
-
-  .dc-pay__amount {
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .dc-pay__done {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .dc-shop__foot {
-    display: grid;
-    justify-items: center;
-    gap: 9px;
-    padding-top: 18px;
-  }
-
-  .dc-shop__more {
-    display: grid;
-    gap: 12px;
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(27, 25, 22, 0.08);
-  }
-
-  /* ---- The kitchen's tickets: paper fed up from the printer below the
-     frame, lying half over the window's margin and half on the page. Two
-     printed earlier; the story prints the third, the only one with words ---- */
-
-  /* The pile is one object on the page, with one soft shadow under it */
-  .dc-pile {
-    position: absolute;
-    top: calc(var(--dc-ty) + 14px);
-    left: var(--dc-tx);
-    width: var(--dc-tw);
-    height: calc(var(--dc-h) - var(--dc-ty) + 64px);
-    box-shadow: 0 18px 26px -16px rgba(74, 52, 28, 0.34);
-  }
-
-  /* Each sheet leans a little, and none leans out past the pile's own edge */
-  .dc-pile > .dc-ticket {
-    top: -14px;
-    left: -3px;
-  }
-
-  .dc-ticket {
-    --dc-turn: -1deg;
-    position: absolute;
-    top: var(--dc-ty);
-    left: var(--dc-tx);
-    z-index: 6;
-    width: var(--dc-tw);
-    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 8px 10px rgba(74, 52, 28, 0.2));
-    transform: translateY(calc(var(--dc-h) - var(--dc-ty) + 48px)) rotate(var(--dc-turn));
-    /* Turned about the middle of what shows */
-    transform-origin: 50% 110px;
-    will-change: transform;
-  }
-
-  .dc-ticket[data-state='printed'] {
-    transform: rotate(var(--dc-turn));
-    transition: transform 1.15s cubic-bezier(0.3, 0.55, 0.25, 1);
-  }
-
-  /* Gone the way it came, whole: back through the foot it printed from */
-  .dc-ticket[data-state='gone'] {
-    transition: transform 0.42s cubic-bezier(0.5, 0, 0.8, 0.5);
-  }
-
-  .dc-ticket--old {
-    z-index: 4;
-    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.14)) drop-shadow(0 4px 6px rgba(74, 52, 28, 0.12));
-    transform: translate(var(--dc-dx), var(--dc-dy)) rotate(var(--dc-turn));
-  }
-
-  .dc-ticket--old[data-i='0'] {
-    --dc-turn: 3deg;
-    --dc-dx: -6px;
-    --dc-dy: 24px;
-  }
-
-  .dc-ticket--old[data-i='1'] {
-    --dc-turn: -3.5deg;
-    --dc-dx: -9px;
-    --dc-dy: 10px;
-    z-index: 5;
-  }
-
-  .dc-ticket--old .dc-ticket__head,
-  .dc-ticket--old .dc-ticket__sub,
-  .dc-ticket--old .dc-ticket__line {
-    display: flex;
-    align-items: center;
-    min-height: 18px;
-  }
-
-  .dc-ticket--old .dc-ticket__head {
-    min-height: 20px;
-  }
-
-  .dc-ticket__paper {
-    --tooth: 8px;
-    height: 264px;
-    padding: 22px 18px 0;
-    background: var(--dc-paper);
-    color: #1b1916;
-    font: 500 12px/18px var(--ss-mono);
-    -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-    mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-  }
-
-  .dc-ticket__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 20px;
-  }
-
-  .dc-ticket__sub {
-    color: #6f6a60;
-  }
-
-  /* Whole pixels, so both rules are drawn at one weight */
-  .dc-ticket__rule {
-    height: 2px;
-    margin: 9px 0;
-    background: repeating-linear-gradient(90deg, rgba(27, 25, 22, 0.3) 0 5px, transparent 5px 9px);
-  }
-
-  .dc-ticket__line {
-    display: flex;
-    gap: 8px;
-  }
-
-  .dc-ticket__line > :first-child {
-    flex: none;
-    width: 26px;
-    color: #b83a2e;
-    font-weight: 600;
-  }
-
-  .dc-ticket__line > :last-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .dc-ticket__foot {
-    color: #6f6a60;
-  }
-
   .dc-rest {
     position: absolute;
     width: 1px;
     height: 1px;
   }
 
-  /* ---- Mid: New and Preparing beside the tickets. The order arrives on its own ---- */
+  /* ---- The customer's phone ---- */
 
-  &.dc--mid .ss-stage {
-    --gutter: 18px;
-    --dc-h: 540px;
-    --dc-tx: 508px;
-    --dc-ty: 332px;
-    --dc-tw: 190px;
-    --ss-shadow-hero: 0 0 0 1px rgba(27, 25, 22, 0.08), 0 28px 40px -28px rgba(74, 52, 28, 0.44), 0 14px 24px -16px rgba(27, 25, 22, 0.3);
+  .dc-phone {
+    position: absolute;
+    top: var(--dc-phone-y);
+    left: var(--dc-phone-x);
+    z-index: 10;
+    box-shadow: var(--ss-shadow-satellite), 0 30px 50px -24px rgba(74, 52, 28, 0.42);
   }
 
-  &.dc--mid .dc-window {
-    left: var(--gutter);
-    width: 585px;
+  /* A finger on the glass: a soft ring where it taps */
+  .dc-tap {
+    position: absolute;
+    z-index: 40;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    background: rgba(27, 25, 22, 0.22);
+    box-shadow: 0 2px 8px rgba(27, 25, 22, 0.25);
+    pointer-events: none;
+    animation: dc-tap 0.55s ease-out both;
   }
 
-  &.dc--mid .dc-side,
-  &.dc--mid .dc-col[data-tone='ready'] {
-    display: none;
+  /* ---- The ordering page, in the phone's own points (402 wide). After
+     DanPartners/order: the shop's bar, its hero, the category tabs, the
+     dishes as cards, and the paper bill at the foot ---- */
+
+  .op {
+    --op-paper: #f8f4ec;
+    --op-card: #fffdf9;
+    --op-ink: #1f1a16;
+    --op-soft: #6f675d;
+    --op-shop-ink: color-mix(in oklab, var(--shop) 78%, #000);
+    --op-tint: color-mix(in oklab, var(--shop) 14%, #fffdf9);
+    --op-card-shadow: 0 1px 2px rgba(31, 26, 22, 0.06), 0 10px 28px -16px rgba(31, 26, 22, 0.22);
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--op-paper);
+    color: var(--op-ink);
+    font-family: var(--dc-font);
+    font-size: 16px;
+    line-height: 1.45;
   }
 
-  &.dc--mid .dc-main {
+  .op i {
+    font-style: normal;
+  }
+
+  /* Between one customer and the next the page goes blank, then the next
+     shop's page comes up */
+  .op::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: var(--op-paper);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .op[data-wipe]::after {
+    opacity: 1;
+  }
+
+  .op-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 66px;
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(31, 26, 22, 0.08);
+  }
+
+  .op-bar img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(31, 26, 22, 0.08);
+    object-fit: cover;
+  }
+
+  .op-bar__who {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .op-bar__name {
+    overflow: hidden;
+    font: 700 17px/1.2 var(--dc-display);
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .op-bar__name i {
+    margin-left: 4px;
+    font: 400 14px var(--dc-font);
+    color: var(--op-soft);
+  }
+
+  .op-bar__for {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 13.5px;
+    line-height: 1.2;
+    color: var(--op-soft);
+  }
+
+  .op-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2f7d4f;
+  }
+
+  .op-lang {
+    display: flex;
+    flex: none;
+    padding: 3px;
+    border-radius: 999px;
+    background: #ece6dc;
+    font: 700 14px/1 var(--dc-display);
+    color: var(--op-soft);
+  }
+
+  .op-lang > * {
+    padding: 9px 11px;
+    border-radius: 999px;
+  }
+
+  .op-lang b {
+    background: var(--op-card);
+    color: var(--op-ink);
+    box-shadow: var(--op-card-shadow);
+  }
+
+  .op-menu {
+    padding: 12px 16px 0;
+  }
+
+  .op-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: start;
+    overflow: hidden;
+    padding: 18px 20px 20px;
+    border-radius: 28px;
+    background: var(--shop);
+    color: #fff;
+    box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--shop) 70%, transparent);
+  }
+
+  .op-hero__shape {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+  }
+
+  .op-hero__shape[data-i='0'] { top: -70px; right: -50px; width: 230px; height: 230px; background: rgba(255, 255, 255, 0.12); }
+  .op-hero__shape[data-i='1'] { bottom: -90px; right: 10px; width: 250px; height: 250px; background: rgba(0, 0, 0, 0.14); }
+  .op-hero__shape[data-i='2'] { top: -80px; left: -80px; width: 240px; height: 240px; border: 26px solid rgba(255, 255, 255, 0.08); }
+
+  .op-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .op-open i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #86efac;
+  }
+
+  .op-hero strong {
+    margin-top: 12px;
+    font: 800 38px/0.98 var(--dc-display);
+    letter-spacing: -0.03em;
+  }
+
+  .op-hero__zh {
+    margin-top: 4px;
+    font-size: 18px;
+    opacity: 0.9;
+  }
+
+  .op-hero p {
+    max-width: 300px;
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.45;
+    opacity: 0.95;
+  }
+
+  .op-tabs {
+    display: flex;
+    gap: 6px;
+    margin: 14px -16px 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .op-tabs span {
+    flex: none;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font: 700 16px/42px var(--dc-display);
+    color: var(--op-soft);
+  }
+
+  .op-tabs span[data-on] {
+    background: var(--op-ink);
+    color: var(--op-paper);
+    box-shadow: var(--op-card-shadow);
+  }
+
+  .op-tabs i {
+    margin-left: 5px;
+    font: 400 13px var(--dc-font);
+    opacity: 0.85;
+  }
+
+  .op-sec {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .op-sec b {
+    font: 750 21px/1.2 var(--dc-display);
+    letter-spacing: -0.015em;
+  }
+
+  .op-sec i {
+    margin-left: 6px;
+    font: 400 15px var(--dc-font);
+    color: var(--op-soft);
+  }
+
+  .op-sec span {
+    font-size: 13.5px;
+    color: var(--op-soft);
+  }
+
+  .op-dishes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .op-dishes li {
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--op-card);
+    box-shadow: var(--op-card-shadow);
+  }
+
+  .op-dish__photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--op-tint);
+  }
+
+  .op-dish__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .op-dish__no,
+  .op-dish__in {
+    position: absolute;
+    top: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .op-dish__no {
+    left: 8px;
+    background: rgba(255, 253, 249, 0.92);
+    color: var(--op-shop-ink);
+    font-family: var(--dc-display);
+    font-weight: 700;
+  }
+
+  .op-dish__in {
+    right: 8px;
+    background: var(--op-tint);
+    color: var(--op-shop-ink);
+    font-weight: 600;
+    animation: dc-print 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .op-dish__text {
+    display: grid;
+    padding: 10px 12px 12px;
+  }
+
+  .op-dish__name {
+    display: -webkit-box;
+    min-height: 2.3em;
+    overflow: hidden;
+    font: 700 16px/1.15 var(--dc-display);
+    letter-spacing: -0.01em;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .op-dish__zh {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--op-soft);
+  }
+
+  .op-dish__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 10px;
+    font: 700 16px/1.2 var(--dc-display);
+    white-space: nowrap;
+  }
+
+  .op-plus {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--shop);
+    color: #fff;
+    box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--shop) 70%, transparent);
+  }
+
+  /* Paid: the page that follows the order */
+  .op-sent {
+    position: absolute;
+    inset: 66px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 34px 60px;
+    background: var(--op-paper);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  /* It comes up as the slip lifts away, over the sheet the slip has left */
+  .op-sent[data-on] {
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+
+  .op-sent__tick {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--shop);
+    color: #fff;
+    box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--shop) 70%, transparent);
+  }
+
+  .op-sent strong {
+    margin-top: 18px;
+    font: 800 28px/1.1 var(--dc-display);
+    letter-spacing: -0.02em;
+  }
+
+  .op-sent p {
+    margin: 10px 0 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--op-soft);
+  }
+
+  .op-sent__no {
+    margin-top: 18px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--op-card);
+    box-shadow: var(--op-card-shadow);
+    font: 700 15px/1.4 var(--dc-display);
+  }
+
+  /* Behind the bill when it is up: the menu dims */
+  .op-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    clip-path: inset(0);
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      clip-path 0.3s ease;
+  }
+
+  .op-dim[data-on] {
+    opacity: 1;
+  }
+
+  /* Once the order has gone, the shop bar above the sent page lights up again */
+  .op-dim[data-state='sent'] {
+    clip-path: inset(66px 0 0);
+  }
+
+  /* The paper bill: away below the screen, peeking with its total, up, or
+     gone down once the slip has left it. Its shadow follows the torn edge. */
+  .op-sheet {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 580px;
+    filter: drop-shadow(0 -6px 18px rgba(31, 26, 22, 0.18));
+    transform: translateY(calc(100% - 96px));
+    transition: transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+
+  .op-sheet[data-state='open'] {
+    transform: none;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .op-sheet[data-state='sent'] {
+    transform: translateY(105%);
+    transition: transform 0.45s cubic-bezier(0.5, 0, 0.75, 0.3) 0.15s;
+  }
+
+  .op-sheet__paper {
+    --tooth: 14px;
+    height: 100%;
+    padding-top: calc(var(--tooth) / 2 + 4px);
+    background: var(--dc-slip);
+    color: var(--dc-slip-ink);
+    -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+    mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  }
+
+  .op-sheet__handle {
+    display: block;
+    width: 44px;
+    height: 6px;
+    margin: 4px auto 6px;
+    border-radius: 999px;
+    background: rgba(26, 22, 18, 0.2);
+  }
+
+  .op-sheet__head {
+    height: 58px;
     padding: 0 20px;
   }
 
-  &.dc--mid .dc-board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin-right: 92px;
+  .op-sheet__head .ss-states {
+    width: 100%;
+    justify-items: stretch;
   }
 
-  /* ---- Compact: a crop of the board. The window runs off the screen's right
-     edge through the Ready column, and off the bottom; the ticket prints
-     over the order left in New ---- */
+  .op-peek {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    height: 58px;
+  }
+
+  .op-peek b {
+    display: block;
+    font: 700 19px/1.2 var(--dc-display);
+    letter-spacing: -0.01em;
+  }
+
+  .op-peek__hint {
+    display: block;
+    height: 21px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--op-soft);
+  }
+
+  .op-ticker {
+    display: block;
+    color: var(--op-shop-ink);
+    font-weight: 500;
+    animation: dc-print 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .op-peek strong {
+    font: 700 27px/1 var(--dc-display);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .op-close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(236, 230, 220, 0.7);
+  }
+
+  /* The slip on the bill: 362 points wide, so 208/12 em at this size */
+  .op-slip {
+    width: 362px;
+    margin: 6px 20px 0;
+    font-size: 20.885px;
+    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.14)) drop-shadow(0 4px 8px rgba(74, 52, 28, 0.1));
+  }
+
+  .op-slip[data-lifted] {
+    visibility: hidden;
+  }
+
+  .op-hint {
+    margin: 12px 20px 10px;
+    font-size: 14px;
+    color: var(--op-soft);
+  }
+
+  .op-pay {
+    display: grid;
+    place-items: center;
+    height: 56px;
+    margin: 0 20px;
+    border-radius: 999px;
+    background: var(--op-ink);
+    color: #fff;
+    font: 700 18px/1.2 var(--dc-display);
+    transition: background-color 0.25s ease;
+  }
+
+  .op-pay[data-state='done'] {
+    background: #2f7d4f;
+  }
+
+  .op-pay__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- The paper bill. Every size is in em: one drawing on the phone, in
+     flight and on the pile ---- */
+
+  .dc-bill {
+    --tooth: 0.75em;
+    position: relative;
+    width: calc(208em / 12);
+    padding: 1.35em 1.25em 1.45em;
+    background: var(--dc-slip);
+    color: var(--dc-slip-ink);
+    font-family: var(--dc-font);
+    line-height: 1.3;
+    -webkit-mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+    mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+  }
+
+  .dc-bill p {
+    margin: 0;
+  }
+
+  .dc-bill__shop {
+    font: 700 1.4em/1.15 var(--dc-display);
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+
+  .dc-bill__what {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.3em !important;
+    font: 700 0.6em/1.5 var(--dc-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6f675d;
+    white-space: nowrap;
+  }
+
+  .dc-bill__lines {
+    margin: 0.75em 0 0;
+    padding: 0;
+    border-block: 1px dashed rgba(26, 22, 18, 0.28);
+    list-style: none;
+  }
+
+  .dc-bill__lines li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75em;
+    padding: 0.42em 0;
+    font-size: 0.92em;
+  }
+
+  .dc-bill__lines li + li {
+    border-top: 1px dashed rgba(26, 22, 18, 0.16);
+  }
+
+  .dc-bill__lines li > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dc-bill__lines b,
+  .dc-bill__lines li > span:last-child {
+    font-family: var(--dc-display);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .dc-bill__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 0.65em !important;
+  }
+
+  .dc-bill__total span {
+    font: 700 0.6em/1.5 var(--dc-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6f675d;
+  }
+
+  .dc-bill__total strong {
+    font: 800 2em/1 var(--dc-display);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* PAID, in the shop's colour, pressed onto the paper */
+  .dc-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0.2em 0.75em 0.12em;
+    border: 0.28em double currentColor;
+    border-radius: 0.45em;
+    color: var(--shop);
+    font: 800 2.5em/1 var(--dc-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    mix-blend-mode: multiply;
+    opacity: 0.88;
+    transform: translate(-50%, -50%) rotate(-14deg);
+    animation: dc-stamp 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  }
+
+  /* The stamp landed once, on the phone: in flight and on the pile it is
+     already there */
+  .dc-flight .dc-stamp,
+  .dc-pile .dc-stamp {
+    animation: none;
+  }
+
+  /* ---- The slip in flight, from the phone to the pile. Drawn at the
+     pile's size and placed at the pile; it starts scaled down over the
+     slip on the phone. x and y travel on different curves, so it arcs ---- */
+
+  .dc-flight {
+    position: absolute;
+    z-index: 30;
+    font-size: var(--dc-pf);
+    pointer-events: none;
+    transform: translateX(var(--fx));
+  }
+
+  .dc-flight__y {
+    transform: translateY(var(--fy)) scale(var(--fs));
+    transform-origin: 0 0;
+  }
+
+  .dc-flight__turn {
+    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 6px 10px rgba(74, 52, 28, 0.16));
+  }
+
+  .dc-flight[data-go] {
+    transform: none;
+    transition: transform var(--send) cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .dc-flight[data-go] .dc-flight__y {
+    transform: none;
+    transition: transform var(--send) cubic-bezier(0.3, 0.55, 0.2, 1);
+  }
+
+  .dc-flight[data-go] .dc-flight__turn {
+    animation: dc-send var(--send) cubic-bezier(0.33, 0.8, 0.3, 1) both;
+  }
+
+  /* ---- The shop's pile of slips: two that came in earlier, and the place
+     the story's bill lands ---- */
+
+  .dc-pile {
+    position: absolute;
+    top: var(--dc-py);
+    left: var(--dc-px);
+    z-index: 5;
+    font-size: var(--dc-pf);
+  }
+
+  .dc-old {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .dc-old .dc-bill {
+    height: 30em;
+    filter: none;
+  }
+
+  .dc-old[data-i='0'] {
+    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.14)) drop-shadow(0 4px 6px rgba(74, 52, 28, 0.12));
+    transform: translate(-0.4em, 1.8em) rotate(3deg);
+  }
+
+  .dc-old[data-i='1'] {
+    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.14)) drop-shadow(0 4px 6px rgba(74, 52, 28, 0.12));
+    transform: translate(-0.7em, 0.8em) rotate(-3.5deg);
+  }
+
+  .dc-old__head {
+    display: flex;
+    justify-content: center;
+    min-height: 1.6em;
+  }
+
+  .dc-old__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 1.6em;
+  }
+
+  .dc-old__line:nth-child(2) {
+    justify-content: center;
+    margin-bottom: 0.6em;
+  }
+
+  .dc-pile__top {
+    position: relative;
+    z-index: 2;
+    visibility: hidden;
+  }
+
+  .dc-pile__turn {
+    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 8px 10px rgba(74, 52, 28, 0.2));
+    transform: rotate(var(--dc-turn));
+  }
+
+  .dc-pile__top[data-state='landed'] {
+    visibility: visible;
+  }
+
+  /* Gone the way slips go: down off the stage, whole */
+  .dc-pile__top[data-state='gone'] {
+    visibility: visible;
+    transform: translateY(calc(var(--dc-h) - var(--dc-py) + 40px));
+    transition: transform 0.45s cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+
+  /* ---- Mid: the phone and the pile, side by side ---- */
+
+  &.dc--mid .ss-stage {
+    --gutter: 18px;
+    --dc-h: 600px;
+    --dc-phone-x: 70px;
+    --dc-phone-y: 16px;
+    --dc-px: 404px;
+    --dc-py: 196px;
+    --dc-pf: 13.3px;
+  }
+
+  /* ---- Compact: the phone over the pile. The bill moves down to it ---- */
 
   &.dc--compact .ss-stage {
     --gutter: 12px;
-    --dc-h: 350px;
-    --ss-shadow-hero: 0 0 0 1px rgba(27, 25, 22, 0.08), 0 20px 24px -18px rgba(74, 52, 28, 0.4), 0 10px 14px -10px rgba(27, 25, 22, 0.28);
-  }
-
-  &.dc--compact .dc-window {
-    left: var(--gutter);
-    width: 470px;
-  }
-
-  &.dc--compact .dc-side,
-  &.dc--compact .dc-head {
-    display: none;
-  }
-
-  &.dc--compact .dc-main {
-    padding: 12px 10px 0;
-  }
-
-  /* Two whole columns, and a third that the screen's edge cuts through its filler */
-  &.dc--compact .dc-board {
-    grid-template-columns: repeat(3, 140px);
-    gap: 8px;
-    margin-right: 0;
-  }
-
-  &.dc--compact .dc-col__list {
-    padding-top: 10px;
-  }
-
-  /* The gap under the story's card is a full margin, so the order below it
-     starts exactly at the crop */
-  &.dc--compact .dc-col__list > .dc-slip {
-    margin-bottom: 16px;
-  }
-
-  &.dc--compact .dc-gap {
-    padding-bottom: 16px;
-  }
-
-  &.dc--compact .dc-card {
-    padding: 10px 10px 18px;
-  }
-
-  &.dc--compact .dc-card__line {
-    font-size: 12px;
-  }
-
-  &.dc--compact .dc-ticket {
-    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 6px 6px rgba(74, 52, 28, 0.24));
-  }
-
-  &.dc--compact .dc-ticket__paper {
-    padding: 18px 10px 0;
-    font-size: 11px;
-  }
-
-  &.dc--compact .dc-ticket__line {
-    gap: 5px;
-  }
-
-  &.dc--compact .dc-ticket__line > :first-child {
-    width: 20px;
-  }
-
-  &.dc--compact .dc-ticket__rule ~ .dc-ticket__rule,
-  &.dc--compact .dc-ticket__foot {
-    display: none;
+    --dc-h: 710px;
+    --dc-phone-x: 77px;
+    --dc-phone-y: 10px;
+    --dc-px: 93px;
+    --dc-py: 510px;
+    --dc-pf: 11.8px;
   }
 }
