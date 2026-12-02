@@ -67,7 +67,8 @@ All links live in `src/site.ts`:
 
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demonstration" goes (`https://online.dan.partners/shop/orders?demo=1`, the demonstration on the orders board).
-- `orderDemoUrl`: the demonstration shop's ordering page (`https://order.dan.partners/demo`). The QR code in the Demonstration section points here; it is drawn at build time (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
+- `orderDemoUrl`: the Takoyaki Party demonstration (`https://order.dan.partners/demo`). The QR code in the Demonstration section points here; it is drawn at build time (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
+- `orderOrigin`: the ordering site. The home page's demonstration list (`src/lib/demos.ts`) builds each shop link and photo URL from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
 - `slashieUrl`: the footer's link to Slashie Ltd.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
 - `email`: an address. Empty hides the button.
