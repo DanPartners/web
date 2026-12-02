@@ -3,8 +3,8 @@
  * own for shadows, and the host is drawn out by exactly that gutter, so the
  * demo's own edges sit on the column's edges at any scale:
  *   wide     940px and up   a 40px gutter each side of 1160
- *   mid      560 to 940     an 18px gutter each side of 680
- *   compact  under 560      a 12px gutter each side of 366
+ *   compact  under 940      a 12px gutter each side of 366, and from 560
+ *                           up no wider than a phone's column, centred
  */
 .dc-frame {
   container: dc / inline-size;
@@ -20,21 +20,19 @@
 
 /* The stage's size, held until it is measured and its faces have loaded */
 .dc-hold {
-  aspect-ratio: 390 / 710;
+  aspect-ratio: 390 / 640;
 }
 
 @container dc (min-width: 560px) {
   .dc-host {
-    margin-inline: calc(-18 / 680 * 100%);
-  }
-
-  .dc-hold {
-    aspect-ratio: 716 / 600;
+    max-width: 480px;
+    margin-inline: auto;
   }
 }
 
 @container dc (min-width: 940px) {
   .dc-host {
+    max-width: none;
     margin-inline: calc(-40 / 1160 * 100%);
   }
 
@@ -78,6 +76,28 @@
   0% { opacity: 0; transform: scale(0.55); }
   25% { opacity: 1; }
   100% { opacity: 0; transform: scale(1.35); }
+}
+
+/* Compact: the paid slip goes up and away off the phone, to the shop */
+@keyframes dc-away {
+  35% { transform: translateY(-16px) rotate(-3deg) scale(1.03); opacity: 1; }
+  100% { transform: translateY(-150px) rotate(-7deg) scale(1.04); opacity: 0; }
+}
+
+/* The camera's scan line, looking for a code */
+@keyframes cam-scan {
+  from { top: 8%; }
+  to { top: 92%; }
+}
+
+/* Live: a dot that breathes */
+@keyframes op-live {
+  50% { opacity: 0.35; }
+}
+
+/* Ready: the banner breathes, to be seen from the corner of an eye */
+@keyframes op-glow {
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--shop) 22%, transparent), 0 16px 36px -14px color-mix(in oklab, var(--shop) 80%, transparent); }
 }
 
 @keyframes dc-print {
@@ -432,6 +452,11 @@
     box-shadow: var(--ss-shadow-satellite), 0 30px 50px -24px rgba(74, 52, 28, 0.42);
   }
 
+  /* Behind the status bar the screen turns with the camera, never at a cut */
+  .dc-phone .ss-phone__screen {
+    transition: background-color 0.4s ease;
+  }
+
   /* A finger on the glass: a soft ring where it taps */
   .dc-tap {
     position: absolute;
@@ -782,58 +807,472 @@
     box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--shop) 70%, transparent);
   }
 
-  /* Paid: the page that follows the order */
-  .op-sent {
+  /* ---- Paid: the order's own page, after the ordering site's
+     order-status.tsx. Over the bill sheet, under the shop's bar ---- */
+  .op-status {
     position: absolute;
     inset: 66px 0 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0 34px 60px;
+    padding: 16px 16px 0;
     background: var(--op-paper);
-    text-align: center;
     opacity: 0;
     transition: opacity 0.35s ease;
   }
 
   /* It comes up as the slip lifts away, over the sheet the slip has left */
-  .op-sent[data-on] {
+  .op-status[data-on] {
     opacity: 1;
     transition-delay: 0.08s;
   }
 
-  .op-sent__tick {
-    display: grid;
-    place-items: center;
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
+  .op-status .ss-collapse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .op-ready-gap {
+    padding-bottom: 14px;
+  }
+
+  .op-ready {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    overflow: hidden;
+    padding: 20px 18px 20px 22px;
+    border-radius: 28px;
     background: var(--shop);
     color: #fff;
-    box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--shop) 70%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--shop) 22%, transparent), 0 16px 36px -14px color-mix(in oklab, var(--shop) 80%, transparent);
+    animation: op-glow 2.4s ease-in-out 0.6s infinite;
   }
 
-  .op-sent strong {
-    margin-top: 18px;
-    font: 800 28px/1.1 var(--dc-display);
-    letter-spacing: -0.02em;
+  .op-ready__shape {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
   }
 
-  .op-sent p {
-    margin: 10px 0 0;
-    font-size: 15.5px;
-    line-height: 1.5;
+  .op-ready__shape[data-i='0'] { top: -60px; right: -40px; width: 180px; height: 180px; background: rgba(255, 255, 255, 0.15); }
+  .op-ready__shape[data-i='1'] { bottom: -80px; left: -40px; width: 200px; height: 200px; background: rgba(0, 0, 0, 0.1); }
+
+  .op-ready__text {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .op-ready strong {
+    font: 800 30px/1.02 var(--dc-display);
+    letter-spacing: -0.025em;
+  }
+
+  .op-ready__text > span {
+    font-size: 15px;
+    line-height: 1.4;
+    opacity: 0.95;
+  }
+
+  .op-ready__no {
+    flex: none;
+    padding: 10px 14px;
+    border-radius: 20px;
+    background: #fff;
+    color: var(--op-shop-ink);
+    font: 800 26px/1 var(--dc-display);
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--op-card-shadow);
+  }
+
+  .op-track {
+    padding: 20px;
+    border-radius: 28px;
+    background: var(--op-card);
+    box-shadow: var(--op-card-shadow);
+  }
+
+  .op-track__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .op-kicker {
+    display: block;
+    font: 700 11.5px/1.4 var(--dc-display);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--op-soft);
   }
 
-  .op-sent__no {
-    margin-top: 18px;
-    padding: 6px 16px;
+  .op-track__no {
+    display: block;
+    margin-top: 4px;
+    font: 800 58px/1 var(--dc-display);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .op-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 4px;
+    padding: 4px 11px;
     border-radius: 999px;
+    background: rgba(31, 157, 85, 0.1);
+    color: #1d7a45;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .op-live i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: op-live 1.6s ease-in-out infinite;
+  }
+
+  .op-track__says {
+    margin: 12px 0 0;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .op-track__says .ss-states {
+    display: grid;
+    width: 100%;
+  }
+
+  .op-track__says .ss-states__item {
+    display: block;
+  }
+
+  .op-stations {
+    margin-top: 24px;
+  }
+
+  .op-stations__rail {
+    position: relative;
+    display: block;
+    height: 6px;
+    margin: 0 12.5%;
+    border-radius: 999px;
+    background: #ece6dc;
+  }
+
+  .op-stations__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--at) / 3 * 100%);
+    border-radius: inherit;
+    background: var(--shop);
+    transition: width 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .op-stations ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: -15px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .op-stations li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--op-soft);
+    transition: color 0.3s ease;
+  }
+
+  .op-stations li[data-state='now'] {
+    color: var(--op-ink);
+    font-weight: 600;
+  }
+
+  .op-stations li[data-state='done'] {
+    color: var(--op-ink);
+  }
+
+  .op-stations__dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #e2dbd0;
+    border-radius: 50%;
     background: var(--op-card);
-    box-shadow: var(--op-card-shadow);
-    font: 700 15px/1.4 var(--dc-display);
+    color: #fff;
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+  }
+
+  .op-stations li[data-state] .op-stations__dot {
+    border-color: var(--shop);
+    background: var(--shop);
+  }
+
+  .op-stations li[data-state='now'] .op-stations__dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    animation: op-live 1.6s ease-in-out infinite;
+  }
+
+  .op-status__paid {
+    margin: 14px 6px 0;
+    font-size: 14px;
+    color: var(--op-soft);
+  }
+
+  .op-status__paid b {
+    color: var(--op-ink);
+    font-family: var(--dc-display);
+  }
+
+  /* ---- The camera, before the page: the shop's QR card on a table, the
+     viewfinder's corners, and the link the phone offers once it reads the
+     code. In the phone's points: the code sits at (201, 300) ---- */
+  .cam {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    overflow: hidden;
+    background: radial-gradient(120% 70% at 50% 28%, #54443a 0%, #2a211b 55%, #15110d 100%);
+    color: #fff;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .cam:not([data-on]) {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+
+  .cam-scene {
+    position: absolute;
+    inset: 0;
+    transform: translateY(80px) scale(0.56) rotate(-6deg);
+    transform-origin: 201px 300px;
+    transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .cam[data-near] .cam-scene {
+    transform: none;
+  }
+
+  .cam-table {
+    position: absolute;
+    top: 52%;
+    right: -60%;
+    bottom: -40%;
+    left: -60%;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 38px),
+      linear-gradient(#a8754c, #6e4629);
+    transform: perspective(700px) rotateX(48deg);
+    transform-origin: 50% 0;
+  }
+
+  .cam-tent {
+    position: absolute;
+    top: 147px;
+    left: 86px;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: 230px;
+    padding: 16px 16px 18px;
+    border-radius: 22px;
+    background: #fffdf8;
+    color: #1b1916;
+    box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .cam-tent__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    font: 800 18px/1.1 var(--dc-display);
+    letter-spacing: -0.01em;
+  }
+
+  .cam-tent__head img,
+  .cam-link img {
+    border-radius: 10px;
+    object-fit: cover;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(31, 26, 22, 0.1);
+  }
+
+  .cam-qr {
+    display: block;
+    width: 170px;
+    height: 170px;
+    background: #fff;
+  }
+
+  .cam-qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cam-qr--blank {
+    background: repeating-conic-gradient(#1b1916 0 25%, #fff 0 50%) 0 0 / 17px 17px;
+  }
+
+  .cam-tent__say {
+    font: 700 15px/1.2 var(--dc-display);
+    color: #6f675d;
+  }
+
+  .cam-frame {
+    position: absolute;
+    top: 300px;
+    left: 201px;
+    width: 250px;
+    height: 250px;
+    margin: -125px 0 0 -125px;
+    color: rgba(255, 255, 255, 0.9);
+    transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1), color 0.25s ease;
+  }
+
+  .cam[data-found] .cam-frame {
+    color: #ffd43b;
+    transform: scale(0.8);
+  }
+
+  .cam-frame > i {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    border: 0 solid currentColor;
+  }
+
+  .cam-frame > i:nth-child(1) { top: 0; left: 0; border-width: 5px 0 0 5px; border-top-left-radius: 14px; }
+  .cam-frame > i:nth-child(2) { top: 0; right: 0; border-width: 5px 5px 0 0; border-top-right-radius: 14px; }
+  .cam-frame > i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 5px 5px; border-bottom-left-radius: 14px; }
+  .cam-frame > i:nth-child(4) { right: 0; bottom: 0; border-width: 0 5px 5px 0; border-bottom-right-radius: 14px; }
+
+  .cam-line {
+    position: absolute;
+    right: 10%;
+    left: 10%;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #ffd43b 20%, #fff 50%, #ffd43b 80%, transparent);
+    box-shadow: 0 0 12px rgba(255, 212, 59, 0.8);
+    animation: cam-scan 1.3s ease-in-out infinite alternate;
+    transition: opacity 0.2s ease;
+  }
+
+  .cam[data-found] .cam-line {
+    opacity: 0;
+  }
+
+  .cam-mode {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffd43b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+  }
+
+  .cam-link {
+    position: absolute;
+    top: 486px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 312px;
+    margin-left: -156px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 20px;
+    background: #ffd43b;
+    color: #1b1916;
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .cam[data-found] .cam-link {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cam-link > span {
+    display: grid;
+    min-width: 0;
+  }
+
+  .cam-link b {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cam-link b + span {
+    font-size: 13.5px;
+    color: rgba(27, 25, 22, 0.75);
+  }
+
+  .cam-foot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    height: 170px;
+    padding-top: 18px;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .cam-modes {
+    display: flex;
+    gap: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .cam-modes b {
+    color: #ffd43b;
+    font-weight: 600;
+  }
+
+  .cam-shutter {
+    width: 74px;
+    height: 74px;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 0 0 4px #000;
   }
 
   /* Behind the bill when it is up: the menu dims */
@@ -1224,27 +1663,215 @@
     transition: transform 0.45s cubic-bezier(0.5, 0, 0.8, 0.5);
   }
 
-  /* ---- Mid: the phone and the pile, side by side ---- */
-
-  &.dc--mid .ss-stage {
-    --gutter: 18px;
-    --dc-h: 600px;
-    --dc-phone-x: 70px;
-    --dc-phone-y: 16px;
-    --dc-px: 404px;
-    --dc-py: 196px;
-    --dc-pf: 13.3px;
-  }
-
-  /* ---- Compact: the phone over the pile. The bill moves down to it ---- */
+  /* ---- Compact: one thing at a time. The steps over the stage, then the
+     phone and the shop's board, taking turns ---- */
 
   &.dc--compact .ss-stage {
     --gutter: 12px;
-    --dc-h: 710px;
-    --dc-phone-x: 77px;
-    --dc-phone-y: 10px;
-    --dc-px: 93px;
-    --dc-py: 510px;
-    --dc-pf: 11.8px;
+    --dc-h: 640px;
+    --dc-phone-x: 64px;
+    --dc-phone-y: 54px;
+  }
+
+  .dc-steps {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dc-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px 0 5px;
+    border-radius: 999px;
+    background: rgba(27, 25, 22, 0.04);
+    color: var(--ss-text-faint);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .dc-steps i {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(27, 25, 22, 0.08);
+    color: var(--ss-text);
+    font: normal 700 11px/1 var(--dc-font);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  .dc-steps li[data-state='now'] {
+    background: var(--ss-surface);
+    color: var(--ss-text-strong);
+    box-shadow: 0 0 0 1px rgba(27, 25, 22, 0.08), 0 6px 14px -8px rgba(74, 52, 28, 0.4);
+  }
+
+  .dc-steps li[data-state='now'] i {
+    background: var(--shop);
+    color: #fff;
+  }
+
+  .dc-steps li[data-state='done'] i {
+    background: color-mix(in oklab, var(--shop) 16%, #fff);
+    color: var(--shop);
+  }
+
+  .dc-scene {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .dc-scene:not([data-on]) {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.5, 0, 0.75, 0.3), visibility 0s 0.5s;
+  }
+
+  .dc-scene[data-scene='phone']:not([data-on]) {
+    transform: translateX(-44px) scale(0.96);
+  }
+
+  .dc-scene[data-scene='board']:not([data-on]) {
+    transform: translateX(44px) scale(0.96);
+  }
+
+  /* The paid slip goes up and away off a sheet that stays put, and the
+     order's page comes up after it */
+  &.dc--compact .op-slip[data-lifted] {
+    visibility: visible;
+    animation: dc-away 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  &.dc--compact .op-sheet[data-state='sent'] {
+    transform: none;
+  }
+
+  &.dc--compact .op-status[data-on] {
+    transition-delay: 0.35s;
+  }
+
+  /* The shop's board, a phone's width across */
+  .mb-window {
+    position: absolute;
+    top: 54px;
+    left: 12px;
+    width: 366px;
+    height: 574px;
+    background: var(--ss-canvas);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .mb-window .ss-window__body {
+    display: flex;
+  }
+
+  .mb-main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+  }
+
+  .mb-main .dc-head {
+    height: 50px;
+  }
+
+  .mb-main .dc-title {
+    font-size: 20px;
+  }
+
+  .mb-main .dc-view {
+    width: 120px;
+  }
+
+  .mb-group[data-tone='new'] { --tone: var(--dc-new); }
+  .mb-group[data-tone='prep'] { --tone: var(--dc-prep); }
+  .mb-group[data-tone='ready'] { --tone: var(--dc-ready); }
+
+  .mb-group + .mb-group {
+    margin-top: 4px;
+  }
+
+  .mb-group__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 6px;
+    border-bottom: 1px solid var(--ss-line);
+    font-weight: 600;
+  }
+
+  .mb-group__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .mb-group__label i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+
+  .mb-group__list {
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+  }
+
+  .mb-group .ss-collapse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mb-group .dc-gap {
+    padding-bottom: 8px;
+  }
+
+  .mb-group__list > .dc-slip {
+    margin-bottom: 8px;
+  }
+
+  .mb-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px 15px;
+  }
+
+  .mb-row .dc-card__no {
+    font-size: 14px;
+  }
+
+  .mb-row__meta {
+    overflow: hidden;
+    font-size: 11.5px;
+    color: var(--ss-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cam-line,
+    .op-live i,
+    .op-stations__dot::after,
+    .op-ready {
+      animation: none;
+    }
   }
 }
