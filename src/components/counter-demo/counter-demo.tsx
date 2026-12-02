@@ -177,7 +177,7 @@ const scriptFor = (variant: Variant) =>
       await a.wait(120)
       await a.set({ ready: true })
     }
-    await a.wait(board ? 2600 : 2800)
+    await a.wait(board ? 2600 : 1600)
 
     // What the story added leaves in one short stagger: the slip goes down
     // the way slips go, the order moves on, and the phone is ready for the
@@ -482,7 +482,7 @@ function OrderPhone({ s }: { s: S }) {
         </ul>
       </div>
 
-      <div className="op-dim" data-on={s.sheet !== 'peek' || undefined} />
+      <div className="op-dim" data-on={s.sheet !== 'peek' || undefined} data-state={s.sheet} />
 
       <div className="op-sheet" data-state={s.sheet}>
         <div className="op-sheet__paper">

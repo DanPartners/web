@@ -841,12 +841,20 @@
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
+    clip-path: inset(0);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition:
+      opacity 0.3s ease,
+      clip-path 0.3s ease;
   }
 
   .op-dim[data-on] {
     opacity: 1;
+  }
+
+  /* Once the order has gone, the shop bar above the sent page lights up again */
+  .op-dim[data-state='sent'] {
+    clip-path: inset(66px 0 0);
   }
 
   /* The paper bill: away below the screen, peeking with its total, up, or
