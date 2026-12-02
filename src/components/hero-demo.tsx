@@ -77,7 +77,7 @@ export function HeroDemo({ qrs }: { qrs: readonly string[] }) {
         <L en={`Showing ${shop.nameEn}.`} zh={`正在顯示${shop.nameZh}。`} />
       </p>
       <div aria-hidden>
-        <CounterDemo key={reduced ? shown : nonce} shop={shown} onShop={reduced ? undefined : setShown} />
+        <CounterDemo key={reduced ? shown : nonce} shop={shown} onShop={reduced ? undefined : setShown} qrs={qrs} />
       </div>
     </div>
   );
