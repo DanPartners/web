@@ -11,6 +11,7 @@ export const section = "py-20 lg:py-28";
 const nav = [
   { hash: "product", en: "Product", zh: "產品" },
   { hash: "business", en: "Your business", zh: "你的業務" },
+  { hash: "demos", en: "Demos", zh: "示範" },
   { hash: "how", en: "How it works", zh: "運作方式" },
   { hash: "pricing", en: "Pricing", zh: "價錢" },
   { hash: "contact", en: "Contact", zh: "聯絡" },
@@ -85,6 +86,9 @@ export function SiteShell({ home = false, children }: { home?: boolean; children
               </Link>
               <Link className="link" href={href(home, "business")}>
                 <L en="Your business" zh="你的業務" />
+              </Link>
+              <Link className="link" href={href(home, "demos")}>
+                <L en="Demos" zh="示範" />
               </Link>
               <Link className="link" href={href(home, "pricing")}>
                 <L en="Pricing" zh="價錢" />

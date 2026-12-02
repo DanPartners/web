@@ -13,10 +13,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { CounterDemo } from "@/components/counter-demo/counter-demo";
-import { Diagram } from "@/components/diagram";
 import { DemoQr } from "@/components/demo-qr";
+import { DemoSwitcher } from "@/components/demo-switcher";
 import { L } from "@/components/l";
+import { MenuSetup } from "@/components/menu-setup";
+import { OrderFlow } from "@/components/order-flow";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
+import { UseCases } from "@/components/use-cases";
+import { WorksWith } from "@/components/works-with";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
 import { businesses } from "@/lib/your-business";
@@ -172,14 +176,6 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
   },
 ];
 
-const worksWith: { name: string; statusEn: string; statusZh: string; live: boolean }[] = [
-  { name: "Stripe", statusEn: "Live", statusZh: "現已提供", live: true },
-  { name: "Square", statusEn: "Coming soon", statusZh: "即將推出", live: false },
-  { name: "SumUp POS", statusEn: "Coming soon", statusZh: "即將推出", live: false },
-];
-
-const dashboardName = "online.dan.partners | 網上單拍檔";
-
 export const revalidate = 3600;
 
 export default async function Home() {
@@ -294,6 +290,9 @@ export default async function Home() {
         </div>
       </section>
 
+      <DemoSwitcher />
+      <UseCases />
+
       {/* Your business */}
       <section id="business" className={section}>
         <div className={wrap}>
@@ -365,68 +364,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how" className={`border-y border-line bg-paper-deep ${section}`}>
-        <div className={wrap}>
-          <SectionHead
-            eyebrow={<L en="How it works" zh="運作方式" />}
-            title={<L en="From the phone to the shop" zh="由手機到店舖" />}
-          >
-            <p className="m-0">
-              <L
-                en="The customer orders and pays on their phone. The order reaches the orders board. That is where Dan's work ends."
-                zh="顧客以手機下單及付款。訂單送達訂單板。Dan 的工作即告完成。"
-              />
-            </p>
-          </SectionHead>
-          <div className="reveal mt-12">
-            <Diagram />
-          </div>
-          <p className="reveal mb-0 mt-8 max-w-3xl text-base leading-relaxed text-ink-soft">
-            <L
-              en={`You open the orders board in a browser at ${dashboardName}. The shop needs its internet connection. Dan does not keep taking orders when that connection, or the Dan cloud, is unavailable.`}
-              zh={`請在瀏覽器開啟訂單板：${dashboardName}。店舖需要自己的網絡連接。網絡或 Dan 雲端未能使用時，Dan 不能繼續接收新訂單。`}
-            />
-          </p>
-        </div>
-      </section>
-
-      {/* Works with */}
-      <section id="works-with" className={section} aria-labelledby="works-with-title">
-        <div className={wrap}>
-          <SectionHead
-            eyebrow={<L en="Works with" zh="配合使用" />}
-            title={
-              <span id="works-with-title">
-                <L en="Payments and tills" zh="付款及收銀機" />
-              </span>
-            }
-          >
-            <p className="m-0">
-              <L
-                en="Card payments through Dan use Stripe today. The shop connects its own Stripe account. Other till providers are named here only with their present status."
-                zh="目前經 Dan 的信用卡付款使用 Stripe。店舖連接自己的 Stripe 帳戶。其他收銀機供應商只按其目前狀況列明。"
-              />
-            </p>
-          </SectionHead>
-          <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
-            {worksWith.map((item) => (
-              <li key={item.name} className="card reveal m-0 flex items-center justify-between gap-4 p-6">
-                <h3 className="m-0 text-xl font-semibold tracking-[-0.015em]">{item.name}</h3>
-                <span
-                  className={
-                    item.live
-                      ? "shrink-0 rounded-full bg-seal-soft px-3 py-1 text-sm font-semibold text-seal"
-                      : "shrink-0 rounded-full border border-line-strong px-3 py-1 text-sm font-semibold text-ink-soft"
-                  }
-                >
-                  <L en={item.statusEn} zh={item.statusZh} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <OrderFlow />
+      <WorksWith />
 
       {/* Pricing */}
       <section id="pricing" className={`border-t border-line bg-card ${section}`}>
@@ -500,6 +439,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <MenuSetup />
 
       {/* Demo */}
       <section id="demo" className={section}>
