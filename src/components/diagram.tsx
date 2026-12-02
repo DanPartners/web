@@ -24,28 +24,28 @@ function Node({ title, body, children }: { title: React.ReactNode; body: React.R
   );
 }
 
-/** Shop machine, Dan cloud, customers. A dot runs each way along each link. */
+/** Customer, Dan, then the shop. A dot runs each way along each link. */
 export function Diagram() {
   return (
     <ol className="m-0 grid list-none grid-cols-1 items-stretch p-0 md:grid-cols-[1fr_minmax(3rem,5rem)_1fr_minmax(3rem,5rem)_1fr]">
       <Node
-        title={<L en="The shop" zh="店舖" />}
+        title={<L en="Your customer" zh="你的顧客" />}
         body={
           <L
-            en="A small machine at the counter runs the till, the dashboard and the kitchen tickets."
-            zh="櫃檯旁的小型機器運行收銀、儀表板及廚房單。"
+            en="They order and pay on their phone, on the shop's page or from a QR code. They do not create an account."
+            zh="顧客以手機在店舖網頁或經二維碼下單及付款，無需開立帳戶。"
           />
         }
       >
-        <Store strokeWidth={1.75} />
+        <Smartphone strokeWidth={1.75} />
       </Node>
       <Wire />
       <Node
-        title={<L en="Dan cloud" zh="Dan 雲端" />}
+        title={<L en="Dan" zh="Dan" />}
         body={
           <L
-            en="The Dan cloud hosts the ordering site and the table QR pages, and syncs with the shop within seconds."
-            zh="Dan 雲端存放落單網站及枱面二維碼頁面，並在數秒內與店舖同步。"
+            en="Dan runs the ordering page and the card payment, through Stripe Connect on the shop's own account. Dan does not hold the money."
+            zh="Dan 提供下單網頁，並經 Stripe Connect 在店舖自己的帳戶收取信用卡付款。Dan 不代管款項。"
           />
         }
       >
@@ -53,15 +53,15 @@ export function Diagram() {
       </Node>
       <Wire />
       <Node
-        title={<L en="Your customers" zh="你的顧客" />}
+        title={<L en="The shop" zh="店舖" />}
         body={
           <L
-            en="Customers order on the shop's site or by scanning the QR code at the table. They can pay in person, by card, or by bank transfer."
-            zh="顧客在店舖網站落單，或掃描枱上的二維碼。付款可為到店、信用卡或銀行轉帳。"
+            en="The order arrives on the orders board. That is where Dan's work ends. A shop that keeps a till can key the order into it."
+            zh="訂單送達訂單板，Dan 的工作即告完成。保留收銀機的店舖可把訂單輸入該收銀機。"
           />
         }
       >
-        <Smartphone strokeWidth={1.75} />
+        <Store strokeWidth={1.75} />
       </Node>
     </ol>
   );

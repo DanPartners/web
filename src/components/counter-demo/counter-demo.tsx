@@ -18,10 +18,10 @@ import { Stage } from '@/stageshow/kit/stage'
 import { Bar, Window } from '@/stageshow/kit/window'
 import './counter-demo.css'
 
-// Dan's homepage hero. A customer pays on the shop's ordering page; the order
-// lands on the counter's board, already paid; staff accept it and the kitchen
-// ticket prints. The three lines of the order are the thread: the same words
-// on the phone, on the board and on the ticket.
+// Dan's homepage hero. A customer pays on the shop's ordering page, and the
+// order lands on the orders board, already paid. The slip beside the board is
+// the order. The three lines of the order are the thread: the same words on
+// the phone, on the board and on the slip.
 //
 // Started from examples/subscriptions (a satellite straddling the window's
 // sidebar, a chip flying into a list) with the phone from examples/device-pair.
@@ -29,8 +29,8 @@ import './counter-demo.css'
 
 /**
  * Three designs, chosen by the width of the column the demo sits in:
- * wide: the customer's phone, the board, and the kitchen's tickets.
- * mid: the board and the tickets, for a tablet or a small laptop.
+ * wide: the customer's phone, the board, and the order slip.
+ * mid: the board and the slip, for a tablet or a small laptop.
  * compact: a crop of the board that runs off the screen's right edge.
  */
 type Variant = 'wide' | 'mid' | 'compact'
@@ -151,7 +151,7 @@ const scriptFor = (variant: Variant) =>
     await a.set({ ready: true })
     await a.wait(260)
 
-    // 3. The kitchen ticket prints.
+    // 3. The order slip is shown beside the board.
     a.mark('print')
     await a.set({ ticket: 'printed', ticketAt: variant === 'compact' ? a.rect(UNDER) : null })
     await a.wait(3900)
@@ -278,7 +278,7 @@ function Shop({ s }: { s: S }) {
       <header className="dc-shop__head">
         <span className="dc-shop__name">Fennel &amp; Rye</span>
         <Segmented className="dc-shop__mode" items={['Collection', 'Delivery']} value={0} />
-        <span className="dc-shop__when">Collect today at 12:55</span>
+        <span className="dc-shop__when">Collect when ready</span>
       </header>
       <div className="dc-shop__label">Your order</div>
       <div className="dc-shop__lines">
@@ -352,8 +352,8 @@ function OldTicket({ i }: { i: number }) {
   )
 }
 
-/** The kitchen ticket the story prints. `over` places it in the compact
- * design, from the card it prints over; the wider designs give it a place of
+/** The order slip beside the board. `over` places it in the compact
+ * design, from the card it sits over; the wider designs give it a place of
  * its own, on the pile beside the board. */
 function KitchenTicket({ state, over }: { state: S['ticket']; over?: Rect }) {
   const place = over ? { ['--dc-tx' as string]: `${over.x - 2}px`, ['--dc-ty' as string]: `${over.y + TICKET_DROP}px`, ['--dc-tw' as string]: `${over.width + 4}px` } : undefined
@@ -361,10 +361,10 @@ function KitchenTicket({ state, over }: { state: S['ticket']; over?: Rect }) {
     <div className="dc-ticket" data-state={state} aria-hidden={state !== 'printed' || undefined} style={place}>
       <div className="dc-ticket__paper">
         <div className="dc-ticket__head">
-          <span>Kitchen</span>
+          <span>Order</span>
           <span>{ORDER.no}</span>
         </div>
-        <div className="dc-ticket__sub">Collection · 12:55</div>
+        <div className="dc-ticket__sub">Collection</div>
         <div className="dc-ticket__rule" />
         {ORDER.lines.map((l) => (
           <div key={l.name} className="dc-ticket__line">
@@ -461,7 +461,7 @@ export function CounterDemo() {
               const compact = variant === 'compact'
               return (
                 <>
-                  <Window url="my.dan.partners/orders" className="dc-window">
+                  <Window url="online.dan.partners" className="dc-window">
                     <aside className="dc-side">
                       {[64, 78, 52, 70, 58, 84, 62].map((w, i) => (
                         <div key={i} className="dc-nav" data-on={i === 0 || undefined}>
@@ -482,8 +482,8 @@ export function CounterDemo() {
                               <OrderCard tone="new" total={s.landed} names={{ card: 'card-new', total: 'total-new', accept: 'accept' }} />
                             </div>
                           </Collapse>
-                          <QuietCard tone="new" no="#1856" channel="Table 5 · Eat in" age="2m" lines={[92, 70]} paid name={UNDER} />
-                          <QuietCard tone="new" no="#1855" channel="Online · Delivery" age="4m" lines={[84, 92, 66]} bare={compact} />
+                          <QuietCard tone="new" no="#1856" channel="Collection" age="2m" lines={[92, 70]} paid name={UNDER} />
+                          <QuietCard tone="new" no="#1855" channel="Delivery" age="4m" lines={[84, 92, 66]} bare={compact} />
                           <QuietCard tone="new" lines={[76, 90]} bare />
                         </Column>
                         <Column tone="prep" label="Preparing" count={2 + (s.arrived && s.inPrep ? 1 : 0)}>
@@ -492,13 +492,13 @@ export function CounterDemo() {
                               <OrderCard tone="prep" ready={s.ready} names={{ card: 'card-prep' }} />
                             </div>
                           </Collapse>
-                          <QuietCard tone="prep" no="#1854" channel="Counter · Takeaway" age="9m" lines={[92, 76, 88]} />
-                          <QuietCard tone="prep" no="#1853" channel="Table 2 · Eat in" age="12m" lines={[72, 96]} bare={compact} />
+                          <QuietCard tone="prep" no="#1854" channel="Collection" age="9m" lines={[92, 76, 88]} />
+                          <QuietCard tone="prep" no="#1853" channel="Delivery" age="12m" lines={[72, 96]} bare={compact} />
                           <QuietCard tone="prep" lines={[90, 64, 80]} bare />
                         </Column>
                         <Column tone="ready" label="Ready" count={2}>
-                          <QuietCard tone="ready" no="#1852" channel="Online · Collection" age="18m" lines={[92, 64, 82]} paid action={72} bare={compact} />
-                          <QuietCard tone="ready" no="#1851" channel="Counter · Takeaway" age="21m" lines={[80, 92]} bare={compact} />
+                          <QuietCard tone="ready" no="#1852" channel="Collection" age="18m" lines={[92, 64, 82]} paid action={72} bare={compact} />
+                          <QuietCard tone="ready" no="#1851" channel="Collection" age="21m" lines={[80, 92]} bare={compact} />
                           <QuietCard tone="ready" lines={[70, 92, 60]} bare />
                         </Column>
                       </div>

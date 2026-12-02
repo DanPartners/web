@@ -1,6 +1,8 @@
 # Dan website (dan.partners)
 
-The public site for Dan, a modern POS and commerce system for restaurants and food shops of any cuisine: the counter, QR orders at the table, the shop's own online ordering site, a simple online shop, card payments straight to the shop, kitchen tickets by station, and offline working. One page, in English and Traditional Chinese, with no forms, analytics, trackers or cookies. Prices are rendered on the server from Stripe.
+The public site for Dan. Dan takes orders and payments online for small UK businesses, starting with takeaways. Customers order and pay on their phones, for collection or at the table, and the order reaches the shop. Dan's work ends there. Dan is not a till, and it does not run in the shop without an internet connection.
+
+The home page and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. No forms, analytics, trackers or cookies. Prices are rendered on the server from Stripe.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, IBM Plex Mono, Noto Sans TC) come from `next/font/google` and are self-hosted at build. Icons are Lucide.
 
@@ -24,7 +26,7 @@ npm test
 
 ## The hero demo
 
-The hero is a live, looping demo of Dan in use (`src/components/counter-demo`): a customer pays on their phone, the order lands on the counter's board, staff accept it, the kitchen ticket prints. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame.
+The hero is a live, looping demo of Dan in use (`src/components/counter-demo`): a customer pays on their phone, and the order lands on the orders board, already paid. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. The illustration still shows an order slip beside the board. The copy does not call that slip a kitchen printer.
 
 It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` beside the component records how the demo was filmed and checked, what is unresolved, and how to film it again.
 
@@ -44,9 +46,11 @@ Amounts, Dan's fee and the launch offer are read from the Dan Partners Stripe ac
 | --- | --- |
 | `dan_free_monthly` | Free plan, monthly. Product metadata holds the fee and the launch offer. |
 | `dan_duo_setup` | Duo setup, one-off. Price or product metadata `compare_at_amount` is the struck-through usual price, in pence. |
-| `dan_duo_maintenance_monthly` | Duo maintenance, monthly. |
+| `dan_duo_maintenance_monthly` | Duo maintenance, monthly. Still read so an incomplete Stripe catalogue falls back as a whole. Not shown on the site: there is no paid setup. |
 
 Fee and launch-offer metadata on the Dan Free product: `dan_fee_percent`, `dan_fee_fixed_pence`, `dan_fee_cap_pence`, `promo_free_online_orders_per_month`, `promo_duration_months`.
+
+The public pages quote the Free plan and Dan's fee only. They do not quote the duo setup or maintenance prices.
 
 ### `STRIPE_PRICING_KEY`
 
@@ -61,9 +65,9 @@ If `STRIPE_PRICING_KEY` is unset, or Stripe returns an error or an incomplete ca
 
 All links live in `src/site.ts`:
 
-- `loginUrl`: where the header "Log in" button goes (`https://my.dan.partners`).
-- `demoUrl`: where "View the demo" goes (`https://my.dan.partners/shop/orders?demo=1`, the demo on the orders board).
-- `orderDemoUrl`: the demo shop's ordering page (`https://order.dan.partners/?table=5`). The QR code in the Demonstration section points here; it is drawn at build time (npm `qrcode`), so no QR service is called. The demo shop is the Dan cloud's (`dan-cloud shop add ... --slug order --demo`).
+- `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
+- `demoUrl`: where "View the demonstration" goes (`https://online.dan.partners/shop/orders?demo=1`, the demonstration on the orders board).
+- `orderDemoUrl`: the demonstration shop's ordering page (`https://order.dan.partners/demo`). The QR code in the Demonstration section points here; it is drawn at build time (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
 - `slashieUrl`: the footer's link to Slashie Ltd.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
 - `email`: an address. Empty hides the button.

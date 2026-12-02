@@ -421,31 +421,9 @@ p {
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: calc(var(--d, 0) * 80ms);
   }
-
-  /* One order splits by station. */
-  .js-motion .split .mini {
-    opacity: 0;
-    transform: translate(-2.5rem, -0.5rem) scale(0.94);
-  }
-
-  .js-motion .split.in .mini {
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
-    transition-delay: calc(0.5s + var(--i) * 140ms);
-  }
-
-  .js-motion .split .cut {
-    transform: scaleY(0);
-  }
-
-  .js-motion .split.in .cut {
-    transform: scaleY(1);
-    transition: transform 0.6s ease 0.1s;
-  }
 }
 
-/* ---------- How it works: the links between shop, cloud and customers.
+/* ---------- How it works: the links between the customer, Dan and the shop.
  * Vertical on a phone, horizontal from md up. One dot runs each way. */
 .wire {
   position: relative;
