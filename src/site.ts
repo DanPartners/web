@@ -3,9 +3,9 @@
  *
  * - loginUrl: where "Log in" in the header goes. The dashboard is
  *   online.dan.partners | 網上單拍檔.
- * - demoUrl: where "View the demonstration" goes (the orders board).
- * - orderDemoUrl: the Takoyaki Party demonstration. The QR code in the
- *   demonstration section points here. It is a collection order, and nothing
+ * - demoUrl: where "View the demo" goes (the orders board).
+ * - orderDemoUrl: the Takoyaki Party demo. The QR code in the
+ *   demo section points here. It is a collection order, and nothing
  *   is charged.
  * - orderOrigin: the ordering site. Demonstration shops, their paths and
  *   their photos are listed in src/lib/demos.ts and use this origin.
@@ -21,4 +21,6 @@ export const site = {
   slashieUrl: "https://slashie.ltd",
   whatsapp: "",
   email: "",
+  /** Where the contact page sends a shop's message. */
+  contactEmail: "join@dan.partners",
 };

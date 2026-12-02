@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import Link from "next/link";
 import { L } from "@/components/l";
 import { SectionHead, section, wrap } from "@/components/site-frame";
 
@@ -37,9 +38,9 @@ export function MenuSetup() {
               </p>
             </SectionHead>
             <div className="mt-7">
-              <a className="btn btn-seal" href="#contact">
-                <L en="Get in touch" zh="與我們聯絡" />
-              </a>
+              <Link className="btn btn-seal" href="/contact">
+                <L en="Contact us" zh="聯絡我們" />
+              </Link>
             </div>
           </div>
           <ul className="m-0 grid list-none gap-3 p-0">

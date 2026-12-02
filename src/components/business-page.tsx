@@ -11,10 +11,10 @@ function Actions() {
   return (
     <div className="mt-6 flex flex-wrap gap-3">
       <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-        <L en="View the demonstration" zh="查看示範" />
+        <L en="View the demo" zh="查看示範" />
         <ArrowRight aria-hidden strokeWidth={2} />
       </a>
-      <Link className="btn btn-line" href="/#contact">
+      <Link className="btn btn-line" href="/contact">
         <L en="Get in touch" zh="與我們聯絡" />
       </Link>
     </div>

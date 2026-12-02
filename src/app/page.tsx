@@ -12,9 +12,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { CounterDemo } from "@/components/counter-demo/counter-demo";
 import { DemoQr } from "@/components/demo-qr";
-import { DemoSwitcher } from "@/components/demo-switcher";
+import { HeroDemo } from "@/components/hero-demo";
 import { L } from "@/components/l";
 import { MenuSetup } from "@/components/menu-setup";
 import { OrderFlow } from "@/components/order-flow";
@@ -182,7 +181,6 @@ export default async function Home() {
   const copy = pricingCopy(await getPricing());
   const waHref = site.whatsapp.trim();
   const mailHref = site.email.trim() ? `mailto:${site.email.trim()}` : "";
-  const hasContact = Boolean(waHref || mailHref);
   return (
     <SiteShell home>
       {/* Hero */}
@@ -221,12 +219,12 @@ export default async function Home() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-                  <L en="View the demonstration" zh="查看示範" />
+                  <L en="View the demo" zh="查看示範" />
                   <ArrowRight aria-hidden strokeWidth={2} />
                 </a>
-                <a className="btn btn-line" href="#contact">
+                <Link className="btn btn-line" href="/contact">
                   <L en="Get in touch" zh="與我們聯絡" />
-                </a>
+                </Link>
               </div>
               <p className="mb-0 mt-4 text-sm leading-relaxed text-ink-soft">
                 <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />{" "}
@@ -240,13 +238,11 @@ export default async function Home() {
           <figure className="hero-demo m-0 mt-8 min-[63.75rem]:mt-3" aria-labelledby="demo-cap">
             <figcaption id="demo-cap" className="sr-only">
               <L
-                en="An animated illustration of Dan in use. A customer pays for an order on their phone. The order appears on the shop's orders board, already paid by card."
-                zh="Dan 使用情況的動畫示意。顧客在手機上為訂單付款。訂單隨即出現在店舖的訂單板上，並已以信用卡付款。"
+                en="An animated illustration of Dan in use. It switches between demo shops. A customer pays for an order on their phone. The order appears on the shop's orders board, already paid by card."
+                zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客在手機上為訂單付款。訂單隨即出現在店舖的訂單板上，並已以信用卡付款。"
               />
             </figcaption>
-            <div aria-hidden>
-              <CounterDemo />
-            </div>
+            <HeroDemo />
           </figure>
         </div>
       </section>
@@ -290,7 +286,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <DemoSwitcher />
       <UseCases />
 
       {/* Your business */}
@@ -395,9 +390,9 @@ export default async function Home() {
               <L en={copy.freeBodyEn} zh={copy.freeBodyZh} />
             </p>
             <div className="lg:shrink-0">
-              <a className="btn btn-seal" href="#contact">
+              <Link className="btn btn-seal" href="/contact">
                 <L en="Get in touch" zh="與我們聯絡" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -447,33 +442,33 @@ export default async function Home() {
         <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2 lg:gap-16`}>
           <div className="reveal">
             <p className="eyebrow m-0">
-              <L en="Demonstration" zh="示範" />
+              <L en="Demo" zh="示範" />
             </p>
             <h2 className="title m-0 mt-4">
-              <L en="Try the demonstration" zh="試用示範" />
+              <L en="Try the demo" zh="試用示範" />
             </h2>
             <p className="lead mb-0 mt-5">
               <L
-                en="The demonstration opens on the orders board, so you can see an order as it reaches the shop."
+                en="The demo opens on the orders board, so you can see an order as it reaches the shop."
                 zh="示範會打開訂單板，以便查看訂單送達店舖時的情況。"
               />
             </p>
             <div className="mt-7">
               <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-                <L en="View the demonstration" zh="查看示範" />
+                <L en="View the demo" zh="查看示範" />
                 <ArrowUpRight aria-hidden strokeWidth={2} />
               </a>
             </div>
           </div>
           <div className="reveal flex flex-col gap-6 rounded-2xl bg-paper p-6 sm:flex-row sm:items-center sm:p-8" data-testid="order-demo" style={{ ["--d" as string]: 1 }}>
-            <DemoQr url={site.orderDemoUrl} label="QR code for the demonstration shop's ordering page" />
+            <DemoQr url={site.orderDemoUrl} label="QR code for the demo shop's ordering page" />
             <div>
               <h3 className="m-0 text-xl font-semibold leading-tight tracking-[-0.015em]">
                 <L en="Order as a customer" zh="以顧客身分下單" />
               </h3>
               <p className="mb-0 mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
                 <L
-                  en="Scan with your phone to order at the demonstration shop. It is a collection order. Nothing is charged, and no order is sent to a real shop."
+                  en="Scan with your phone to order at the demo shop. It is a collection order. Nothing is charged, and no order is sent to a real shop."
                   zh="請用手機掃描，在示範店舖下單。此為自取訂單。不會扣款，亦不會把訂單送到真實店舖。"
                 />
               </p>
@@ -514,24 +509,13 @@ export default async function Home() {
                   <L en="Email us" zh="電郵給我們" />
                 </a>
               )}
-              {!hasContact && (
-                <a className="btn btn-paper" href={site.slashieUrl} target="_blank" rel="noopener noreferrer">
-                  <L en="Contact Slashie Ltd" zh="聯絡 Slashie Ltd" />
-                  <ArrowUpRight aria-hidden strokeWidth={2} />
-                </a>
-              )}
+              <Link className="btn btn-paper" href="/contact">
+                <L en="Contact us" zh="聯絡我們" />
+              </Link>
               <a className="btn border-paper/30 text-paper hover:border-paper hover:bg-paper/10" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-                <L en="View the demonstration" zh="查看示範" />
+                <L en="View the demo" zh="查看示範" />
               </a>
             </div>
-            {!hasContact && (
-              <p className="mb-0 mt-5 text-[0.9375rem] text-paper/70">
-                <L
-                  en="Dan Partners is a trading name of Slashie Ltd. Enquiries about Dan can be made through Slashie Ltd."
-                  zh="Dan Partners 是 Slashie Ltd 的商號。有關 Dan 的查詢，可透過 Slashie Ltd 提出。"
-                />
-              </p>
-            )}
           </div>
         </div>
       </section>

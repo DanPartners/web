@@ -17,6 +17,8 @@ import { Phone } from '@/stageshow/kit/phone'
 import { Stage } from '@/stageshow/kit/stage'
 import { Bar, Window } from '@/stageshow/kit/window'
 import './counter-demo.css'
+import { demos } from '@/lib/demos'
+import { shopOrder } from '@/lib/shop-order'
 
 // Dan's homepage hero. A customer pays on the shop's ordering page, and the
 // order lands on the orders board, already paid. The slip beside the board is
@@ -71,20 +73,12 @@ type S = {
   ticketAt: Rect | null
   chip: Flight | null
   move: Flight | null
+  /** Index into the demo shop list. The loop advances it at the seam. */
+  shop: number
 }
 
-const START: S = { pay: 'idle', inNew: false, landed: false, seen: false, shownNew: true, inPrep: false, arrived: false, ready: false, ticket: 'none', ticketAt: null, chip: null, move: null }
+const START: S = { pay: 'idle', inNew: false, landed: false, seen: false, shownNew: true, inPrep: false, arrived: false, ready: false, ticket: 'none', ticketAt: null, chip: null, move: null, shop: 0 }
 const POSTER: S = { ...START, pay: 'done', landed: true, seen: true, shownNew: false, inPrep: true, arrived: true, ready: true, ticket: 'printed' }
-
-const ORDER = {
-  no: '#1857',
-  total: '£14.90',
-  lines: [
-    { qty: 2, name: 'Sausage roll', price: '£7.00' },
-    { qty: 1, name: 'Flat white', price: '£3.40' },
-    { qty: 1, name: 'Sourdough loaf', price: '£4.50' },
-  ],
-}
 
 // The amount keeps one line height on the button, in flight and on the card
 const LINE = 1.3
@@ -98,6 +92,8 @@ function landing(a: Act<S>, slot: string, card: string, part: string): Rect {
   const p = a.rect(part)
   return { x: at.x + (p.x - c.x), y: at.y + (p.y - c.y), width: p.width, height: p.height }
 }
+
+let notifyShop: ((index: number) => void) | null = null
 
 const scriptFor = (variant: Variant) =>
   async function script(a: Act<S>) {
@@ -166,7 +162,12 @@ const scriptFor = (variant: Variant) =>
     await a.wait(90)
     await a.set({ pay: 'idle' })
     await a.wait(500)
-    await a.snap({ ...START })
+    // The next shop is already on screen when the pay button is idle again.
+    await a.snap((s) => {
+      const next = (s.shop + 1) % demos.length
+      queueMicrotask(() => notifyShop?.(next))
+      return { ...START, shop: next }
+    })
   }
 
 type Tone = 'new' | 'prep' | 'ready'
@@ -181,25 +182,28 @@ function Qty({ n }: { n: number }) {
 }
 
 /** The order the story is about, as it is drawn in a column and in flight. */
-function OrderCard({ tone, ready = false, total = true, names }: { tone: Tone; ready?: boolean; total?: boolean; names?: { card?: string; total?: string; accept?: string } }) {
+function OrderCard({ tone, ready = false, total = true, names, order }: { tone: Tone; ready?: boolean; total?: boolean; names?: { card?: string; total?: string; accept?: string }; order: ReturnType<typeof shopOrder> }) {
   return (
     <div className="dc-slip" data-target={names?.card}>
       <div className="dc-card" data-tone={tone}>
         <div className="dc-card__top">
-          <span className="dc-card__no">{ORDER.no}</span>
+          <span className="dc-card__no">{order.no}</span>
           <span className="dc-card__age">now</span>
         </div>
         <div className="dc-card__meta">Online · Collection</div>
         <Badge className="dc-paid">Paid by card</Badge>
-        {ORDER.lines.map((l) => (
+        {order.lines.map((l) => (
           <div key={l.name} className="dc-card__line">
             <Qty n={l.qty} />
-            <span>{l.name}</span>
+            {/* Thumbs are already small webps. The stage scales its own pixels. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="dc-mini" src={l.thumb} alt="" width={32} height={24} />
+            <span className="dc-card__dish">{l.name}</span>
           </div>
         ))}
         <div className="dc-card__total">
           <span className="dc-amount" data-target={names?.total} data-shown={total || undefined}>
-            {ORDER.total}
+            {order.total}
           </span>
         </div>
         <div className="dc-card__actions">
@@ -273,26 +277,35 @@ function Column({ tone, label, count, children }: { tone: Tone; label: string; c
 }
 
 function Shop({ s }: { s: S }) {
+  const order = shopOrder(s.shop)
   return (
     <div className="dc-shop">
-      <header className="dc-shop__head">
-        <span className="dc-shop__name">Fennel &amp; Rye</span>
-        <Segmented className="dc-shop__mode" items={['Collection', 'Delivery']} value={0} />
-        <span className="dc-shop__when">Collect when ready</span>
+      <header className="dc-brand" style={{ background: order.shop.colour }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={order.shop.logo} alt="" width={40} height={40} />
+        <span>{order.shop.nameEn}</span>
       </header>
       <div className="dc-shop__label">Your order</div>
       <div className="dc-shop__lines">
-        {ORDER.lines.map((l) => (
+        {order.lines.map((l) => (
           <div key={l.name} className="dc-shop__line">
-            <Row pad={0} lead={<span className="dc-shop__qty">{l.qty}</span>} title={l.name} meta={<span className="dc-shop__price">{l.price}</span>} />
+            <Row
+              pad={0}
+              lead={
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="dc-shot" src={l.thumb} alt="" width={72} height={54} />
+              }
+              title={l.name}
+              meta={<span className="dc-shop__price">{l.price}</span>}
+            />
           </div>
         ))}
       </div>
       <div className="dc-shop__total">
         <span>Total</span>
-        <span>{ORDER.total}</span>
+        <span>{order.total}</span>
       </div>
-      <div className="dc-pay" data-target="pay" data-state={s.pay}>
+      <div className="dc-pay" data-target="pay" data-state={s.pay} style={s.pay === 'idle' || s.pay === 'busy' ? { background: order.shop.colour } : undefined}>
         <States
           value={s.pay}
           states={{
@@ -300,7 +313,7 @@ function Shop({ s }: { s: S }) {
               <span className="dc-pay__label">
                 Pay{' '}
                 <span className="dc-pay__amount" data-target="pay-amount">
-                  {ORDER.total}
+                  {order.total}
                 </span>
               </span>
             ),
@@ -355,18 +368,18 @@ function OldTicket({ i }: { i: number }) {
 /** The order slip beside the board. `over` places it in the compact
  * design, from the card it sits over; the wider designs give it a place of
  * its own, on the pile beside the board. */
-function KitchenTicket({ state, over }: { state: S['ticket']; over?: Rect }) {
+function KitchenTicket({ state, over, order }: { state: S['ticket']; over?: Rect; order: ReturnType<typeof shopOrder> }) {
   const place = over ? { ['--dc-tx' as string]: `${over.x - 2}px`, ['--dc-ty' as string]: `${over.y + TICKET_DROP}px`, ['--dc-tw' as string]: `${over.width + 4}px` } : undefined
   return (
     <div className="dc-ticket" data-state={state} aria-hidden={state !== 'printed' || undefined} style={place}>
       <div className="dc-ticket__paper">
         <div className="dc-ticket__head">
           <span>Order</span>
-          <span>{ORDER.no}</span>
+          <span>{order.no}</span>
         </div>
         <div className="dc-ticket__sub">Collection</div>
         <div className="dc-ticket__rule" />
-        {ORDER.lines.map((l) => (
+        {order.lines.map((l) => (
           <div key={l.name} className="dc-ticket__line">
             <span>{l.qty} ×</span>
             <span>{l.name}</span>
@@ -428,7 +441,13 @@ function useVariant(frame: RefObject<HTMLDivElement | null>) {
   return variant
 }
 
-export function CounterDemo() {
+export function CounterDemo({ shop = 0, onShop }: { shop?: number; onShop?: (index: number) => void }) {
+  useEffect(() => {
+    notifyShop = onShop ?? null
+    return () => {
+      notifyShop = null
+    }
+  }, [onShop])
   const frame = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const faces = useFaces(host)
@@ -450,8 +469,8 @@ export function CounterDemo() {
             width={DESIGN[variant].width}
             height={DESIGN[variant].height}
             fill
-            initial={START}
-            poster={POSTER}
+            initial={{ ...START, shop }}
+            poster={{ ...POSTER, shop }}
             script={script}
             cursor={{ at: DESIGN[variant].rest }}
             className={`dc dc--${variant}`}
@@ -479,7 +498,7 @@ export function CounterDemo() {
                         <Column tone="new" label="New" count={2 + (s.seen && s.shownNew ? 1 : 0)}>
                           <Collapse open={s.inNew} reveal="drop" data-target="new-slot">
                             <div className="dc-gap" data-hidden={!s.shownNew || undefined}>
-                              <OrderCard tone="new" total={s.landed} names={{ card: 'card-new', total: 'total-new', accept: 'accept' }} />
+                              <OrderCard tone="new" total={s.landed} order={shopOrder(s.shop)} names={{ card: 'card-new', total: 'total-new', accept: 'accept' }} />
                             </div>
                           </Collapse>
                           <QuietCard tone="new" no="#1856" channel="Collection" age="2m" lines={[92, 70]} paid name={UNDER} />
@@ -489,7 +508,7 @@ export function CounterDemo() {
                         <Column tone="prep" label="Preparing" count={2 + (s.arrived && s.inPrep ? 1 : 0)}>
                           <Collapse open={s.inPrep} reveal="drop" data-target="prep-slot">
                             <div className="dc-gap" data-hidden={!s.arrived || undefined}>
-                              <OrderCard tone="prep" ready={s.ready} names={{ card: 'card-prep' }} />
+                              <OrderCard tone="prep" ready={s.ready} order={shopOrder(s.shop)} names={{ card: 'card-prep' }} />
                             </div>
                           </Collapse>
                           <QuietCard tone="prep" no="#1854" channel="Collection" age="9m" lines={[92, 76, 88]} />
@@ -512,26 +531,26 @@ export function CounterDemo() {
                   )}
 
                   {compact ? (
-                    <KitchenTicket state={s.ticket} over={s.ticketAt ?? rect(UNDER)} />
+                    <KitchenTicket state={s.ticket} order={shopOrder(s.shop)} over={s.ticketAt ?? rect(UNDER)} />
                   ) : (
                     // One satellite: the tickets gathered where they print
                     <div className="dc-pile">
                       <OldTicket i={0} />
                       <OldTicket i={1} />
-                      <KitchenTicket state={s.ticket} />
+                      <KitchenTicket state={s.ticket} order={shopOrder(s.shop)} />
                     </div>
                   )}
 
                   {s.chip && (
                     <Fly from={s.chip.from} to={s.chip.to} go={s.chip.go} held duration={900}>
                       <span className="dc-chip" style={{ fontSize: s.chip.from.height / LINE }}>
-                        {ORDER.total}
+                        {shopOrder(s.shop).total}
                       </span>
                     </Fly>
                   )}
                   {s.move && (
                     <Fly from={s.move.from} to={s.move.to} go={s.move.go} duration={900} className="dc-carry">
-                      <OrderCard tone={s.move.go ? 'prep' : 'new'} />
+                      <OrderCard tone={s.move.go ? 'prep' : 'new'} order={shopOrder(s.shop)} />
                     </Fly>
                   )}
                   <span data-target="rest" className="dc-rest" style={{ left: DESIGN[variant].rest.x, top: DESIGN[variant].rest.y }} />

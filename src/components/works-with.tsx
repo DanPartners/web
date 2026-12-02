@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { L } from "@/components/l";
 import { SectionHead, section, wrap } from "@/components/site-frame";
 import { worksWithRows, worksWithSection } from "@/lib/works-with";
@@ -69,9 +70,9 @@ export function WorksWith() {
                         <L en={row.detailEn} zh={row.detailZh} />
                       </span>
                       {row.contactEn && row.contactZh ? (
-                        <a className="link" href="#contact">
+                        <Link className="link" href="/contact">
                           <L en={row.contactEn} zh={row.contactZh} />
-                        </a>
+                        </Link>
                       ) : null}
                     </div>
                   </td>

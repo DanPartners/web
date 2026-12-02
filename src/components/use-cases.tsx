@@ -1,13 +1,12 @@
-import { Bike, QrCode, ShoppingBag, type LucideIcon } from "lucide-react";
 import { L } from "@/components/l";
+import { CaseScene } from "@/components/faux-ui";
 import { SectionHead, section, wrap } from "@/components/site-frame";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
-const cases: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; bodyEn: string; bodyZh: string }[] = [
+const cases: { key: "queue" | "table" | "page"; titleEn: string; titleZh: string; bodyEn: string; bodyZh: string }[] = [
   {
     key: "queue",
-    icon: ShoppingBag,
     titleEn: "Skip the queue",
     titleZh: "無須排隊",
     bodyEn: "Customers order ahead on the shop's page and collect when it is ready. They do not wait at the counter to place the order.",
@@ -15,7 +14,6 @@ const cases: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
   },
   {
     key: "table",
-    icon: QrCode,
     titleEn: "Order at the table",
     titleZh: "堂食點餐",
     bodyEn: "Each table has its own QR code. Customers scan it and order on their phones. They pay afterwards, in person or by card, as the shop sets. The order reaches the same orders board.",
@@ -23,7 +21,6 @@ const cases: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
   },
   {
     key: "page",
-    icon: Bike,
     titleEn: "The shop's own page",
     titleZh: "店舖自己的網頁",
     bodyEn:
@@ -46,16 +43,18 @@ export function UseCases() {
         </SectionHead>
         <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
           {cases.map((item, i) => (
-            <li key={item.key} className="card reveal m-0 flex h-full flex-col p-6 sm:p-7" style={{ ["--d" as string]: i }}>
-              <span aria-hidden className="tile">
-                <item.icon strokeWidth={1.75} />
-              </span>
-              <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">
+            <li key={item.key} className="card reveal m-0 flex h-full flex-col overflow-hidden" style={{ ["--d" as string]: i }}>
+              <div aria-hidden>
+                <CaseScene kind={item.key} />
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <h3 className="m-0 text-xl font-semibold leading-tight tracking-[-0.015em]">
                 <L en={item.titleEn} zh={item.titleZh} />
               </h3>
               <p className="mb-0 mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
                 <L en={item.bodyEn} zh={item.bodyZh} />
               </p>
+              </div>
             </li>
           ))}
         </ul>
