@@ -7,7 +7,7 @@ import { worksWithRows, worksWithSection } from "@/lib/works-with";
 
 export function WorksWith() {
   return (
-    <section id="works-with" className={section} aria-labelledby="works-with-title">
+    <section id="works-with" className={`border-t border-line ${section}`} aria-labelledby="works-with-title">
       <div className={wrap}>
         <SectionHead
           eyebrow={<L en={worksWithSection.eyebrowEn} zh={worksWithSection.eyebrowZh} />}
