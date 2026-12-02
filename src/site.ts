@@ -1,18 +1,20 @@
 /**
  * The only place to set links. Nothing else in the site holds a URL.
  *
- * - loginUrl: where "Log in" in the header goes.
- * - demoUrl: where "View the demo" goes (opens the demo on the orders board).
- * - orderDemoUrl: the demo shop's ordering page, as a customer at a table. The
- *   QR code in the demo section points here (the Dan cloud's demo shop).
+ * - loginUrl: where "Log in" in the header goes. The dashboard is
+ *   online.dan.partners | 網上單拍檔.
+ * - demoUrl: where "View the demonstration" goes (the orders board).
+ * - orderDemoUrl: the demonstration shop's ordering page. The QR code in the
+ *   demonstration section points here. It is a collection order, and nothing
+ *   is charged.
  * - slashieUrl: Slashie Ltd's site, linked from the footer.
  * - whatsapp: a full link, for example "https://wa.me/44XXXXXXXXXX". Empty hides the button.
  * - email: an address, for example "hello@example.com". Empty hides the button.
  */
 export const site = {
-  loginUrl: "https://my.dan.partners",
-  demoUrl: "https://my.dan.partners/shop/orders?demo=1",
-  orderDemoUrl: "https://order.dan.partners/?table=5",
+  loginUrl: "https://online.dan.partners",
+  demoUrl: "https://online.dan.partners/shop/orders?demo=1",
+  orderDemoUrl: "https://order.dan.partners/demo",
   slashieUrl: "https://slashie.ltd",
   whatsapp: "",
   email: "",

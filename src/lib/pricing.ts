@@ -158,7 +158,7 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
 
   return {
     metaDescriptionEn: joinParts([
-      "Dan is a modern POS and commerce system for restaurants and food shops: the counter, table QR ordering, online ordering and a simple online shop.",
+      "Dan takes orders and payments online for small UK businesses, starting with takeaways. The order reaches the shop, and that is where Dan's work ends.",
       `The monthly plan is ${free}.`,
       `Dan's fee is ${rate} on each card payment taken through Dan, capped at ${cap} an order.`,
       promo,
@@ -170,7 +170,7 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     ], " "),
     heroZh: joinParts([
       `月費為 ${free}。`,
-      `經 Dan 收取的信用卡付款（網上落單及枱面二維碼），費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
+      `經 Dan 收取的信用卡付款（網上下單及餐桌二維碼），費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
       promoChinese,
     ], ""),
     heroNoteEn: `The Free plan is ${free} a month. Dan's fee is ${rate} per card payment through Dan, capped at ${cap} an order.`,
@@ -180,7 +180,7 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     feeTitleEn: `Dan's fee is ${rate} on card payments through Dan`,
     feeTitleZh: `經 Dan 的信用卡付款，費用為 ${rateZh}`,
     feeBodyEn: `Dan's fee applies to card payments taken through Dan, for online ordering and table QR. The fee is ${rate} on each such payment, capped at ${cap} an order. There is no Dan fee on cash, bank transfer or the shop's own card machine. Stripe's card processing is charged separately, and is paid by the shop to Stripe.`,
-    feeBodyZh: `Dan 的費用適用於經 Dan 收取的信用卡付款，包括網上落單及枱面二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現金、銀行轉帳及店舖自己的卡機不收 Dan 的費用。Stripe 的信用卡處理費另行收取，由店舖支付予 Stripe。`,
+    feeBodyZh: `Dan 的費用適用於經 Dan 收取的信用卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現金、銀行轉帳及店舖自己的卡機不收 Dan 的費用。Stripe 的信用卡處理費另行收取，由店舖支付予 Stripe。`,
     feePromoEn: promo,
     feePromoZh: promoChinese,
     feeSettlementEn:
@@ -202,8 +202,8 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
       promoChinese,
       "現金、銀行轉帳及店舖自己的卡機不收 Dan 的費用。Stripe 的信用卡處理費另行收取。不收取增值稅。",
     ], ""),
-    freeBodyEn: "Online ordering, table QR and the counter are included.",
-    freeBodyZh: "包括網上落單、枱面二維碼及櫃檯。",
+    freeBodyEn: "The ordering page, QR codes and the orders board are included.",
+    freeBodyZh: "包括下單網頁、二維碼及訂單板。",
     setupSrEn: `The usual setup fee is ${compare}. The price is ${setup}. No VAT charged.`,
     setupSrZh: `設置費原價為 ${compare}。現價為 ${setup}。不收取增值稅。`,
     maintenanceEn: `Maintenance is ${maintenance} a month. Hardware is charged separately.`,

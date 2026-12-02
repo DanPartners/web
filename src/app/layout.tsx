@@ -38,7 +38,7 @@ const notoTc = Noto_Sans_TC({
   preload: false,
 });
 
-const title = "Dan 單 | Modern POS and commerce for restaurants and food shops";
+const title = "Dan 單 | Online orders and payments for small UK businesses";
 
 export const revalidate = 3600;
 
