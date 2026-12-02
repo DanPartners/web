@@ -18,11 +18,9 @@
   --color-seal: #b83a2e;
   --color-seal-deep: #972e24;
   --color-seal-soft: #b83a2e14;
-  --color-slip: #fffdf8;
   --font-sans: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
   --font-wordmark: var(--font-bodoni), "Didot", "Bodoni MT", "Times New Roman", serif;
   --font-zh: var(--font-noto-tc), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
-  --font-ticket: var(--font-plex-mono), "Courier New", ui-monospace, monospace;
   --radius-control: 0.625rem;
   --radius-card: 1rem;
 }
@@ -300,19 +298,7 @@ p {
     height: 1.375rem;
   }
 
-  /* The hero's demo runs to the screen's edge on a phone: it needs the page's
-     own side padding to do so (see .dc-host in counter-demo.css). */
-  .hero-demo {
-    --dc-pad: 1.25rem;
-  }
-
-  @media (min-width: 40rem) {
-    .hero-demo {
-      --dc-pad: 1.5rem;
-    }
-  }
-
-  /* Its wide design starts with the page's wide padding, at 1020px, and not
+  /* The hero demo's wide design starts with the page's wide padding, at 1020px, and not
      in the few pixels before it */
   @media (max-width: 63.7499rem) {
     .hero-demo {
@@ -345,31 +331,6 @@ p {
     color: var(--color-ink);
   }
 
-  /* The torn receipt edge, as in the dashboard. */
-  .torn {
-    --tooth: 0.75rem;
-    padding-bottom: calc(var(--tooth) / 2 + 0.75rem);
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
-  }
-
-  .torn-wrap {
-    filter: drop-shadow(0 1px 0 #1b191626) drop-shadow(0 8px 14px #4a341c1a);
-  }
-
-  .slip {
-    background: var(--color-slip);
-    color: #1a1612;
-    font-family: var(--font-ticket);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    padding: 1rem 1rem 0.75rem;
-  }
-
-  .slip [data-l="zh"] {
-    font-family: var(--font-zh);
-  }
-
   .contact-field {
     width: 100%;
     min-height: 3rem;
@@ -381,11 +342,6 @@ p {
     font: inherit;
   }
 
-  .slip-rule {
-    height: 1.5px;
-    margin: 0.5rem 0;
-    background: repeating-linear-gradient(90deg, #1a161266 0 5px, transparent 5px 9px);
-  }
 }
 
 /* A short screen: the hero's head gives way, so more of the demo is above the

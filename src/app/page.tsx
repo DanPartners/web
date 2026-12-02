@@ -1,18 +1,5 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bike,
-  Check,
-  CreditCard,
-  Globe,
-  Languages,
-  LayoutDashboard,
-  QrCode,
-  UtensilsCrossed,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { DemoQr } from "@/components/demo-qr";
 import { HeroDemo } from "@/components/hero-demo";
 import { L } from "@/components/l";
 import { MenuSetup } from "@/components/menu-setup";
@@ -20,8 +7,10 @@ import { OrderFlow } from "@/components/order-flow";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 import { UseCases } from "@/components/use-cases";
 import { WorksWith } from "@/components/works-with";
+import { demos } from "@/lib/demos";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
+import { qrSvg } from "@/lib/qr";
 import { businesses } from "@/lib/your-business";
 import { site } from "@/site";
 
@@ -38,53 +27,6 @@ function Icon({ of: Glyph }: { of: LucideIcon }) {
     </span>
   );
 }
-
-const channels: { key: string; icon: LucideIcon; title: React.ReactNode; body: React.ReactNode }[] = [
-  {
-    key: "page",
-    icon: Globe,
-    title: <L en="Your ordering page" zh="你的下單網頁" />,
-    body: (
-      <L
-        en="Customers order on the shop's own page, at an address such as yourshop.dan.partners. Collection is the usual way. Delivery by the shop's own driver can be turned on."
-        zh="顧客在店舖自己的網頁下單，網址例如 yourshop.dan.partners。自取是通常的方式。由店舖自己的司機外送，可另行開啟。"
-      />
-    ),
-  },
-  {
-    key: "qr",
-    icon: QrCode,
-    title: <L en="QR ordering" zh="二維碼下單" />,
-    body: (
-      <L
-        en="For collection, the shop has a skip-the-queue QR card. For table service, each table has its own QR code. A shop chooses one of these."
-        zh="自取時，店舖有一張無須排隊的二維碼卡片。堂食時，每張餐桌各有二維碼。店舖只選擇其中一種。"
-      />
-    ),
-  },
-  {
-    key: "pay",
-    icon: CreditCard,
-    title: <L en="Card payments" zh="信用卡付款" />,
-    body: (
-      <L
-        en="Card payments through Dan use Stripe Connect on the shop's own Stripe account. The shop can also take payment in person or by bank transfer. Dan does not hold the money."
-        zh="經 Dan 的信用卡付款使用 Stripe Connect，記入店舖自己的 Stripe 帳戶。店舖亦可收取到店付款或銀行轉帳。Dan 不代管款項。"
-      />
-    ),
-  },
-  {
-    key: "board",
-    icon: LayoutDashboard,
-    title: <L en="The orders board" zh="訂單板" />,
-    body: (
-      <L
-        en="The order arrives on the orders board. That is where Dan's job ends. A shop that keeps its own till can key the order in. Dan does not replace that till."
-        zh="訂單送達訂單板，Dan 的工作即告完成。保留現有收銀機的店舖可把訂單輸入該收銀機。Dan 不會取代該收銀機。"
-      />
-    ),
-  },
-];
 
 const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: React.ReactNode }[] = [
   {
@@ -107,8 +49,8 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     body: (
       <p className="m-0">
         <L
-          en="The menu can be in English, Chinese or both. It records the UK's 14 allergens, and an item can be marked sold out. Customers confirm the allergens before they order."
-          zh="餐牌可以英文、中文或兩者並列。餐牌記錄英國法定的 14 種致敏原，項目可標示為售罄。顧客下單前須確認致敏原。"
+          en="The menu can be in English, Chinese or both, on a page in your colour and with your logo. It records the UK's 14 allergens, and an item can be marked sold out. Customers confirm the allergens before they order."
+          zh="餐牌可以英文、中文或兩者並列，網頁採用你的顏色及標誌。餐牌記錄英國法定的 14 種致敏原，項目可標示為售罄。顧客下單前須確認致敏原。"
         />
       </p>
     ),
@@ -131,44 +73,36 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     icon: CreditCard,
     title: <L en="Ways to pay" zh="付款方式" />,
     body: (
-      <>
-        <p className="m-0">
-          <L
-            en="You choose what is offered: card through Dan, payment in person, and bank transfer. Card payments settle to the shop."
-            zh="你選擇開放的方式：經 Dan 的信用卡、到店付款，以及銀行轉帳。信用卡付款結算至店舖。"
-          />
-        </p>
-        <p className="m-0">
-          <L
-            en="For a bank transfer, the customer sees the shop's account details and a reference. You confirm receipt before the order is treated as paid."
-            zh="銀行轉帳時，顧客會看到店舖的帳戶資料及付款參考。你確認收款後，訂單方視為已付。"
-          />
-        </p>
-      </>
-    ),
-  },
-  {
-    key: "delivery",
-    icon: Bike,
-    title: <L en="Collection and delivery" zh="自取及外送" />,
-    body: (
       <p className="m-0">
         <L
-          en="A shop chooses collection or table service. Delivery by the shop's own driver is a separate switch, with a fee and a minimum you set. Dan does not book a courier."
-          zh="店舖選擇自取或堂食。由店舖自己的司機外送是另一項開關，費用及最低消費由你設定。Dan 不代訂速遞。"
+          en="You choose what is offered: card through Dan, payment in person, and bank transfer. For a bank transfer, the customer sees the shop's account details and a reference, and you confirm receipt before the order is treated as paid."
+          zh="你選擇開放的方式：經 Dan 的信用卡、到店付款，以及銀行轉帳。銀行轉帳時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。"
         />
       </p>
     ),
   },
   {
-    key: "languages",
-    icon: Languages,
-    title: <L en="Two languages" zh="雙語" />,
+    key: "delivery",
+    icon: Bike,
+    title: <L en="Delivery by your own driver" zh="由你的司機外送" />,
     body: (
       <p className="m-0">
         <L
-          en="Menus are prepared in Chinese and English. The ordering page uses the colour and logo you set. The team works in Cantonese, Mandarin and English."
-          zh="餐牌以中文及英文編製。下單網頁使用你設定的顏色及標誌。團隊以粵語、普通話及英語溝通。"
+          en="Delivery is a separate switch you can turn on, with a fee and a minimum you set. Your own driver takes the order out. Dan does not book a courier."
+          zh="外送是另一項可開啟的功能，費用及最低消費由你設定，並由你自己的司機送遞。Dan 不代訂速遞。"
+        />
+      </p>
+    ),
+  },
+  {
+    key: "after",
+    icon: Smartphone,
+    title: <L en="The customer can follow the order" zh="顧客可以追蹤訂單" />,
+    body: (
+      <p className="m-0">
+        <L
+          en="Each order has a private link. While it is open, it shows when the order is ready, with the number to give at the counter. Dan does not send a text. If the page was closed, the menu on that phone shows the open order until it is collected, cancelled or rejected."
+          zh="每張訂單有一個專用連結。頁面開啟時，會顯示訂單何時可取，以及在櫃檯出示的編號。Dan 不會發送短訊。若頁面已關閉，該手機上的餐牌會顯示尚未完成的訂單，直至訂單已取、取消或被拒絕。"
         />
       </p>
     ),
@@ -179,6 +113,7 @@ export const revalidate = 3600;
 
 export default async function Home() {
   const copy = pricingCopy(await getPricing());
+  const qrs = await Promise.all(demos.map((shop) => qrSvg(shop.href)));
   const waHref = site.whatsapp.trim();
   const mailHref = site.email.trim() ? `mailto:${site.email.trim()}` : "";
   return (
@@ -238,58 +173,39 @@ export default async function Home() {
           <figure className="hero-demo m-0 mt-8 min-[63.75rem]:mt-3" aria-labelledby="demo-cap">
             <figcaption id="demo-cap" className="sr-only">
               <L
-                en="An animated illustration of Dan in use. It switches between demo shops. A customer pays for an order on their phone. The order appears on the shop's orders board, already paid by card."
-                zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客在手機上為訂單付款。訂單隨即出現在店舖的訂單板上，並已以信用卡付款。"
+                en="An animated illustration of Dan in use. It switches between demo shops. A customer adds a dish on the shop's ordering page, opens the bill and pays by card. The paid bill leaves the phone and joins the shop's order slips. On a wide screen the order also appears on the shop's orders board."
+                zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客在店舖的下單網頁加入食品、打開賬單並以信用卡付款。已付的賬單離開手機，加入店舖的訂單單據。在闊螢幕上，訂單亦會出現在店舖的訂單板上。"
               />
             </figcaption>
-            <HeroDemo />
+            <HeroDemo qrs={qrs} />
           </figure>
         </div>
       </section>
 
-      {/* Product */}
-      <section id="product" className={`border-t border-line bg-card ${section}`}>
-        <div className={wrap}>
-          <SectionHead
-            eyebrow={<L en="The product" zh="產品" />}
-            title={<L en="The shop's own ordering page" zh="店舖自己的下單網頁" />}
-          >
-            <p className="m-0">
-              <L
-                en="Dan takes the order and the payment. The order then reaches the shop's orders board. You choose collection or table service. Delivery by your own driver is a separate switch."
-                zh="Dan 接收訂單及付款，訂單其後送達店舖的訂單板。你選擇自取或堂食。由你的司機外送是另一項開關。"
-              />
-            </p>
-          </SectionHead>
+      <UseCases />
+      <OrderFlow />
 
-          <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-x-10 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {channels.map((c, i) => (
-              <li key={c.key} className="reveal m-0 border-t border-line-strong pt-6" style={{ ["--d" as string]: i }}>
-                <Icon of={c.icon} />
-                <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">{c.title}</h3>
-                <p className="mb-0 mt-2 text-base leading-relaxed text-ink-soft">{c.body}</p>
+      {/* Features */}
+      <section id="features" className={section}>
+        <div className={wrap}>
+          <SectionHead eyebrow={<L en="What is included" zh="功能" />} title={<L en="What the shop works with each day" zh="店舖每天使用的功能" />} />
+          <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
+            {features.map((f, i) => (
+              <li key={f.key} className="card reveal m-0 p-6 sm:p-7" style={{ ["--d" as string]: i % 3 }}>
+                <Icon of={f.icon} />
+                <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">{f.title}</h3>
+                <div className="mt-2.5 grid gap-3 text-[0.9375rem] leading-relaxed text-ink-soft">{f.body}</div>
               </li>
             ))}
           </ul>
 
-          <div className="reveal mt-14 flex items-start gap-4 rounded-2xl bg-paper p-6 sm:items-center sm:p-7">
-            <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-paper">
-              <Check className="h-5 w-5" strokeWidth={2.25} />
-            </span>
-            <p className="m-0 text-lg font-medium leading-snug">
-              <L
-                en="There is nothing to install in the shop. Dan does not replace the till. The orders board opens in a browser, and the till you already have can stay."
-                zh="店舖無需安裝任何設備。Dan 不會取代收銀機。訂單板在瀏覽器中開啟，你現有的收銀機可以保留。"
-              />
-            </p>
-          </div>
         </div>
       </section>
 
-      <UseCases />
+      <WorksWith />
 
       {/* Your business */}
-      <section id="business" className={section}>
+      <section id="business" className={`border-t border-line ${section}`}>
         <div className={wrap}>
           <SectionHead
             eyebrow={<L en="Your business" zh="你的業務" />}
@@ -327,40 +243,6 @@ export default async function Home() {
           </ul>
         </div>
       </section>
-
-      {/* Features */}
-      <section id="features" className={`border-t border-line bg-card ${section}`}>
-        <div className={wrap}>
-          <SectionHead eyebrow={<L en="What is included" zh="功能" />} title={<L en="What the shop works with each day" zh="店舖每天使用的功能" />} />
-          <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((f, i) => (
-              <li key={f.key} className="card reveal m-0 p-6 sm:p-7" style={{ ["--d" as string]: i % 3 }}>
-                <Icon of={f.icon} />
-                <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">{f.title}</h3>
-                <div className="mt-2.5 grid gap-3 text-[0.9375rem] leading-relaxed text-ink-soft">{f.body}</div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="reveal mt-20 max-w-3xl lg:mt-28">
-            <p className="eyebrow m-0">
-              <L en="After the order" zh="訂單送出之後" />
-            </p>
-            <h3 className="title m-0 mt-4">
-              <L en="The customer can follow it" zh="顧客可以追蹤訂單" />
-            </h3>
-            <p className="lead mb-0 mt-5">
-              <L
-                en="The order has a private link. While that page is open, it shows when the order is ready, with the number to give at the counter. Dan does not send a text. If the page was closed, the menu on that phone shows the open order until it is collected, cancelled or rejected."
-                zh="每張訂單有一個專用連結。該頁面開啟時，會顯示訂單何時可取，以及在櫃檯出示的編號。Dan 不會發送短訊。若頁面已關閉，該手機上的餐牌會顯示尚未完成的訂單，直至訂單已取、取消或被拒絕。"
-              />
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <OrderFlow />
-      <WorksWith />
 
       {/* Pricing */}
       <section id="pricing" className={`border-t border-line bg-card ${section}`}>
@@ -436,51 +318,6 @@ export default async function Home() {
       </section>
 
       <MenuSetup />
-
-      {/* Demo */}
-      <section id="demo" className={section}>
-        <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2 lg:gap-16`}>
-          <div className="reveal">
-            <p className="eyebrow m-0">
-              <L en="Demo" zh="示範" />
-            </p>
-            <h2 className="title m-0 mt-4">
-              <L en="Try the demo" zh="試用示範" />
-            </h2>
-            <p className="lead mb-0 mt-5">
-              <L
-                en="The demo opens on the orders board, so you can see an order as it reaches the shop."
-                zh="示範會打開訂單板，以便查看訂單送達店舖時的情況。"
-              />
-            </p>
-            <div className="mt-7">
-              <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-                <L en="View the demo" zh="查看示範" />
-                <ArrowUpRight aria-hidden strokeWidth={2} />
-              </a>
-            </div>
-          </div>
-          <div className="reveal flex flex-col gap-6 rounded-2xl bg-paper p-6 sm:flex-row sm:items-center sm:p-8" data-testid="order-demo" style={{ ["--d" as string]: 1 }}>
-            <DemoQr url={site.orderDemoUrl} label="QR code for the demo shop's ordering page" />
-            <div>
-              <h3 className="m-0 text-xl font-semibold leading-tight tracking-[-0.015em]">
-                <L en="Order as a customer" zh="以顧客身分下單" />
-              </h3>
-              <p className="mb-0 mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
-                <L
-                  en="Scan with your phone to order at the demo shop. It is a collection order. Nothing is charged, and no order is sent to a real shop."
-                  zh="請用手機掃描，在示範店舖下單。此為自取訂單。不會扣款，亦不會把訂單送到真實店舖。"
-                />
-              </p>
-              <p className="mb-0 mt-3 text-[0.9375rem]">
-                <a className="link" href={site.orderDemoUrl} target="_blank" rel="noopener noreferrer">
-                  <L en="Or open order.dan.partners/demo" zh="或開啟 order.dan.partners/demo" />
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Contact */}
       <section id="contact" className={`on-ink bg-ink text-paper ${section}`}>
