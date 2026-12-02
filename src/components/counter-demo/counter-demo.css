@@ -794,12 +794,13 @@
     background: var(--op-paper);
     text-align: center;
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.35s ease;
   }
 
+  /* It comes up as the slip lifts away, over the sheet the slip has left */
   .op-sent[data-on] {
     opacity: 1;
-    transition-delay: 0.3s;
+    transition-delay: 0.08s;
   }
 
   .op-sent__tick {

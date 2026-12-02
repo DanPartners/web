@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import type { Act } from '@/stageshow/kit/act'
 import { Badge } from '@/stageshow/kit/controls/Badge'
 import { Button } from '@/stageshow/kit/controls/Button'
@@ -482,18 +482,7 @@ function OrderPhone({ s }: { s: S }) {
         </ul>
       </div>
 
-      <div className="op-sent" data-on={s.sheet === 'sent' || undefined}>
-        <span className="op-sent__tick">
-          <Icon name="check" size={34} stroke={2.6} />
-        </span>
-        <strong>Sent to the shop</strong>
-        <p>
-          Paid by card. {shop.nameEn} has your order, and we will tell you here when it is ready.
-        </p>
-        <span className="op-sent__no">Order {order.no}</span>
-      </div>
-
-      <div className="op-dim" data-on={s.sheet === 'open' || undefined} />
+      <div className="op-dim" data-on={s.sheet !== 'peek' || undefined} />
 
       <div className="op-sheet" data-state={s.sheet}>
         <div className="op-sheet__paper">
@@ -554,6 +543,18 @@ function OrderPhone({ s }: { s: S }) {
           </div>
         </div>
       </div>
+
+      {/* Over the bill sheet, so the emptied sheet is never seen as a second bill */}
+      <div className="op-sent" data-on={s.sheet === 'sent' || undefined}>
+        <span className="op-sent__tick">
+          <Icon name="check" size={34} stroke={2.6} />
+        </span>
+        <strong>Sent to the shop</strong>
+        <p>
+          Paid by card. {shop.nameEn} has your order, and we will tell you here when it is ready.
+        </p>
+        <span className="op-sent__no">Order {order.no}</span>
+      </div>
     </div>
   )
 }
@@ -580,14 +581,21 @@ function OldSlip({ i }: { i: number }) {
   )
 }
 
+/** The faces load once per page: a remount (a new shop picked) need not wait. */
+let facesLoaded = false
+
 /** Holds the stage back until its own faces have loaded: Roll and Button
  * measure their labels once, so a face that arrives late leaves them cut short. */
 function useFaces(host: RefObject<HTMLDivElement | null>) {
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(facesLoaded)
   useEffect(() => {
+    if (facesLoaded) return
     let live = true
     let frame = 0
-    const done = () => live && setReady(true)
+    const done = () => {
+      facesLoaded = true
+      if (live) setReady(true)
+    }
     const fonts = document.fonts
     const probes = [...(host.current?.querySelectorAll<HTMLElement>('.dc-faces > *') ?? [])]
     if (!fonts || !probes.length) return void done()
@@ -617,7 +625,8 @@ function useFaces(host: RefObject<HTMLDivElement | null>) {
 /** Which design fits the column the demo sits in. Null until it is measured. */
 function useVariant(frame: RefObject<HTMLDivElement | null>) {
   const [variant, setVariant] = useState<Variant | null>(null)
-  useEffect(() => {
+  // Measured before paint, so a remount never shows an empty frame
+  useLayoutEffect(() => {
     const el = frame.current
     if (!el) return
     const measure = () => setVariant(variantFor(el.clientWidth))
