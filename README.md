@@ -70,7 +70,8 @@ All links live in `src/site.ts`:
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the first shop in the hero, whose QR code is drawn on the server (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
-- `orderOrigin`: the ordering site. Demo shops in `src/lib/demos.ts` build each shop link and photo URL from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
+- `orderOrigin`: the ordering site. Demo shops in `src/lib/demos.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
+- `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
 - `contactEmail`: where `/contact` sends a shop's message (`join@dan.partners`), by opening the visitor's email app.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.

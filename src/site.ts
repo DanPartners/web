@@ -7,8 +7,10 @@
  *   demo at online.dan.partners). Opens without a sign-in when ?demo=1.
  * - orderDemoUrl: the Takoyaki Party demo, the first shop in the
  *   hero. It is a collection order, and nothing is charged.
- * - orderOrigin: the ordering site. Demonstration shops, their paths and
- *   their photos are listed in src/lib/demos.ts and use this origin.
+ * - orderOrigin: the ordering site. Demonstration shops and their paths are
+ *   listed in src/lib/demos.ts and use this origin.
+ * - cloudOrigin: the Dan cloud, which serves every shop's photos and logo,
+ *   the demonstration shops' too (DAN-115). See src/lib/demos.ts.
  * - slashieUrl: Slashie Ltd's site, linked from the footer.
  * - whatsapp: a full link, for example "https://wa.me/44XXXXXXXXXX". Empty hides the button.
  * - email: an address, for example "hello@example.com". Empty hides the button.
@@ -18,6 +20,7 @@ export const site = {
   demoUrl: "https://online.dan.partners/shop/orders?demo=1",
   orderDemoUrl: "https://order.dan.partners/demo",
   orderOrigin: "https://order.dan.partners",
+  cloudOrigin: "https://cloud.dan.partners",
   slashieUrl: "https://slashie.ltd",
   whatsapp: "",
   email: "",

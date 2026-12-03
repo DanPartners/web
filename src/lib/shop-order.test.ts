@@ -14,6 +14,6 @@ test("each demo shop has an order drawn from its own menu", () => {
     const order = shopOrder(i);
     assert.equal(order.lines.length, 3);
     assert.equal(order.lines[0].name, demos[i].items[0].nameEn);
-    assert.match(order.lines[0].thumb, /-thumb\.webp$/);
+    assert.equal(order.lines[0].thumb, demos[i].items[0].thumb);
   }
 });

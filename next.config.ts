@@ -3,10 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
+      // The demo shops' photos and logos, served by the Dan cloud (DAN-115).
       {
         protocol: "https",
-        hostname: "order.dan.partners",
-        pathname: "/_demo/**",
+        hostname: "cloud.dan.partners",
+        pathname: "/shops/*/images/**",
       },
     ],
   },
