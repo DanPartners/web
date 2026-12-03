@@ -3,9 +3,10 @@
  *
  * - loginUrl: where "Log in" in the header goes. The dashboard is
  *   online.dan.partners | 網上單拍檔.
- * - demoUrl: where "View the demo" goes (the orders board).
+ * - demoUrl: where "See the shop dashboard" goes (the orders board
+ *   demo at online.dan.partners). Opens without a sign-in when ?demo=1.
  * - orderDemoUrl: the Takoyaki Party demo, the first shop in the
- *   hero's QR code. It is a collection order, and nothing is charged.
+ *   hero. It is a collection order, and nothing is charged.
  * - orderOrigin: the ordering site. Demonstration shops, their paths and
  *   their photos are listed in src/lib/demos.ts and use this origin.
  * - slashieUrl: Slashie Ltd's site, linked from the footer.

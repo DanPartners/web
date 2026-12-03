@@ -1,6 +1,7 @@
-import { ArrowRight, Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { HeroDemo } from "@/components/hero-demo";
+import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
 import { L } from "@/components/l";
 import { MenuSetup } from "@/components/menu-setup";
 import { OrderFlow } from "@/components/order-flow";
@@ -120,66 +121,60 @@ export default async function Home() {
     <SiteShell home>
       {/* Hero */}
       <section id="top" className="overflow-x-clip">
-        <div className={`hero-head ${wrap} pt-10`}>
-          <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-16">
-            <div>
-              <p className="entry hero-in m-0">
-                <span className="entry__word" lang="zh-Hant">
-                  單
-                </span>
-                <span className="entry__say">
-                  daan<sup>1</sup>
-                </span>
-                <span className="entry__class">
-                  <L en="noun" zh="名詞" />
-                </span>
-                <span>
-                  <L en="an order slip; the bill" zh="訂單；賬單" />
-                </span>
-              </p>
-              <h1 className="display hero-in m-0 mt-5" style={{ ["--d" as string]: 1 }}>
-                <L en="Online orders and payments for small UK businesses." zh="為英國小型企業處理網上訂單及付款。" />
-              </h1>
-            </div>
-            <div className="hero-in lg:pt-1" style={{ ["--d" as string]: 2 }}>
-              <p className="lead m-0">
-                <L
-                  en="Customers order and pay on their phones, for collection or at the table. The order reaches the shop, and that is where Dan's work ends. We are starting with "
-                  zh="顧客以手機下單及付款，可自取或於餐桌點餐。訂單送達店舖，Dan 的工作即告完成。我們先由"
-                />
-                <Link className="link" href="/takeaways">
-                  <L en="takeaways" zh="外賣店" />
-                </Link>
-                <L en="." zh="開始。" />
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-                  <L en="View the demo" zh="查看示範" />
-                  <ArrowRight aria-hidden strokeWidth={2} />
-                </a>
-                <Link className="btn btn-line" href="/contact">
-                  <L en="Get in touch" zh="與我們聯絡" />
-                </Link>
+        <HeroShopProvider>
+          <div className={`hero-head ${wrap} pt-10`}>
+            <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-16">
+              <div>
+                <p className="entry hero-in m-0">
+                  <span className="entry__word" lang="zh-Hant">
+                    單
+                  </span>
+                  <span className="entry__say">
+                    daan<sup>1</sup>
+                  </span>
+                  <span className="entry__class">
+                    <L en="noun" zh="名詞" />
+                  </span>
+                  <span>
+                    <L en="an order slip; the bill" zh="訂單；賬單" />
+                  </span>
+                </p>
+                <h1 className="display hero-in m-0 mt-5" style={{ ["--d" as string]: 1 }}>
+                  <L en="Online orders and payments for small UK businesses." zh="為英國小型企業處理網上訂單及付款。" />
+                </h1>
               </div>
-              <p className="mb-0 mt-4 text-sm leading-relaxed text-ink-soft">
-                <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />{" "}
-                <a className="link whitespace-nowrap" href="#pricing">
-                  <L en="See pricing" zh="查看價錢" />
-                </a>
-              </p>
+              <div className="hero-in lg:pt-1" style={{ ["--d" as string]: 2 }}>
+                <p className="lead m-0">
+                  <L
+                    en="Customers order and pay on their phones, for collection or at the table. The order reaches the shop, and that is where Dan's work ends. We are starting with "
+                    zh="顧客以手機下單及付款，可自取或於餐桌點餐。訂單送達店舖，Dan 的工作即告完成。我們先由"
+                  />
+                  <Link className="link" href="/takeaways">
+                    <L en="takeaways" zh="外賣店" />
+                  </Link>
+                  <L en="." zh="開始。" />
+                </p>
+                <HeroCtas qrs={qrs} />
+                <p className="mb-0 mt-4 text-sm leading-relaxed text-ink-soft">
+                  <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />{" "}
+                  <a className="link whitespace-nowrap" href="#pricing">
+                    <L en="See pricing" zh="查看價錢" />
+                  </a>
+                </p>
+              </div>
             </div>
-          </div>
 
-          <figure className="hero-demo m-0 mt-8 min-[63.75rem]:mt-3" aria-labelledby="demo-cap">
-            <figcaption id="demo-cap" className="sr-only">
-              <L
-                en="An animated illustration of Dan in use. It switches between demo shops. A customer adds a dish on the shop's ordering page, opens the bill and pays by card. The paid bill leaves the phone and joins the shop's order slips. On a wide screen the order also appears on the shop's orders board."
-                zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客在店舖的下單網頁加入食品、打開賬單並以信用卡付款。已付的賬單離開手機，加入店舖的訂單單據。在闊螢幕上，訂單亦會出現在店舖的訂單板上。"
-              />
-            </figcaption>
-            <HeroDemo qrs={qrs} />
-          </figure>
-        </div>
+            <figure className="hero-demo m-0 mt-8 min-[63.75rem]:mt-3" aria-labelledby="demo-cap">
+              <figcaption id="demo-cap" className="sr-only">
+                <L
+                  en="An animated illustration of Dan in use. It switches between demo shops. A customer scans the shop's QR code, adds a dish on the shop's ordering page, opens the bill and pays by card. The paid bill joins the shop's order slips and the order appears on the shop's orders board. Staff accept it and mark it ready, and the customer's phone shows that the order is ready to collect."
+                  zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客掃描店舖的二維碼，在店舖的下單網頁加入食品、打開賬單並以信用卡付款。已付的賬單加入店舖的訂單單據，訂單亦出現在店舖的訂單板上。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。"
+                />
+              </figcaption>
+              <HeroDemo qrs={qrs} />
+            </figure>
+          </div>
+        </HeroShopProvider>
       </section>
 
       <UseCases />
