@@ -5,6 +5,8 @@ import { Motion } from "@/components/motion";
 import { getPricing } from "@/lib/get-pricing";
 import { LANG_BOOT_SCRIPT } from "@/lib/lang";
 import { pricingCopy } from "@/lib/pricing";
+import { shareImage } from "@/lib/share-image";
+import { site } from "@/site";
 import "./globals.css";
 
 // next/font downloads these at build time and serves them from this site.
@@ -45,6 +47,8 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const copy = pricingCopy(await getPricing());
   return {
+    // Makes the share image and other metadata links absolute.
+    metadataBase: new URL(site.siteUrl),
     title,
     description: copy.metaDescriptionEn,
     applicationName: "Dan",
@@ -54,7 +58,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Dan",
       locale: "en_GB",
       type: "website",
+      images: [shareImage],
     },
+    twitter: { card: "summary_large_image", images: [shareImage] },
   };
 }
 

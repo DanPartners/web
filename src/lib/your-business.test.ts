@@ -26,3 +26,17 @@ test("type copy does not invent prices or features Dan does not have", () => {
     assert.equal(business.lineEn.includes("\n"), false);
   }
 });
+
+test("type copy matches pay first and Basic's address (DAN-118, DAN-121)", () => {
+  const text = JSON.stringify(businesses);
+  // <shop>.dan.partners is Dan Pro's; Basic orders at order.dan.partners/<shop>.
+  assert.doesNotMatch(text, /yourshop\.dan\.partners/);
+  assert.match(text, /order\.dan\.partners\/yourshop/);
+  // Paying in person is at the counter, first. No table pays afterwards.
+  assert.doesNotMatch(text, /afterwards|餐後/);
+  assert.doesNotMatch(text, /in person when they collect/);
+  // Delivery is paid online only: no cash on delivery.
+  assert.doesNotMatch(text, /collection or delivery order is paid/i);
+  // Card payments are 銀行卡 (bank card), not 信用卡 (credit card).
+  assert.doesNotMatch(text, /信用卡/);
+});

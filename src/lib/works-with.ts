@@ -2,13 +2,13 @@
  * Payments and tills, for the home page table.
  *
  * Stripe is the only card integration in use today (Stripe Connect, on the
- * shop's own account). Square is not shipped: the public site listed it as
- * "Coming soon", so this table says "Supported, launching soon" and the
- * detail says it is not available yet. Do not call Square live.
- * SumUp POS and other tills stay "Coming soon".
+ * shop's own account). Square, SumUp POS and other tills are not built
+ * (DAN-98, DAN-99), so they say "Planned" with no date and "Not available
+ * yet". Do not call them supported, live or launching until they ship
+ * (RK, 5 Dec 2026).
  */
 
-export type WorksStatus = "supported" | "launching" | "soon";
+export type WorksStatus = "supported" | "planned";
 
 export const worksWithSection = {
   eyebrowEn: "Works with",
@@ -16,9 +16,9 @@ export const worksWithSection = {
   titleEn: "Payments and tills",
   titleZh: "付款及收銀機",
   introEn:
-    "Dan does not replace your till. The shop can keep its existing till system. Already on Stripe? Dan works with the account you have. Square is supported and launching soon: once it is available, payments will run through the shop's own Square account. Using a different till, such as SumUp POS? Those integrations are on the way, so talk to us. No payment provider yet? We will set you up with Stripe, on the shop's own account.",
+    "Dan does not replace your till. The shop can keep its existing till system. Already on Stripe? Dan works with the account you have. No payment provider yet? We will set you up with Stripe, on the shop's own account. Square and other tills, such as SumUp POS, are planned but not available yet.",
   introZh:
-    "Dan 不會取代你的收銀機，店舖可保留現有的收銀系統。已在使用 Stripe？Dan 可配合你現有的帳戶。Square 已納入支援，即將推出：可供使用時，付款將經店舖自己的 Square 帳戶處理。使用其他收銀機（例如 SumUp POS）？相關連接即將提供，歡迎與我們聯絡。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。",
+    "Dan 不會取代你的收銀機，店舖可保留現有的收銀系統。已在使用 Stripe？Dan 可配合你現有的帳戶。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。Square 及其他收銀機（例如 SumUp POS）已在計劃中，但目前尚未提供。",
 };
 
 export type WorksRow = {
@@ -51,11 +51,13 @@ export const worksWithRows: readonly WorksRow[] = [
     id: "square",
     nameEn: "Square",
     nameZh: "Square",
-    status: "launching",
-    statusEn: "Supported, launching soon",
-    statusZh: "支援，即將推出",
-    detailEn: "When it launches, payments will run through the shop's own Square account. It is not available yet.",
-    detailZh: "推出後，付款將經店舖自己的 Square 帳戶處理。目前尚未提供。",
+    status: "planned",
+    statusEn: "Planned",
+    statusZh: "計劃中",
+    detailEn: "Not available yet.",
+    detailZh: "目前尚未提供。",
+    contactEn: "Talk to us about your setup",
+    contactZh: "歡迎與我們聯絡，說明你的設置",
   },
   {
     id: "other",
@@ -63,11 +65,11 @@ export const worksWithRows: readonly WorksRow[] = [
     nameZh: "其他收銀機",
     noteEn: "SumUp POS and others",
     noteZh: "例如 SumUp POS 及其他",
-    status: "soon",
-    statusEn: "Coming soon",
-    statusZh: "即將推出",
-    detailEn: "Integrations for other tills are on the way.",
-    detailZh: "其他收銀機的連接即將提供。",
+    status: "planned",
+    statusEn: "Planned",
+    statusZh: "計劃中",
+    detailEn: "Not available yet.",
+    detailZh: "目前尚未提供。",
     contactEn: "Talk to us about your setup",
     contactZh: "歡迎與我們聯絡，說明你的設置",
   },

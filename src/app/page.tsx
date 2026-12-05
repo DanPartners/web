@@ -38,8 +38,8 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     body: (
       <p className="m-0">
         <L
-          en="The shop opens its orders in the browser on any phone or tablet. There is no software or app to install. Two layouts are available. One is New, Preparing, Ready and Served. The other, for a shop that keys orders into its own till, is New, Imported, Ready and Collected. You pick one."
-          zh="店舖收到的訂單可在任何手機或平板電腦的瀏覽器中開啟，無需安裝軟件或應用程式。共有兩種排列。一種為新單、準備中、可取及已奉上。另一種供把訂單輸入現有收銀機的店舖使用，為新單、已輸入、可取及已取。你選擇其中一種。"
+          en="The shop opens its orders in the browser on any phone or tablet. There is no software or app to install. Every shop has the same board: New, Preparing, Ready and Served. New is split in two: To pay, for an order to pay at the counter, and Paid."
+          zh="店舖收到的訂單可在任何手機或平板電腦的瀏覽器中開啟，無需安裝軟件或應用程式。每間店舖使用同一個訂單板：新單、準備中、可取及已奉上。新單分為兩部分：未付款（到櫃檯付款的訂單）及已付款。"
         />
       </p>
     ),
@@ -77,8 +77,8 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     body: (
       <p className="m-0">
         <L
-          en="You choose what is offered: card through Dan, payment in person, and bank transfer. For a bank transfer, the customer sees the shop's account details and a reference, and you confirm receipt before the order is treated as paid."
-          zh="你選擇開放的方式：經 Dan 的信用卡、到店付款，以及銀行轉帳。銀行轉帳時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。"
+          en="You choose what is offered: card through Dan, paying at the counter, and bank transfer. An order to pay at the counter is paid first, and the shop starts it once it is paid. Delivery is paid online. For a bank transfer, the customer sees the shop's account details and a reference, and you confirm receipt before the order is treated as paid."
+          zh="你選擇開放的方式：經 Dan 的銀行卡、到櫃檯付款，以及銀行轉帳。到櫃檯付款須先付款，店舖收款後才開始準備訂單。外送須於網上付款。銀行轉帳時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。"
         />
       </p>
     ),
@@ -183,7 +183,7 @@ export default async function Home() {
               <figcaption id="demo-cap" className="sr-only">
                 <L
                   en="An animated illustration of Dan in use. It switches between demo shops. A customer scans the shop's QR code, adds a dish on the shop's ordering page, opens the bill and pays by card. The paid bill joins the shop's order slips and the order appears on the shop's orders board. Staff accept it and mark it ready, and the customer's phone shows that the order is ready to collect."
-                  zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客掃描店舖的二維碼，在店舖的下單網頁加入食品、打開賬單並以信用卡付款。已付的賬單加入店舖的訂單單據，訂單亦出現在店舖的訂單板上。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。"
+                  zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客掃描店舖的二維碼，在店舖的下單網頁加入食品、打開賬單並以銀行卡付款。已付的賬單加入店舖的訂單單據，訂單亦出現在店舖的訂單板上。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。"
                 />
               </figcaption>
               <HeroDemo qrs={qrs} />
@@ -265,7 +265,19 @@ export default async function Home() {
 
           <FeeBreakdown pricing={pricing} />
 
-          <div className="reveal mt-8">
+          {/* Dan Pro's price is undecided: name no price and no unbuilt feature here. */}
+          <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
+            <L
+              en="Dan Pro, a paid plan with more, is on the way. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
+              zh="Dan Pro 付費計劃即將推出，提供更多功能。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
+            />
+            <Link className="link" href="/contact">
+              <L en="talk to us" zh="歡迎與我們聯絡" />
+            </Link>
+            <L en="." zh="。" />
+          </p>
+
+          <div className="reveal mt-6">
             <Link className="btn btn-seal" href="/contact">
               <L en="Get in touch" zh="與我們聯絡" />
             </Link>

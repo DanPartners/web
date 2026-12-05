@@ -118,6 +118,13 @@ test("fallback copy states the new deal and drops the old tiers", () => {
   assert.match(text, /商店使用 Dan 的費用/);
 });
 
+test("the search description fits in a search result", () => {
+  const copy = pricingCopy(FALLBACK_PRICING);
+  assert.ok(copy.metaDescriptionEn.length <= 160, `${copy.metaDescriptionEn.length}`);
+  assert.match(copy.metaDescriptionEn, /£0 a month on the Free plan\./);
+  assert.equal(copy.metaFreeEn, "£0 a month on the Free plan.");
+});
+
 test("fee examples match the verified UK card table", () => {
   const rows = feeExamples(FALLBACK_PRICING);
   assert.deepEqual(

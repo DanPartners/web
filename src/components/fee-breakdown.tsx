@@ -6,7 +6,9 @@ import {
   formatGbp,
   stripeRateShortEn,
   STRIPE_CARD_EU,
+  STRIPE_CARD_INTERNATIONAL,
   STRIPE_CARD_UK,
+  STRIPE_CARD_UK_PREMIUM,
   type PublicPricing,
 } from "@/lib/pricing";
 import "./fee-breakdown.css";
@@ -26,11 +28,15 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
   const danRateZh = feeRateShortZh(pricing);
   const stripeUk = stripeRateShortEn(STRIPE_CARD_UK);
   const stripeEu = stripeRateShortEn(STRIPE_CARD_EU);
+  const stripePremium = stripeRateShortEn(STRIPE_CARD_UK_PREMIUM);
+  const stripeIntl = stripeRateShortEn(STRIPE_CARD_INTERNATIONAL);
   const cap = formatGbp(pricing.feeCapPence);
   const free = formatGbp(pricing.freeMonthlyPence);
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   const showPromo = months > 0 && orders > 0;
+  const promoFootEn = showPromo ? `During the launch offer, the first ${orders} card orders each month pay Stripe's fee only. ` : "";
+  const promoFootZh = showPromo ? `推廣期內每月首 ${orders} 張以卡付款的訂單只需支付 Stripe 手續費。` : "";
 
   return (
     <div id="fee" className="fee-break reveal mt-12">
@@ -137,8 +143,8 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
 
       <p className="fee-break__foot m-0 mt-6">
         <L
-          en="Based on standard UK cards. During the launch offer, the first 100 orders pay Stripe's fee only. On a full refund the Dan fee is returned, but Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged."
-          zh="以英國標準卡計算。推廣期內首 100 張訂單只需支付 Stripe 手續費。全額退款時退還 Dan 服務費，Stripe 手續費不予退還。Stripe 收費以其官網公佈為準。不收取增值稅。"
+          en={`Based on standard UK cards. Stripe charges more for premium UK cards (${stripePremium}) and cards from outside the UK and EU (${stripeIntl}). ${promoFootEn}On a full refund the Dan fee is returned, but Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged.`}
+          zh={`以英國標準卡計算。英國高級卡（${stripePremium}）及英國與歐盟以外發出的卡（${stripeIntl}），Stripe 收費較高。${promoFootZh}全額退款時退還 Dan 服務費，Stripe 手續費不予退還。Stripe 收費以其官網公佈為準。不收取增值稅。`}
         />
       </p>
     </div>

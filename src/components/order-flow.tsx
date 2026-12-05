@@ -14,8 +14,8 @@ const steps: { key: string; icon: LucideIcon; title: ReactNode; body: ReactNode 
     title: <L en="Scan or open the page" zh="掃描或開啟網頁" />,
     body: (
       <L
-        en="The customer scans the shop's QR code, or opens the shop's own page at an address such as yourshop.dan.partners. It opens in the phone's browser, and there is no account to create."
-        zh="顧客掃描店舖的二維碼，或開啟店舖自己的網頁，網址例如 yourshop.dan.partners。網頁在手機瀏覽器開啟，無需開立帳戶。"
+        en="The customer scans the shop's QR code, or opens the shop's own page at an address such as order.dan.partners/yourshop. It opens in the phone's browser, and there is no account to create."
+        zh="顧客掃描店舖的二維碼，或開啟店舖自己的網頁，網址例如 order.dan.partners/yourshop。網頁在手機瀏覽器開啟，無需開立帳戶。"
       />
     ),
   },
@@ -37,7 +37,7 @@ const steps: { key: string; icon: LucideIcon; title: ReactNode; body: ReactNode 
     body: (
       <L
         en="On a collection order, they pay on the same page, in a way the shop offers. Card payments go through Stripe Connect to the shop's own Stripe account, and Dan does not hold the money."
-        zh="自取訂單以店舖提供的方式，在同一頁面付款。信用卡付款經 Stripe Connect 記入店舖自己的 Stripe 帳戶，Dan 不代管款項。"
+        zh="自取訂單以店舖提供的方式，在同一頁面付款。銀行卡付款經 Stripe Connect 記入店舖自己的 Stripe 帳戶，Dan 不代管款項。"
       />
     ),
   },

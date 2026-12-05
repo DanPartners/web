@@ -38,7 +38,7 @@ The skill itself is not in the repo. `skills-lock.json` records its source and c
 
 ## Deploy
 
-Vercel. Import the repo; the framework preset is Next.js. Point the apex domain `dan.partners` at it. Shops use subdomains (`yourshop.dan.partners`), so keep the apex for this site. A host that can only serve static files cannot refresh prices from Stripe.
+Vercel. Import the repo; the framework preset is Next.js. Point the apex domain `dan.partners` at it; it redirects to `www.dan.partners`, the address in `site.siteUrl`. Dan Pro shops use subdomains (`yourshop.dan.partners`) and Basic shops order at `order.dan.partners/yourshop`, so keep the apex for this site. A host that can only serve static files cannot refresh prices from Stripe.
 
 ## Pricing
 
@@ -67,6 +67,7 @@ If `STRIPE_PRICING_KEY` is unset, or Stripe returns an error or an incomplete ca
 
 All links live in `src/site.ts`:
 
+- `siteUrl`: this site's own address (`https://www.dan.partners`). The share image, `robots.txt` and `sitemap.xml` use it.
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the first shop in the hero, whose QR code is drawn on the server (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
@@ -78,6 +79,13 @@ All links live in `src/site.ts`:
 - `email`: an address. Empty hides the button.
 
 The contact button goes to `/contact`. Company details stay in the footer small print.
+
+## Sharing and search
+
+- **Share image:** `/share-image.png` (`src/app/share-image.png/route.tsx`), made once at build time with `next/og`. WhatsApp, Facebook and the like show it with a shared link. It is English only (the built-in font has no Chinese) and names no price, because apps keep a link's picture for a long time. Its path has a file extension so the site's trailing-slash redirect does not apply. Each page that sets its own `openGraph` must list `shareImage` (`src/lib/share-image.ts`), because a page's `openGraph` replaces the layout's.
+- **Description:** search results show about 155 characters, so `metaDescriptionEn` in `src/lib/pricing.ts` stays under 160 (a test checks it).
+- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap lists the home page, each business page and `/contact`, each ending in a slash as the site serves them.
+- Chinese has no address of its own yet: it is a switch on the same page, so search engines see the English.
 
 ## Language
 

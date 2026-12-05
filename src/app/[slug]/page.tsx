@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BusinessPage } from "@/components/business-page";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
+import { shareImage } from "@/lib/share-image";
 import { businessBySlug, businesses } from "@/lib/your-business";
 
 export const revalidate = 3600;
@@ -17,7 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const business = businessBySlug(slug);
   if (!business) return {};
   const copy = pricingCopy(await getPricing());
-  const description = `${business.subEn} ${copy.heroNoteEn}`;
+  // Search results show about 155 characters.
+  const description = `${business.headlineEn} ${copy.metaFreeEn}`;
   const title = `${business.nameEn} | Dan`;
   return {
     title,
@@ -28,7 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: "Dan",
       locale: "en_GB",
       type: "website",
+      images: [shareImage],
     },
+    twitter: { card: "summary_large_image", images: [shareImage] },
   };
 }
 
