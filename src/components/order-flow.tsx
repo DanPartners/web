@@ -44,11 +44,11 @@ const steps: { key: string; icon: LucideIcon; title: ReactNode; body: ReactNode 
   {
     key: "board",
     icon: LayoutDashboard,
-    title: <L en="It reaches the orders board" zh="訂單送達訂單板" />,
+    title: <L en="Sent to the shop's tablet or phone" zh="送到店舖的平板電腦或手機" />,
     body: (
       <L
-        en="The order arrives on the orders board, and that is where Dan's work ends. The board opens in a browser, so there is nothing to install. Dan does not replace the till: a shop that keeps its own can key the order in."
-        zh="訂單送達訂單板，Dan 的工作即告完成。訂單板在瀏覽器中開啟，無需安裝任何設備。Dan 不會取代收銀機：保留現有收銀機的店舖可把訂單輸入該收銀機。"
+        en="The customer's order is sent to the shop's tablet or phone, and that is where Dan's job ends."
+        zh="客人的訂單送到店舖的平板電腦或手機，Dan 的工作即告完成。"
       />
     ),
   },

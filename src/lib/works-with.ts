@@ -16,9 +16,9 @@ export const worksWithSection = {
   titleEn: "Payments and tills",
   titleZh: "付款及收銀機",
   introEn:
-    "Already on Stripe? Dan works with the account you have. Square is supported and launching soon: once it is available, payments will run through the shop's own Square account. Using a different till, such as SumUp POS? Those integrations are on the way, so talk to us. No payment provider yet? We will set you up with Stripe, on the shop's own account, and you can run Dan alongside how you take orders today.",
+    "Dan does not replace your till. The shop can keep its existing till system. Already on Stripe? Dan works with the account you have. Square is supported and launching soon: once it is available, payments will run through the shop's own Square account. Using a different till, such as SumUp POS? Those integrations are on the way, so talk to us. No payment provider yet? We will set you up with Stripe, on the shop's own account.",
   introZh:
-    "已在使用 Stripe？Dan 可配合你現有的帳戶。Square 已納入支援，即將推出：可供使用時，付款將經店舖自己的 Square 帳戶處理。使用其他收銀機（例如 SumUp POS）？相關連接即將提供，歡迎與我們聯絡。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe，Dan 亦可與你現有的接單方式一併使用。",
+    "Dan 不會取代你的收銀機，店舖可保留現有的收銀系統。已在使用 Stripe？Dan 可配合你現有的帳戶。Square 已納入支援，即將推出：可供使用時，付款將經店舖自己的 Square 帳戶處理。使用其他收銀機（例如 SumUp POS）？相關連接即將提供，歡迎與我們聯絡。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。",
 };
 
 export type WorksRow = {
