@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   FALLBACK_PRICING,
+  feeExamples,
   loadPricing,
   parseStripePriceList,
   pricingCopy,
@@ -19,7 +20,6 @@ const banned = [
   /50 online orders/i,
   /500 online orders/i,
   /200 online orders/i,
-  /first 100 card/i,
   /不含增值稅/,
   /已含增值稅/,
   /being built/i,
@@ -108,10 +108,28 @@ test("fallback copy states the new deal and drops the old tiers", () => {
   assert.match(text, /£5/);
   assert.match(text, /0\.5% plus 10p/);
   assert.match(text, /capped at £1 an order/);
-  assert.match(text, /first 6 months, the first 100 online orders each month carry no Dan fee/);
+  assert.match(text, /shop's first 6 months, the first 100 card orders through Dan each month carry no Dan fee/);
   assert.match(text, /No VAT charged/);
   assert.match(text, /不收取增值稅/);
-  assert.match(text, /cash, bank transfer or the shop's own card machine/);
+  assert.match(text, /payments in person or by bank transfer/);
+  assert.match(text, /1\.5% \+ 20p/);
+  assert.match(text, /2\.5% \+ 20p/);
+  assert.match(text, /What shops pay to use Dan/);
+  assert.match(text, /商店使用 Dan 的費用/);
+});
+
+test("fee examples match the verified UK card table", () => {
+  const rows = feeExamples(FALLBACK_PRICING);
+  assert.deepEqual(
+    rows.map((row) => [row.orderPence, row.danPence, row.stripePence, row.totalPence, row.percentOfOrder, row.danCapped]),
+    [
+      [1000, 15, 35, 50, 5.0, false],
+      [2000, 20, 50, 70, 3.5, false],
+      [3000, 25, 65, 90, 3.0, false],
+      [5000, 35, 95, 130, 2.6, false],
+      [20000, 100, 320, 420, 2.1, true],
+    ],
+  );
 });
 
 test("parseStripePriceList reads lookup keys, product metadata and compare-at", () => {

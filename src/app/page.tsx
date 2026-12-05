@@ -1,5 +1,6 @@
 import { Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { FeeBreakdown } from "@/components/fee-breakdown";
 import { HeroDemo } from "@/components/hero-demo";
 import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
 import { L } from "@/components/l";
@@ -113,7 +114,8 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
 export const revalidate = 3600;
 
 export default async function Home() {
-  const copy = pricingCopy(await getPricing());
+  const pricing = await getPricing();
+  const copy = pricingCopy(pricing);
   const qrs = await Promise.all(demos.map((shop) => qrSvg(shop.href)));
   const waHref = site.whatsapp.trim();
   const mailHref = site.email.trim() ? `mailto:${site.email.trim()}` : "";
@@ -248,66 +250,12 @@ export default async function Home() {
             </p>
           </SectionHead>
 
-          <div className="card reveal mt-12 flex flex-col gap-8 p-7 sm:p-9 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <h3 className="m-0 text-lg font-semibold">
-                <L en="Free" zh="免費" />
-              </h3>
-              <p className="m-0 mt-6 flex items-baseline gap-2.5">
-                <span className="text-6xl font-semibold leading-none tracking-[-0.04em] sm:text-7xl">{copy.freePrice}</span>
-                <span className="text-lg font-medium text-ink-soft">
-                  <L en="a month" zh="每月" />
-                </span>
-              </p>
-              <p className="m-0 mt-3 text-[0.9375rem] font-medium text-ink-soft">
-                <L en="No VAT charged." zh="不收取增值稅。" />
-              </p>
-            </div>
-            <p className="m-0 max-w-md text-base leading-relaxed">
-              <L en={copy.freeBodyEn} zh={copy.freeBodyZh} />
-            </p>
-            <div className="lg:shrink-0">
-              <Link className="btn btn-seal" href="/contact">
-                <L en="Get in touch" zh="與我們聯絡" />
-              </Link>
-            </div>
-          </div>
+          <FeeBreakdown pricing={pricing} />
 
-          <div id="fee" className="card reveal mt-5 grid gap-8 p-7 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-14">
-            <div>
-              <h3 className="m-0 text-lg font-semibold">
-                <L en="Dan's fee" zh="Dan 的費用" />
-              </h3>
-              <p aria-hidden className="m-0 mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-6xl font-semibold leading-none tracking-[-0.04em] sm:text-7xl">{copy.figurePrimary}</span>
-                {copy.figureSecondaryEn ? (
-                  <span className="text-2xl font-semibold tracking-[-0.02em]">
-                    <L en={copy.figureSecondaryEn} zh={copy.figureSecondaryZh} />
-                  </span>
-                ) : null}
-              </p>
-              <p className="m-0 mt-3 text-[0.9375rem] font-medium text-ink-soft">
-                <L en={copy.figureCapEn} zh={copy.figureCapZh} />
-              </p>
-            </div>
-            <div className="grid content-start gap-4 text-base leading-relaxed lg:border-l lg:border-line lg:pl-14">
-              <p className="m-0">
-                <L en={copy.feeBodyEn} zh={copy.feeBodyZh} />
-              </p>
-              {copy.feePromoEn ? (
-                <p className="m-0 flex flex-col gap-2 rounded-xl bg-seal-soft p-4 sm:flex-row sm:items-baseline sm:gap-3">
-                  <span className="shrink-0 text-[0.9375rem] font-semibold text-seal">
-                    <L en="Launch offer" zh="推出優惠" />
-                  </span>
-                  <span className="font-medium">
-                    <L en={copy.feePromoEn} zh={copy.feePromoZh} />
-                  </span>
-                </p>
-              ) : null}
-              <p className="m-0 text-[0.9375rem] text-ink-soft">
-                <L en={copy.feeSettlementEn} zh={copy.feeSettlementZh} />
-              </p>
-            </div>
+          <div className="reveal mt-8">
+            <Link className="btn btn-seal" href="/contact">
+              <L en="Get in touch" zh="與我們聯絡" />
+            </Link>
           </div>
         </div>
       </section>
