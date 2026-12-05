@@ -1,0 +1,146 @@
+import { L } from "@/components/l";
+import {
+  feeExamples,
+  feeRateShortEn,
+  feeRateShortZh,
+  formatGbp,
+  stripeRateShortEn,
+  STRIPE_CARD_EU,
+  STRIPE_CARD_UK,
+  type PublicPricing,
+} from "@/lib/pricing";
+import "./fee-breakdown.css";
+
+/** Money in the example table always shows pence, e.g. £1.00. */
+function money(pence: number): string {
+  return `£${(pence / 100).toFixed(2)}`;
+}
+
+/**
+ * The fee explainer on the home page pricing section: three summary cards,
+ * the launch offer, worked examples for standard UK cards, and the footnote.
+ */
+export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
+  const examples = feeExamples(pricing);
+  const danRateEn = feeRateShortEn(pricing);
+  const danRateZh = feeRateShortZh(pricing);
+  const stripeUk = stripeRateShortEn(STRIPE_CARD_UK);
+  const stripeEu = stripeRateShortEn(STRIPE_CARD_EU);
+  const cap = formatGbp(pricing.feeCapPence);
+  const free = formatGbp(pricing.freeMonthlyPence);
+  const months = pricing.promoDurationMonths;
+  const orders = pricing.promoFreeOnlineOrdersPerMonth;
+  const showPromo = months > 0 && orders > 0;
+
+  return (
+    <div id="fee" className="fee-break reveal mt-12">
+      <ul className="fee-break__cards m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+        <li className="fee-break__card">
+          <p className="fee-break__label m-0">
+            <L en="Monthly fee" zh="月費" />
+          </p>
+          <p className="fee-break__figure m-0 mt-4">{free}</p>
+          <p className="fee-break__note m-0 mt-4">
+            <L en="Dan Basic, the Free plan" zh="Dan Basic 免費計劃" />
+          </p>
+        </li>
+        <li className="fee-break__card fee-break__card--seal">
+          <p className="fee-break__label m-0">
+            <L en="Dan's fee" zh="Dan 服務費" />
+          </p>
+          <p className="fee-break__figure m-0 mt-4">
+            <L en={danRateEn} zh={danRateZh} />
+          </p>
+          <p className="fee-break__note m-0 mt-4">
+            <L
+              en={`Capped at ${cap} an order; no Dan fee on payments in person or by bank transfer`}
+              zh={`每張訂單上限 ${cap}；現場付款及銀行轉帳免收`}
+            />
+          </p>
+        </li>
+        <li className="fee-break__card">
+          <p className="fee-break__label m-0">
+            <L en="Stripe's fee" zh="Stripe 手續費" />
+          </p>
+          <p className="fee-break__figure m-0 mt-4">{stripeUk}</p>
+          <p className="fee-break__note m-0 mt-4">
+            <L
+              en={`Standard UK cards, charged by Stripe; EU cards ${stripeEu}`}
+              zh={`英國標準卡，由 Stripe 收取；歐盟卡 ${stripeEu}`}
+            />
+          </p>
+        </li>
+      </ul>
+
+      {showPromo ? (
+        <p className="fee-break__promo m-0 mt-5">
+          <L en="Launch offer: " zh="推廣優惠：" />
+          <L
+            en={
+              months === 1
+                ? `for a shop's first month, the first ${orders} card orders through Dan each month carry no Dan fee.`
+                : `for a shop's first ${months} months, the first ${orders} card orders through Dan each month carry no Dan fee.`
+            }
+            zh={`加入後首 ${months} 個月，每月首 ${orders} 張經 Dan 以卡付款的訂單，Dan 服務費全免。`}
+          />
+        </p>
+      ) : null}
+
+      <div className="fee-break__table-wrap mt-8 overflow-x-auto">
+        <table className="fee-break__table">
+          <caption className="sr-only">
+            <L
+              en="Example fees on standard UK cards for a range of order amounts"
+              zh="以英國標準卡計算的訂單費用示例"
+            />
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                <L en="Order" zh="訂單金額" />
+              </th>
+              <th scope="col">
+                <L en="Dan's fee" zh="Dan 服務費" />
+              </th>
+              <th scope="col">
+                <L en="Stripe's fee" zh="Stripe 手續費" />
+              </th>
+              <th scope="col">
+                <L en="Total" zh="合共" />
+              </th>
+              <th scope="col">
+                <L en="Of the order" zh="佔訂單" />
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {examples.map((row) => (
+              <tr key={row.orderPence}>
+                <th scope="row">{money(row.orderPence)}</th>
+                <td>
+                  {money(row.danPence)}
+                  {row.danCapped ? (
+                    <>
+                      {" "}
+                      <L en="cap" zh="上限" />
+                    </>
+                  ) : null}
+                </td>
+                <td>{money(row.stripePence)}</td>
+                <td className="fee-break__total">{money(row.totalPence)}</td>
+                <td className="fee-break__share">{row.percentOfOrder.toFixed(1)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="fee-break__foot m-0 mt-6">
+        <L
+          en="Based on standard UK cards. During the launch offer, the first 100 orders pay Stripe's fee only. On a full refund the Dan fee is returned, but Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged."
+          zh="以英國標準卡計算。推廣期內首 100 張訂單只需支付 Stripe 手續費。全額退款時退還 Dan 服務費，Stripe 手續費不予退還。Stripe 收費以其官網公佈為準。不收取增值稅。"
+        />
+      </p>
+    </div>
+  );
+}

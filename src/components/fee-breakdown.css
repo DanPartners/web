@@ -1,0 +1,121 @@
+/* Fee explainer on the home page pricing section. */
+
+.fee-break__card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1.35rem 1.4rem 1.5rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.fee-break__card--seal {
+  border-color: var(--color-seal);
+  background: var(--color-seal);
+  color: #fff;
+}
+
+.fee-break__label {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.fee-break__figure {
+  font-size: clamp(1.85rem, 4vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.fee-break__note {
+  margin-top: auto;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+.fee-break__card--seal .fee-break__note {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.fee-break__promo {
+  padding: 1rem 1.15rem;
+  border: 1.5px dashed var(--color-seal);
+  border-radius: var(--radius-card);
+  background: var(--color-seal-soft);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.fee-break__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.fee-break__table th,
+.fee-break__table td {
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.fee-break__table thead th {
+  border-bottom-color: var(--color-line-strong);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--color-ink-soft);
+}
+
+.fee-break__table tbody th {
+  font-weight: 600;
+}
+
+.fee-break__total {
+  font-weight: 700;
+}
+
+.fee-break__share {
+  font-weight: 650;
+  color: var(--color-seal);
+}
+
+.fee-break__foot {
+  max-width: 52rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 39.99rem) {
+  .fee-break__table {
+    font-size: 0.75rem;
+  }
+
+  .fee-break__table th,
+  .fee-break__table td {
+    padding: 0.55rem 0.28rem;
+  }
+
+  .fee-break__table thead th {
+    font-size: 0.625rem;
+  }
+
+  .fee-break__table th:first-child,
+  .fee-break__table td:first-child {
+    padding-left: 0;
+  }
+
+  .fee-break__table th:last-child,
+  .fee-break__table td:last-child {
+    padding-right: 0;
+    text-align: right;
+  }
+}

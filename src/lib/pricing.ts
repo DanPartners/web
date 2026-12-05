@@ -124,16 +124,72 @@ function promoEn(pricing: PublicPricing): string {
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   if (months <= 0 || orders <= 0) return "";
   const monthLabel = months === 1 ? "first month" : `first ${months} months`;
-  const orderLabel = orders === 1 ? "first online order" : `first ${orders} online orders`;
+  const orderLabel = orders === 1 ? "first card order" : `first ${orders} card orders`;
   const verb = orders === 1 ? "carries" : "carry";
-  return `For the ${monthLabel}, the ${orderLabel} each month ${verb} no Dan fee.`;
+  return `For a shop's ${monthLabel}, the ${orderLabel} through Dan each month ${verb} no Dan fee.`;
 }
 
 function promoZh(pricing: PublicPricing): string {
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   if (months <= 0 || orders <= 0) return "";
-  return `首 ${months} 個月內，每月首 ${orders} 張網上訂單不收 Dan 的費用。`;
+  return `加入後首 ${months} 個月，每月首 ${orders} 張經 Dan 以卡付款的訂單，Dan 服務費全免。`;
+}
+
+/** Stripe's published UK / EU card rates, charged by Stripe and not by Dan. */
+export const STRIPE_CARD_UK = { percent: 1.5, fixedPence: 20 } as const;
+export const STRIPE_CARD_EU = { percent: 2.5, fixedPence: 20 } as const;
+
+/** Order amounts shown in the pricing example table, in pence. */
+export const FEE_EXAMPLE_ORDERS_PENCE = [1000, 2000, 3000, 5000, 20000] as const;
+
+export type FeeExampleRow = {
+  orderPence: number;
+  danPence: number;
+  stripePence: number;
+  totalPence: number;
+  percentOfOrder: number;
+  danCapped: boolean;
+};
+
+function cardFeePence(orderPence: number, percent: number, fixedPence: number, capPence?: number): { pence: number; capped: boolean } {
+  const raw = Math.round((orderPence * percent) / 100) + fixedPence;
+  if (capPence == null || raw <= capPence) return { pence: raw, capped: false };
+  return { pence: capPence, capped: true };
+}
+
+/** Worked examples for standard UK cards, using Dan's fee and Stripe's UK rate. */
+export function feeExamples(pricing: PublicPricing): FeeExampleRow[] {
+  return FEE_EXAMPLE_ORDERS_PENCE.map((orderPence) => {
+    const dan = cardFeePence(orderPence, pricing.feePercent, pricing.feeFixedPence, pricing.feeCapPence);
+    const stripe = cardFeePence(orderPence, STRIPE_CARD_UK.percent, STRIPE_CARD_UK.fixedPence);
+    const totalPence = dan.pence + stripe.pence;
+    return {
+      orderPence,
+      danPence: dan.pence,
+      stripePence: stripe.pence,
+      totalPence,
+      percentOfOrder: Math.round((totalPence / orderPence) * 1000) / 10,
+      danCapped: dan.capped,
+    };
+  });
+}
+
+/** Compact rate for the fee cards, e.g. "0.5% + 10p". */
+export function feeRateShortEn(pricing: PublicPricing): string {
+  const percent = formatPercent(pricing.feePercent);
+  const fixed = formatPenceEn(pricing.feeFixedPence);
+  if (pricing.feePercent === 0) return fixed;
+  if (pricing.feeFixedPence === 0) return percent;
+  return `${percent} + ${fixed}`;
+}
+
+export function feeRateShortZh(pricing: PublicPricing): string {
+  return feeRateShortEn(pricing);
+}
+
+export function stripeRateShortEn(rate: { percent: number; fixedPence: number }): string {
+  return `${formatPercent(rate.percent)} + ${formatPenceEn(rate.fixedPence)}`;
 }
 
 function joinParts(parts: Array<string | undefined>, separator: string): string {
@@ -179,31 +235,23 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     figureCapZh: `每張訂單上限 ${capZh}`,
     feeTitleEn: `Dan's fee is ${rate} on card payments through Dan`,
     feeTitleZh: `經 Dan 的信用卡付款，費用為 ${rateZh}`,
-    feeBodyEn: `Dan's fee applies to card payments taken through Dan, for online ordering and table QR. The fee is ${rate} on each such payment, capped at ${cap} an order. There is no Dan fee on cash, bank transfer or the shop's own card machine. Stripe's card processing is charged separately, and is paid by the shop to Stripe.`,
-    feeBodyZh: `Dan 的費用適用於經 Dan 收取的信用卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現金、銀行轉帳及店舖自己的卡機不收 Dan 的費用。Stripe 的信用卡處理費另行收取，由店舖支付予 Stripe。`,
+    feeBodyEn: `Dan's fee applies to card payments taken through Dan, for online ordering and table QR. The fee is ${rate} on each such payment, capped at ${cap} an order. There is no Dan fee on payments in person or by bank transfer. Stripe's card processing is charged separately by Stripe: ${stripeRateShortEn(STRIPE_CARD_UK)} for standard UK cards, and ${stripeRateShortEn(STRIPE_CARD_EU)} for EU cards.`,
+    feeBodyZh: `Dan 的費用適用於經 Dan 收取的信用卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現場付款及銀行轉帳不收 Dan 的費用。Stripe 的信用卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
     feePromoEn: promo,
     feePromoZh: promoChinese,
     feeSettlementEn:
-      "Card payments are settled directly to the shop through Stripe. Dan's fee is deducted by Stripe from the card payment, and is returned if the order is refunded in full. Customers may also pay by cash, by bank transfer once staff have confirmed receipt, or on the shop's own card machine.",
+      "Card payments are settled directly to the shop through Stripe. Dan's fee is deducted by Stripe from the card payment, and is returned if the order is refunded in full; Stripe's fee is not. Customers may also pay in person or by bank transfer once staff have confirmed receipt.",
     feeSettlementZh:
-      "信用卡付款經 Stripe 直接結算至店舖。Dan 的費用由 Stripe 在卡付款中扣除，如訂單全數退款，費用會一併退回。顧客亦可以現金、銀行轉帳（由員工確認收款）或店舖自己的卡機付款。",
+      "信用卡付款經 Stripe 直接結算至店舖。Dan 的費用由 Stripe 在卡付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可現場付款，或以銀行轉帳付款（由員工確認收款）。",
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",
-    pricingTitleEn: `${free} a month`,
-    pricingTitleZh: `每月 ${free}`,
-    pricingLeadEn: joinParts([
-      `Dan's fee on card payments taken through Dan is ${rate}, capped at ${cap} an order.`,
-      promo,
-      "There is no Dan fee on cash, bank transfer or the shop's own card machine. Stripe's card processing is charged separately. No VAT charged.",
-    ], " "),
-    pricingLeadZh: joinParts([
-      `經 Dan 收取的信用卡付款，費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
-      promoChinese,
-      "現金、銀行轉帳及店舖自己的卡機不收 Dan 的費用。Stripe 的信用卡處理費另行收取。不收取增值稅。",
-    ], ""),
-    freeBodyEn: "The ordering page, QR codes and the orders board are included.",
-    freeBodyZh: "包括下單網頁、二維碼及訂單板。",
+    pricingTitleEn: "What shops pay to use Dan",
+    pricingTitleZh: "商店使用 Dan 的費用",
+    pricingLeadEn: "No monthly fee. You only pay on each card payment.",
+    pricingLeadZh: "沒有月費，只按每筆卡付款收費。",
+    freeBodyEn: "The ordering page, QR codes and the orders board are included. Dan Basic is the Free plan.",
+    freeBodyZh: "包括下單網頁、二維碼及訂單板。Dan Basic 即免費計劃。",
     setupSrEn: `The usual setup fee is ${compare}. The price is ${setup}. No VAT charged.`,
     setupSrZh: `設置費原價為 ${compare}。現價為 ${setup}。不收取增值稅。`,
     maintenanceEn: `Maintenance is ${maintenance} a month. Hardware is charged separately.`,

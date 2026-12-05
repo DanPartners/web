@@ -157,7 +157,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
               {copy.feePromoEn ? (
                 <p className="m-0 flex flex-col gap-2 rounded-xl bg-seal-soft p-4 sm:flex-row sm:items-baseline sm:gap-3">
                   <span className="shrink-0 text-[0.9375rem] font-semibold text-seal">
-                    <L en="Launch offer" zh="推出優惠" />
+                    <L en="Launch offer" zh="推廣優惠" />
                   </span>
                   <span className="font-medium">
                     <L en={copy.feePromoEn} zh={copy.feePromoZh} />
