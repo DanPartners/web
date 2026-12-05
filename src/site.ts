@@ -1,6 +1,8 @@
 /**
  * The only place to set links. Nothing else in the site holds a URL.
  *
+ * - siteUrl: this website's own address, for the share image, robots.txt
+ *   and the sitemap. dan.partners redirects here.
  * - loginUrl: where "Log in" in the header goes. The dashboard is
  *   online.dan.partners | 網上單拍檔.
  * - demoUrl: where "See the shop dashboard" goes (the orders board
@@ -16,6 +18,7 @@
  * - email: an address, for example "hello@example.com". Empty hides the button.
  */
 export const site = {
+  siteUrl: "https://www.dan.partners",
   loginUrl: "https://online.dan.partners",
   demoUrl: "https://online.dan.partners/shop/orders?demo=1",
   orderDemoUrl: "https://order.dan.partners/demo",

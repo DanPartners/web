@@ -49,6 +49,7 @@ export const FALLBACK_PRICING: PublicPricing = {
 
 export type PricingCopy = {
   metaDescriptionEn: string;
+  metaFreeEn: string;
   heroEn: string;
   heroZh: string;
   heroNoteEn: string;
@@ -136,9 +137,14 @@ function promoZh(pricing: PublicPricing): string {
   return `加入後首 ${months} 個月，每月首 ${orders} 張經 Dan 以卡付款的訂單，Dan 服務費全免。`;
 }
 
-/** Stripe's published UK / EU card rates, charged by Stripe and not by Dan. */
+/**
+ * Stripe's published UK card rates, charged by Stripe and not by Dan
+ * (stripe.com/gb/pricing, checked 5 Dec 2026). Check them there before changing.
+ */
 export const STRIPE_CARD_UK = { percent: 1.5, fixedPence: 20 } as const;
+export const STRIPE_CARD_UK_PREMIUM = { percent: 2.8, fixedPence: 20 } as const;
 export const STRIPE_CARD_EU = { percent: 2.5, fixedPence: 20 } as const;
+export const STRIPE_CARD_INTERNATIONAL = { percent: 3.15, fixedPence: 20 } as const;
 
 /** Order amounts shown in the pricing example table, in pence. */
 export const FEE_EXAMPLE_ORDERS_PENCE = [1000, 2000, 3000, 5000, 20000] as const;
@@ -213,12 +219,9 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
   const showFixed = pricing.feePercent > 0 && pricing.feeFixedPence > 0;
 
   return {
-    metaDescriptionEn: joinParts([
-      "Dan takes orders and payments online for small UK businesses, starting with takeaways. The customer's order is sent to the shop's tablet or phone, and that is where Dan's job ends.",
-      `The monthly plan is ${free}.`,
-      `Dan's fee is ${rate} on each card payment taken through Dan, capped at ${cap} an order.`,
-      promo,
-    ], " "),
+    // Search results show about 155 characters: keep this under 160.
+    metaDescriptionEn: `Your own ordering page and QR codes for UK takeaways and small food businesses. Customers order and pay on their phones. ${free} a month on the Free plan.`,
+    metaFreeEn: `${free} a month on the Free plan.`,
     heroEn: joinParts([
       `The monthly plan is ${free}.`,
       `Dan's fee is ${rate} on each card payment taken through Dan, for online ordering and table QR, capped at ${cap} an order.`,
@@ -226,23 +229,23 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     ], " "),
     heroZh: joinParts([
       `月費為 ${free}。`,
-      `經 Dan 收取的信用卡付款（網上下單及餐桌二維碼），費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
+      `經 Dan 收取的銀行卡付款（網上下單及餐桌二維碼），費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
       promoChinese,
     ], ""),
     heroNoteEn: `The Free plan is ${free} a month. Dan's fee is ${rate} per card payment through Dan, capped at ${cap} an order.`,
-    heroNoteZh: `免費計劃每月 ${free}。經 Dan 的信用卡付款，每筆費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
+    heroNoteZh: `免費計劃每月 ${free}。經 Dan 的銀行卡付款，每筆費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
     figureCapEn: `capped at ${cap} an order`,
     figureCapZh: `每張訂單上限 ${capZh}`,
     feeTitleEn: `Dan's fee is ${rate} on card payments through Dan`,
-    feeTitleZh: `經 Dan 的信用卡付款，費用為 ${rateZh}`,
+    feeTitleZh: `經 Dan 的銀行卡付款，費用為 ${rateZh}`,
     feeBodyEn: `Dan's fee applies to card payments taken through Dan, for online ordering and table QR. The fee is ${rate} on each such payment, capped at ${cap} an order. There is no Dan fee on payments in person or by bank transfer. Stripe's card processing is charged separately by Stripe: ${stripeRateShortEn(STRIPE_CARD_UK)} for standard UK cards, and ${stripeRateShortEn(STRIPE_CARD_EU)} for EU cards.`,
-    feeBodyZh: `Dan 的費用適用於經 Dan 收取的信用卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現場付款及銀行轉帳不收 Dan 的費用。Stripe 的信用卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
+    feeBodyZh: `Dan 的費用適用於經 Dan 收取的銀行卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現場付款及銀行轉帳不收 Dan 的費用。Stripe 的銀行卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
     feePromoEn: promo,
     feePromoZh: promoChinese,
     feeSettlementEn:
-      "Card payments are settled directly to the shop through Stripe. Dan's fee is deducted by Stripe from the card payment, and is returned if the order is refunded in full; Stripe's fee is not. Customers may also pay in person or by bank transfer once staff have confirmed receipt.",
+      "Card payments are settled directly to the shop through Stripe. Dan's fee is deducted by Stripe from the card payment, and is returned if the order is refunded in full; Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt.",
     feeSettlementZh:
-      "信用卡付款經 Stripe 直接結算至店舖。Dan 的費用由 Stripe 在卡付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可現場付款，或以銀行轉帳付款（由員工確認收款）。",
+      "銀行卡付款經 Stripe 直接結算至店舖。Dan 的費用由 Stripe 在卡付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可到櫃檯付款，或以銀行轉帳付款（由員工確認收款）。",
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",

@@ -20,8 +20,8 @@ const cases: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
     titleEn: "Let your customers order from the QR code on their table, without waiting.",
     titleZh: "讓顧客掃描餐桌上的二維碼點餐，無須等候。",
     bodyEn:
-      "Each table has its own QR code. Customers order on their phones when they are ready, and pay afterwards, in person or by card, as you set. Your staff can look after the room instead of taking orders.",
-    bodyZh: "每張餐桌各有二維碼。顧客準備好便以手機點餐，並按你的設定於餐後到店付款或以信用卡付款。員工可專心招呼客人，無需逐桌落單。",
+      "Each table has its own QR code. Customers order on their phones when they are ready, and pay by card on the phone or at the counter first, as you set. Your staff can look after the room instead of taking orders.",
+    bodyZh: "每張餐桌各有二維碼。顧客準備好便以手機點餐，並按你的設定以手機用銀行卡付款，或先到櫃檯付款。員工可專心招呼客人，無需逐桌落單。",
   },
 ];
 
