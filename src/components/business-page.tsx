@@ -97,8 +97,8 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
                 </li>
                 <li className="m-0 border-t border-line pt-4">
                   <L
-                    en="Dan does not replace the shop's till. A shop that keeps one can key Dan's orders into it."
-                    zh="Dan 不會取代店舖的收銀機。保留收銀機的店舖，可把 Dan 的訂單輸入該收銀機。"
+                    en="Dan does not replace your till. The shop can keep its existing till system."
+                    zh="Dan 不會取代你的收銀機，店舖可保留現有的收銀系統。"
                   />
                 </li>
                 <li className="m-0 border-t border-line pt-4">

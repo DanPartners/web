@@ -56,8 +56,8 @@ export const businesses: BusinessCopy[] = [
         zh: "餐牌可同時顯示中文名稱及英文名稱。項目可標示為售罄。",
       },
       {
-        en: "The order arrives on the orders board. If you keep a till, you can key the order into it. Dan does not replace that till.",
-        zh: "訂單送達訂單板。若店舖保留現有收銀機，可將訂單輸入該收銀機。Dan 不會取代該收銀機。",
+        en: "The customer's order is sent to the shop's tablet or phone.",
+        zh: "客人的訂單送到店舖的平板電腦或手機。",
       },
     ],
     paymentEn:
@@ -94,16 +94,16 @@ export const businesses: BusinessCopy[] = [
         zh: "餐牌記錄英國法定的 14 種致敏原，菜式可標示為售罄。",
       },
       {
-        en: "Dan can sit beside the till you already have. You do not have to replace it.",
-        zh: "Dan 可與店舖現有的收銀機一併使用。你無需更換該收銀機。",
+        en: "The shop opens its orders in the browser on any phone or tablet. There is no software or app to install.",
+        zh: "店舖收到的訂單可在任何手機或平板電腦的瀏覽器中開啟，無需安裝軟件或應用程式。",
       },
     ],
     paymentEn:
       "A table pays afterwards, in person or by card on the phone, as you set. Card payments through Dan use Stripe Connect on the shop's own account and settle to the shop. Dan does not hold the money. You confirm a bank transfer before that order is treated as paid.",
     paymentZh:
       "餐桌於餐後付款，可到店付款或以手機信用卡付款，由你設定。經 Dan 的信用卡付款使用 Stripe Connect，記入店舖自己的帳戶，並結算至店舖。Dan 不代管款項。銀行轉帳須由你確認收款後，訂單方視為已付。",
-    limitEn: "Dan takes orders. It does not take table reservations, and it does not replace the till.",
-    limitZh: "Dan 負責接收訂單。Dan 不接受訂座，亦不取代收銀機。",
+    limitEn: "Dan takes orders. It does not take table reservations.",
+    limitZh: "Dan 負責接收訂單。Dan 不接受訂座。",
   },
   {
     slug: "cafes",
@@ -122,8 +122,8 @@ export const businesses: BusinessCopy[] = [
         zh: "自取設有無須排隊的二維碼卡片；堂食則為每張餐桌設二維碼。店舖只選用其中一種。",
       },
       {
-        en: "The orders board opens in a browser, on a phone, tablet or computer at the counter.",
-        zh: "訂單板在瀏覽器中開啟，可使用櫃檯旁的手機、平板電腦或電腦。",
+        en: "The shop opens its orders in the browser on any phone or tablet. There is no software or app to install.",
+        zh: "店舖收到的訂單可在任何手機或平板電腦的瀏覽器中開啟，無需安裝軟件或應用程式。",
       },
       {
         en: "An item can be marked sold out, including packaged food.",
@@ -202,8 +202,8 @@ export const businesses: BusinessCopy[] = [
         zh: "可到店付款、經 Dan 以信用卡付款，或銀行轉帳。",
       },
       {
-        en: "Dan can operate alongside the till the shop already has.",
-        zh: "Dan 可與店舖現有的收銀機一併運作。",
+        en: "The customer's order is sent to the shop's tablet or phone.",
+        zh: "客人的訂單送到店舖的平板電腦或手機。",
       },
     ],
     paymentEn:

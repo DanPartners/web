@@ -214,7 +214,7 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
 
   return {
     metaDescriptionEn: joinParts([
-      "Dan takes orders and payments online for small UK businesses, starting with takeaways. The order reaches the shop, and that is where Dan's work ends.",
+      "Dan takes orders and payments online for small UK businesses, starting with takeaways. The customer's order is sent to the shop's tablet or phone, and that is where Dan's job ends.",
       `The monthly plan is ${free}.`,
       `Dan's fee is ${rate} on each card payment taken through Dan, capped at ${cap} an order.`,
       promo,

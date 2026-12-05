@@ -1,4 +1,4 @@
-import { Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { BarChart3, Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { HeroDemo } from "@/components/hero-demo";
@@ -38,8 +38,8 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     body: (
       <p className="m-0">
         <L
-          en="Two layouts. One is New, Preparing, Ready and Served. The other, for a shop that keys orders into its own till, is New, Imported, Ready and Collected. You pick one."
-          zh="共有兩種排列。一種為新單、準備中、可取及已奉上。另一種供把訂單輸入現有收銀機的店舖使用，為新單、已輸入、可取及已取。你選擇其中一種。"
+          en="The shop opens its orders in the browser on any phone or tablet. There is no software or app to install. Two layouts are available. One is New, Preparing, Ready and Served. The other, for a shop that keys orders into its own till, is New, Imported, Ready and Collected. You pick one."
+          zh="店舖收到的訂單可在任何手機或平板電腦的瀏覽器中開啟，無需安裝軟件或應用程式。共有兩種排列。一種為新單、準備中、可取及已奉上。另一種供把訂單輸入現有收銀機的店舖使用，為新單、已輸入、可取及已取。你選擇其中一種。"
         />
       </p>
     ),
@@ -109,6 +109,19 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
       </p>
     ),
   },
+  {
+    key: "sales",
+    icon: BarChart3,
+    title: <L en="Sales" zh="銷售" />,
+    body: (
+      <p className="m-0">
+        <L
+          en="On the Sales page, for today and this week, the shop can see takings, the number of orders, the average bill, the split between collection, delivery and eat in, the best sellers, and what has been paid in person versus what is still to pay. More detailed sales analytics, plus reports and exports, are coming soon with Dan Pro."
+          zh="在銷售頁面，店舖可查看今日及本週的營業額、訂單數量、平均消費、自取、外送與堂食的比例、熱賣項目，以及已到店付款與尚待付款的金額。更詳細的銷售分析，以及報告與匯出功能，即將隨 Dan Pro 推出。"
+        />
+      </p>
+    ),
+  },
 ];
 
 export const revalidate = 3600;
@@ -148,8 +161,8 @@ export default async function Home() {
               <div className="hero-in lg:pt-1" style={{ ["--d" as string]: 2 }}>
                 <p className="lead m-0">
                   <L
-                    en="Customers order and pay on their phones, for collection or at the table. The order reaches the shop, and that is where Dan's work ends. We are starting with "
-                    zh="顧客以手機下單及付款，可自取或於餐桌點餐。訂單送達店舖，Dan 的工作即告完成。我們先由"
+                    en="Customers order and pay on their phones, for collection or at the table. We are starting with "
+                    zh="顧客以手機下單及付款，可自取或於餐桌點餐。我們先由"
                   />
                   <Link className="link" href="/takeaways">
                     <L en="takeaways" zh="外賣店" />
