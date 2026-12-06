@@ -1,5 +1,6 @@
 import { BarChart3, Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { DanMcp } from "@/components/dan-mcp";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { HeroDemo } from "@/components/hero-demo";
 import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
@@ -211,6 +212,8 @@ export default async function Home() {
 
         </div>
       </section>
+
+      <DanMcp />
 
       <WorksWith />
 
