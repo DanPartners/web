@@ -16,9 +16,9 @@ export const worksWithSection = {
   titleEn: "Payments and tills",
   titleZh: "付款及收銀機",
   introEn:
-    "Dan does not replace your till. The shop can keep its existing till system. Already on Stripe? Dan works with the account you have. No payment provider yet? We will set you up with Stripe, on the shop's own account. Square and other tills, such as SumUp POS, are planned but not available yet.",
+    "Dan does not replace your till. Keep your existing till system, and run Dan beside it while you switch at your own pace. Practice mode lets staff train without recording sales. Already on Stripe? Dan works with the account you have. No payment provider yet? We will set you up with Stripe, on the shop's own account. Square and other tills, such as SumUp POS, are planned but not available yet.",
   introZh:
-    "Dan 不會取代你的收銀機，店舖可保留現有的收銀系統。已在使用 Stripe？Dan 可配合你現有的帳戶。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。Square 及其他收銀機（例如 SumUp POS）已在計劃中，但目前尚未提供。",
+    "Dan 不會取代你的收銀機。店舖可保留現有的收銀系統，並按自己的節奏讓 Dan 與之並行使用。練習模式可讓職員在不記入銷售的情況下受訓。已在使用 Stripe？Dan 可配合你現有的帳戶。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。Square 及其他收銀機（例如 SumUp POS）已在計劃中，但目前尚未提供。",
 };
 
 export type WorksRow = {

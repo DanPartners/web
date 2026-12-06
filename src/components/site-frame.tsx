@@ -11,6 +11,8 @@ export const section = "py-20 lg:py-28";
 const nav = [
   { hash: "uses", en: "Use cases", zh: "使用方式" },
   { hash: "how", en: "How it works", zh: "運作方式" },
+  { hash: "eat-in", en: "Eat-in", zh: "堂食" },
+  { hash: "mcp", en: "Dan MCP", zh: "Dan MCP" },
   { hash: "business", en: "Your business", zh: "你的業務" },
   { hash: "pricing", en: "Pricing", zh: "價錢" },
   { hash: "contact", en: "Contact", zh: "聯絡" },
@@ -82,6 +84,9 @@ export function SiteShell({ home = false, children }: { home?: boolean; children
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] font-medium">
               <Link className="link" href={href(home, "how")}>
                 <L en="How it works" zh="運作方式" />
+              </Link>
+              <Link className="link" href={href(home, "mcp")}>
+                <L en="Dan MCP" zh="Dan MCP" />
               </Link>
               <Link className="link" href={href(home, "business")}>
                 <L en="Your business" zh="你的業務" />

@@ -1,5 +1,20 @@
-import { BarChart3, Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import {
+  BarChart3,
+  Bike,
+  Check,
+  CreditCard,
+  GraduationCap,
+  HeartHandshake,
+  LayoutDashboard,
+  Package,
+  Smartphone,
+  Users,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
+import { DanMcp } from "@/components/dan-mcp";
+import { EatIn } from "@/components/eat-in";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { HeroDemo } from "@/components/hero-demo";
 import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
@@ -30,7 +45,15 @@ function Icon({ of: Glyph }: { of: LucideIcon }) {
   );
 }
 
-const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: React.ReactNode }[] = [
+type FeatureBadge = "pro" | "soon";
+
+const features: {
+  key: string;
+  icon: LucideIcon;
+  title: React.ReactNode;
+  body: React.ReactNode;
+  badges?: FeatureBadge[];
+}[] = [
   {
     key: "board",
     icon: LayoutDashboard,
@@ -122,6 +145,61 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
       </p>
     ),
   },
+  {
+    key: "stock",
+    icon: Package,
+    title: <L en="Stock counts" zh="存貨數量" />,
+    badges: ["pro"],
+    body: (
+      <p className="m-0">
+        <L
+          en="Set how many you have. The item goes off the menu automatically when they are sold."
+          zh="設定你有多少份。售完後，該項會自動從餐牌下架。"
+        />
+      </p>
+    ),
+  },
+  {
+    key: "staff",
+    icon: Users,
+    title: <L en="Staff roles and PIN" zh="職員角色及 PIN" />,
+    badges: ["soon", "pro"],
+    body: (
+      <p className="m-0">
+        <L
+          en="Give each person a role and a PIN. Every change is logged."
+          zh="可為每位職員設定角色及 PIN。每項變更均有記錄。"
+        />
+      </p>
+    ),
+  },
+  {
+    key: "practice",
+    icon: GraduationCap,
+    title: <L en="Practice mode" zh="練習模式" />,
+    body: (
+      <p className="m-0">
+        <L
+          en="Train new staff on the real screens without recording sales."
+          zh="可在正式畫面訓練新職員，而不會記入銷售。"
+        />
+      </p>
+    ),
+  },
+  {
+    key: "loyalty",
+    icon: HeartHandshake,
+    title: <L en="Bring customers back" zh="讓顧客再次光臨" />,
+    badges: ["soon", "pro"],
+    body: (
+      <p className="m-0">
+        <L
+          en="Loyalty, coupons by WhatsApp, SMS or email, and a prompt to leave a Google review after the meal."
+          zh="會員積分、經 WhatsApp、短訊或電郵發送的優惠券，以及餐後提示顧客留下 Google 評價。"
+        />
+      </p>
+    ),
+  },
 ];
 
 export const revalidate = 3600;
@@ -202,7 +280,23 @@ export default async function Home() {
           <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
               <li key={f.key} className="card reveal m-0 p-6 sm:p-7" style={{ ["--d" as string]: i % 3 }}>
-                <Icon of={f.icon} />
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <Icon of={f.icon} />
+                  {f.badges?.length ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {f.badges.includes("soon") ? (
+                        <span className="plan-badge plan-badge--soon">
+                          <L en="Coming soon" zh="即將推出" />
+                        </span>
+                      ) : null}
+                      {f.badges.includes("pro") ? (
+                        <span className="plan-badge">
+                          <L en="Dan Pro" zh="Dan Pro" />
+                        </span>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
                 <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">{f.title}</h3>
                 <div className="mt-2.5 grid gap-3 text-[0.9375rem] leading-relaxed text-ink-soft">{f.body}</div>
               </li>
@@ -211,6 +305,10 @@ export default async function Home() {
 
         </div>
       </section>
+
+      <EatIn />
+
+      <DanMcp />
 
       <WorksWith />
 
@@ -265,11 +363,11 @@ export default async function Home() {
 
           <FeeBreakdown pricing={pricing} />
 
-          {/* Dan Pro's price is undecided: name no price and no unbuilt feature here. */}
+          {/* Dan Pro's price is undecided: name features, never a price. */}
           <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
             <L
-              en="Dan Pro, a paid plan with more, is on the way. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
-              zh="Dan Pro 付費計劃即將推出，提供更多功能。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
+              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant, Dan MCP and stock counts. Staff roles and PIN, and loyalty and coupons, are coming soon with Dan Pro. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
+              zh="Dan Pro 付費計劃即將推出，包括 AI 助手、Dan MCP 及存貨數量。職員角色及 PIN，以及會員積分與優惠券，即將隨 Dan Pro 推出。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
             />
             <Link className="link" href="/contact">
               <L en="talk to us" zh="歡迎與我們聯絡" />
