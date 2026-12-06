@@ -45,7 +45,15 @@ function Icon({ of: Glyph }: { of: LucideIcon }) {
   );
 }
 
-const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: React.ReactNode }[] = [
+type FeatureBadge = "pro" | "soon";
+
+const features: {
+  key: string;
+  icon: LucideIcon;
+  title: React.ReactNode;
+  body: React.ReactNode;
+  badges?: FeatureBadge[];
+}[] = [
   {
     key: "board",
     icon: LayoutDashboard,
@@ -141,11 +149,12 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     key: "stock",
     icon: Package,
     title: <L en="Stock counts" zh="存貨數量" />,
+    badges: ["pro"],
     body: (
       <p className="m-0">
         <L
-          en="Set how many are left on an item. When the count reaches zero, it sells out automatically."
-          zh="可為項目設定剩餘數量。數量歸零時，該項會自動標示為售罄。"
+          en="Set how many you have. The item goes off the menu automatically when they are sold."
+          zh="設定你有多少份。售完後，該項會自動從餐牌下架。"
         />
       </p>
     ),
@@ -154,6 +163,7 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     key: "staff",
     icon: Users,
     title: <L en="Staff roles and PIN" zh="職員角色及 PIN" />,
+    badges: ["soon", "pro"],
     body: (
       <p className="m-0">
         <L
@@ -180,6 +190,7 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
     key: "loyalty",
     icon: HeartHandshake,
     title: <L en="Bring customers back" zh="讓顧客再次光臨" />,
+    badges: ["soon", "pro"],
     body: (
       <p className="m-0">
         <L
@@ -269,7 +280,23 @@ export default async function Home() {
           <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
               <li key={f.key} className="card reveal m-0 p-6 sm:p-7" style={{ ["--d" as string]: i % 3 }}>
-                <Icon of={f.icon} />
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <Icon of={f.icon} />
+                  {f.badges?.length ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {f.badges.includes("soon") ? (
+                        <span className="plan-badge plan-badge--soon">
+                          <L en="Coming soon" zh="即將推出" />
+                        </span>
+                      ) : null}
+                      {f.badges.includes("pro") ? (
+                        <span className="plan-badge">
+                          <L en="Dan Pro" zh="Dan Pro" />
+                        </span>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
                 <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">{f.title}</h3>
                 <div className="mt-2.5 grid gap-3 text-[0.9375rem] leading-relaxed text-ink-soft">{f.body}</div>
               </li>
@@ -339,8 +366,8 @@ export default async function Home() {
           {/* Dan Pro's price is undecided: name features, never a price. */}
           <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
             <L
-              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant and Dan MCP. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
-              zh="Dan Pro 付費計劃即將推出，包括 AI 助手與 Dan MCP 等更多功能。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
+              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant, Dan MCP and stock counts. Staff roles and PIN, and loyalty and coupons, are coming soon with Dan Pro. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
+              zh="Dan Pro 付費計劃即將推出，包括 AI 助手、Dan MCP 及存貨數量。職員角色及 PIN，以及會員積分與優惠券，即將隨 Dan Pro 推出。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
             />
             <Link className="link" href="/contact">
               <L en="talk to us" zh="歡迎與我們聯絡" />

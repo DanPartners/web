@@ -5,7 +5,6 @@ import {
   Printer,
   QrCode,
   ShieldCheck,
-  Split,
   type LucideIcon,
 } from "lucide-react";
 import { L } from "@/components/l";
@@ -42,13 +41,14 @@ const cards: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
       "每張餐桌的二維碼會為該次入座開啟時段。客人可各自以手機一同下單，共用一個購物籃及賬單。店舖重設二維碼後，舊有照片即失效。",
   },
   {
-    key: "approval",
+    key: "new-orders",
     icon: ShieldCheck,
-    titleEn: "Order approval",
-    titleZh: "訂單審批",
+    titleEn: "New orders",
+    titleZh: "新單",
     bodyEn:
-      "Send orders straight to the kitchen, check them first, or only check orders above an amount you set.",
-    bodyZh: "可將訂單直接送往廚房、先經職員核對，或僅審批超過你設定金額的訂單。",
+      "Card orders land in the New orders column on the board. The payment is only held when the customer orders; the shop and the customer are charged only when the ticket moves to Done. Customers are only charged when the order is done. Reject an order and the money goes straight back.",
+    bodyZh:
+      "銀行卡訂單會出現在訂單板的「新單」欄。顧客下單時僅凍結款項；票據移至「完成」時，方會向店舖及顧客收款。顧客只在訂單完成時被收費。若拒絕訂單，款項會即時退回。",
   },
   {
     key: "call",
@@ -57,14 +57,6 @@ const cards: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
     titleZh: "以手機召喚職員",
     bodyEn: "Guests can call staff and ask for the bill from their phone, without waiting to catch someone's eye.",
     bodyZh: "客人可在手機召喚職員及要求結賬，無需等候職員經過。",
-  },
-  {
-    key: "split",
-    icon: Split,
-    titleEn: "Split the bill",
-    titleZh: "分賬",
-    bodyEn: "Split the bill by item or by amount, at the table, before paying.",
-    bodyZh: "可按項目或按金額分賬，於餐桌結賬前完成。",
   },
   {
     key: "translate",
@@ -100,12 +92,12 @@ export function EatIn() {
           </p>
         </SectionHead>
 
-        <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card, i) => (
             <li
               key={card.key}
               className="card reveal m-0 flex h-full flex-col p-4 sm:p-5"
-              style={{ ["--d" as string]: i % 4 }}
+              style={{ ["--d" as string]: i % 3 }}
             >
               <span aria-hidden className="tile tile--sm">
                 <card.icon strokeWidth={1.75} />

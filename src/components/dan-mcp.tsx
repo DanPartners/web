@@ -48,7 +48,7 @@ export function DanMcp() {
               <p className="eyebrow m-0">
                 <L en="Dan MCP" zh="Dan MCP" />
               </p>
-              <span className="mcp-pro">
+              <span className="plan-badge">
                 <L en="Dan Pro" zh="Dan Pro" />
               </span>
             </div>
