@@ -11,6 +11,7 @@ export const section = "py-20 lg:py-28";
 const nav = [
   { hash: "uses", en: "Use cases", zh: "使用方式" },
   { hash: "how", en: "How it works", zh: "運作方式" },
+  { hash: "eat-in", en: "Eat-in", zh: "堂食" },
   { hash: "mcp", en: "Dan MCP", zh: "Dan MCP" },
   { hash: "business", en: "Your business", zh: "你的業務" },
   { hash: "pricing", en: "Pricing", zh: "價錢" },

@@ -1,6 +1,20 @@
-import { BarChart3, Bike, Check, CreditCard, LayoutDashboard, Smartphone, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import {
+  BarChart3,
+  Bike,
+  Check,
+  CreditCard,
+  GraduationCap,
+  HeartHandshake,
+  LayoutDashboard,
+  Package,
+  Smartphone,
+  Users,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { DanMcp } from "@/components/dan-mcp";
+import { EatIn } from "@/components/eat-in";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { HeroDemo } from "@/components/hero-demo";
 import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
@@ -123,6 +137,58 @@ const features: { key: string; icon: LucideIcon; title: React.ReactNode; body: R
       </p>
     ),
   },
+  {
+    key: "stock",
+    icon: Package,
+    title: <L en="Stock counts" zh="存貨數量" />,
+    body: (
+      <p className="m-0">
+        <L
+          en="Set how many are left on an item. When the count reaches zero, it sells out automatically."
+          zh="可為項目設定剩餘數量。數量歸零時，該項會自動標示為售罄。"
+        />
+      </p>
+    ),
+  },
+  {
+    key: "staff",
+    icon: Users,
+    title: <L en="Staff roles and PIN" zh="職員角色及 PIN" />,
+    body: (
+      <p className="m-0">
+        <L
+          en="Give each person a role and a PIN. Every change is logged."
+          zh="可為每位職員設定角色及 PIN。每項變更均有記錄。"
+        />
+      </p>
+    ),
+  },
+  {
+    key: "practice",
+    icon: GraduationCap,
+    title: <L en="Practice mode" zh="練習模式" />,
+    body: (
+      <p className="m-0">
+        <L
+          en="Train new staff on the real screens without recording sales."
+          zh="可在正式畫面訓練新職員，而不會記入銷售。"
+        />
+      </p>
+    ),
+  },
+  {
+    key: "loyalty",
+    icon: HeartHandshake,
+    title: <L en="Bring customers back" zh="讓顧客再次光臨" />,
+    body: (
+      <p className="m-0">
+        <L
+          en="Loyalty, coupons by WhatsApp, SMS or email, and a prompt to leave a Google review after the meal."
+          zh="會員積分、經 WhatsApp、短訊或電郵發送的優惠券，以及餐後提示顧客留下 Google 評價。"
+        />
+      </p>
+    ),
+  },
 ];
 
 export const revalidate = 3600;
@@ -212,6 +278,8 @@ export default async function Home() {
 
         </div>
       </section>
+
+      <EatIn />
 
       <DanMcp />
 

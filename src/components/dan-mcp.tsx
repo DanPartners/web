@@ -5,7 +5,7 @@ import "./dan-mcp.css";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
-const points: { en: string; zh: string }[] = [
+const canDo: { en: string; zh: string }[] = [
   {
     en: "Ask about today's sales in plain words.",
     zh: "以日常用語查詢今日營業情況。",
@@ -18,9 +18,20 @@ const points: { en: string; zh: string }[] = [
     en: "Import your menu from a photo or PDF. It lands as a draft you check before publishing.",
     zh: "以照片或 PDF 匯入餐牌。匯入後會先以草稿形式供你核對，確認後方可發佈。",
   },
+];
+
+const cannotDo: { en: string; zh: string }[] = [
   {
-    en: "Safe by design: AI cannot take payments, refund or change payout settings, and every change is logged.",
-    zh: "設計上安全：AI 不能收款、退款或更改結算設定，而每項變更均有記錄。",
+    en: "Take payments, refund, or change payout settings.",
+    zh: "收款、退款或更改結算設定。",
+  },
+  {
+    en: "Publish a menu import without your check.",
+    zh: "在未經你核對的情況下發佈匯入的餐牌。",
+  },
+  {
+    en: "Hide a change: every action is logged.",
+    zh: "隱藏變更：每項操作均有記錄。",
   },
 ];
 
@@ -59,22 +70,40 @@ export function DanMcp() {
               </p>
             </div>
 
-            <ul className="m-0 mt-8 grid list-none gap-3 p-0">
-              {points.map((point, i) => (
-                <li
-                  key={point.en}
-                  className="reveal flex items-start gap-3"
-                  style={{ ["--d" as string]: i }}
-                >
-                  <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-seal-soft text-seal">
-                    <Check className="h-4 w-4" strokeWidth={2.25} />
-                  </span>
-                  <p className="m-0 pt-1 text-base font-medium leading-snug">
-                    <L en={point.en} zh={point.zh} />
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              <div className="reveal">
+                <p className="m-0 text-sm font-semibold text-seal">
+                  <L en="What AI can do" zh="AI 可以做的事" />
+                </p>
+                <ul className="m-0 mt-3 grid list-none gap-2.5 p-0">
+                  {canDo.map((point) => (
+                    <li key={point.en} className="flex items-start gap-2.5">
+                      <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-seal-soft text-seal">
+                        <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
+                      </span>
+                      <p className="m-0 pt-0.5 text-[0.9375rem] font-medium leading-snug">
+                        <L en={point.en} zh={point.zh} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="reveal" style={{ ["--d" as string]: 1 }}>
+                <p className="m-0 text-sm font-semibold text-ink-soft">
+                  <L en="What AI cannot do" zh="AI 不能做的事" />
+                </p>
+                <ul className="m-0 mt-3 grid list-none gap-2.5 p-0">
+                  {cannotDo.map((point) => (
+                    <li key={point.en} className="flex items-start gap-2.5">
+                      <span aria-hidden className="mcp-cannot" />
+                      <p className="m-0 pt-0.5 text-[0.9375rem] font-medium leading-snug text-ink-soft">
+                        <L en={point.en} zh={point.zh} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
 
           <figure className="mcp-chat reveal m-0" style={{ ["--d" as string]: 1 }} aria-labelledby="mcp-chat-cap">
