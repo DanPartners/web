@@ -268,11 +268,11 @@ export default async function Home() {
 
           <FeeBreakdown pricing={pricing} />
 
-          {/* Dan Pro's price is undecided: name no price and no unbuilt feature here. */}
+          {/* Dan Pro's price is undecided: name features, never a price. */}
           <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
             <L
-              en="Dan Pro, a paid plan with more, is on the way. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
-              zh="Dan Pro 付費計劃即將推出，提供更多功能。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
+              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant and Dan MCP. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
+              zh="Dan Pro 付費計劃即將推出，包括 AI 助手與 Dan MCP 等更多功能。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
             />
             <Link className="link" href="/contact">
               <L en="talk to us" zh="歡迎與我們聯絡" />

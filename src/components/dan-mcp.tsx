@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { L } from "@/components/l";
-import { SectionHead, section, wrap } from "@/components/site-frame";
+import { section, wrap } from "@/components/site-frame";
 import "./dan-mcp.css";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
@@ -25,7 +25,7 @@ const points: { en: string; zh: string }[] = [
 ];
 
 /**
- * Dan MCP: connect the shop's preferred AI to Dan, presented as available.
+ * Dan MCP: connect the shop's preferred AI to Dan. Part of Dan Pro.
  */
 export function DanMcp() {
   return (
@@ -33,21 +33,31 @@ export function DanMcp() {
       <div className={wrap}>
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-16">
           <div>
-            <SectionHead
-              eyebrow={<L en="Dan MCP" zh="Dan MCP" />}
-              title={
-                <span id="mcp-title">
-                  <L en="Bring your AI to manage your sales." zh="用你的 AI 管理生意。" />
-                </span>
-              }
-            >
+            <div className="reveal flex flex-wrap items-center gap-x-3 gap-y-2">
+              <p className="eyebrow m-0">
+                <L en="Dan MCP" zh="Dan MCP" />
+              </p>
+              <span className="mcp-pro">
+                <L en="Dan Pro" zh="Dan Pro" />
+              </span>
+            </div>
+            <h2 id="mcp-title" className="title m-0 mt-4">
+              <L en="Bring your AI to manage your sales." zh="用你的 AI 管理生意。" />
+            </h2>
+            <div className="lead mt-5 grid gap-3">
               <p className="m-0">
                 <L
                   en="Connect Claude or ChatGPT to your shop with Dan MCP."
                   zh="透過 Dan MCP，將 Claude 或 ChatGPT 連接到你的店舖。"
                 />
               </p>
-            </SectionHead>
+              <p className="m-0 text-[0.9375rem] leading-relaxed text-ink-soft">
+                <L
+                  en="Two ways to connect: a chat box in your Dan dashboard using your own AI key, or sign in to Dan MCP from Claude or ChatGPT."
+                  zh="兩種連接方式：在 Dan 管理後台使用你自己的 AI 金鑰對話，或從 Claude 或 ChatGPT 登入 Dan MCP。"
+                />
+              </p>
+            </div>
 
             <ul className="m-0 mt-8 grid list-none gap-3 p-0">
               {points.map((point, i) => (
