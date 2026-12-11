@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { comingWithPro, featureBySlug, featureGroups, features, featuresIn } from "./features.ts";
 
@@ -35,6 +36,17 @@ test("each page has both languages, points, notes and related pages that exist",
       assert.notEqual(slug, feature.slug);
       assert.ok(featureBySlug(slug), `${feature.slug} relates to ${slug}`);
     }
+  }
+});
+
+test("each page has a real screenshot in public/features, with words in both languages", () => {
+  for (const feature of features) {
+    const shot = feature.shot;
+    assert.ok(shot, `${feature.slug} has no picture`);
+    assert.equal(shot.src, `/features/${feature.slug}.webp`);
+    assert.ok(existsSync(new URL(`../../public${shot.src}`, import.meta.url)), `${shot.src} is missing`);
+    assert.ok(shot.width > 0 && shot.height > 0, feature.slug);
+    assert.ok(shot.altEn.length > 20 && shot.altZh.length > 8, feature.slug);
   }
 });
 

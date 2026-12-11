@@ -160,6 +160,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "order",
+    shot: {
+      src: "/features/ordering-page.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "Golden Dragon's ordering page on a phone, with its menu in English and Chinese.",
+      altZh: "金龍的點餐網頁在手機上的樣子，餐牌以中英文列出。",
+    },
     related: ["order-ahead", "menu-and-allergens", "own-web-address"],
   },
   {
@@ -203,6 +211,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "order",
+    shot: {
+      src: "/features/order-ahead.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "An order's page on a phone saying Ready in large type, with the order number to show at the counter.",
+      altZh: "手機上的訂單頁面以大字顯示訂單可取，並列出在櫃檯出示的訂單號碼。",
+    },
     related: ["order-tracking", "ways-to-pay", "ordering-page"],
   },
   {
@@ -246,6 +262,14 @@ export const features: Feature[] = [
         zh: "堂食及自取可同時開啟。",
       },
     ],
+    shot: {
+      src: "/features/table-ordering.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "A table's menu on a phone, with one bill for the whole table and who added each line.",
+      altZh: "手機上的餐桌餐牌，全桌共用一張賬單，並列明每項由誰加入。",
+    },
     related: ["floor-plan", "table-calls", "ways-to-pay"],
   },
   {
@@ -284,6 +308,14 @@ export const features: Feature[] = [
         zh: "Dan 不代訂速遞。",
       },
     ],
+    shot: {
+      src: "/features/delivery.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "Checkout on a phone with delivery chosen, an address and postcode filled in, and the delivery fee on the bill.",
+      altZh: "手機上的結賬頁面已選擇外送，填上地址及郵政編碼，賬單上列出外送費。",
+    },
     related: ["ways-to-pay", "order-ahead", "kitchen-printing"],
   },
   {
@@ -327,6 +359,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "order",
+    shot: {
+      src: "/features/ways-to-pay.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "The payment step on a phone, offering card, paying at the counter and bank transfer.",
+      altZh: "手機上的付款步驟，可選銀行卡付款、到櫃檯付款或銀行轉帳。",
+    },
     related: ["order-ahead", "orders-board", "delivery"],
   },
   {
@@ -370,6 +410,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "order",
+    shot: {
+      src: "/features/menu-and-allergens.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "An item on a phone, with its choices, extras and allergens.",
+      altZh: "手機上的項目詳情，列出選項、附加項目及致敏原。",
+    },
     related: ["menu-import", "stock-counts", "menu-languages"],
   },
   {
@@ -413,6 +461,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "order",
+    shot: {
+      src: "/features/order-tracking.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "An order's page on a phone, showing that the shop is preparing it.",
+      altZh: "手機上的訂單頁面，顯示店舖正在準備訂單。",
+    },
     related: ["order-ahead", "orders-board", "ways-to-pay"],
   },
 
@@ -454,6 +510,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "dashboard",
+    shot: {
+      src: "/features/orders-board.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The orders board in the dashboard, with orders under New, Preparing, Ready and Served.",
+      altZh: "控制台的訂單板，訂單分列於新單、準備中、可取及已奉上。",
+    },
     related: ["kitchen-printing", "floor-plan", "sales"],
   },
   {
@@ -497,6 +561,14 @@ export const features: Feature[] = [
         zh: "即使沒有廚房打印機，任何裝置亦可透過其列印對話框列印訂單。",
       },
     ],
+    shot: {
+      src: "/features/kitchen-printing.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "Printers in the dashboard's Settings, with a Star kitchen printer online.",
+      altZh: "控制台設定中的打印機，一部 Star 廚房打印機在線。",
+    },
     related: ["orders-board", "kitchen-screens", "floor-plan"],
   },
   {
@@ -535,6 +607,14 @@ export const features: Feature[] = [
         zh: "開啟堂食後即會顯示座位圖。任何變更會即時同步到所有裝置。",
       },
     ],
+    shot: {
+      src: "/features/floor-plan.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The floor plan in the dashboard, with busy tables and one table's orders open.",
+      altZh: "控制台的座位圖，顯示有客的餐桌，並打開了其中一張餐桌的訂單。",
+    },
     related: ["table-ordering", "table-calls", "orders-board"],
   },
   {
@@ -562,6 +642,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "dashboard",
+    shot: {
+      src: "/features/sales.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The Sales page in the dashboard, with takings, orders and best sellers.",
+      altZh: "控制台的銷售頁面，列出營業額、訂單及熱賣項目。",
+    },
     related: ["orders-board", "ai-assistant", "floor-plan"],
   },
   {
@@ -607,6 +695,14 @@ export const features: Feature[] = [
     ],
     planEn: "Importing from a CSV file is on every plan, including Dan Basic. Reading a photo, PDF, web page or text with AI is part of Dan Pro.",
     planZh: "從 CSV 檔案匯入適用於所有計劃，包括 Dan Basic。以 AI 讀取相片、PDF、網頁或文字則屬於 Dan Pro。",
+    shot: {
+      src: "/features/menu-import.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "An imported menu waiting to be checked, each line marked New, Changed or Same as menu.",
+      altZh: "匯入後等待核對的餐牌，每行標示為新增、已更改或與餐牌相同。",
+    },
     related: ["menu-and-allergens", "ai-assistant", "menu-languages"],
   },
 
@@ -648,6 +744,14 @@ export const features: Feature[] = [
         zh: "如要使用自己的域名，你需要已擁有該域名。",
       },
     ],
+    shot: {
+      src: "/features/own-web-address.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The web address settings in the dashboard, with a shop's own domain and the DNS record to add.",
+      altZh: "控制台的網址設定，列出店舖自己的網域及需要加入的 DNS 記錄。",
+    },
     related: ["ordering-page", "own-ordering-site", "order-ahead"],
   },
   {
@@ -690,6 +794,14 @@ export const features: Feature[] = [
         zh: "未使用 Dan Pro 時，可手動標示售罄。",
       },
     ],
+    shot: {
+      src: "/features/stock-counts.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The Menu page in the dashboard, showing how many of each item are left.",
+      altZh: "控制台的餐牌頁面，顯示每個項目尚餘多少。",
+    },
     related: ["menu-and-allergens", "orders-board", "ai-assistant"],
   },
   {
@@ -732,6 +844,14 @@ export const features: Feature[] = [
         zh: "若優惠碼令賬單變為零，即成為免費訂單：無需銀行卡，亦不收取 Dan 的費用。",
       },
     ],
+    shot: {
+      src: "/features/promo-codes.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "Promo codes in the dashboard, each with its state.",
+      altZh: "控制台中的優惠碼，每個都標示其狀態。",
+    },
     related: ["menu-and-allergens", "ways-to-pay", "sales"],
   },
   {
@@ -774,6 +894,14 @@ export const features: Feature[] = [
         zh: "要求結賬只會通知職員；賬單列印前，客人仍可繼續點餐。",
       },
     ],
+    shot: {
+      src: "/features/table-calls.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The floor plan with calls from tables waiting at the top.",
+      altZh: "座位圖頂部列出餐桌正在等候的呼叫。",
+    },
     related: ["table-ordering", "floor-plan", "kitchen-screens"],
   },
   {
@@ -817,6 +945,14 @@ export const features: Feature[] = [
         zh: "廚房打印機可與畫面同時使用，或代替畫面使用。",
       },
     ],
+    shot: {
+      src: "/features/kitchen-screens.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The Kitchen page, with each station's tickets and two running late.",
+      altZh: "廚房頁面，列出每個工作站的單據，其中兩張已逾時。",
+    },
     related: ["kitchen-printing", "orders-board", "table-calls"],
   },
   {
@@ -860,6 +996,14 @@ export const features: Feature[] = [
         zh: "廚房、單據及賬單維持店舖的英文及中文名稱。",
       },
     ],
+    shot: {
+      src: "/features/menu-languages.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "The menu on a phone in Japanese, with the English name under each item.",
+      altZh: "手機上的日文餐牌，每個項目下方附英文名稱。",
+    },
     related: ["menu-and-allergens", "table-ordering", "ordering-page"],
   },
   {
@@ -903,6 +1047,14 @@ export const features: Feature[] = [
         zh: "你使用自己在 OpenAI、Anthropic 或 Google 的金鑰，費用由你的 AI 服務供應商收取。",
       },
     ],
+    shot: {
+      src: "/features/ai-assistant.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "The AI assistant in the dashboard, with a menu change waiting for Confirm.",
+      altZh: "控制台中的 AI 助手，一項餐牌更改正等待確認。",
+    },
     related: ["menu-import", "sales", "stock-counts"],
   },
   {
@@ -938,6 +1090,14 @@ export const features: Feature[] = [
       },
     ],
     demo: "pearl",
+    shot: {
+      src: "/features/own-ordering-site.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "Pearl Party's own ordering site on a phone, with a drink's live 3D cup above its choices.",
+      altZh: "Pearl Party 自己的點餐網站在手機上的樣子，飲品的即時 3D 杯顯示在選項上方。",
+    },
     related: ["own-web-address", "ordering-page", "menu-languages"],
   },
 ];
