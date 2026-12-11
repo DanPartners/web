@@ -7,14 +7,28 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { L } from "@/components/l";
 import { SectionHead, section, wrap } from "@/components/site-frame";
+import type { FeatureSlug } from "@/lib/features";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
-const cards: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; bodyEn: string; bodyZh: string }[] = [
+/** `pro`: on Dan Pro only (the wiki's Plans-and-Tiers), shown with a Dan Pro badge. */
+const cards: {
+  key: string;
+  icon: LucideIcon;
+  titleEn: string;
+  titleZh: string;
+  bodyEn: string;
+  bodyZh: string;
+  pro?: boolean;
+  /** Its page under /features (DAN-148). */
+  slug: FeatureSlug;
+}[] = [
   {
     key: "tickets",
+    slug: "kitchen-printing",
     icon: Printer,
     titleEn: "Bilingual kitchen tickets",
     titleZh: "中英雙語廚房單",
@@ -24,14 +38,18 @@ const cards: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
   },
   {
     key: "kds",
+    slug: "kitchen-screens",
     icon: Monitor,
     titleEn: "Kitchen screen by station",
     titleZh: "按工作站顯示的廚房畫面",
-    bodyEn: "Each station has its own screen. The colour changes as an order waits, so delays stand out.",
-    bodyZh: "每個工作站各有畫面。訂單等候愈久，顏色會改變，延誤一目了然。",
+    bodyEn:
+      "Each station's screen shows its own items from every accepted order. A ticket turns red once it has waited longer than you set, and the order is ready when every station is done.",
+    bodyZh: "每個工作站的畫面只顯示該站負責的項目。單據等候超過你設定的時間便會轉為紅色；各工作站完成後，訂單即標示為可取。",
+    pro: true,
   },
   {
     key: "table-qr",
+    slug: "table-ordering",
     icon: QrCode,
     titleEn: "Table QR with secure sessions",
     titleZh: "餐桌二維碼及安全時段",
@@ -42,30 +60,36 @@ const cards: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
   },
   {
     key: "new-orders",
+    slug: "ways-to-pay",
     icon: ShieldCheck,
     titleEn: "New orders",
     titleZh: "新單",
     bodyEn:
-      "Card orders land in the New orders column on the board. The payment is only held when the customer orders; the shop and the customer are charged only when the ticket moves to Done. Customers are only charged when the order is done. Reject an order and the money goes straight back.",
+      "A card order is paid when the customer orders, and arrives on the board under New, Paid. If the shop cannot take it, Reject refunds the customer in full through Stripe. The refund can take a few days to reach the card.",
     bodyZh:
-      "銀行卡訂單會出現在訂單板的「新單」欄。顧客下單時僅凍結款項；票據移至「完成」時，方會向店舖及顧客收款。顧客只在訂單完成時被收費。若拒絕訂單，款項會即時退回。",
+      "以銀行卡付款的訂單在顧客下單時已經付款，並會出現在訂單板「新單」欄的「已付款」部分。若店舖無法接單，可按「拒絕」，經 Stripe 向顧客全數退款。退款或需數天才會退回銀行卡。",
   },
   {
     key: "call",
+    slug: "table-calls",
     icon: Bell,
     titleEn: "Call staff from the phone",
     titleZh: "以手機召喚職員",
-    bodyEn: "Guests can call staff and ask for the bill from their phone, without waiting to catch someone's eye.",
-    bodyZh: "客人可在手機召喚職員及要求結賬，無需等候職員經過。",
+    bodyEn:
+      "Guests at a table can call staff from their phone for water, cutlery, napkins, someone to come over or the bill. Staff see the call on the floor plan, with a sound.",
+    bodyZh: "餐桌上的客人可用手機召喚職員，要求清水、餐具、餐巾、職員到場或結賬。職員會在座位圖上看到召喚，並聽到提示聲。",
+    pro: true,
   },
   {
     key: "translate",
+    slug: "menu-languages",
     icon: Languages,
     titleEn: "Menu in the customer's language",
     titleZh: "以顧客的語言顯示餐牌",
     bodyEn:
-      "Visitors can see an auto-translated menu. The shop keeps its own English and Chinese names on the items.",
-    bodyZh: "訪客可查看自動翻譯的餐牌。店舖仍保留項目本身的英文及中文名稱。",
+      "Guests can read the menu's names in up to ten more languages, such as Simplified Chinese, Japanese and Spanish. Dan translates them when you send us your menu, and you check and publish them. Your English and Chinese names stay as they are.",
+    bodyZh: "客人可以另外最多十種語言閱讀餐牌名稱，例如簡體中文、日文及西班牙文。你把餐牌交給我們時，Dan 會代為翻譯，由你核對後發布。店舖原有的英文及中文名稱維持不變。",
+    pro: true,
   },
 ];
 
@@ -99,11 +123,20 @@ export function EatIn() {
               className="card reveal m-0 flex h-full flex-col p-4 sm:p-5"
               style={{ ["--d" as string]: i % 3 }}
             >
-              <span aria-hidden className="tile tile--sm">
-                <card.icon strokeWidth={1.75} />
-              </span>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <span aria-hidden className="tile tile--sm">
+                  <card.icon strokeWidth={1.75} />
+                </span>
+                {card.pro ? (
+                  <span className="plan-badge">
+                    <L en="Dan Pro" zh="Dan Pro" />
+                  </span>
+                ) : null}
+              </div>
               <h3 className="m-0 mt-3 text-base font-semibold leading-snug tracking-[-0.01em]">
-                <L en={card.titleEn} zh={card.titleZh} />
+                <Link className="feature-title-link" href={`/features/${card.slug}`}>
+                  <L en={card.titleEn} zh={card.titleZh} />
+                </Link>
               </h3>
               <p className="mb-0 mt-1.5 text-[0.875rem] leading-relaxed text-ink-soft">
                 <L en={card.bodyEn} zh={card.bodyZh} />

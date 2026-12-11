@@ -57,8 +57,8 @@ export function UseCases() {
         </ul>
         <p className="reveal mb-0 mt-6 text-[0.9375rem] leading-relaxed text-ink-soft">
           <L
-            en="A shop uses one of the two: collection or table service."
-            zh="每間店舖選用其中一種：自取或堂食。"
+            en="A shop can take collection orders, table orders, or both at once."
+            zh="店舖可接受自取訂單、堂食訂單，或同時接受兩者。"
           />
         </p>
       </div>

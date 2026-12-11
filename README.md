@@ -2,7 +2,7 @@
 
 The public site for Dan. Dan takes orders and payments online for small UK businesses, starting with takeaways. Customers order and pay on their phones, for collection or at the table, and the order reaches the shop. Dan's work ends there. Dan is not a till, and it does not run in the shop without an internet connection.
 
-The home page and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. No forms, analytics, trackers or cookies. Prices are rendered on the server from Stripe.
+The home page, a Features page with a page for each feature, a contact page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The contact form opens the visitor's own email app; nothing is sent to a server. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque, Noto Sans TC) come from `next/font/google` and are self-hosted at build. Icons are Lucide.
 
@@ -35,6 +35,18 @@ It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses
 The demo has three designs and picks one from the width of its column: wide from 940px (the phone, the board and the slips), mid from 560px (the phone beside the slips), compact below (the phone over the slips; the bill moves down). The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.hero-demo` in `src/app/globals.css` keeps the wide design from starting before the page's wide padding.
 
 The skill itself is not in the repo. `skills-lock.json` records its source and commit; `npx skills add benjitaylor/skills --skill stageshow` installs it into `.agents/` (ignored by git).
+
+## Features pages
+
+`/features/` lists what Dan does today in three groups: for customers, running the shop, and Dan Pro. Each feature has a page of its own at `/features/<slug>/` (DAN-148). Every page is built ahead (`generateStaticParams`), and any other slug is a 404.
+
+- **The words** are all in `src/lib/features.ts`, in English and Chinese: the name, a one-line summary, the page's headline and intro, how it works, good to know, and which plan. The page template is `src/components/feature-page.tsx`, the icons `src/components/feature-icon.tsx`.
+- **Only what Dan does today gets a page.** What is decided but not built is in `comingWithPro` at the foot of `/features/`, with no page and no detail. A Pro feature says it is part of Dan Pro, a paid plan that is on the way. No page quotes a price.
+- **Demo buttons** show only where a demo really shows the feature. The demo shops are on Dan Basic, so Pro features have none, except Pearl Party for a shop's own ordering site.
+- **Pictures** are in `public/features/<slug>.webp`, one for each page, set by `shot` in `src/lib/features.ts` (`src/components/feature-shot.tsx` draws the phone or screen frame). They are real screenshots of Dan running locally: a demo shop called Golden Dragon on Dan Pro, with the demo menu and made-up customers, and Pearl Party's own site for its page. Retake a picture when the screen it shows changes.
+- **`src/lib/features.test.ts`** checks the list: how many features each group has, both languages filled, related pages that exist, demo buttons only where allowed, and no prices, em dashes, unbuilt features or AI model names in the copy.
+
+Feature cards on the home page and the Eat-in section link to these pages, and the header and footer link to `/features/`. The header's eight links fit on one line from 1024px; below 1200px they sit a little closer.
 
 ## Deploy
 
@@ -84,7 +96,7 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 
 - **Share image:** `/share-image.png` (`src/app/share-image.png/route.tsx`), made once at build time with `next/og`. WhatsApp, Facebook and the like show it with a shared link. It is English only (the built-in font has no Chinese) and names no price, because apps keep a link's picture for a long time. Its path has a file extension so the site's trailing-slash redirect does not apply. Each page that sets its own `openGraph` must list `shareImage` (`src/lib/share-image.ts`), because a page's `openGraph` replaces the layout's.
 - **Description:** search results show about 155 characters, so `metaDescriptionEn` in `src/lib/pricing.ts` stays under 160 (a test checks it).
-- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap lists the home page, each business page and `/contact`, each ending in a slash as the site serves them.
+- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap lists the home page, each business page, `/features/` and each feature's page, and `/contact`, each ending in a slash as the site serves them.
 - Chinese has no address of its own yet: it is a switch on the same page, so search engines see the English.
 
 ## Language

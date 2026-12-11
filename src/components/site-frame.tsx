@@ -8,9 +8,11 @@ import { site } from "@/site";
 export const wrap = "mx-auto w-full max-w-[77.5rem] px-5 sm:px-6 min-[63.75rem]:px-10";
 export const section = "py-20 lg:py-28";
 
+/** The header's links: sections of the home page, and the Features page (DAN-148). */
 const nav = [
   { hash: "uses", en: "Use cases", zh: "使用方式" },
   { hash: "how", en: "How it works", zh: "運作方式" },
+  { page: "features", en: "Features", zh: "功能" },
   { hash: "eat-in", en: "Eat-in", zh: "堂食" },
   { hash: "mcp", en: "Dan MCP", zh: "Dan MCP" },
   { hash: "business", en: "Your business", zh: "你的業務" },
@@ -40,7 +42,16 @@ export function SectionHead({
   );
 }
 
-export function SiteShell({ home = false, children }: { home?: boolean; children: React.ReactNode }) {
+/** `page` marks the header's link to the page being shown. */
+export function SiteShell({
+  home = false,
+  page,
+  children,
+}: {
+  home?: boolean;
+  page?: "features";
+  children: React.ReactNode;
+}) {
   return (
     <>
       <a
@@ -57,13 +68,24 @@ export function SiteShell({ home = false, children }: { home?: boolean; children
             <span className="wordmark text-[1.625rem] leading-none">Dan</span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-            {nav.map((item) => (
-              <Link key={item.hash} className="nav-link" href={href(home, item.hash)}>
-                <L en={item.en} zh={item.zh} />
-              </Link>
-            ))}
+            {nav.map((item) =>
+              "page" in item ? (
+                <Link
+                  key={item.page}
+                  className="nav-link"
+                  href={`/${item.page}`}
+                  aria-current={page === item.page ? "page" : undefined}
+                >
+                  <L en={item.en} zh={item.zh} />
+                </Link>
+              ) : (
+                <Link key={item.hash} className="nav-link" href={href(home, item.hash)}>
+                  <L en={item.en} zh={item.zh} />
+                </Link>
+              ),
+            )}
           </nav>
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <LangSwitch />
             <a className="btn btn-seal btn-sm" href={site.loginUrl} target="_blank" rel="noopener noreferrer">
               <L en="Log in" zh="登入" />
@@ -84,6 +106,9 @@ export function SiteShell({ home = false, children }: { home?: boolean; children
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] font-medium">
               <Link className="link" href={href(home, "how")}>
                 <L en="How it works" zh="運作方式" />
+              </Link>
+              <Link className="link" href="/features">
+                <L en="Features" zh="功能" />
               </Link>
               <Link className="link" href={href(home, "mcp")}>
                 <L en="Dan MCP" zh="Dan MCP" />
@@ -124,7 +149,10 @@ export function SiteShell({ home = false, children }: { home?: boolean; children
               </span>
             </p>
             <p className="mb-0 mt-2">
-              <L en="This site does not use cookies or tracking." zh="本網站不使用 cookies，亦不作追蹤。" />
+              <L
+                en="This site uses no cookies. Visits are counted anonymously with Vercel Web Analytics."
+                zh="本網站不使用 cookies。瀏覽次數以 Vercel Web Analytics 匿名統計。"
+              />
             </p>
           </div>
         </div>
