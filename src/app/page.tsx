@@ -3,12 +3,10 @@ import {
   Bike,
   Check,
   CreditCard,
-  GraduationCap,
   HeartHandshake,
   LayoutDashboard,
   Package,
   Smartphone,
-  Users,
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
@@ -87,8 +85,8 @@ const features: {
     body: (
       <p className="m-0">
         <L
-          en="An item can have choices, such as a size. An extra can be added to an item. A charge or a discount can apply to the whole bill. There is no code for the customer to type."
-          zh="項目可設選項，例如大小。附加項目可加到個別食品。整張賬單可設附加費或折扣。顧客無需輸入優惠碼。"
+          en="An item can have choices, such as a size. An extra can be added to an item. A charge or a discount can apply to the whole bill. On Dan Pro, the shop can also make promo codes for customers to type at checkout."
+          zh="項目可設選項，例如大小。附加項目可加到個別食品。整張賬單可設附加費或折扣。使用 Dan Pro 的店舖亦可設立優惠碼，供顧客結賬時輸入。"
         />
       </p>
     ),
@@ -160,42 +158,15 @@ const features: {
     ),
   },
   {
-    key: "staff",
-    icon: Users,
-    title: <L en="Staff roles and PIN" zh="職員角色及 PIN" />,
-    badges: ["soon", "pro"],
-    body: (
-      <p className="m-0">
-        <L
-          en="Give each person a role and a PIN. Every change is logged."
-          zh="可為每位職員設定角色及 PIN。每項變更均有記錄。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "practice",
-    icon: GraduationCap,
-    title: <L en="Practice mode" zh="練習模式" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="Train new staff on the real screens without recording sales."
-          zh="可在正式畫面訓練新職員，而不會記入銷售。"
-        />
-      </p>
-    ),
-  },
-  {
     key: "loyalty",
     icon: HeartHandshake,
-    title: <L en="Bring customers back" zh="讓顧客再次光臨" />,
+    title: <L en="Loyalty and stamp cards" zh="會員積分及印花卡" />,
     badges: ["soon", "pro"],
     body: (
       <p className="m-0">
         <L
-          en="Loyalty, coupons by WhatsApp, SMS or email, and a prompt to leave a Google review after the meal."
-          zh="會員積分、經 WhatsApp、短訊或電郵發送的優惠券，以及餐後提示顧客留下 Google 評價。"
+          en="Reward your regular customers with points or a stamp card, so they come back."
+          zh="以積分或印花卡回饋熟客，吸引他們再次光臨。"
         />
       </p>
     ),
@@ -366,8 +337,8 @@ export default async function Home() {
           {/* Dan Pro's price is undecided: name features, never a price. */}
           <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
             <L
-              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant, Dan MCP and stock counts. Staff roles and PIN, and loyalty and coupons, are coming soon with Dan Pro. Your own web address, such as yourshop.dan.partners or your own domain, is ready now: "
-              zh="Dan Pro 付費計劃即將推出，包括 AI 助手、Dan MCP 及存貨數量。職員角色及 PIN，以及會員積分與優惠券，即將隨 Dan Pro 推出。店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）現已可用："
+              en="Dan Pro is a paid plan with more. It includes an AI assistant and Dan MCP, stock counts, promo codes, kitchen screens, calls from tables, menu languages, and your own web address, such as yourshop.dan.partners or your own domain. Loyalty and stamp cards are coming with Dan Pro. To use Dan Pro, "
+              zh="Dan Pro 是功能更多的付費計劃，包括 AI 助手及 Dan MCP、存貨數量、優惠碼、廚房畫面、餐桌召喚、餐牌語言，以及店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）。會員積分及印花卡亦即將隨 Dan Pro 推出。如欲使用 Dan Pro，"
             />
             <Link className="link" href="/contact">
               <L en="talk to us" zh="歡迎與我們聯絡" />

@@ -2,7 +2,7 @@
 
 The public site for Dan. Dan takes orders and payments online for small UK businesses, starting with takeaways. Customers order and pay on their phones, for collection or at the table, and the order reaches the shop. Dan's work ends there. Dan is not a till, and it does not run in the shop without an internet connection.
 
-The home page and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. No forms, analytics, trackers or cookies. Prices are rendered on the server from Stripe.
+The home page, a contact page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The contact form opens the visitor's own email app; nothing is sent to a server. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque, Noto Sans TC) come from `next/font/google` and are self-hosted at build. Icons are Lucide.
 

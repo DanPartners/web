@@ -124,7 +124,10 @@ export function SiteShell({ home = false, children }: { home?: boolean; children
               </span>
             </p>
             <p className="mb-0 mt-2">
-              <L en="This site does not use cookies or tracking." zh="本網站不使用 cookies，亦不作追蹤。" />
+              <L
+                en="This site uses no cookies. Visits are counted anonymously with Vercel Web Analytics."
+                zh="本網站不使用 cookies。瀏覽次數以 Vercel Web Analytics 匿名統計。"
+              />
             </p>
           </div>
         </div>
