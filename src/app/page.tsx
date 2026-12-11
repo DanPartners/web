@@ -23,6 +23,7 @@ import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 import { UseCases } from "@/components/use-cases";
 import { WorksWith } from "@/components/works-with";
 import { demos } from "@/lib/demos";
+import type { FeatureSlug } from "@/lib/features";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
 import { qrSvg } from "@/lib/qr";
@@ -51,9 +52,12 @@ const features: {
   title: React.ReactNode;
   body: React.ReactNode;
   badges?: FeatureBadge[];
+  /** Its page under /features (DAN-148). */
+  slug?: FeatureSlug;
 }[] = [
   {
     key: "board",
+    slug: "orders-board",
     icon: LayoutDashboard,
     title: <L en="Orders board" zh="訂單板" />,
     body: (
@@ -67,6 +71,7 @@ const features: {
   },
   {
     key: "menu",
+    slug: "menu-and-allergens",
     icon: UtensilsCrossed,
     title: <L en="Menu and allergens" zh="餐牌及致敏原" />,
     body: (
@@ -80,6 +85,7 @@ const features: {
   },
   {
     key: "extras",
+    slug: "menu-and-allergens",
     icon: Check,
     title: <L en="Options, extras and discounts" zh="選項、附加項目及折扣" />,
     body: (
@@ -93,6 +99,7 @@ const features: {
   },
   {
     key: "pay",
+    slug: "ways-to-pay",
     icon: CreditCard,
     title: <L en="Ways to pay" zh="付款方式" />,
     body: (
@@ -106,6 +113,7 @@ const features: {
   },
   {
     key: "delivery",
+    slug: "delivery",
     icon: Bike,
     title: <L en="Delivery by your own driver" zh="由你的司機外送" />,
     body: (
@@ -119,6 +127,7 @@ const features: {
   },
   {
     key: "after",
+    slug: "order-tracking",
     icon: Smartphone,
     title: <L en="The customer can follow the order" zh="顧客可以追蹤訂單" />,
     body: (
@@ -132,6 +141,7 @@ const features: {
   },
   {
     key: "sales",
+    slug: "sales",
     icon: BarChart3,
     title: <L en="Sales" zh="銷售" />,
     body: (
@@ -145,6 +155,7 @@ const features: {
   },
   {
     key: "stock",
+    slug: "stock-counts",
     icon: Package,
     title: <L en="Stock counts" zh="存貨數量" />,
     badges: ["pro"],
@@ -268,12 +279,25 @@ export default async function Home() {
                     </div>
                   ) : null}
                 </div>
-                <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">{f.title}</h3>
+                <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">
+                  {f.slug ? (
+                    <Link className="feature-title-link" href={`/features/${f.slug}`}>
+                      {f.title}
+                    </Link>
+                  ) : (
+                    f.title
+                  )}
+                </h3>
                 <div className="mt-2.5 grid gap-3 text-[0.9375rem] leading-relaxed text-ink-soft">{f.body}</div>
               </li>
             ))}
           </ul>
 
+          <div className="reveal mt-10">
+            <Link className="btn btn-line" href="/features">
+              <L en="See all features" zh="查看所有功能" />
+            </Link>
+          </div>
         </div>
       </section>
 

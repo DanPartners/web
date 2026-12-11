@@ -7,8 +7,10 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { L } from "@/components/l";
 import { SectionHead, section, wrap } from "@/components/site-frame";
+import type { FeatureSlug } from "@/lib/features";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
@@ -21,9 +23,12 @@ const cards: {
   bodyEn: string;
   bodyZh: string;
   pro?: boolean;
+  /** Its page under /features (DAN-148). */
+  slug: FeatureSlug;
 }[] = [
   {
     key: "tickets",
+    slug: "kitchen-printing",
     icon: Printer,
     titleEn: "Bilingual kitchen tickets",
     titleZh: "中英雙語廚房單",
@@ -33,6 +38,7 @@ const cards: {
   },
   {
     key: "kds",
+    slug: "kitchen-screens",
     icon: Monitor,
     titleEn: "Kitchen screen by station",
     titleZh: "按工作站顯示的廚房畫面",
@@ -43,6 +49,7 @@ const cards: {
   },
   {
     key: "table-qr",
+    slug: "table-ordering",
     icon: QrCode,
     titleEn: "Table QR with secure sessions",
     titleZh: "餐桌二維碼及安全時段",
@@ -53,6 +60,7 @@ const cards: {
   },
   {
     key: "new-orders",
+    slug: "ways-to-pay",
     icon: ShieldCheck,
     titleEn: "New orders",
     titleZh: "新單",
@@ -63,6 +71,7 @@ const cards: {
   },
   {
     key: "call",
+    slug: "table-calls",
     icon: Bell,
     titleEn: "Call staff from the phone",
     titleZh: "以手機召喚職員",
@@ -73,6 +82,7 @@ const cards: {
   },
   {
     key: "translate",
+    slug: "menu-languages",
     icon: Languages,
     titleEn: "Menu in the customer's language",
     titleZh: "以顧客的語言顯示餐牌",
@@ -124,7 +134,9 @@ export function EatIn() {
                 ) : null}
               </div>
               <h3 className="m-0 mt-3 text-base font-semibold leading-snug tracking-[-0.01em]">
-                <L en={card.titleEn} zh={card.titleZh} />
+                <Link className="feature-title-link" href={`/features/${card.slug}`}>
+                  <L en={card.titleEn} zh={card.titleZh} />
+                </Link>
               </h3>
               <p className="mb-0 mt-1.5 text-[0.875rem] leading-relaxed text-ink-soft">
                 <L en={card.bodyEn} zh={card.bodyZh} />

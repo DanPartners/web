@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/pricing.test.ts src/lib/your-business.test.ts src/lib/demos.test.ts src/lib/works-with.test.ts src/lib/shop-order.test.ts"
+    "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/pricing.test.ts src/lib/your-business.test.ts src/lib/demos.test.ts src/lib/works-with.test.ts src/lib/shop-order.test.ts src/lib/features.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
