@@ -160,13 +160,13 @@ const features: {
   {
     key: "loyalty",
     icon: HeartHandshake,
-    title: <L en="Loyalty and stamp cards" zh="會員積分及印花卡" />,
+    title: <L en="Loyalty and stamp cards" zh="會員計劃及印花卡" />,
     badges: ["soon", "pro"],
     body: (
       <p className="m-0">
         <L
-          en="Reward your regular customers with points or a stamp card, so they come back."
-          zh="以積分或印花卡回饋熟客，吸引他們再次光臨。"
+          en="For your regular customers, to bring them back."
+          zh="為熟客而設，吸引他們再次光臨。"
         />
       </p>
     ),
@@ -337,8 +337,8 @@ export default async function Home() {
           {/* Dan Pro's price is undecided: name features, never a price. */}
           <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
             <L
-              en="Dan Pro is a paid plan with more. It includes an AI assistant and Dan MCP, stock counts, promo codes, kitchen screens, calls from tables, menu languages, and your own web address, such as yourshop.dan.partners or your own domain. Loyalty and stamp cards are coming with Dan Pro. To use Dan Pro, "
-              zh="Dan Pro 是功能更多的付費計劃，包括 AI 助手及 Dan MCP、存貨數量、優惠碼、廚房畫面、餐桌召喚、餐牌語言，以及店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）。會員積分及印花卡亦即將隨 Dan Pro 推出。如欲使用 Dan Pro，"
+              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant and Dan MCP, stock counts, promo codes, kitchen screens, calls from tables, menu languages, and your own web address, such as yourshop.dan.partners or your own domain. Loyalty and stamp cards are coming with Dan Pro. To find out more, "
+              zh="Dan Pro 付費計劃即將推出，功能更多，包括 AI 助手及 Dan MCP、存貨數量、優惠碼、廚房畫面、餐桌召喚、餐牌語言，以及店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）。會員計劃及印花卡亦即將隨 Dan Pro 推出。如欲了解更多，"
             />
             <Link className="link" href="/contact">
               <L en="talk to us" zh="歡迎與我們聯絡" />
