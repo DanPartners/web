@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { FeatureTile } from "@/components/feature-icon";
 import { FeatureShot } from "@/components/feature-shot";
+import { IntentLink } from "@/components/intent-link";
 import { L } from "@/components/l";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 import { demos } from "@/lib/demos";
@@ -41,11 +42,44 @@ function Actions({ demo }: { demo?: FeatureDemo }) {
   );
 }
 
-/** A linked card for a feature, on /features and under "More features". */
-export function FeatureCard({ feature, headingLevel = 3 }: { feature: Feature; headingLevel?: 2 | 3 }) {
+/**
+ * A linked card for a feature, on /features and under "More features".
+ * `compact` (the home page, DAN-151) puts the icon beside the words.
+ */
+export function FeatureCard({
+  feature,
+  headingLevel = 3,
+  compact = false,
+}: {
+  feature: Feature;
+  headingLevel?: 2 | 3;
+  compact?: boolean;
+}) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
+  if (compact) {
+    return (
+      <IntentLink
+        href={`/features/${feature.slug}`}
+        className="card group flex h-full items-start gap-4 p-5 no-underline transition-colors hover:border-line-strong"
+      >
+        <FeatureTile slug={feature.slug} small />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Heading className="m-0 text-lg font-semibold leading-snug tracking-[-0.01em]">
+              <L en={feature.nameEn} zh={feature.nameZh} />
+            </Heading>
+            {feature.group === "pro" ? <ProBadge /> : null}
+          </div>
+          <p className="mb-0 mt-1.5 text-[0.9375rem] leading-relaxed text-ink-soft">
+            <L en={feature.lineEn} zh={feature.lineZh} />
+          </p>
+        </div>
+        <ArrowRight aria-hidden strokeWidth={2} className="mt-1 size-4 shrink-0 text-seal transition-transform group-hover:translate-x-0.5" />
+      </IntentLink>
+    );
+  }
   return (
-    <Link
+    <IntentLink
       href={`/features/${feature.slug}`}
       className="card group flex h-full flex-col p-6 no-underline transition-colors hover:border-line-strong"
     >
@@ -63,7 +97,7 @@ export function FeatureCard({ feature, headingLevel = 3 }: { feature: Feature; h
         <L en="Read more" zh="了解更多" />
         <ArrowRight aria-hidden strokeWidth={2} className="size-4 transition-transform group-hover:translate-x-0.5" />
       </span>
-    </Link>
+    </IntentLink>
   );
 }
 
@@ -168,8 +202,8 @@ export function FeaturePage({ feature }: { feature: Feature }) {
                   )}
                 </p>
                 <p className="mb-0 mt-3 text-[0.9375rem]">
-                  <Link className="link" href="/#pricing">
-                    <L en="Pricing on the home page" zh="主頁上的價錢" />
+                  <Link className="link" href="/pricing">
+                    <L en="See pricing" zh="查看價錢" />
                   </Link>
                 </p>
               </div>

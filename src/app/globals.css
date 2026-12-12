@@ -20,7 +20,7 @@
   --color-seal-soft: #b83a2e14;
   --font-sans: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
   --font-wordmark: var(--font-bodoni), "Didot", "Bodoni MT", "Times New Roman", serif;
-  --font-zh: var(--font-noto-tc), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+  --font-zh: "Dan Noto Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
   --radius-control: 0.625rem;
   --radius-card: 1rem;
 }

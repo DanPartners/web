@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <SiteShell>
+    <SiteShell page="contact">
       <section className={section}>
         <div className={wrap}>
           <SectionHead eyebrow={<L en="Contact" zh="聯絡" />} title={<L en="Contact us" zh="聯絡我們" />}>

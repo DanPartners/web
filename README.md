@@ -2,9 +2,9 @@
 
 The public site for Dan. Dan takes orders and payments online for small UK businesses, starting with takeaways. Customers order and pay on their phones, for collection or at the table, and the order reaches the shop. Dan's work ends there. Dan is not a till, and it does not run in the shop without an internet connection.
 
-The home page, a Features page with a page for each feature, a contact page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The contact form opens the visitor's own email app; nothing is sent to a server. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
+The home page, a How it works page, a Pricing page, a Features page with a page for each feature, a contact page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The contact form opens the visitor's own email app; nothing is sent to a server. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque, Noto Sans TC) come from `next/font/google` and are self-hosted at build. Icons are Lucide.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque) come from `next/font/google` and are self-hosted at build. The Traditional Chinese font is a subset of Noto Sans TC kept in the repo (see [Chinese font](#chinese-font)). Icons are Lucide.
 
 ## Run
 
@@ -23,6 +23,32 @@ npm test
 ```
 
 `npm run build` does not write an `out/` directory. Public prices are read on the server, so the site is a Next.js server deployment rather than a static export.
+
+## Pages
+
+The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN-151. Each part ends with a link to the page that has the detail:
+
+| Home part | Detail page |
+| --- | --- |
+| Hero and the live demo | |
+| How it works: the four steps, titles only (`<OrderFlow summary />`) | `/how-it-works/` |
+| Six feature cards (`homeHighlights` in `src/lib/site-pages.ts`) | `/features/` |
+| Pricing: the three fee cards and the launch offer (`<FeeBreakdown summary />`) | `/pricing/` |
+| Your business: a link for each kind of shop | the business pages |
+| Contact, with Getting started beside it | `/contact/` |
+
+- **`/how-it-works/`** (`src/app/how-it-works/page.tsx`) has the use cases, the four steps in full, Eat-in and counters, Payments and tills, and Getting started.
+- **`/pricing/`** (`src/app/pricing/page.tsx`) has the fee cards, the worked examples with Stripe's fee, the launch offer, card fees, and the Dan Pro note.
+- **`/features/`** also holds the Dan MCP block (`#mcp`), which was on the home page before.
+- The copy moved as it was. Nothing new is claimed.
+
+**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. On a phone the header shows only the language switch and Log in, as before; the other pages are linked from the home page and the footer.
+
+**Old links still work.** A link to a home part that moved, such as `/#eat-in` or `/#mcp`, is sent on to its new place (`/how-it-works/#eat-in`, `/features/#mcp`) by a one-line script in the home page. `/#how`, `/#features`, `/#pricing`, `/#business` and `/#contact` still land on the home summary.
+
+**Feature cards pre-load on intent.** The cards link with `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to a card, not as soon as it scrolls into view, because each feature page carries a large screenshot.
+
+`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that each moved anchor's new page has that id, and that the six home cards are real features.
 
 ## The hero demo
 
@@ -46,7 +72,7 @@ The skill itself is not in the repo. `skills-lock.json` records its source and c
 - **Pictures** are in `public/features/<slug>.webp`, one for each page, set by `shot` in `src/lib/features.ts` (`src/components/feature-shot.tsx` draws the phone or screen frame). They are real screenshots of Dan running locally: a demo shop called Golden Dragon on Dan Pro, with the demo menu and made-up customers, and Pearl Party's own site for its page. They were retaken on 11 Dec 2026 with the local stack's clock set to a Saturday evening, 18:40, so the times read like a dinner rush and order numbers show four digits, such as #0023 (DAN-149). Retake a picture when the screen it shows changes.
 - **`src/lib/features.test.ts`** checks the list: how many features each group has, both languages filled, related pages that exist, demo buttons only where allowed, and no prices, em dashes, unbuilt features or AI model names in the copy.
 
-Feature cards on the home page and the Eat-in section link to these pages, and the header and footer link to `/features/`. The header's eight links fit on one line from 1024px; below 1200px they sit a little closer.
+The six feature cards on the home page and the Eat-in section on `/how-it-works/` link to these pages, and the header and footer link to `/features/`. The header's five links fit on one line from 1024px; below 1200px they sit a little closer.
 
 ## Deploy
 
@@ -54,7 +80,7 @@ Vercel. Import the repo; the framework preset is Next.js. Point the apex domain 
 
 ## Pricing
 
-Amounts, Dan's fee and the launch offer are read from the Dan Partners Stripe account (the same `lookup_key`s in test and live). The server requests `GET /v1/prices` with the product expanded, and Next.js caches that response for one hour (`revalidate` 3600 on the fetch, the page and the layout).
+Amounts, Dan's fee and the launch offer are read from the Dan Partners Stripe account (the same `lookup_key`s in test and live). The server requests `GET /v1/prices` with the product expanded, and Next.js caches that response for one hour (`revalidate` 3600 on the fetch, the home and pricing pages, and the layout).
 
 | lookup_key | What it is |
 | --- | --- |
@@ -95,13 +121,24 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 ## Sharing and search
 
 - **Share image:** `/share-image.png` (`src/app/share-image.png/route.tsx`), made once at build time with `next/og`. WhatsApp, Facebook and the like show it with a shared link. It is English only (the built-in font has no Chinese) and names no price, because apps keep a link's picture for a long time. Its path has a file extension so the site's trailing-slash redirect does not apply. Each page that sets its own `openGraph` must list `shareImage` (`src/lib/share-image.ts`), because a page's `openGraph` replaces the layout's.
-- **Description:** search results show about 155 characters, so `metaDescriptionEn` in `src/lib/pricing.ts` stays under 160 (a test checks it).
-- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap lists the home page, each business page, `/features/` and each feature's page, and `/contact`, each ending in a slash as the site serves them.
+- **Description:** search results show about 155 characters, so `metaDescriptionEn` and `metaPricingEn` in `src/lib/pricing.ts` stay under 160 (a test checks them).
+- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, and `/contact/`, each ending in a slash as the site serves them.
 - Chinese has no address of its own yet: it is a switch on the same page, so search engines see the English.
 
 ## Language
 
 The page holds both languages and `<html lang>` picks one. The EN / 中文 switch is remembered in `localStorage` (failures are ignored). The Chinese copy is a draft and still needs checking by a Cantonese speaker.
+
+### Chinese font
+
+The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 861 in six files, 268 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 390 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
+
+`src/lib/zh-font.test.ts` fails when the source has a character the files do not cover. After adding Chinese copy, rebuild them (fonttools and brotli; the font is `ofl/notosanstc` in github.com/google/fonts). A rebuild keeps every character already in the files and only adds:
+
+```bash
+pip install fonttools brotli
+python3 scripts/subset-zh-font.py "NotoSansTC[wght].ttf"
+```
 
 ## Motion
 

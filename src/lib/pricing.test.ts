@@ -123,6 +123,8 @@ test("the search description fits in a search result", () => {
   assert.ok(copy.metaDescriptionEn.length <= 160, `${copy.metaDescriptionEn.length}`);
   assert.match(copy.metaDescriptionEn, /£0 a month on the Free plan\./);
   assert.equal(copy.metaFreeEn, "£0 a month on the Free plan.");
+  assert.ok(copy.metaPricingEn.length <= 160, `${copy.metaPricingEn.length}`);
+  assert.match(copy.metaPricingEn, /£0 a month/);
 });
 
 test("fee examples match the verified UK card table", () => {
