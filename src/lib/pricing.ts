@@ -50,6 +50,8 @@ export const FALLBACK_PRICING: PublicPricing = {
 export type PricingCopy = {
   metaDescriptionEn: string;
   metaFreeEn: string;
+  /** The Pricing page's search description (DAN-151). */
+  metaPricingEn: string;
   heroEn: string;
   heroZh: string;
   heroNoteEn: string;
@@ -222,6 +224,7 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     // Search results show about 155 characters: keep this under 160.
     metaDescriptionEn: `Your own ordering page and QR codes for UK takeaways and small food businesses. Customers order and pay on their phones. ${free} a month on the Free plan.`,
     metaFreeEn: `${free} a month on the Free plan.`,
+    metaPricingEn: `Pricing for Dan, online orders and payments for small UK food businesses. The Free plan is ${free} a month, with a fee on card payments only.`,
     heroEn: joinParts([
       `The monthly plan is ${free}.`,
       `Dan's fee is ${rate} on each card payment taken through Dan, for online ordering and table QR, capped at ${cap} an order.`,

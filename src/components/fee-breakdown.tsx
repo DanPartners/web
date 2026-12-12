@@ -19,10 +19,11 @@ function money(pence: number): string {
 }
 
 /**
- * The fee explainer on the home page pricing section: three summary cards,
- * the launch offer, worked examples for standard UK cards, and the footnote.
+ * The fee explainer: three summary cards, the launch offer, worked examples
+ * for standard UK cards, and the footnote. The Pricing page shows it all;
+ * `summary` (the home page, DAN-151) shows the cards and the launch offer.
  */
-export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
+export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPricing; summary?: boolean }) {
   const examples = feeExamples(pricing);
   const danRateEn = feeRateShortEn(pricing);
   const danRateZh = feeRateShortZh(pricing);
@@ -92,61 +93,65 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
         </p>
       ) : null}
 
-      <div className="fee-break__table-wrap mt-8 overflow-x-auto">
-        <table className="fee-break__table">
-          <caption className="sr-only">
-            <L
-              en="Example fees on standard UK cards for a range of order amounts"
-              zh="以英國標準卡計算的訂單費用示例"
-            />
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">
-                <L en="Order" zh="訂單金額" />
-              </th>
-              <th scope="col">
-                <L en="Dan's fee" zh="Dan 服務費" />
-              </th>
-              <th scope="col">
-                <L en="Stripe's fee" zh="Stripe 手續費" />
-              </th>
-              <th scope="col">
-                <L en="Total" zh="合共" />
-              </th>
-              <th scope="col">
-                <L en="Of the order" zh="佔訂單" />
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {examples.map((row) => (
-              <tr key={row.orderPence}>
-                <th scope="row">{money(row.orderPence)}</th>
-                <td>
-                  {money(row.danPence)}
-                  {row.danCapped ? (
-                    <>
-                      {" "}
-                      <L en="cap" zh="上限" />
-                    </>
-                  ) : null}
-                </td>
-                <td>{money(row.stripePence)}</td>
-                <td className="fee-break__total">{money(row.totalPence)}</td>
-                <td className="fee-break__share">{row.percentOfOrder.toFixed(1)}%</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {summary ? null : (
+        <>
+          <div className="fee-break__table-wrap mt-8 overflow-x-auto">
+            <table className="fee-break__table">
+              <caption className="sr-only">
+                <L
+                  en="Example fees on standard UK cards for a range of order amounts"
+                  zh="以英國標準卡計算的訂單費用示例"
+                />
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <L en="Order" zh="訂單金額" />
+                  </th>
+                  <th scope="col">
+                    <L en="Dan's fee" zh="Dan 服務費" />
+                  </th>
+                  <th scope="col">
+                    <L en="Stripe's fee" zh="Stripe 手續費" />
+                  </th>
+                  <th scope="col">
+                    <L en="Total" zh="合共" />
+                  </th>
+                  <th scope="col">
+                    <L en="Of the order" zh="佔訂單" />
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {examples.map((row) => (
+                  <tr key={row.orderPence}>
+                    <th scope="row">{money(row.orderPence)}</th>
+                    <td>
+                      {money(row.danPence)}
+                      {row.danCapped ? (
+                        <>
+                          {" "}
+                          <L en="cap" zh="上限" />
+                        </>
+                      ) : null}
+                    </td>
+                    <td>{money(row.stripePence)}</td>
+                    <td className="fee-break__total">{money(row.totalPence)}</td>
+                    <td className="fee-break__share">{row.percentOfOrder.toFixed(1)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-      <p className="fee-break__foot m-0 mt-6">
-        <L
-          en={`Based on standard UK cards. Stripe charges more for premium UK cards (${stripePremium}) and cards from outside the UK and EU (${stripeIntl}). ${promoFootEn}On a full refund the Dan fee is returned, but Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged.`}
-          zh={`以英國標準卡計算。英國高級卡（${stripePremium}）及英國與歐盟以外發出的卡（${stripeIntl}），Stripe 收費較高。${promoFootZh}全額退款時退還 Dan 服務費，Stripe 手續費不予退還。Stripe 收費以其官網公佈為準。不收取增值稅。`}
-        />
-      </p>
+          <p className="fee-break__foot m-0 mt-6">
+            <L
+              en={`Based on standard UK cards. Stripe charges more for premium UK cards (${stripePremium}) and cards from outside the UK and EU (${stripeIntl}). ${promoFootEn}On a full refund the Dan fee is returned, but Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged.`}
+              zh={`以英國標準卡計算。英國高級卡（${stripePremium}）及英國與歐盟以外發出的卡（${stripeIntl}），Stripe 收費較高。${promoFootZh}全額退款時退還 Dan 服務費，Stripe 手續費不予退還。Stripe 收費以其官網公佈為準。不收取增值稅。`}
+            />
+          </p>
+        </>
+      )}
     </div>
   );
 }

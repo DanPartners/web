@@ -2,23 +2,12 @@ import Link from "next/link";
 import { L } from "@/components/l";
 import { LangSwitch } from "@/components/lang-switch";
 import { DanMark } from "@/components/mark";
+import { headerNav, type SitePage } from "@/lib/site-pages";
 import { site } from "@/site";
 
 /** 1160px of content. From 1020px the side padding matches the hero demo's gutter. */
 export const wrap = "mx-auto w-full max-w-[77.5rem] px-5 sm:px-6 min-[63.75rem]:px-10";
 export const section = "py-20 lg:py-28";
-
-/** The header's links: sections of the home page, and the Features page (DAN-148). */
-const nav = [
-  { hash: "uses", en: "Use cases", zh: "使用方式" },
-  { hash: "how", en: "How it works", zh: "運作方式" },
-  { page: "features", en: "Features", zh: "功能" },
-  { hash: "eat-in", en: "Eat-in", zh: "堂食" },
-  { hash: "mcp", en: "Dan MCP", zh: "Dan MCP" },
-  { hash: "business", en: "Your business", zh: "你的業務" },
-  { hash: "pricing", en: "Pricing", zh: "價錢" },
-  { hash: "contact", en: "Contact", zh: "聯絡" },
-] as const;
 
 function href(home: boolean, hash: string) {
   return home ? `#${hash}` : `/#${hash}`;
@@ -49,7 +38,7 @@ export function SiteShell({
   children,
 }: {
   home?: boolean;
-  page?: "features";
+  page?: SitePage;
   children: React.ReactNode;
 }) {
   return (
@@ -68,7 +57,7 @@ export function SiteShell({
             <span className="wordmark text-[1.625rem] leading-none">Dan</span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-            {nav.map((item) =>
+            {headerNav.map((item) =>
               "page" in item ? (
                 <Link
                   key={item.page}
@@ -104,20 +93,20 @@ export function SiteShell({
               <span className="wordmark text-2xl leading-none">Dan</span>
             </Link>
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] font-medium">
-              <Link className="link" href={href(home, "how")}>
+              <Link className="link" href="/how-it-works">
                 <L en="How it works" zh="運作方式" />
               </Link>
               <Link className="link" href="/features">
                 <L en="Features" zh="功能" />
               </Link>
-              <Link className="link" href={href(home, "mcp")}>
+              <Link className="link" href="/features#mcp">
                 <L en="Dan MCP" zh="Dan MCP" />
+              </Link>
+              <Link className="link" href="/pricing">
+                <L en="Pricing" zh="價錢" />
               </Link>
               <Link className="link" href={href(home, "business")}>
                 <L en="Your business" zh="你的業務" />
-              </Link>
-              <Link className="link" href={href(home, "pricing")}>
-                <L en="Pricing" zh="價錢" />
               </Link>
               <Link className="link" href="/contact">
                 <L en="Contact" zh="聯絡" />

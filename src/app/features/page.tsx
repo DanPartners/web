@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DanMcp } from "@/components/dan-mcp";
 import { FeatureTile } from "@/components/feature-icon";
 import { FeatureCard, ProBadge } from "@/components/feature-page";
 import { L } from "@/components/l";
@@ -51,6 +52,9 @@ export default function FeaturesPage() {
                   <L en={group.nameEn} zh={group.nameZh} />
                 </a>
               ))}
+              <a className="btn btn-line btn-sm" href="#mcp">
+                <L en="Dan MCP" zh="Dan MCP" />
+              </a>
               <a className="btn btn-line btn-sm" href="#coming">
                 <L en="Coming soon" zh="即將推出" />
               </a>
@@ -90,7 +94,10 @@ export default function FeaturesPage() {
         </section>
       ))}
 
-      <section id="coming" className={`scroll-mt-16 ${section}`} aria-labelledby="coming-title">
+      {/* Dan MCP, which was on the home page before DAN-151. */}
+      <DanMcp />
+
+      <section id="coming" className={`scroll-mt-16 border-t border-line ${section}`} aria-labelledby="coming-title">
         <div className={wrap}>
           <SectionHead
             eyebrow={<L en="Coming with Dan Pro" zh="即將隨 Dan Pro 推出" />}
@@ -139,8 +146,8 @@ export default function FeaturesPage() {
             </Link>
           </div>
           <p className="mb-0 mt-5 text-[0.9375rem]">
-            <Link className="link" href="/#pricing">
-              <L en="Pricing on the home page" zh="主頁上的價錢" />
+            <Link className="link" href="/pricing">
+              <L en="See pricing" zh="查看價錢" />
             </Link>
           </p>
         </div>

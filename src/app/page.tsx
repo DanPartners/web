@@ -1,188 +1,35 @@
-import {
-  BarChart3,
-  Bike,
-  Check,
-  CreditCard,
-  HeartHandshake,
-  LayoutDashboard,
-  Package,
-  Smartphone,
-  UtensilsCrossed,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
-import { DanMcp } from "@/components/dan-mcp";
-import { EatIn } from "@/components/eat-in";
+import { FeatureCard } from "@/components/feature-page";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { HeroDemo } from "@/components/hero-demo";
 import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
 import { L } from "@/components/l";
-import { MenuSetup } from "@/components/menu-setup";
+import { setupPoints } from "@/components/menu-setup";
 import { OrderFlow } from "@/components/order-flow";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
-import { UseCases } from "@/components/use-cases";
-import { WorksWith } from "@/components/works-with";
 import { demos } from "@/lib/demos";
-import type { FeatureSlug } from "@/lib/features";
+import { featureBySlug, type Feature } from "@/lib/features";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
 import { qrSvg } from "@/lib/qr";
+import { homeHighlights, movedHomeAnchors } from "@/lib/site-pages";
 import { businesses } from "@/lib/your-business";
 import { site } from "@/site";
 
 /*
+ * The home page sums Dan up (DAN-151). Each part links to the page with the
+ * detail: How it works, Features and Pricing.
+ *
  * DRAFT: all Traditional Chinese (zh) copy on this page was written without a
  * native check. It is formal written Chinese, to be checked by a Cantonese
  * speaker before launch.
  */
 
-function Icon({ of: Glyph }: { of: LucideIcon }) {
-  return (
-    <span aria-hidden className="tile">
-      <Glyph strokeWidth={1.75} />
-    </span>
-  );
-}
+/** Sends an old link such as /#eat-in on to where that part is now, before the page draws. */
+const forwardScript = `try{var t=${JSON.stringify(movedHomeAnchors)}[location.hash.slice(1)];if(t)location.replace(t)}catch(e){}`;
 
-type FeatureBadge = "pro" | "soon";
-
-const features: {
-  key: string;
-  icon: LucideIcon;
-  title: React.ReactNode;
-  body: React.ReactNode;
-  badges?: FeatureBadge[];
-  /** Its page under /features (DAN-148). */
-  slug?: FeatureSlug;
-}[] = [
-  {
-    key: "board",
-    slug: "orders-board",
-    icon: LayoutDashboard,
-    title: <L en="Orders board" zh="訂單板" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="The shop opens its orders in the browser on any phone or tablet. There is no software or app to install. Every shop has the same board: New, Preparing, Ready and Served. New is split in two: To pay, for an order to pay at the counter, and Paid."
-          zh="店舖收到的訂單可在任何手機或平板電腦的瀏覽器中開啟，無需安裝軟件或應用程式。每間店舖使用同一個訂單板：新單、準備中、可取及已奉上。新單分為兩部分：未付款（到櫃檯付款的訂單）及已付款。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "menu",
-    slug: "menu-and-allergens",
-    icon: UtensilsCrossed,
-    title: <L en="Menu and allergens" zh="餐牌及致敏原" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="The menu can be in English, Chinese or both, on a page in your colour and with your logo. It records the UK's 14 allergens, and an item can be marked sold out. Customers confirm the allergens before they order."
-          zh="餐牌可以英文、中文或兩者並列，網頁採用你的顏色及標誌。餐牌記錄英國法定的 14 種致敏原，項目可標示為售罄。顧客下單前須確認致敏原。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "extras",
-    slug: "menu-and-allergens",
-    icon: Check,
-    title: <L en="Options, extras and discounts" zh="選項、附加項目及折扣" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="An item can have choices, such as a size. An extra can be added to an item. A charge or a discount can apply to the whole bill. On Dan Pro, the shop can also make promo codes for customers to type at checkout."
-          zh="項目可設選項，例如大小。附加項目可加到個別食品。整張賬單可設附加費或折扣。使用 Dan Pro 的店舖亦可設立優惠碼，供顧客結賬時輸入。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "pay",
-    slug: "ways-to-pay",
-    icon: CreditCard,
-    title: <L en="Ways to pay" zh="付款方式" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="You choose what is offered: card through Dan, paying at the counter, and bank transfer. An order to pay at the counter is paid first, and the shop starts it once it is paid. Delivery is paid online. For a bank transfer, the customer sees the shop's account details and a reference, and you confirm receipt before the order is treated as paid."
-          zh="你選擇開放的方式：經 Dan 的銀行卡、到櫃檯付款，以及銀行轉帳。到櫃檯付款須先付款，店舖收款後才開始準備訂單。外送須於網上付款。銀行轉帳時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "delivery",
-    slug: "delivery",
-    icon: Bike,
-    title: <L en="Delivery by your own driver" zh="由你的司機外送" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="Delivery is a separate switch you can turn on, with a fee and a minimum you set. Your own driver takes the order out. Dan does not book a courier."
-          zh="外送是另一項可開啟的功能，費用及最低消費由你設定，並由你自己的司機送遞。Dan 不代訂速遞。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "after",
-    slug: "order-tracking",
-    icon: Smartphone,
-    title: <L en="The customer can follow the order" zh="顧客可以追蹤訂單" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="Each order has a private link. While it is open, it shows when the order is ready, with the number to give at the counter. Dan does not send a text. If the page was closed, the menu on that phone shows the open order until it is collected, cancelled or rejected."
-          zh="每張訂單有一個專用連結。頁面開啟時，會顯示訂單何時可取，以及在櫃檯出示的編號。Dan 不會發送短訊。若頁面已關閉，該手機上的餐牌會顯示尚未完成的訂單，直至訂單已取、取消或被拒絕。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "sales",
-    slug: "sales",
-    icon: BarChart3,
-    title: <L en="Sales" zh="銷售" />,
-    body: (
-      <p className="m-0">
-        <L
-          en="On the Sales page, for today and this week, the shop can see takings, the number of orders, the average bill, the split between collection, delivery and eat in, the best sellers, and what has been paid in person versus what is still to pay. More detailed sales analytics, plus reports and exports, are coming soon with Dan Pro."
-          zh="在銷售頁面，店舖可查看今日及本週的營業額、訂單數量、平均消費、自取、外送與堂食的比例、熱賣項目，以及已到店付款與尚待付款的金額。更詳細的銷售分析，以及報告與匯出功能，即將隨 Dan Pro 推出。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "stock",
-    slug: "stock-counts",
-    icon: Package,
-    title: <L en="Stock counts" zh="存貨數量" />,
-    badges: ["pro"],
-    body: (
-      <p className="m-0">
-        <L
-          en="Set how many you have. The item goes off the menu automatically when they are sold."
-          zh="設定你有多少份。售完後，該項會自動從餐牌下架。"
-        />
-      </p>
-    ),
-  },
-  {
-    key: "loyalty",
-    icon: HeartHandshake,
-    title: <L en="Loyalty and stamp cards" zh="會員計劃及印花卡" />,
-    badges: ["soon", "pro"],
-    body: (
-      <p className="m-0">
-        <L
-          en="For your regular customers, to bring them back."
-          zh="為熟客而設，吸引他們再次光臨。"
-        />
-      </p>
-    ),
-  },
-];
+const highlights = homeHighlights.map((slug) => featureBySlug(slug)).filter((item): item is Feature => Boolean(item));
 
 export const revalidate = 3600;
 
@@ -194,6 +41,7 @@ export default async function Home() {
   const mailHref = site.email.trim() ? `mailto:${site.email.trim()}` : "";
   return (
     <SiteShell home>
+      <script dangerouslySetInnerHTML={{ __html: forwardScript }} />
       {/* Hero */}
       <section id="top" className="overflow-x-clip">
         <HeroShopProvider>
@@ -232,9 +80,9 @@ export default async function Home() {
                 <HeroCtas qrs={qrs} />
                 <p className="mb-0 mt-4 text-sm leading-relaxed text-ink-soft">
                   <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />{" "}
-                  <a className="link whitespace-nowrap" href="#pricing">
+                  <Link className="link whitespace-nowrap" href="/pricing">
                     <L en="See pricing" zh="查看價錢" />
-                  </a>
+                  </Link>
                 </p>
               </div>
             </div>
@@ -252,62 +100,49 @@ export default async function Home() {
         </HeroShopProvider>
       </section>
 
-      <UseCases />
-      <OrderFlow />
+      <OrderFlow summary />
 
-      {/* Features */}
+      {/* Features: six of them, each opening its own page. */}
       <section id="features" className={section}>
         <div className={wrap}>
           <SectionHead eyebrow={<L en="What is included" zh="功能" />} title={<L en="What the shop works with each day" zh="店舖每天使用的功能" />} />
-          <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((f, i) => (
-              <li key={f.key} className="card reveal m-0 p-6 sm:p-7" style={{ ["--d" as string]: i % 3 }}>
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <Icon of={f.icon} />
-                  {f.badges?.length ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {f.badges.includes("soon") ? (
-                        <span className="plan-badge plan-badge--soon">
-                          <L en="Coming soon" zh="即將推出" />
-                        </span>
-                      ) : null}
-                      {f.badges.includes("pro") ? (
-                        <span className="plan-badge">
-                          <L en="Dan Pro" zh="Dan Pro" />
-                        </span>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-                <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">
-                  {f.slug ? (
-                    <Link className="feature-title-link" href={`/features/${f.slug}`}>
-                      {f.title}
-                    </Link>
-                  ) : (
-                    f.title
-                  )}
-                </h3>
-                <div className="mt-2.5 grid gap-3 text-[0.9375rem] leading-relaxed text-ink-soft">{f.body}</div>
+          <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+            {highlights.map((feature, i) => (
+              <li key={feature.slug} className="reveal m-0" style={{ ["--d" as string]: i % 3 }}>
+                <FeatureCard feature={feature} compact />
               </li>
             ))}
           </ul>
-
           <div className="reveal mt-10">
             <Link className="btn btn-line" href="/features">
               <L en="See all features" zh="查看所有功能" />
+              <ArrowRight aria-hidden strokeWidth={2} />
             </Link>
           </div>
         </div>
       </section>
 
-      <EatIn />
+      {/* Pricing: the three figures. The Pricing page has the worked examples. */}
+      <section id="pricing" className={`border-t border-line bg-card ${section}`}>
+        <div className={wrap}>
+          <SectionHead eyebrow={<L en="Pricing" zh="價錢" />} title={<L en={copy.pricingTitleEn} zh={copy.pricingTitleZh} />}>
+            <p className="m-0">
+              <L en={copy.pricingLeadEn} zh={copy.pricingLeadZh} />
+            </p>
+          </SectionHead>
 
-      <DanMcp />
+          <FeeBreakdown pricing={pricing} summary />
 
-      <WorksWith />
+          <div className="reveal mt-8">
+            <Link className="btn btn-line" href="/pricing">
+              <L en="See full pricing" zh="查看完整價錢" />
+              <ArrowRight aria-hidden strokeWidth={2} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      {/* Your business */}
+      {/* Your business: one link per kind of shop. */}
       <section id="business" className={`border-t border-line ${section}`}>
         <div className={wrap}>
           <SectionHead
@@ -321,25 +156,16 @@ export default async function Home() {
               />
             </p>
           </SectionHead>
-          <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {businesses.map((business, i) => (
+          <ul className="reveal m-0 mt-10 flex list-none flex-wrap gap-3 p-0">
+            {businesses.map((business) => (
               <li key={business.slug} className="m-0">
-                <Link
-                  href={`/${business.slug}`}
-                  className="card reveal flex h-full flex-col p-6 no-underline transition-colors hover:border-line-strong"
-                  style={{ ["--d" as string]: i }}
-                >
+                <Link href={`/${business.slug}`} className={`btn ${business.lead ? "btn-seal" : "btn-line"}`}>
+                  <L en={business.nameEn} zh={business.nameZh} />
                   {business.lead ? (
-                    <p className="m-0 text-sm font-semibold text-seal">
+                    <span className="text-sm font-medium opacity-80">
                       <L en="Where we start" zh="我們由此開始" />
-                    </p>
+                    </span>
                   ) : null}
-                  <h3 className={`m-0 text-xl font-semibold leading-tight tracking-[-0.015em] ${business.lead ? "mt-3" : ""}`}>
-                    <L en={business.nameEn} zh={business.nameZh} />
-                  </h3>
-                  <p className="mb-0 mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
-                    <L en={business.lineEn} zh={business.lineZh} />
-                  </p>
                 </Link>
               </li>
             ))}
@@ -347,43 +173,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className={`border-t border-line bg-card ${section}`}>
-        <div className={wrap}>
-          <SectionHead eyebrow={<L en="Pricing" zh="價錢" />} title={<L en={copy.pricingTitleEn} zh={copy.pricingTitleZh} />}>
-            <p className="m-0">
-              <L en={copy.pricingLeadEn} zh={copy.pricingLeadZh} />
-            </p>
-          </SectionHead>
-
-          <FeeBreakdown pricing={pricing} />
-
-          {/* Dan Pro's price is undecided: name features, never a price. */}
-          <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
-            <L
-              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant and Dan MCP, stock counts, promo codes, kitchen screens, calls from tables, menu languages, and your own web address, such as yourshop.dan.partners or your own domain. Loyalty and stamp cards are coming with Dan Pro. To find out more, "
-              zh="Dan Pro 付費計劃即將推出，功能更多，包括 AI 助手及 Dan MCP、存貨數量、優惠碼、廚房畫面、餐桌召喚、餐牌語言，以及店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）。會員計劃及印花卡亦即將隨 Dan Pro 推出。如欲了解更多，"
-            />
-            <Link className="link" href="/contact">
-              <L en="talk to us" zh="歡迎與我們聯絡" />
-            </Link>
-            <L en="." zh="。" />
-          </p>
-
-          <div className="reveal mt-6">
-            <Link className="btn btn-seal" href="/contact">
-              <L en="Get in touch" zh="與我們聯絡" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <MenuSetup />
-
-      {/* Contact */}
+      {/* Contact, with what Dan does to get a shop started. */}
       <section id="contact" className={`on-ink bg-ink text-paper ${section}`}>
-        <div className={`${wrap} reveal`}>
-          <div className="max-w-3xl">
+        <div className={`${wrap} reveal grid items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16`}>
+          <div>
             <p className="eyebrow m-0">
               <L en="Contact" zh="聯絡" />
             </p>
@@ -414,6 +207,26 @@ export default async function Home() {
                 <L en="View the demo" zh="查看示範" />
               </a>
             </div>
+          </div>
+          <div>
+            <p className="eyebrow m-0">
+              <L en="Getting started" zh="開始使用" />
+            </p>
+            <h3 className="m-0 mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em]">
+              <L en="Send us your menu. We'll do the rest." zh="請把餐牌交給我們。其餘由我們完成。" />
+            </h3>
+            <ul className="m-0 mt-6 grid list-none gap-3 p-0">
+              {setupPoints.map((point) => (
+                <li key={point.en} className="flex items-start gap-3">
+                  <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper/10 text-paper">
+                    <Check className="h-4 w-4" strokeWidth={2.25} />
+                  </span>
+                  <p className="m-0 pt-1 text-base font-medium leading-snug text-paper/90">
+                    <L en={point.en} zh={point.zh} />
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

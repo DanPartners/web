@@ -165,8 +165,8 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
                 </p>
               ) : null}
               <p className="m-0 text-[0.9375rem]">
-                <Link className="link" href="/#pricing">
-                  <L en="Pricing on the home page" zh="主頁上的價錢" />
+                <Link className="link" href="/pricing">
+                  <L en="See pricing" zh="查看價錢" />
                 </Link>
               </p>
             </div>
