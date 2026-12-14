@@ -114,12 +114,12 @@ export const businesses: BusinessCopy[] = [
     headlineEn: "A way through the queue, from the customer's phone.",
     headlineZh: "顧客以手機下單，無須在櫃檯前久候。",
     subEn:
-      "Choose collection, so people can order before they reach the counter, or table service, so they order from their seat. A shop uses one of these. Packaged food is another item on the same menu.",
-    subZh: "你可選擇自取，讓顧客在抵達櫃檯前下單；或選擇堂食，讓顧客在座位上下單。店舖只採用其中一種。包裝食品與其他食品同列於餐牌。",
+      "Choose collection, so people can order before they reach the counter, or table service, so they order from their seat. A shop can use either, or both at once. Packaged food is another item on the same menu.",
+    subZh: "你可選擇自取，讓顧客在抵達櫃檯前下單；或選擇堂食，讓顧客在座位上下單。店舖可採用其中一種，或同時採用兩者。包裝食品與其他食品同列於餐牌。",
     benefits: [
       {
-        en: "A skip-the-queue QR card for collection, or a QR code on each table. A shop uses one of these.",
-        zh: "自取設有無須排隊的二維碼卡片；堂食則為每張餐桌設二維碼。店舖只選用其中一種。",
+        en: "A skip-the-queue QR card for collection, or a QR code on each table. A shop can use either, or both at once.",
+        zh: "自取設有無須排隊的二維碼卡片；堂食則為每張餐桌設二維碼。店舖可選用其中一種，或同時選用兩者。",
       },
       {
         en: "The shop opens its orders in the browser on any phone or tablet. There is no software or app to install.",

@@ -40,3 +40,13 @@ test("type copy matches pay first and Basic's address (DAN-118, DAN-121)", () =>
   // Card payments are 銀行卡 (bank card), not 信用卡 (credit card).
   assert.doesNotMatch(text, /信用卡/);
 });
+
+test("no type is told to choose between collection and table service (DAN-143)", () => {
+  const text = JSON.stringify(businesses);
+  // Collection, table service and delivery are switches of their own: on alone or together.
+  assert.doesNotMatch(text, /uses one of these|only one of/i);
+  assert.doesNotMatch(text, /只採用其中一種|只選用其中一種/);
+  const cafes = JSON.stringify(businessBySlug("cafes"));
+  assert.match(cafes, /either, or both at once/);
+  assert.match(cafes, /同時採用兩者/);
+});
