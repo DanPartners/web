@@ -102,8 +102,8 @@ export const businesses: BusinessCopy[] = [
       "A table pays by card on the phone, or at the counter first, as you set. An order to pay at the counter waits under To pay until you mark it Paid. Card payments through Dan use Stripe Connect on the shop's own account and settle to the shop. Dan does not hold the money. You confirm a bank transfer before that order is treated as paid.",
     paymentZh:
       "餐桌可以手機用銀行卡付款，或先到櫃檯付款，由你設定。到櫃檯付款的訂單會列於未付款，直至你標示為已付款。經 Dan 的銀行卡付款使用 Stripe Connect，記入店舖自己的帳戶，並結算至店舖。Dan 不代管款項。銀行轉帳須由你確認收款後，訂單方視為已付。",
-    limitEn: "Dan takes orders. It does not take table reservations.",
-    limitZh: "Dan 負責接收訂單。Dan 不接受訂座。",
+    limitEn: "Dan takes orders. It does not take table bookings yet: they are coming with Dan Pro.",
+    limitZh: "Dan 負責接收訂單。Dan 暫未接受訂座，訂座功能即將隨 Dan Pro 推出。",
   },
   {
     slug: "cafes",
@@ -138,8 +138,8 @@ export const businesses: BusinessCopy[] = [
       "Customers pay by card through Dan, at the counter first, or by bank transfer, as you allow for that way of ordering. Collection is paid by card first unless you say otherwise. Card payments settle to the shop through Stripe Connect. Dan does not hold the money.",
     paymentZh:
       "顧客可經 Dan 以銀行卡付款、先到櫃檯付款，或銀行轉帳，視乎你為該下單方式所開放的選擇。自取預設先以銀行卡付款，除非你另行設定。銀行卡付款經 Stripe Connect 結算至店舖。Dan 不代管款項。",
-    limitEn: "Dan does not keep a booking diary, and it does not run a separate shop for merchandise.",
-    limitZh: "Dan 不設訂座紀錄，亦不以另一個網店銷售精品。",
+    limitEn: "Dan does not take table bookings yet (they are coming with Dan Pro), and it does not run a separate shop for merchandise.",
+    limitZh: "Dan 暫未接受訂座（訂座功能即將隨 Dan Pro 推出），亦不以另一個網店銷售精品。",
   },
   {
     slug: "bakeries",

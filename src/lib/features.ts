@@ -1113,10 +1113,10 @@ export const comingWithPro: { key: string; nameEn: string; nameZh: string; lineE
   },
   {
     key: "bookings",
-    nameEn: "Bookings",
-    nameZh: "預訂",
-    lineEn: "A booking system for tables or appointments.",
-    lineZh: "餐桌或預約服務的預訂系統。",
+    nameEn: "Table bookings",
+    nameZh: "訂座",
+    lineEn: "Guests book a table on your ordering site, and staff add phone bookings. Dan gives each booking a table with enough seats, and the floor plan shows what is booked.",
+    lineZh: "顧客在你的點餐網站訂座，職員亦可加入電話訂座。Dan 為每個訂座安排座位足夠的餐桌，平面圖會顯示已訂的時段。",
   },
   {
     key: "sales-reports",
