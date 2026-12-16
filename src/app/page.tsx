@@ -7,6 +7,7 @@ import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
 import { L } from "@/components/l";
 import { setupPoints } from "@/components/menu-setup";
 import { OrderFlow } from "@/components/order-flow";
+import { ShopPicker } from "@/components/shop-picker/shop-picker";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 import { demos } from "@/lib/demos";
 import { featureBySlug, type Feature } from "@/lib/features";
@@ -99,6 +100,8 @@ export default async function Home() {
           </div>
         </HeroShopProvider>
       </section>
+
+      <ShopPicker />
 
       <OrderFlow summary />
 
