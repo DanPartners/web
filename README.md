@@ -62,6 +62,8 @@ The demo has three designs and picks one from the width of its column: wide from
 
 The skill itself is not in the repo. `skills-lock.json` records its source and commit; `npx skills add benjitaylor/skills --skill stageshow` installs it into `.agents/` (ignored by git).
 
+Under the hero, the page asks which shop type fits (`src/components/shop-picker`). The visitor chooses stall, takeaway, cafe or restaurant. The page then plays one StageShow for that type, a miniature of the ordering phone and the orders board, and links the demo. Stall is Takoyaki Party (`order.dan.partners/demo`). Takeaway is Pearl Party (`order.dan.partners/pearl-party` and `pearl-party.dan.partners`, the shop's own address). Cafe is Mill Lane Café (`order.dan.partners/mill-lane`). Restaurant shows The Oak Room (`order.dan.partners/the-oak-room`) and Elm & Co (`order.dan.partners/elm-and-co`). Elm & Co is marked as the Dan Pro restaurant. The copy and the links live in `src/lib/shop-picker.ts`.
+
 ## Features pages
 
 `/features/` lists what Dan does today in three groups: for customers, running the shop, and Dan Pro. Each feature has a page of its own at `/features/<slug>/` (DAN-148). Every page is built ahead (`generateStaticParams`), and any other slug is a 404.
