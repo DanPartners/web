@@ -36,6 +36,7 @@ export type Shop = {
 /** What the shop shows on screen: the view under the captions. */
 export type View = 'title' | 'phone' | 'dash' | 'end'
 
+// zh: the Chinese caption, with | between phrases. Lines break only there.
 export type Beat = { at: number; view: View; zh: string; en: string }
 
 export type Reel = {
@@ -143,10 +144,10 @@ export const OPTIONS: Record<ReelId, OptionGroup[]> = {
   restaurant: [],
 }
 
-const scan = { zh: '顧客掃描二維碼，用手機點餐。', en: 'Customers scan the QR code and order on their phone.' }
-const lands = { zh: '訂單隨即送到你的訂單板。', en: 'The order lands on your orders board.' }
-const acceptReady = { zh: '先按接單，再按可取。', en: 'Tap Accept, then Ready.' }
-const readyPhone = { zh: '顧客的手機顯示可以取餐。', en: 'Their phone shows it is ready to collect.' }
+const scan = { zh: '顧客掃描二維碼，|用手機點餐。', en: 'Customers scan the QR code and order on their phone.' }
+const lands = { zh: '訂單隨即|送到你的訂單板。', en: 'The order lands on your orders board.' }
+const acceptReady = { zh: '先按接單，|再按可取。', en: 'Tap Accept, then Ready.' }
+const readyPhone = { zh: '顧客的手機|顯示可以取餐。', en: 'Their phone shows it is ready to collect.' }
 const details = { zh: '填上名字和電話。', en: 'They add their name and phone number.' }
 const end = { zh: '', en: '' }
 
@@ -178,8 +179,8 @@ export const REELS: Record<ReelId, Reel> = {
     order: 21,
     beats: [
       { at: 0, view: 'title', zh: '', en: '' },
-      { at: 2.4, view: 'phone', zh: '顧客掃描二維碼，或打開你的網頁。', en: 'Customers scan the QR code or open your page.' },
-      { at: 5.8, view: 'phone', zh: '選擇飲品、甜度和冰量。', en: 'They choose a drink, sugar and ice.' },
+      { at: 2.4, view: 'phone', zh: '顧客掃描二維碼，|或打開你的網頁。', en: 'Customers scan the QR code or open your page.' },
+      { at: 5.8, view: 'phone', zh: '選擇飲品、|甜度和冰量。', en: 'They choose a drink, sugar and ice.' },
       { at: 9.2, view: 'phone', zh: '在同一頁面付款。', en: 'They pay on the same page.' },
       { at: 14.7, view: 'dash', ...lands },
       { at: 17.4, view: 'dash', ...acceptReady },
@@ -196,10 +197,10 @@ export const REELS: Record<ReelId, Reel> = {
     order: 47,
     beats: [
       { at: 0, view: 'title', zh: '', en: '' },
-      { at: 2.5, view: 'phone', zh: '顧客掃描二維碼，無需排隊。', en: 'Customers scan the QR code instead of queuing.' },
-      { at: 5.6, view: 'phone', zh: '加一杯馥芮白和一份煙肉卷。', en: 'They add a flat white and a bacon roll.' },
+      { at: 2.5, view: 'phone', zh: '顧客掃描二維碼，|無需排隊。', en: 'Customers scan the QR code instead of queuing.' },
+      { at: 5.6, view: 'phone', zh: '加一杯馥芮白|和一份煙肉卷。', en: 'They add a flat white and a bacon roll.' },
       { at: 9.2, view: 'phone', ...details },
-      { at: 11.0, view: 'phone', zh: '在同一頁面用卡付款。', en: 'They pay by card on the same page.' },
+      { at: 11.0, view: 'phone', zh: '在同一頁面|用卡付款。', en: 'They pay by card on the same page.' },
       { at: 15.1, view: 'dash', ...lands },
       { at: 17.7, view: 'dash', ...acceptReady },
       { at: 19.8, view: 'phone', ...readyPhone },
@@ -215,14 +216,14 @@ export const REELS: Record<ReelId, Reel> = {
     order: 12,
     beats: [
       { at: 0, view: 'title', zh: '', en: '' },
-      { at: 2.6, view: 'dash', zh: '每張枱都有自己的二維碼卡。', en: 'Each table has its own QR card.' },
-      { at: 5.1, view: 'phone', zh: '同枱客人把菜式加到同一張賬單。', en: 'Guests add dishes to one shared bill.' },
+      { at: 2.6, view: 'dash', zh: '每張枱都有|自己的二維碼卡。', en: 'Each table has its own QR card.' },
+      { at: 5.1, view: 'phone', zh: '同枱客人|把菜式加到|同一張賬單。', en: 'Guests add dishes to one shared bill.' },
       { at: 9.2, view: 'phone', ...details },
-      { at: 11.0, view: 'phone', zh: '送出訂單，然後到櫃枱付款。', en: 'They send the order and pay at the counter.' },
+      { at: 11.0, view: 'phone', zh: '送出訂單，|然後到櫃枱付款。', en: 'They send the order and pay at the counter.' },
       { at: 13.9, view: 'dash', ...lands },
-      { at: 16.6, view: 'dash', zh: '先標示已付款，再按接單。', en: 'Mark it paid, then accept it.' },
-      { at: 21.3, view: 'phone', zh: '客人在手機上看到每一步。', en: 'The table follows each step on their phone.' },
-      { at: 25.2, view: 'dash', zh: '枱位圖顯示每一張枱。', en: 'The floor plan shows every table.' },
+      { at: 16.6, view: 'dash', zh: '先標示已付款，|再按接單。', en: 'Mark it paid, then accept it.' },
+      { at: 21.3, view: 'phone', zh: '客人在手機上|看到每一步。', en: 'The table follows each step on their phone.' },
+      { at: 25.2, view: 'dash', zh: '枱位圖|顯示每一張枱。', en: 'The floor plan shows every table.' },
       { at: 27.8, view: 'end', ...end },
     ],
   },

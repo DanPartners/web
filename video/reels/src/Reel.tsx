@@ -4,7 +4,7 @@ import { Stage } from '@kit/stage'
 import { CaptionBar } from '../elements/src/elements/caption-bar'
 import { EndCard } from '../elements/src/elements/end-card'
 import { Accent, HookTitle } from '../elements/src/elements/hook-title'
-import { Phrase } from '../elements/src/parts'
+import { Phrase, phrases } from '../elements/src/parts'
 import { checkSafe, SafeZoneOverlay } from '../elements/src/safe-zone'
 import { progress, TimeProvider } from '../elements/src/time'
 import { safe } from '../elements/src/tokens'
@@ -137,7 +137,7 @@ function Overlays({ reel }: { reel: ReelData }) {
         t >= b.at && t < b.next + FADE ? (
           <div key={b.at} className="reel__layer" style={{ opacity: 1 - progress(t, b.next, FADE) }}>
             <TimeProvider value={t - b.at}>
-              <CaptionBar zh={b.zh} en={b.en} step={String(k + 1).padStart(2, '0')} at={0.15} />
+              <CaptionBar zh={phrases(b.zh.split('|'))} en={b.en} step={String(k + 1).padStart(2, '0')} at={0.15} />
             </TimeProvider>
           </div>
         ) : null,
