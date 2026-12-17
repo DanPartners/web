@@ -13,6 +13,7 @@ const COPY = {
   chipEn: 'No monthly fee',
   menuZh: ['請把餐牌交給我們。', '其餘由我們完成。'],
   menuEn: "Send us your menu. We'll do the rest.",
+  url: 'https://dan.partners',
 }
 
 const layout = {
@@ -47,7 +48,7 @@ export function EndCard({ format = 'reel', guide }: { format?: Extract<Format, '
         </div>
         <div style={enter(t, 1.9)}>
           <div style={press(t, 3.1)}>
-            <UrlButton scale={s} />
+            <UrlButton label={COPY.url} scale={s} />
           </div>
         </div>
       </SafeArea>

@@ -52,14 +52,14 @@ body {
 .reel__stage {
   position: absolute;
   top: 176px;
-  left: 60px;
-  width: 840px;
+  left: 180px;
+  width: 720px;
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
 .reel__stage--dash {
-  top: 240px;
+  top: 300px;
 }
 
 .reel__stage[data-on] {

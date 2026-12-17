@@ -30,14 +30,14 @@ Film: each gate line → frame → fix or why it stands.
 - `loose stack: db-btn over db-foot` → the wrapped footer's row gap → 3px.
 - `near aligned: shop name and Orders` → the active nav pill's padding moved the label box → the label lines up with the shop name and the highlight reaches past it.
 - `tight stack: online.dan.partners over Dan` and `uneven padding: div.db-brand` → the sidebar seal → 3px gap, even 10px padding.
-- `framing: div.ss-window shows 792x845, nearly square` / `756x887, narrower than tall` → a whole window, then a tall crop → back to the crop that reads as a desktop window: 792 wide with a 24px gutter, running off an 800px stage's foot through a fade.
+- `framing: div.ss-window shows 792x845, nearly square` / `756x887, narrower than tall` → a whole window, then a tall crop → a crop that reads as a desktop window: wider than the visible height, a 24px gutter, running off the stage's foot through a fade (now 672 wide on a 680px stage).
 - Lines that stand, as the gate reports them without failing: `clipped: img … by div.ss-phone__screen` (takeaway 13 s, café 3 s), a photo sliding in with a sheet; `clipped: 咖啡 / Tea and cold drinks … by div.op-scroll` (café from 7 s), the category header scrolled past. The phone clips both as the real site does.
 
 ## Safe zone (Instagram overlays)
 
-The rule is that captions, logos, UI and key actions stay inside x 60 to 900, y 160 to 1440. That keeps them out of the top bar (y 0 to 160), the button column (x 900 to 1080 from y 900) and the caption area (y 1440 to 1920). Only background extends outside.
+The rule is that captions, logos, UI and key actions stay inside x 180 to 900, y 160 to 1440, centred on the frame (x 540). That keeps them out of the top bar (y 0 to 160), the button column (x 900 to 1080 from y 900) and the caption area (y 1440 to 1920), padded the same on both sides (Ryan, 17 Dec; earlier versions used x 60 to 900). Only background extends outside.
 
-Check: the element library's `checkSafe` (`elements/src/safe-zone.tsx`, unchanged) against `safe.reel`, every third frame (0.1 s), on the whole Reel, run by `npm run check` and by every render. It is called the way the library calls it. Each library frame (the hook title and the end card) is checked with its own frame as the root. Each stage is tested as its own box, because it clips everything inside it (sheets parked below the phone screen, a menu scrolled past). The caption bars are checked as they stand. Each run first proves the checker catches a deliberate breach (the library's own probe at x 940, y 1200). Presses must also land above a stage's faded foot. The logo masters are checked against `SHA256SUMS` before rendering.
+Check: the element library's `checkSafe` (`elements/src/safe-zone.tsx`, unchanged) against `safe.reel`, every third frame (0.1 s), on the whole Reel, run by `npm run check` and by every render. It is called the way the library calls it. Each library frame (the hook title and the end card) is checked with its own frame as the root. Each stage is tested as its own box, because it clips everything inside it (sheets parked below the phone screen, a menu scrolled past). The caption bars are checked as they stand. Each run first proves the checker catches a deliberate breach (the library's own probe at x 940, y 1200); a probe at x 100 was also caught, confirming the new left edge. Presses must also land above a stage's faded foot. The logo masters are checked against `SHA256SUMS` before rendering.
 
 | Reel | Frames | Checked | Outside the safe box |
 |---|---|---|---|
@@ -50,11 +50,11 @@ Result: `safe zone: passed` for every Reel (`out/safe-zone.json`). Guide stills 
 
 Layout that keeps it there:
 
-- Stages start at y 176.
-- The phone stage is 840 × 929, with a 450-wide phone.
-- The dashboard stage is 840 × 800, centred in the same space at y 240.
-- The library caption bar sits at x 84 to 876 with its foot at y 1400. The tallest bar (two lines of Chinese) starts at y 1129, 24px under the phone stage.
-- The hook title and end card are the library's reel frames, laid out by its `SafeArea`.
+- Stages are 720 wide at x 180, so they centre on x 540, and start at y 176.
+- The phone stage is 720 × 929, with a 450-wide phone in the middle.
+- The dashboard stage is 720 × 680, centred in the same space at y 300. The window is scaled 672/712 with a 24px gutter and runs off the stage's foot.
+- The library caption bar sits at x 204 to 876 with its foot at y 1400. The tallest bar (two lines of Chinese) starts at y 1129, 24px under the phone stage.
+- The hook title and end card are the library's reel frames, laid out by its `SafeArea`. The end card's button reads `https://dan.partners` on one line, at x 257 to 823, y 1182 to 1286.
 
 ## Review
 

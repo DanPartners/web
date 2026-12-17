@@ -15,7 +15,8 @@ import { DASH, PHONE } from './scripts'
 import { elapsed, stampStart } from './timeline'
 
 // One Reel, 1080 × 1920. Everything that matters sits inside the area
-// Instagram leaves clear (safe.reel: x 60 to 900, y 160 to 1440): the phone
+// Instagram leaves clear (safe.reel: x 180 to 900, y 160 to 1440, centred on
+// the frame at x 540): the phone
 // or the dashboard at the top of it, each on its own stage, the element
 // library's caption bar under them, and its hook title and end card over the
 // whole frame. Only the paper runs to the frame's edges.
@@ -24,11 +25,11 @@ import { elapsed, stampStart } from './timeline'
 // stage ends 24px above it. The dashboard stage is shorter, so the window it
 // crops still reads as a desktop window, and is centred in the same space
 // (reel.css).
-const STAGE_W = 840
+const STAGE_W = 720
 const PHONE_H = 929
-const DASH_H = 800
+const DASH_H = 680
 const PHONE_W = 450
-const DASH_SCALE = 792 / 712
+const DASH_SCALE = 672 / 712
 
 export type Solo = 'phone' | 'dash' | null
 

@@ -2,6 +2,11 @@
 
 Copied from DanPartners/marketing, branch `cursor/marketing-element-library-1421` (PR #1), folder `elements/`, at commit `0f28f6a5c23dda8eb339df7e0d9dc3c1bc93ed8b`. Do not edit these files here; change the library and copy again.
 
+Two changes ahead of the library, from Ryan's change requests of 17 Dec, both being made in the library too; once they land there, copy its files over these:
+
+- `src/elements/end-card.tsx` passes the full URL `https://dan.partners` to the end card's button (`COPY.url`).
+- `src/tokens.ts`: the reel safe box is x 180-900, y 160-1440, so reel content centres on the frame (x 540) with the same padding on both sides. `README.md` and the caption bar's comment say so.
+
 What was copied, unchanged:
 
 - `brand/logo/`: every logo master and `SHA256SUMS`, byte-identical. `scripts/render.mjs` checks them against `SHA256SUMS` before it renders, as the library's build does.

@@ -29,12 +29,12 @@ Only background may extend outside these. Every element in `src/registry.tsx` is
 
 | Format | Size | Safe box | Why |
 |---|---|---|---|
-| reel / story | 1080x1920 | x 60-900, y 160-1440 | Instagram top bar (y 0-160), right button column (x 900-1080 from y 900), caption area (y 1440-1920) |
+| reel / story | 1080x1920 | x 180-900, y 160-1440 | Instagram top bar (y 0-160), right button column (x 900-1080 from y 900), caption area (y 1440-1920); padded the same on both sides so content centres on the frame |
 | post 4:5 | 1080x1350 | x 94-986, y 60-1290 | 60 px margin plus the profile grid's 3:4 crop |
 | post 1:1 | 1080x1080 | x 135-945, y 60-1020 | 60 px margin plus the profile grid's 3:4 crop |
 | cover | 1640x624 | x 280-1360, y 72-552 | phone crop to the centre, profile picture on desktop |
 
-Screens centre on the safe box, not the frame, so reel content sits slightly left of the frame centre. That is deliberate: it balances against the button column.
+Screens centre on the safe box. On a reel that is the frame's centre (x 540): the box is padded 180 px on both sides, so the button column is cleared on the right and the left mirrors it.
 
 ## Rules
 

@@ -12,7 +12,7 @@ This folder sits outside the site build: the root `tsconfig.json` and ESLint con
 
 ## Safe zone
 
-All important content stays inside Instagram's clear area, x 60 to 900 and y 160 to 1440 (the library's `safe.reel`). That keeps it out of the top bar (y 0 to 160), the button column (x 900 to 1080 from y 900) and the caption area (y 1440 to 1920). Only the paper runs to the edges. The phone or dashboard sits at the top of the clear area, and the caption bar sits under it with its foot at y 1400.
+All important content stays inside x 180 to 900 and y 160 to 1440 (the library's `safe.reel`), centred on the frame at x 540. That keeps it out of the top bar (y 0 to 160), the button column (x 900 to 1080 from y 900) and the caption area (y 1440 to 1920), with the same padding on both sides. Only the paper runs to the edges. The phone or dashboard sits at the top of the clear area, and the caption bar sits under it with its foot at y 1400.
 
 `npm run render` runs the library's `checkSafe` on every third frame (every 0.1 s) of every Reel and fails on any breach. It also saves a still with the library's `SafeZoneOverlay` at the middle of each beat in `out/guide/`. Add `?guide` to the dev URL to see the overlay live.
 

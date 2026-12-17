@@ -22,7 +22,7 @@ export type CaptionBarProps = {
 /**
  * A scene caption for reels: a raised card, Chinese on top, English below.
  * Place it inside a 1080x1920 frame over the scene. It always sits inside the
- * safe box (x 60-900) and clears the caption area.
+ * safe box (x 180-900), centred on the frame, and clears the caption area.
  */
 export function CaptionBar({ zh, en, step, at = 0.2, bottom = S.y1 - 40 }: CaptionBarProps) {
   const t = useTime()
