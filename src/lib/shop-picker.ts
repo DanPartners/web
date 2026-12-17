@@ -4,9 +4,8 @@ import { site } from "../site.ts";
  * The home page asks which shop type fits, then shows that type's demo.
  *
  * The five demos are the ones Ryan named on 16 Dec 2026. Stall is Takoyaki
- * Party, not Lantern Stall. Takeaway is Pearl Party. Cafe is Mill Lane Café.
+ * Party. Takeaway is Pearl Party. Cafe is Mill Lane Café.
  * Restaurant shows The Oak Room and Elm & Co, and Elm & Co is the Dan Pro one.
- * Golden Dragon is not one of these.
  *
  * Pearl Party's own address, pearl-party.dan.partners, is switched on in the
  * cloud (DAN-119). The shared address stays order.dan.partners/pearl-party.
