@@ -5,7 +5,7 @@ import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 
 export const metadata: Metadata = {
   title: "Contact us | Dan",
-  description: "Tell Dan about your shop. Messages go to join@dan.partners.",
+  description: "Tell Dan about your shop. Messages go to hello@dan.partners.",
 };
 
 export default function ContactPage() {
