@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // The StageShow kit is vendored third-party source (MIT, see src/stageshow/LICENSE).
     "src/stageshow/**",
+    // The shop-type Reels are a separate Vite app with their own toolchain (video/reels/README.md).
+    "video/**",
     // Agent skills installed with `npx skills add` are tooling, not site code.
     ".agents/**",
   ]),
