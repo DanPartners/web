@@ -1,0 +1,641 @@
+/* The dashboard in its default theme, colours read from online.dan.partners:
+   paper #f4efe4, sidebar #ede7da, dockets #fffdf8, the seal #b83a2e. Laid out
+   at 712 wide and scaled as a whole by the Reel. */
+
+.db-window {
+  --db-paper: #f4efe4;
+  --db-side: #ede7da;
+  --db-slip: #fffdf8;
+  --db-ink: #1f1a16;
+  --db-soft: #69645f;
+  --db-faint: #9b958d;
+  --db-rule: #1f1a161a;
+  --db-seal: #b83a2e;
+  width: 712px;
+  height: 900px;
+  font-family: 'DM Sans Variable', 'Noto Sans TC Variable', sans-serif;
+  color: var(--db-ink);
+}
+
+.db-window .ss-window__body {
+  background: var(--db-paper);
+}
+
+.db-window [lang='zh-Hant'] {
+  font-family: 'Noto Sans TC Variable', sans-serif;
+  font-style: normal;
+}
+
+.db {
+  display: flex;
+  height: 100%;
+}
+
+.db-side {
+  display: flex;
+  width: 132px;
+  flex: none;
+  flex-direction: column;
+  border-right: 1px solid var(--db-rule);
+  background: var(--db-side);
+}
+
+.db-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--db-seal);
+  color: #fff;
+}
+
+.db-glyph {
+  width: 20px;
+  height: 25px;
+  flex: none;
+}
+
+.db-brand > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.db-brand small {
+  font-size: 6.5px;
+  line-height: 1.3;
+  opacity: 0.9;
+}
+
+.db-brand b {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.db-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--db-rule);
+}
+
+.db-who > b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.db-who > span {
+  font-size: 13.5px;
+  color: var(--db-seal);
+}
+
+.db-who small {
+  font-size: 11.5px;
+  color: var(--db-soft);
+}
+
+.db-who small b {
+  color: var(--db-ink);
+}
+
+.db-label {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--db-soft);
+}
+
+.db-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14.5px;
+}
+
+.db-open i {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--db-seal);
+}
+
+.db-open i::after {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  content: '';
+}
+
+.db-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  isolation: isolate;
+}
+
+.db-nav span {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--db-soft);
+}
+
+.db-nav span i {
+  font-size: 10.5px;
+}
+
+.db-nav span[data-on] {
+  color: var(--db-ink);
+  font-weight: 600;
+}
+
+/* The highlight reaches past the label, so the label lines up with the shop name above. */
+.db-nav span[data-on]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8px;
+  border-radius: 6px;
+  background: var(--db-slip);
+  content: '';
+}
+
+.db-scenes {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
+.db-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.db-scene[data-on] {
+  opacity: 1;
+}
+
+.db-main {
+  padding: 16px 14px 0 16px;
+}
+
+.db-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.db-head h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.db-head h2 i {
+  margin-left: 4px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--db-seal);
+}
+
+.db-cloud {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid var(--db-rule);
+  border-radius: 6px;
+  background: var(--db-slip);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.db-cloud i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2f7d4f;
+}
+
+.db-tabs {
+  display: inline-flex;
+  margin-bottom: 14px;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--db-side);
+  font-size: 14px;
+}
+
+.db-tabs > * {
+  padding: 7px 13px;
+  border-radius: 5px;
+  color: var(--db-soft);
+}
+
+.db-tabs b {
+  background: var(--db-slip);
+  box-shadow: 0 0 0 1px var(--db-rule);
+  color: var(--db-ink);
+  font-weight: 500;
+}
+
+.db-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.db-col h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--db-rule);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.db-col h3 i {
+  margin-left: 3px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--db-soft);
+}
+
+.db-col h3 small,
+.db-col h4 small {
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.db-col h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--db-soft);
+}
+
+.db-col .ss-collapse,
+.db-col > .db-docket {
+  margin-bottom: 10px;
+}
+
+/* A docket takes its column's width, never its content's. */
+.db-col .ss-collapse,
+.db-col .ss-collapse__glide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.db-col .ss-collapse__inner {
+  min-width: 0;
+}
+
+.db-docket {
+  position: relative;
+  padding: 10px 10px 12px;
+  border-top: 2px solid var(--col);
+  background: var(--db-slip);
+  box-shadow: 0 1px 3px rgba(40, 28, 16, 0.08);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 8px 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 4px) no-repeat;
+}
+
+.db-docket[data-flash]::after {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--col) 16%, transparent);
+  content: '';
+  animation: db-flash 1.4s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes db-flash {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.db-docket header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.db-docket header b {
+  font-size: 19.5px;
+  font-weight: 600;
+}
+
+.db-docket header small {
+  font-size: 11.5px;
+  color: var(--db-soft);
+}
+
+.db-docket .db-label {
+  margin: 5px 0 6px;
+}
+
+.db-pill {
+  display: inline-block;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: var(--db-ink);
+  color: #fff;
+  font-size: 11.5px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.db-pill[data-tint] {
+  background: color-mix(in srgb, var(--db-ink) 9%, transparent);
+  color: var(--db-soft);
+}
+
+.db-pill--due {
+  border: 1px solid var(--db-seal);
+  background: none;
+  color: var(--db-seal);
+}
+
+.db-docket ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.db-docket li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.db-num {
+  color: var(--db-seal);
+  font-weight: 600;
+}
+
+.db-docket li i {
+  margin-left: 2px;
+  font-size: 11.5px;
+}
+
+.db-docket li small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--db-soft);
+}
+
+.db-docket footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  margin-top: 10px;
+  font-size: 11.5px;
+}
+
+.db-foot {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-docket footer b {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.db-soft {
+  color: var(--db-soft);
+}
+
+.db-btn {
+  padding: 8px 11px;
+  border-radius: 5px;
+  background: var(--db-seal);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.db-btn[data-line] {
+  border: 1px solid var(--db-rule);
+  background: var(--db-slip);
+  color: var(--db-ink);
+}
+
+.db-btn[data-pressed] {
+  filter: brightness(0.88);
+  transform: scale(0.95);
+}
+
+/* Settings › QR codes */
+
+.db-lede {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--db-soft);
+}
+
+.db-print {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+.db-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.db-card {
+  display: flex;
+  height: 232px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px dashed rgb(0 0 0 / 0.45);
+  background: #fff;
+  color: #000;
+  text-align: center;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.db-card[data-focus] {
+  box-shadow: 0 0 0 3px var(--db-seal), 0 16px 30px -14px rgba(40, 28, 16, 0.45);
+  transform: scale(1.04);
+}
+
+.db-card > b {
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.db-card > small {
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.db-card > strong {
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 49px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.db-card > em {
+  padding: 0 8px;
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 13.5px;
+  font-style: normal;
+  line-height: 1.25;
+}
+
+.db-card > span {
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 11.5px;
+}
+
+/* The floor plan */
+
+.db-area {
+  margin-bottom: 8px;
+}
+
+.db-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.db-tile {
+  position: relative;
+  display: flex;
+  height: 86px;
+  flex-direction: column;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #ede8dd;
+  color: var(--db-faint);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.db-tile[data-busy] {
+  border-color: #d4cbbb;
+  background: #e6ddd0;
+  color: var(--db-soft);
+}
+
+.db-tile[data-on] {
+  border: 2px solid var(--db-seal);
+  background: #f6e7e2;
+  color: var(--db-ink);
+  box-shadow: 0 10px 20px -12px rgba(184, 58, 46, 0.5);
+}
+
+.db-tile strong {
+  font-size: 24.5px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.db-tile small {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.db-tile[data-on] small {
+  color: var(--db-seal);
+}
+
+.db-tile b {
+  margin-top: auto;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.db-due {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f0d5cf;
+  color: var(--db-seal);
+  font-size: 10.5px;
+}
+
+.db-live {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--db-rule);
+  font-size: 13px;
+  color: var(--db-soft);
+}
+
+.db-live b {
+  color: var(--db-ink);
+  font-weight: 600;
+}
+
+.db-live__dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--db-seal);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.db-live__dot i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

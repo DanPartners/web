@@ -1,0 +1,112 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/noto-sans-tc';
+@import '@fontsource/bodoni-moda/600.css';
+@import './library-fonts.css';
+
+:root {
+  --paper: #f4efe4;
+  --ink: #1b1916;
+  --ink-soft: #5f5a50;
+  --vermilion: #b83a2e;
+  --sans: 'DM Sans Variable', 'Noto Sans TC Variable', sans-serif;
+  --zh: 'Noto Sans TC Variable', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+}
+
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[lang='zh-Hant'] {
+  font-family: var(--zh);
+}
+
+/* The frame. Only the paper and its faint grain reach the edges. */
+.reel {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 50% at 44% 46%, rgba(255, 255, 255, 0.55), transparent 70%),
+    var(--paper);
+}
+
+/* The two stages share the area above the caption bar and crossfade. */
+.reel__stage {
+  position: absolute;
+  top: 176px;
+  left: 60px;
+  width: 840px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.reel__stage--dash {
+  top: 240px;
+}
+
+.reel__stage[data-on] {
+  opacity: 1;
+}
+
+.reel-stage .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Fade crops: the device runs off the stage's foot, which dissolves into the paper. */
+.reel-fade {
+  position: absolute;
+  inset: 0;
+}
+
+.reel-fade--phone {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+}
+
+.reel-fade--dash {
+  /* The window runs on past the stage's foot. */
+  padding: 24px 24px 0;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+}
+
+.reel-dash {
+  width: 712px;
+  transform-origin: top left;
+}
+
+/* From the library's tokens.css (not imported whole: it loads a font file
+   the clone leaves out). DanLogo and DanMark size their master SVG this way. */
+.dan-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The element library's hook title, caption bars and end card: each a
+   full 1080 x 1920 frame (or a bar placed inside one) laid over the stages. */
+.reel__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
