@@ -37,7 +37,7 @@ Film: each gate line → frame → fix or why it stands.
 
 The rule is that captions, logos, UI and key actions stay inside x 180 to 900, y 160 to 1440, centred on the frame (x 540). That keeps them out of the top bar (y 0 to 160), the button column (x 900 to 1080 from y 900) and the caption area (y 1440 to 1920), padded the same on both sides (Ryan, 17 Dec; earlier versions used x 60 to 900). Only background extends outside.
 
-Check: the element library's `checkSafe` (`elements/src/safe-zone.tsx`, unchanged) against `safe.reel`, every third frame (0.1 s), on the whole Reel, run by `npm run check` and by every render. It is called the way the library calls it. Each library frame (the hook title and the end card) is checked with its own frame as the root. Each stage is tested as its own box, because it clips everything inside it (sheets parked below the phone screen, a menu scrolled past). The caption bars are checked as they stand. Each run first proves the checker catches a deliberate breach (the library's own probe at x 940, y 1200); a probe at x 100 was also caught, confirming the new left edge. Presses must also land above a stage's faded foot. The logo masters are checked against `SHA256SUMS` before rendering.
+Check: the element library's `checkSafe` (`elements/src/safe-zone.tsx`, as in the library) against `safe.reel`, every third frame (0.1 s), on the whole Reel, run by `npm run check` and by every render. It is called the way the library calls it. Each library frame (the hook title and the end card) is checked with its own frame as the root. Each stage is tested as its own box, because it clips everything inside it (sheets parked below the phone screen, a menu scrolled past). The caption bars are checked as they stand. Each run first proves the checker catches a deliberate breach (the library's own probe at x 940, y 1200); a probe at x 100 was also caught, confirming the new left edge. Presses must also land above a stage's faded foot. The logo masters are checked against `SHA256SUMS` before rendering.
 
 | Reel | Frames | Checked | Outside the safe box |
 |---|---|---|---|
@@ -53,7 +53,9 @@ Layout that keeps it there:
 - Stages are 720 wide at x 180, so they centre on x 540, and start at y 176.
 - The phone stage is 720 × 929, with a 450-wide phone in the middle.
 - The dashboard stage is 720 × 680, centred in the same space at y 300. The window is scaled 672/712 with a 24px gutter and runs off the stage's foot.
-- The library caption bar sits at x 204 to 876 with its foot at y 1400. The tallest bar (two lines of Chinese) starts at y 1129, 24px under the phone stage.
+- The library caption bar spans x 180 to 900 with its foot at y 1400. The tallest bar (two lines of Chinese, two of English) starts at y 1129, 24px under the phone stage.
+- Chinese captions break only between phrases. Each caption in `src/data.ts` marks its phrases with `|`, and each phrase is an unbreakable `Phrase`. A run through every caption of all four Reels recorded where each line breaks; all are between phrases (restaurant 04: 送出訂單， / 然後到櫃枱付款。). The end card's menu line breaks between its two sentences, as the library's does.
+- The ordering site's open bill sheet stops at y 60 of the phone screen, clear of the 44px status bar, so its torn top (the real site's paper bill edge) shows against the dimmed menu. At y 44 the teeth sat inside the status bar, behind the clock and island, which read as a glitch (restaurant 12 s, and in every Reel the sheet opens in).
 - The hook title and end card are the library's reel frames, laid out by its `SafeArea`. The end card's button reads `https://dan.partners` on one line, at x 257 to 823, y 1182 to 1286.
 
 ## Review
