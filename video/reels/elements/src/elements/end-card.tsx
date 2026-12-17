@@ -13,18 +13,17 @@ const COPY = {
   chipEn: 'No monthly fee',
   menuZh: ['請把餐牌交給我們。', '其餘由我們完成。'],
   menuEn: "Send us your menu. We'll do the rest.",
-  url: 'https://dan.partners',
 }
 
 const layout = {
-  reel: { scale: 1, logo: logoSize.endCard, gap: space['2xl'], width: 820 },
-  portrait: { scale: 0.86, logo: 84, gap: space.xl, width: 820 },
-  square: { scale: 0.7, logo: 72, gap: space.lg + space.xs, width: 790 },
+  reel: { scale: 1, logo: logoSize.endCard, gap: space['2xl'], width: 720, menuWidth: 640 },
+  portrait: { scale: 0.86, logo: 84, gap: space.xl, width: 820, menuWidth: 820 },
+  square: { scale: 0.7, logo: 72, gap: space.lg + space.xs, width: 790, menuWidth: 790 },
 } as const
 
 /**
  * The closing card (CTA): lockup, what Dan is, the no-monthly-fee chip, the
- * menu offer and the dan.partners button, which gets a tap near the end.
+ * menu offer and the https://dan.partners button, which gets a tap near the end.
  */
 export function EndCard({ format = 'reel', guide }: { format?: Extract<Format, 'reel' | 'portrait' | 'square'>; guide?: boolean }) {
   const t = useTime()
@@ -43,12 +42,12 @@ export function EndCard({ format = 'reel', guide }: { format?: Extract<Format, '
           <Chip zh={COPY.chipZh} en={COPY.chipEn} scale={s} />
         </div>
         <Rule scale={s} style={enter(t, 1.2, 0.5, 0)} />
-        <div style={{ maxWidth: l.width, ...enter(t, 1.35) }}>
+        <div style={{ maxWidth: l.menuWidth, ...enter(t, 1.35) }}>
           <Bilingual zh={phrases(COPY.menuZh)} en={COPY.menuEn} step="lead" enStep="body" scale={s} />
         </div>
         <div style={enter(t, 1.9)}>
           <div style={press(t, 3.1)}>
-            <UrlButton label={COPY.url} scale={s} />
+            <UrlButton scale={s} />
           </div>
         </div>
       </SafeArea>

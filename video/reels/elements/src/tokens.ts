@@ -87,8 +87,8 @@ export type Box = { x0: number; y0: number; x1: number; y1: number }
  *
  * reel: Instagram reel and story UI. Avoid the top bar (y 0-160), the right
  * button column (x 900-1080 from y 900 down) and the caption area
- * (y 1440-1920). The safe box is x 180-900, y 160-1440: padded the same on
- * both sides, so content centres on the frame (x 540).
+ * (y 1440-1920). Content is centred on the frame (x 540) with symmetric
+ * 180 px side padding, so the safe box is x 180-900, y 160-1440.
  *
  * portrait / square: a 60 px margin, plus the profile grid's 3:4 crop, which
  * trims 34 px from each side of a 4:5 post and 135 px from each side of a

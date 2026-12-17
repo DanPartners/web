@@ -1,0 +1,74 @@
+[
+  {
+    "id": "logo-sheet",
+    "format": "portrait",
+    "duration": 0,
+    "pass": true
+  },
+  {
+    "id": "tokens-sheet",
+    "format": "portrait",
+    "duration": 0,
+    "pass": true
+  },
+  {
+    "id": "hook-title-reel",
+    "format": "reel",
+    "duration": 2.6,
+    "pass": true
+  },
+  {
+    "id": "caption-bar-reel",
+    "format": "reel",
+    "duration": 3,
+    "pass": true
+  },
+  {
+    "id": "solution-reveal-reel",
+    "format": "reel",
+    "duration": 3.6,
+    "pass": true
+  },
+  {
+    "id": "solution-reveal-reel-plain",
+    "format": "reel",
+    "duration": 3.6,
+    "pass": true
+  },
+  {
+    "id": "solution-reveal-portrait",
+    "format": "portrait",
+    "duration": 0,
+    "pass": true
+  },
+  {
+    "id": "solution-reveal-square",
+    "format": "square",
+    "duration": 0,
+    "pass": true
+  },
+  {
+    "id": "end-card-reel",
+    "format": "reel",
+    "duration": 4.5,
+    "pass": true
+  },
+  {
+    "id": "end-card-portrait",
+    "format": "portrait",
+    "duration": 0,
+    "pass": true
+  },
+  {
+    "id": "end-card-square",
+    "format": "square",
+    "duration": 0,
+    "pass": true
+  },
+  {
+    "id": "cover",
+    "format": "cover",
+    "duration": 0,
+    "pass": true
+  }
+]

@@ -34,10 +34,10 @@ export function HookTitle({ zh, en, kicker, guide }: HookTitleProps) {
             <span style={{ ...textStyle('caption', 'en'), fontSize: 28 }}>{kicker.en}</span>
           </div>
         ) : null}
-        <div lang="zh-Hant" style={{ marginTop: space.xl, ...textStyle('display', 'zh'), maxWidth: 820, ...enter(t, 0.3, 0.7, 32) }}>
+        <div lang="zh-Hant" style={{ marginTop: space.xl, ...textStyle('display', 'zh'), maxWidth: 720, ...enter(t, 0.3, 0.7, 32) }}>
           {zh}
         </div>
-        <div lang="en-GB" style={{ marginTop: space.lg, ...textStyle('heading', 'en'), fontWeight: 500, color: color.inkSoft, maxWidth: 820, ...enter(t, 0.7, 0.6) }}>
+        <div lang="en-GB" style={{ marginTop: space.lg, ...textStyle('heading', 'en'), fontWeight: 500, color: color.inkSoft, maxWidth: 720, ...enter(t, 0.7, 0.6) }}>
           {en}
         </div>
       </SafeArea>

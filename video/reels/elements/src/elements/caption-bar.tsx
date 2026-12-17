@@ -28,8 +28,8 @@ export function CaptionBar({ zh, en, step, at = 0.2, bottom = S.y1 - 40 }: Capti
   const t = useTime()
   const style: CSSProperties = {
     position: 'absolute',
-    left: S.x0 + space.md,
-    width: S.x1 - S.x0 - space.md * 2,
+    left: S.x0,
+    width: S.x1 - S.x0,
     bottom: 1920 - bottom,
     display: 'flex',
     alignItems: 'center',
@@ -52,7 +52,7 @@ export function CaptionBar({ zh, en, step, at = 0.2, bottom = S.y1 - 40 }: Capti
         <div lang="zh-Hant" style={{ ...textStyle('heading', 'zh'), fontSize: 44, textWrap: 'pretty' }}>
           {zh}
         </div>
-        <div lang="en-GB" style={{ ...textStyle('body', 'en'), fontSize: 28, color: color.inkSoft, textWrap: 'pretty' }}>
+        <div lang="en-GB" style={{ ...textStyle('body', 'en'), fontSize: 28, color: color.inkSoft, textWrap: 'balance' }}>
           {en}
         </div>
       </div>

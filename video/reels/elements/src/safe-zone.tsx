@@ -6,11 +6,12 @@ import { frame, safe, type Box, type Format } from './tokens'
 const shade = 'rgba(214, 40, 40, 0.22)'
 const edge = 'rgba(214, 40, 40, 0.9)'
 
-/** Instagram UI areas on a 1080x1920 reel, drawn as no-go zones. */
+/** Instagram UI areas on a 1080x1920 reel, drawn as no-go zones. The left 180 px is kept clear to mirror the button column, so content centres on x 540. */
 const REEL_UI: { box: Box; label: string }[] = [
   { box: { x0: 0, y0: 0, x1: 1080, y1: 160 }, label: 'top bar' },
   { box: { x0: 900, y0: 900, x1: 1080, y1: 1440 }, label: 'buttons' },
   { box: { x0: 0, y0: 1440, x1: 1080, y1: 1920 }, label: 'caption area' },
+  { box: { x0: 0, y0: 900, x1: 180, y1: 1440 }, label: 'side padding' },
 ]
 
 export function SafeZoneOverlay({ format }: { format: Format }) {

@@ -135,8 +135,8 @@ export function Chip({ zh, en, scale = 1, style }: { zh: string; en: string; sca
   )
 }
 
-/** The dan.partners button, in the site's seal style. The key action on end cards. */
-export function UrlButton({ label = 'dan.partners', scale = 1, style }: { label?: string; scale?: number; style?: CSSProperties }) {
+/** The https://dan.partners button, in the site's seal style. The key action on end cards. */
+export function UrlButton({ label = 'https://dan.partners', scale = 1, style }: { label?: string; scale?: number; style?: CSSProperties }) {
   return (
     <div
       style={{
