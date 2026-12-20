@@ -38,24 +38,24 @@ export default function FeaturesPage() {
               <L en="Features" zh="功能" />
             </p>
             <h1 className="display m-0 mt-4">
-              <L en="Everything Dan does today" zh="Dan 現有的全部功能" />
+              <L en="What the shop gets on a normal service" zh="店舖在日常營業中得到甚麼" />
             </h1>
             <p className="lead mb-0 mt-5">
               <L
-                en="Dan takes orders and payments online for small UK food businesses. These are the features built and working now, each with a page of its own. Features marked Dan Pro are part of Dan Pro, a paid plan with more, which is on the way."
-                zh="Dan 為英國小型餐飲店舖提供網上點餐及收款服務。以下是現已推出並可使用的功能，每項均有專頁介紹。標示 Dan Pro 的功能，屬於即將推出、功能更多的 Dan Pro 付費計劃。"
+                en="Customers order and pay on their phones. The paid order reaches the board, and kitchen tickets can print in English, Chinese, or both. These are the features built and working now, each with a page of its own. Features marked Dan Pro are part of Dan Pro, a paid plan with more, which is on the way."
+                zh="顧客以手機下單及付款。已付款的訂單送到訂單板，廚房單據可列印英文、中文或兩者。以下是現已推出並可使用的功能，每項均有專頁介紹。標示 Dan Pro 的功能，屬於即將推出、功能更多的 Dan Pro 付費計劃。"
               />
             </p>
             <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">
               {featureGroups.map((group) => (
-                <a key={group.key} className="btn btn-line btn-sm" href={`#${group.key}`}>
+                <a key={group.key} className="btn btn-ink btn-sm" href={`#${group.key}`}>
                   <L en={group.nameEn} zh={group.nameZh} />
                 </a>
               ))}
-              <a className="btn btn-line btn-sm" href="#mcp">
+              <a className="btn btn-ink btn-sm" href="#mcp">
                 <L en="Dan MCP" zh="Dan MCP" />
               </a>
-              <a className="btn btn-line btn-sm" href="#coming">
+              <a className="btn btn-ink btn-sm" href="#coming">
                 <L en="Coming soon" zh="即將推出" />
               </a>
             </nav>
@@ -141,7 +141,7 @@ export default function FeaturesPage() {
               <L en="View the demo" zh="查看示範" />
               <ArrowRight aria-hidden strokeWidth={2} />
             </a>
-            <Link className="btn btn-line" href="/contact">
+            <Link className="btn btn-ink" href="/contact">
               <L en="Get in touch" zh="與我們聯絡" />
             </Link>
           </div>

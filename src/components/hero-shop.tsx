@@ -57,7 +57,7 @@ export function HeroCtas({ qrs }: { qrs: readonly string[] }) {
     <div className="hero-ctas mt-6">
       <div className="hero-ctas__customer">
         <a className="btn btn-seal" href={shop.href} target="_blank" rel="noopener noreferrer" data-testid="hero-order">
-          <L en="Order as a customer" zh="以顧客身分下單" />
+          <L en="Try the live demo" zh="試用示範店舖" />
           <ArrowRight aria-hidden strokeWidth={2} />
         </a>
         <div className="hero-ctas__qr" data-testid="hero-qr">
@@ -67,10 +67,13 @@ export function HeroCtas({ qrs }: { qrs: readonly string[] }) {
           </span>
         </div>
       </div>
-      <a className="btn btn-line" href={site.demoUrl} target="_blank" rel="noopener noreferrer" data-testid="hero-dashboard">
+      <a className="btn btn-ink" href={site.demoUrl} target="_blank" rel="noopener noreferrer" data-testid="hero-dashboard">
         <L en="See the shop dashboard" zh="查看店舖訂單板" />
         <ArrowUpRight aria-hidden strokeWidth={2} />
       </a>
+      <p className="hero-ctas__note m-0">
+        <L en="No call or sales pitch required. Nothing is charged." zh="無需通話，亦無需聽取銷售介紹。不會從銀行卡扣款。" />
+      </p>
     </div>
   );
 }

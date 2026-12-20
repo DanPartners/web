@@ -123,8 +123,8 @@ export const features: Feature[] = [
     group: "ordering",
     nameEn: "Your ordering page",
     nameZh: "你的點餐網頁",
-    lineEn: "A page of your own where customers order and pay, in your colour and with your logo.",
-    lineZh: "店舖專屬的點餐網頁，採用你的顏色及標誌，顧客可在此下單付款。",
+    lineEn: "Customers order and pay on your own page, with no app and no account.",
+    lineZh: "顧客在店舖自己的網頁下單付款，無需應用程式，亦無需開立帳戶。",
     headlineEn: "Your own page for orders, not a marketplace listing.",
     headlineZh: "店舖自己的點餐網頁，而非外賣平台上的一個項目。",
     introEn:
@@ -478,8 +478,8 @@ export const features: Feature[] = [
     group: "shop",
     nameEn: "Orders board",
     nameZh: "訂單板",
-    lineEn: "Every order on one board: New, Preparing, Ready and Served, on any phone or tablet.",
-    lineZh: "所有訂單集中於一個訂單板：新單、準備中、可取及已奉上，任何手機或平板電腦均可使用。",
+    lineEn: "Paid orders land on one board: New, Preparing, Ready and Served, on any phone or tablet.",
+    lineZh: "已付款訂單集中於一個訂單板：新單、準備中、可取及已奉上，任何手機或平板電腦均可使用。",
     headlineEn: "Every order on one board, in the browser.",
     headlineZh: "所有訂單集中在瀏覽器中的訂單板。",
     introEn:

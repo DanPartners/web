@@ -14,7 +14,7 @@ function Actions() {
         <L en="View the demo" zh="查看示範" />
         <ArrowRight aria-hidden strokeWidth={2} />
       </a>
-      <Link className="btn btn-line" href="/contact">
+      <Link className="btn btn-ink" href="/contact">
         <L en="Get in touch" zh="與我們聯絡" />
       </Link>
     </div>

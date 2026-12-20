@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
+import { Faq } from "@/components/faq";
 import { FeatureCard } from "@/components/feature-page";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { HeroDemo } from "@/components/hero-demo";
@@ -64,14 +65,17 @@ export default async function Home() {
                   </span>
                 </p>
                 <h1 className="display hero-in m-0 mt-5" style={{ ["--d" as string]: 1 }}>
-                  <L en="Online orders and payments for small UK businesses." zh="為英國小型企業處理網上訂單及付款。" />
+                  <L
+                    en="Customers order and pay on their phones. You keep the till you already have."
+                    zh="顧客用手機下單付款。你可保留現有收銀機。"
+                  />
                 </h1>
               </div>
               <div className="hero-in lg:pt-1" style={{ ["--d" as string]: 2 }}>
                 <p className="lead m-0">
                   <L
-                    en="Customers order and pay on their phones, for collection or at the table. We are starting with "
-                    zh="顧客以手機下單及付款，可自取或於餐桌點餐。我們先由"
+                    en="Paid collection or table orders land on your orders board. Menus and kitchen tickets can be in English, Chinese, or both. We are starting with "
+                    zh="已付款的自取或堂食訂單會送到訂單板。餐牌及廚房單據可用英文、中文或兩者。我們先由"
                   />
                   <Link className="link" href="/takeaways">
                     <L en="takeaways" zh="外賣店" />
@@ -79,8 +83,15 @@ export default async function Home() {
                   <L en="." zh="開始。" />
                 </p>
                 <HeroCtas qrs={qrs} />
-                <p className="mb-0 mt-4 text-sm leading-relaxed text-ink-soft">
-                  <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />{" "}
+                <ul className="hero-trust m-0 mt-4">
+                  <li>
+                    <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />
+                  </li>
+                  <li>
+                    <L en="Runs beside your current till. No hardware swap on day one." zh="與現有收銀機並行。第一天無需更換硬件。" />
+                  </li>
+                </ul>
+                <p className="mb-0 mt-3 text-sm leading-relaxed text-ink-soft">
                   <Link className="link whitespace-nowrap" href="/pricing">
                     <L en="See pricing" zh="查看價錢" />
                   </Link>
@@ -108,7 +119,17 @@ export default async function Home() {
       {/* Features: six of them, each opening its own page. */}
       <section id="features" className={section}>
         <div className={wrap}>
-          <SectionHead eyebrow={<L en="What is included" zh="功能" />} title={<L en="What the shop works with each day" zh="店舖每天使用的功能" />} />
+          <SectionHead
+            eyebrow={<L en="What is included" zh="功能" />}
+            title={<L en="Paid orders on the board, tickets in the kitchen" zh="已付款訂單上板，廚房即有單據" />}
+          >
+            <p className="m-0">
+              <L
+                en="Your own ordering page, table QR, bilingual menus and kitchen tickets, and an orders board on any phone or tablet. Dan sits beside the till you already use."
+                zh="店舖自己的下單網頁、餐桌二維碼、中英餐牌及廚房單據，以及任何手機或平板電腦上的訂單板。Dan 與你現有的收銀機並行使用。"
+              />
+            </p>
+          </SectionHead>
           <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
             {highlights.map((feature, i) => (
               <li key={feature.slug} className="reveal m-0" style={{ ["--d" as string]: i % 3 }}>
@@ -117,7 +138,7 @@ export default async function Home() {
             ))}
           </ul>
           <div className="reveal mt-10">
-            <Link className="btn btn-line" href="/features">
+            <Link className="btn btn-ink" href="/features">
               <L en="See all features" zh="查看所有功能" />
               <ArrowRight aria-hidden strokeWidth={2} />
             </Link>
@@ -132,16 +153,29 @@ export default async function Home() {
             <p className="m-0">
               <L en={copy.pricingLeadEn} zh={copy.pricingLeadZh} />
             </p>
+            <p className="m-0">
+              <L en={copy.pricingValueEn} zh={copy.pricingValueZh} />
+            </p>
           </SectionHead>
 
           <FeeBreakdown pricing={pricing} summary />
 
-          <div className="reveal mt-8">
-            <Link className="btn btn-line" href="/pricing">
+          <p className="reveal mb-0 mt-6 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
+            <L en={copy.fitNoteEn} zh={copy.fitNoteZh} />
+          </p>
+
+          <div className="reveal mt-8 flex flex-wrap gap-3">
+            <Link className="btn btn-seal" href="/pricing">
               <L en="See full pricing" zh="查看完整價錢" />
               <ArrowRight aria-hidden strokeWidth={2} />
             </Link>
+            <a className="btn btn-ink" href={site.orderDemoUrl} target="_blank" rel="noopener noreferrer">
+              <L en="Try the live demo" zh="試用示範店舖" />
+            </a>
           </div>
+          <p className="reveal mb-0 mt-3 text-sm leading-relaxed text-ink-soft">
+            <L en="No call needed. Open a demo shop and order as a customer." zh="無需通話。開啟示範店舖，以顧客身分下單即可。" />
+          </p>
         </div>
       </section>
 
@@ -162,7 +196,7 @@ export default async function Home() {
           <ul className="reveal m-0 mt-10 flex list-none flex-wrap gap-3 p-0">
             {businesses.map((business) => (
               <li key={business.slug} className="m-0">
-                <Link href={`/${business.slug}`} className={`btn ${business.lead ? "btn-seal" : "btn-line"}`}>
+                <Link href={`/${business.slug}`} className={`btn ${business.lead ? "btn-seal" : "btn-ink"}`}>
                   <L en={business.nameEn} zh={business.nameZh} />
                   {business.lead ? (
                     <span className="text-sm font-medium opacity-80">
@@ -175,6 +209,8 @@ export default async function Home() {
           </ul>
         </div>
       </section>
+
+      <Faq compact />
 
       {/* Contact, with what Dan does to get a shop started. */}
       <section id="contact" className={`on-ink bg-ink text-paper ${section}`}>
@@ -206,10 +242,16 @@ export default async function Home() {
               <Link className="btn btn-paper" href="/contact">
                 <L en="Contact us" zh="聯絡我們" />
               </Link>
-              <a className="btn border-paper/30 text-paper hover:border-paper hover:bg-paper/10" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-                <L en="View the demo" zh="查看示範" />
+              <a className="btn btn-paper" href={site.orderDemoUrl} target="_blank" rel="noopener noreferrer">
+                <L en="Try the live demo" zh="試用示範店舖" />
               </a>
             </div>
+            <p className="mb-0 mt-4 text-sm leading-relaxed text-paper/75">
+              <L
+                en="Prefer to look first? The demo shops are open now, with no call required."
+                zh="想先自行查看？示範店舖現已開放，無需通話。"
+              />
+            </p>
           </div>
           <div>
             <p className="eyebrow m-0">

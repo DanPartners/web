@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Faq } from "@/components/faq";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { L } from "@/components/l";
 import { SiteShell, wrap } from "@/components/site-frame";
@@ -46,6 +47,9 @@ export default async function PricingPage() {
             <p className="lead mb-0 mt-5">
               <L en={copy.pricingLeadEn} zh={copy.pricingLeadZh} />
             </p>
+            <p className="lead mb-0 mt-3">
+              <L en={copy.pricingValueEn} zh={copy.pricingValueZh} />
+            </p>
           </div>
         </div>
       </section>
@@ -66,15 +70,25 @@ export default async function PricingPage() {
             <L en="." zh="。" />
           </p>
 
+          <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
+            <L en={copy.fitNoteEn} zh={copy.fitNoteZh} />
+          </p>
+
           <div className="reveal mt-10 flex flex-wrap gap-3">
-            <Link className="btn btn-seal" href="/contact">
-              <L en="Get in touch" zh="與我們聯絡" />
-            </Link>
-            <a className="btn btn-line" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
-              <L en="View the demo" zh="查看示範" />
+            <a className="btn btn-seal" href={site.orderDemoUrl} target="_blank" rel="noopener noreferrer">
+              <L en="Try the live demo" zh="試用示範店舖" />
               <ArrowRight aria-hidden strokeWidth={2} />
             </a>
+            <Link className="btn btn-ink" href="/contact">
+              <L en="Get in touch" zh="與我們聯絡" />
+            </Link>
           </div>
+          <p className="mb-0 mt-4 text-sm leading-relaxed text-ink-soft">
+            <L
+              en={`${copy.heroNoteEn} No call or sales pitch required to try a demo shop.`}
+              zh={`${copy.heroNoteZh}試用示範店舖無需通話，亦無需聽取銷售介紹。`}
+            />
+          </p>
           <p className="mb-0 mt-5 text-[0.9375rem]">
             <Link className="link" href="/features">
               <L en="See all features" zh="查看所有功能" />
@@ -82,6 +96,8 @@ export default async function PricingPage() {
           </p>
         </div>
       </section>
+
+      <Faq />
     </SiteShell>
   );
 }

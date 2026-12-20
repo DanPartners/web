@@ -35,7 +35,7 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-const title = "Dan 單 | Online orders and payments for small UK businesses";
+const title = "Dan 單 | Customers order and pay on their phones";
 
 export const revalidate = 3600;
 

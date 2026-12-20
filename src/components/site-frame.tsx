@@ -2,6 +2,7 @@ import Link from "next/link";
 import { L } from "@/components/l";
 import { LangSwitch } from "@/components/lang-switch";
 import { DanMark } from "@/components/mark";
+import { SiteHead } from "@/components/site-head";
 import { headerNav, type SitePage } from "@/lib/site-pages";
 import { site } from "@/site";
 
@@ -50,7 +51,7 @@ export function SiteShell({
         <L en="Skip to content" zh="跳至內容" />
       </a>
 
-      <header className="site-head">
+      <SiteHead>
         <div className={`${wrap} flex h-16 items-center justify-between gap-3`}>
           <Link href={home ? "#top" : "/"} className="flex shrink-0 items-center gap-2.5 no-underline" aria-label="Dan">
             <DanMark size={34} />
@@ -81,7 +82,7 @@ export function SiteShell({
             </a>
           </div>
         </div>
-      </header>
+      </SiteHead>
 
       <main id="main">{children}</main>
 
