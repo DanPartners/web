@@ -114,7 +114,7 @@ All links live in `src/site.ts`:
 - `orderOrigin`: the ordering site. Demo shops in `src/lib/demos.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
 - `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
-- `contactEmail`: where `/contact` sends a shop's message (`join@dan.partners`), by opening the visitor's email app.
+- `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
 - `email`: an address. Empty hides the button.
 

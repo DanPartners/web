@@ -28,5 +28,5 @@ export const site = {
   whatsapp: "",
   email: "",
   /** Where the contact page sends a shop's message. */
-  contactEmail: "join@dan.partners",
+  contactEmail: "hello@dan.partners",
 };
