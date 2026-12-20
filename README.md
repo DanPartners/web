@@ -42,7 +42,7 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 - **`/features/`** also holds the Dan MCP block (`#mcp`), which was on the home page before.
 - The copy moved as it was. Nothing new is claimed.
 
-**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. On a phone the header shows only the language switch and Log in, as before; the other pages are linked from the home page and the footer.
+**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. On a phone the header shows only the language switch and Log in, as before; the other pages are linked from the home page and the footer. On a phone the header hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on.
 
 **Old links still work.** A link to a home part that moved, such as `/#eat-in` or `/#mcp`, is sent on to its new place (`/how-it-works/#eat-in`, `/features/#mcp`) by a one-line script in the home page. `/#how`, `/#features`, `/#pricing`, `/#business` and `/#contact` still land on the home summary.
 

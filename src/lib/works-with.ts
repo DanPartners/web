@@ -13,12 +13,12 @@ export type WorksStatus = "supported" | "planned";
 export const worksWithSection = {
   eyebrowEn: "Works with",
   eyebrowZh: "配合使用",
-  titleEn: "Payments and tills",
-  titleZh: "付款及收銀機",
+  titleEn: "Keep the till. Add online and QR orders beside it.",
+  titleZh: "保留收銀機，在旁邊加上網上及二維碼訂單。",
   introEn:
-    "Dan does not replace your till. Keep your existing till system, and run Dan beside it while you switch at your own pace. Already on Stripe? You can sign in with your Stripe login when you connect: Stripe opens a new account for the shop under it, and Dan's card payments go there. No payment provider yet? We will set you up with Stripe, on the shop's own account. Square and other tills, such as SumUp POS, are planned but not available yet.",
+    "Dan does not replace your till. Keep your existing till system, and run Dan beside it for online and QR orders. You do not need to rip out hardware on day one. Already on Stripe? You can sign in with your Stripe login when you connect: Stripe opens a new account for the shop under it, and Dan's card payments go there. No payment provider yet? We will set you up with Stripe, on the shop's own account. Square and other tills, such as SumUp POS, are planned but not available yet. If you want a full till replacement today, we will tell you straight.",
   introZh:
-    "Dan 不會取代你的收銀機。店舖可保留現有的收銀系統，並按自己的節奏讓 Dan 與之並行使用。已在使用 Stripe？連接時可用你的 Stripe 登入資料登入，Stripe 會在其下為店舖開設新帳戶，經 Dan 的銀行卡付款會存入該帳戶。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。Square 及其他收銀機（例如 SumUp POS）已在計劃中，但目前尚未提供。",
+    "Dan 不會取代你的收銀機。店舖可保留現有的收銀系統，並讓 Dan 在旁邊處理網上及二維碼訂單。第一天無需拆除硬件。已在使用 Stripe？連接時可用你的 Stripe 登入資料登入，Stripe 會在其下為店舖開設新帳戶，經 Dan 的銀行卡付款會存入該帳戶。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。Square 及其他收銀機（例如 SumUp POS）已在計劃中，但目前尚未提供。如果你今天便要全面更換收銀機，我們會直接說明。",
 };
 
 export type WorksRow = {

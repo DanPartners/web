@@ -114,8 +114,10 @@ test("fallback copy states the new deal and drops the old tiers", () => {
   assert.match(text, /payments in person or by bank transfer/);
   assert.match(text, /1\.5% \+ 20p/);
   assert.match(text, /2\.5% \+ 20p/);
-  assert.match(text, /What shops pay to use Dan/);
-  assert.match(text, /商店使用 Dan 的費用/);
+  assert.match(text, /What a shop pays, and what that fee covers/);
+  assert.match(text, /店舖支付的費用，以及費用包括甚麼/);
+  assert.match(text, /beside your current till/);
+  assert.match(text, /marketplace commission/);
 });
 
 test("the search description fits in a search result", () => {

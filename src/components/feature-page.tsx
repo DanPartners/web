@@ -35,7 +35,7 @@ function Actions({ demo }: { demo?: FeatureDemo }) {
           <ArrowRight aria-hidden strokeWidth={2} />
         </a>
       ) : null}
-      <Link className={link ? "btn btn-line" : "btn btn-seal"} href="/contact">
+      <Link className={link ? "btn btn-ink" : "btn btn-seal"} href="/contact">
         <L en="Get in touch" zh="與我們聯絡" />
       </Link>
     </div>

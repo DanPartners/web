@@ -93,7 +93,7 @@ export function OrderFlow({ summary = false }: { summary?: boolean }) {
 
         {summary ? (
           <div className="reveal mt-12">
-            <Link className="btn btn-line" href="/how-it-works">
+            <Link className="btn btn-ink" href="/how-it-works">
               <L en="How it works in full" zh="了解完整運作方式" />
               <ArrowRight aria-hidden strokeWidth={2} />
             </Link>

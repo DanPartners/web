@@ -73,6 +73,10 @@ export type PricingCopy = {
   pricingTitleZh: string;
   pricingLeadEn: string;
   pricingLeadZh: string;
+  pricingValueEn: string;
+  pricingValueZh: string;
+  fitNoteEn: string;
+  fitNoteZh: string;
   freeBodyEn: string;
   freeBodyZh: string;
   setupSrEn: string;
@@ -222,9 +226,9 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
 
   return {
     // Search results show about 155 characters: keep this under 160.
-    metaDescriptionEn: `Your own ordering page and QR codes for UK takeaways and small food businesses. Customers order and pay on their phones. ${free} a month on the Free plan.`,
+    metaDescriptionEn: `Customers order and pay on their phones. Your own page, beside the till you have. ${free} a month on the Free plan.`,
     metaFreeEn: `${free} a month on the Free plan.`,
-    metaPricingEn: `Pricing for Dan, online orders and payments for small UK food businesses. The Free plan is ${free} a month, with a fee on card payments only.`,
+    metaPricingEn: `What a shop pays for Dan: ${free} a month on the Free plan, and a capped fee on card payments through Dan only.`,
     heroEn: joinParts([
       `The monthly plan is ${free}.`,
       `Dan's fee is ${rate} on each card payment taken through Dan, for online ordering and table QR, capped at ${cap} an order.`,
@@ -252,10 +256,18 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",
-    pricingTitleEn: "What shops pay to use Dan",
-    pricingTitleZh: "商店使用 Dan 的費用",
-    pricingLeadEn: "No monthly fee. You only pay on each card payment.",
-    pricingLeadZh: "沒有月費，只按每筆卡付款收費。",
+    pricingTitleEn: "What a shop pays, and what that fee covers",
+    pricingTitleZh: "店舖支付的費用，以及費用包括甚麼",
+    pricingLeadEn: "No monthly fee. You pay Dan only on each card payment through Dan.",
+    pricingLeadZh: "沒有月費。只有經 Dan 的銀行卡付款，才收取 Dan 的費用。",
+    pricingValueEn:
+      "That fee covers your own ordering page, QR codes for collection or the table, and the orders board. Card money settles to the shop. Dan does not hold it.",
+    pricingValueZh:
+      "這項費用包括店舖自己的下單網頁、自取或餐桌二維碼，以及訂單板。銀行卡款項結算至店舖。Dan 不代管款項。",
+    fitNoteEn:
+      "Dan starts beside your current till for online and QR orders, so you do not need to rip out hardware on day one. If you are happy paying marketplace commission, or you want a full till replacement today, we will tell you straight.",
+    fitNoteZh:
+      "Dan 先與你現有的收銀機並行，處理網上及二維碼訂單，第一天無需拆除硬件。如果你願意支付交易平台佣金，或今天便要全面更換收銀機，我們會直接說明。",
     freeBodyEn: "The ordering page, QR codes and the orders board are included. Dan Basic is the Free plan.",
     freeBodyZh: "包括下單網頁、二維碼及訂單板。Dan Basic 即免費計劃。",
     setupSrEn: `The usual setup fee is ${compare}. The price is ${setup}. No VAT charged.`,

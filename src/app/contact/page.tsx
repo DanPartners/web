@@ -16,8 +16,8 @@ export default function ContactPage() {
           <SectionHead eyebrow={<L en="Contact" zh="聯絡" />} title={<L en="Contact us" zh="聯絡我們" />}>
             <p className="m-0">
               <L
-                en="Tell us about your shop. We read every message, and we reply in Cantonese, Mandarin or English."
-                zh="請告訴我們你的店舖。我們會閱讀每則訊息，並以粵語、普通話或英語回覆。"
+                en="Tell us about your shop. We read every message, and we reply in Cantonese, Mandarin or English. If you would rather look first, the live demo shops need no call."
+                zh="請告訴我們你的店舖。我們會閱讀每則訊息，並以粵語、普通話或英語回覆。如想先自行查看，示範店舖無需通話。"
               />
             </p>
           </SectionHead>
