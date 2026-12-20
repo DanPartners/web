@@ -112,7 +112,7 @@ export const demos: readonly DemoShop[] = [
       [5, "Mango Passion Green Tea", "芒果百香綠茶", 490, "3bf13fad1f5d14a86dd5af3c2e6b57c7ffedecd82863b47d9657d5e2333b1da5"],
       [6, "Lychee Rose Oolong", "荔枝玫瑰烏龍", 490, "2ab41b1526f7dc79a90825e0ba18a6a6044011c8d3d36c2e3bd08d932e40faa6"],
       [7, "Fresh Lemon Black Tea", "鮮檸檬紅茶", 420, "155d26426410e00980102cd516e7da84171b47c53ce76427f5927a8921e664bf"],
-      [8, "Strawberry Yogurt Drink", "士多啤梨乳酸", 480, "112d379c4376c94d12ab872beb18c29fbe165cfb3c767f4f7208aaf2b244f0b7"],
+      [8, "Strawberry Yakult", "士多啤梨乳酸", 480, "112d379c4376c94d12ab872beb18c29fbe165cfb3c767f4f7208aaf2b244f0b7"],
       [9, "Matcha Red Bean Latte", "抹茶紅豆鮮奶", 540, "643d19411412be9f6243c0585d1addbbc5e7044ec34293835ba5fcfcaa179fdd"],
       [10, "Cheese Foam Jasmine", "芝士奶蓋茉莉綠茶", 520, "db7efa9c9eff3d8cf68402317c23fac8b6de60129bc1b90855830a54b4150f4f"],
       [11, "Mango Pomelo Sago", "楊枝甘露", 580, "f9fc5731b6eb64aaa4ccd7cd5b1150ba7ffe1f293718dbbc937c0ab6d82c6861"],
