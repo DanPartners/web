@@ -51,7 +51,7 @@ export type FeatureShot = {
   altZh: string;
 };
 
-/** Where the page's "try it" button goes. Dan Pro features have none: the demos are on Dan Basic. */
+/** Where the page's "try it" button goes. Dan Pro features have none, except a shop's own ordering site: the demos these open are on Dan Basic. */
 export type FeatureDemo = "order" | "pearl" | "dashboard";
 
 export type Feature = {
@@ -206,8 +206,8 @@ export const features: Feature[] = [
         zh: "目前不設預約取餐時間。預約訂單即將隨 Dan Pro 推出。",
       },
       {
-        en: "Dan does not send a text or an email when the order is ready: the customer sees it on the order's page.",
-        zh: "訂單可取時，Dan 不會發送短訊或電郵；顧客可在訂單頁面查看。",
+        en: "Dan does not send a text or an email when the order is ready. The customer sees it on the order's page, or in a notification if they allow one.",
+        zh: "訂單可取時，Dan 不會發送短訊或電郵；顧客可在訂單頁面查看，或在允許通知後從手機通知得知。",
       },
     ],
     demo: "order",
@@ -267,8 +267,8 @@ export const features: Feature[] = [
       kind: "phone",
       width: 780,
       height: 1688,
-      altEn: "A table's menu on a phone, with one bill for the whole table and who added each line.",
-      altZh: "手機上的餐桌餐牌，全桌共用一張賬單，並列明每項由誰加入。",
+      altEn: "A table's bill on a phone: one bill for the whole table, with who added each line.",
+      altZh: "手機上的餐桌賬單，全桌共用一張賬單，並列明每項由誰加入。",
     },
     related: ["floor-plan", "table-calls", "ways-to-pay"],
   },
@@ -313,8 +313,8 @@ export const features: Feature[] = [
       kind: "phone",
       width: 780,
       height: 1688,
-      altEn: "Checkout on a phone with delivery chosen, an address and postcode filled in, and the delivery fee on the bill.",
-      altZh: "手機上的結賬頁面已選擇外送，填上地址及郵政編碼，賬單上列出外送費。",
+      altEn: "Checkout on a phone with delivery chosen, its fee and minimum order, and an address and postcode filled in.",
+      altZh: "手機上的結賬頁面已選擇外送，列出外送費及最低消費，並已填上地址及郵政編碼。",
     },
     related: ["ways-to-pay", "order-ahead", "kitchen-printing"],
   },
@@ -340,8 +340,8 @@ export const features: Feature[] = [
         zh: "支援的手機會顯示 Apple Pay 及 Google Pay。",
       },
       {
-        en: "An order to pay at the counter waits on the board under To pay. Once you mark it Paid, the shop starts it.",
-        zh: "到櫃檯付款的訂單會在訂單板的「未付款」部分等候；你標示為已付款後，店舖才開始準備。",
+        en: "An order to pay at the counter waits in New, marked To pay. Once you mark it Paid, the shop starts it.",
+        zh: "到櫃檯付款的訂單會在「新單」等候，並標示為「未付款」；你標示為已付款後，店舖才開始準備。",
       },
       {
         en: "For a bank transfer, the customer sees your account details and a reference. You mark it Paid or Not received.",
@@ -415,8 +415,8 @@ export const features: Feature[] = [
       kind: "phone",
       width: 780,
       height: 1688,
-      altEn: "An item on a phone, with its choices, extras and allergens.",
-      altZh: "手機上的項目詳情，列出選項、附加項目及致敏原。",
+      altEn: "An item on a phone, with its allergens and its choices.",
+      altZh: "手機上的項目詳情，列出致敏原及選項。",
     },
     related: ["menu-import", "stock-counts", "menu-languages"],
   },
@@ -452,8 +452,8 @@ export const features: Feature[] = [
     ],
     notes: [
       {
-        en: "Dan does not send a text or a notification. The customer is told while the page is open.",
-        zh: "Dan 不會發送短訊或通知；顧客須開啟頁面查看。",
+        en: "Dan does not send a text. A customer who allows it gets a notification when the order is ready, even with the page closed. Safari on an iPhone does not offer this yet.",
+        zh: "Dan 不會發送短訊。顧客如允許通知，即使已關閉頁面，訂單準備好時手機仍會收到通知；iPhone 的 Safari 暫未支援。",
       },
       {
         en: "If the shop rejects or cancels a paid order, the page says so, and that a refund can take a few days to reach the card.",
@@ -478,8 +478,8 @@ export const features: Feature[] = [
     group: "shop",
     nameEn: "Orders board",
     nameZh: "訂單板",
-    lineEn: "Paid orders land on one board: New, Preparing, Ready and Served, on any phone or tablet.",
-    lineZh: "已付款訂單集中於一個訂單板：新單、準備中、可取及已奉上，任何手機或平板電腦均可使用。",
+    lineEn: "Paid orders land on one board: New, Preparing, Ready and Completed, on any phone or tablet.",
+    lineZh: "已付款訂單集中於一個訂單板：新單、製作中、可取及已完成，任何手機或平板電腦均可使用。",
     headlineEn: "Every order on one board, in the browser.",
     headlineZh: "所有訂單集中在瀏覽器中的訂單板。",
     introEn:
@@ -487,16 +487,16 @@ export const features: Feature[] = [
     introZh: "店舖可在任何手機、平板電腦或電腦的瀏覽器中開啟訂單，無需安裝任何軟件。每張訂單都在同樣的四欄之間移動。",
     points: [
       {
-        en: "New is split in two: To pay, for an order to pay at the counter, and Paid.",
-        zh: "新單分為兩部分：未付款（到櫃檯付款的訂單）及已付款。",
+        en: "An order still to pay at the counter is greyed in New until you mark it Paid, so the ones to make stand out.",
+        zh: "尚待到櫃檯付款的訂單會在「新單」以灰色顯示，直至你標示為已付款，讓可以開始製作的訂單更清楚。",
       },
       {
         en: "A sound plays when a new order arrives. Each device can mute it.",
         zh: "新訂單到達時會發出提示聲，每部裝置均可靜音。",
       },
       {
-        en: "Take an order at the counter or by phone with New order. It starts in Preparing.",
-        zh: "櫃檯或電話訂單可用「新訂單」輸入，直接進入「準備中」。",
+        en: "Take an order at the counter or by phone with Create order. It starts in Preparing.",
+        zh: "櫃檯或電話訂單可用「開單」輸入，直接進入「製作中」。",
       },
       {
         en: "Change, cancel or reject an order from its own page. A paid card order that is cancelled is refunded in full.",
@@ -515,8 +515,8 @@ export const features: Feature[] = [
       kind: "screen",
       width: 1920,
       height: 1200,
-      altEn: "The orders board in the dashboard, with orders under New, Preparing, Ready and Served.",
-      altZh: "控制台的訂單板，訂單分列於新單、準備中、可取及已奉上。",
+      altEn: "The orders board in the dashboard, with orders under New, Preparing, Ready and Completed.",
+      altZh: "控制台的訂單板，訂單分列於新單、製作中、可取及已完成。",
     },
     related: ["kitchen-printing", "floor-plan", "sales"],
   },
@@ -566,8 +566,8 @@ export const features: Feature[] = [
       kind: "screen",
       width: 1920,
       height: 1200,
-      altEn: "Printers in the dashboard's Settings, with a Star kitchen printer online.",
-      altZh: "控制台設定中的打印機，一部 Star 廚房打印機在線。",
+      altEn: "Printers in the dashboard's Settings, with a kitchen printer and a bar printer online.",
+      altZh: "控制台設定中的打印機，廚房及酒吧的打印機均在線。",
     },
     related: ["orders-board", "kitchen-screens", "floor-plan"],
   },
@@ -598,7 +598,7 @@ export const features: Feature[] = [
       },
       {
         en: "A bar along the bottom counts new, preparing and ready orders, busy tables and what is to pay.",
-        zh: "底部資訊列顯示新單、準備中及可取的訂單數目、有客餐桌，以及待付金額。",
+        zh: "底部資訊列顯示新單、製作中及可取的訂單數目、有客餐桌，以及待付金額。",
       },
     ],
     notes: [
@@ -612,8 +612,8 @@ export const features: Feature[] = [
       kind: "screen",
       width: 1920,
       height: 1200,
-      altEn: "The floor plan in the dashboard, with busy tables and one table's orders open.",
-      altZh: "控制台的座位圖，顯示有客的餐桌，並打開了其中一張餐桌的訂單。",
+      altEn: "The floor plan in the dashboard, with busy tables and one table's menu open: a new order, mark paid, move or print the bill.",
+      altZh: "控制台的座位圖，顯示有客的餐桌，並打開了其中一張餐桌的選單，可新增訂單、標示已付款、轉桌或列印賬單。",
     },
     related: ["table-ordering", "table-calls", "orders-board"],
   },
@@ -700,8 +700,8 @@ export const features: Feature[] = [
       kind: "screen",
       width: 1920,
       height: 1200,
-      altEn: "An imported menu waiting to be checked, each line marked New, Changed or Same as menu.",
-      altZh: "匯入後等待核對的餐牌，每行標示為新增、已更改或與餐牌相同。",
+      altEn: "An imported menu waiting to be checked, with one line marked New and one marked Changed.",
+      altZh: "匯入後等待核對的餐牌，一項標示為新增，一項標示為已更改。",
     },
     related: ["menu-and-allergens", "ai-assistant", "menu-languages"],
   },
@@ -768,8 +768,8 @@ export const features: Feature[] = [
     introZh: "輸入某個項目的數量。每張訂單（櫃檯、餐桌或網上）都會扣減售出的份數，數量為零時，該項目會即時在各處顯示售罄。",
     points: [
       {
-        en: "The menu and New order show how many are left, such as 5 left. Customers never see the count.",
-        zh: "餐牌及「新訂單」會顯示剩餘數量，例如「剩 5 份」。顧客不會看到數量。",
+        en: "The menu and Create order show how many are left, such as 5 left. Customers never see the count.",
+        zh: "餐牌及「開單」會顯示剩餘數量，例如「剩 5」。顧客不會看到數量。",
       },
       {
         en: "Two customers can never both get the last one.",
@@ -950,8 +950,8 @@ export const features: Feature[] = [
       kind: "screen",
       width: 1920,
       height: 1200,
-      altEn: "The Kitchen page, with each station's tickets and two running late.",
-      altZh: "廚房頁面，列出每個工作站的單據，其中兩張已逾時。",
+      altEn: "The Kitchen page, with each station's tickets and two orders running late.",
+      altZh: "廚房頁面，列出每個工作站的單據，其中兩張訂單已逾時。",
     },
     related: ["kitchen-printing", "orders-board", "table-calls"],
   },

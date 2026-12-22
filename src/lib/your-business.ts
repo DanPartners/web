@@ -77,9 +77,9 @@ export const businesses: BusinessCopy[] = [
     headlineEn: "Guests order at the table. The order reaches the shop.",
     headlineZh: "顧客在餐桌下單，訂單送達店舖。",
     subEn:
-      "A guest scans the QR code on the table and orders from their phone. The table pays by card on the phone, or at the counter first. Delivery by your own driver can be turned on as well. A shop chooses table service or collection, not both.",
+      "A guest scans the QR code on the table and orders from their phone. The table pays by card on the phone, or at the counter first. Delivery by your own driver can be turned on as well. A shop can use table service or collection, or both at once.",
     subZh:
-      "顧客掃描餐桌上的二維碼，以手機下單。餐桌可以手機用銀行卡付款，或先到櫃檯付款。亦可開啟由店舖司機負責的外送。店舖須選擇堂食或自取，不能兩者並用。",
+      "顧客掃描餐桌上的二維碼，以手機下單。餐桌可以手機用銀行卡付款，或先到櫃檯付款。亦可開啟由店舖司機負責的外送。店舖可採用堂食或自取，或同時採用兩者。",
     benefits: [
       {
         en: "Table QR ordering. You choose table service, and each table has its own QR code.",
@@ -99,9 +99,9 @@ export const businesses: BusinessCopy[] = [
       },
     ],
     paymentEn:
-      "A table pays by card on the phone, or at the counter first, as you set. An order to pay at the counter waits under To pay until you mark it Paid. Card payments through Dan use Stripe Connect on the shop's own account and settle to the shop. Dan does not hold the money. You confirm a bank transfer before that order is treated as paid.",
+      "A table pays by card on the phone, or at the counter first, as you set. An order to pay at the counter waits in New, marked To pay, until you mark it Paid. Card payments through Dan use Stripe Connect on the shop's own account and settle to the shop. Dan does not hold the money. You confirm a bank transfer before that order is treated as paid.",
     paymentZh:
-      "餐桌可以手機用銀行卡付款，或先到櫃檯付款，由你設定。到櫃檯付款的訂單會列於未付款，直至你標示為已付款。經 Dan 的銀行卡付款使用 Stripe Connect，記入店舖自己的帳戶，並結算至店舖。Dan 不代管款項。銀行轉帳須由你確認收款後，訂單方視為已付。",
+      "餐桌可以手機用銀行卡付款，或先到櫃檯付款，由你設定。到櫃檯付款的訂單會在「新單」等候，並標示為「未付款」，直至你標示為已付款。經 Dan 的銀行卡付款使用 Stripe Connect，記入店舖自己的帳戶，並結算至店舖。Dan 不代管款項。銀行轉帳須由你確認收款後，訂單方視為已付。",
     limitEn: "Dan takes orders. It does not take table bookings yet: they are coming with Dan Pro.",
     limitZh: "Dan 負責接收訂單。Dan 暫未接受訂座，訂座功能即將隨 Dan Pro 推出。",
   },

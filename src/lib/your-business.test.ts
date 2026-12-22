@@ -44,9 +44,12 @@ test("type copy matches pay first and Basic's address (DAN-118, DAN-121)", () =>
 test("no type is told to choose between collection and table service (DAN-143)", () => {
   const text = JSON.stringify(businesses);
   // Collection, table service and delivery are switches of their own: on alone or together.
-  assert.doesNotMatch(text, /uses one of these|only one of/i);
-  assert.doesNotMatch(text, /只採用其中一種|只選用其中一種/);
+  assert.doesNotMatch(text, /uses one of these|only one of|not both/i);
+  assert.doesNotMatch(text, /只採用其中一種|只選用其中一種|不能兩者/);
   const cafes = JSON.stringify(businessBySlug("cafes"));
   assert.match(cafes, /either, or both at once/);
   assert.match(cafes, /同時採用兩者/);
+  const restaurants = JSON.stringify(businessBySlug("restaurants"));
+  assert.match(restaurants, /or both at once/);
+  assert.match(restaurants, /同時採用兩者/);
 });

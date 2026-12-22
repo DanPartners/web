@@ -84,7 +84,9 @@ test("copy keeps to the website's rules (DAN-106, DAN-148)", () => {
   for (const pattern of banned) {
     assert.equal(pattern.test(text), false, pattern.toString());
   }
-  // The board's words match the home page.
-  assert.match(text, /New, Preparing, Ready and Served/);
-  assert.match(text, /新單、準備中、可取及已奉上/);
+  // The board's columns are the ones the dashboard shows, and an order's own page can tell the phone (DAN-187).
+  assert.match(text, /New, Preparing, Ready and Completed/);
+  assert.match(text, /新單、製作中、可取及已完成/);
+  assert.doesNotMatch(text, /with New order|「新訂單」|under To pay/);
+  assert.doesNotMatch(text, /text or a notification|短訊或通知/);
 });
