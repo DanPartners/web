@@ -28,14 +28,14 @@ const bodoni = Bodoni_Moda({
   display: "swap",
 });
 
-// The ordering site's display face, for the hero demo's phone and paper bill.
+// The ordering site's display face, for the phone and the paper bill in the demo.
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
   display: "swap",
 });
 
-const title = "Dan 單 | Customers order and pay on their phones";
+const title = "Dan 單 | Online orders and payments for small UK businesses";
 
 export const revalidate = 3600;
 

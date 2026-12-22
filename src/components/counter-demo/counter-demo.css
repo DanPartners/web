@@ -20,7 +20,7 @@
 
 /* The stage's size, held until it is measured and its faces have loaded */
 .dc-hold {
-  aspect-ratio: 390 / 640;
+  aspect-ratio: 390 / 592;
 }
 
 @container dc (min-width: 560px) {
@@ -53,19 +53,6 @@
 .dc-faces > i { font: normal 600 13px var(--dc-display); }
 .dc-faces > em { font: normal 650 13px var(--dc-display); }
 
-@keyframes dc-carry {
-  35% { transform: scale(1.03); filter: drop-shadow(0 14px 18px rgba(74, 52, 28, 0.22)); }
-  90%, 100% { transform: none; filter: none; }
-}
-
-/* The bill lifts off the phone, turns a little as it travels, and settles at
-   the pile's own angle */
-@keyframes dc-send {
-  0% { transform: none; filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 6px 10px rgba(74, 52, 28, 0.16)); }
-  35% { transform: rotate(-5deg) scale(1.05); filter: drop-shadow(0 2px 0 rgba(27, 25, 22, 0.12)) drop-shadow(0 26px 30px rgba(74, 52, 28, 0.3)); }
-  100% { transform: rotate(var(--dc-turn)); filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 8px 10px rgba(74, 52, 28, 0.2)); }
-}
-
 /* The stamp comes down onto the paper and stops, as the ordering site's does */
 @keyframes dc-stamp {
   from { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.35); }
@@ -77,18 +64,6 @@
   100% { opacity: 0; transform: scale(1.35); }
 }
 
-/* Compact: the paid slip goes up and away off the phone, to the shop */
-@keyframes dc-away {
-  35% { transform: translateY(-16px) rotate(-3deg) scale(1.03); opacity: 1; }
-  100% { transform: translateY(-150px) rotate(-7deg) scale(1.04); opacity: 0; }
-}
-
-/* The camera's scan line, looking for a code */
-@keyframes cam-scan {
-  from { top: 8%; }
-  to { top: 92%; }
-}
-
 /* Live: a dot that breathes */
 @keyframes op-live {
   50% { opacity: 0.35; }
@@ -98,7 +73,7 @@
   from { clip-path: inset(0 0 100% 0); transform: translateY(-6px); opacity: 0.35; }
 }
 
-/* All rules belong to this demo, in each of its three designs. */
+/* All rules belong to the home page's demo, in both of its designs. */
 .dc {
   & .ss-stage {
     /* Dan's look, from the dashboard's own tokens */
@@ -138,40 +113,12 @@
     --dc-paper: #fffdf8;
     --dc-slip: #fffef8;
     --dc-slip-ink: #1a1612;
-    --gutter: 40px;
-    --dc-h: 620px;
-    /* The phone: where it sits */
-    --dc-phone-x: var(--gutter);
-    --dc-phone-y: 16px;
-    /* The pile of slips: where it lies, how wide, and its slips' font size
-       (a slip is 208/12 em wide, so the font size sets the width) */
-    --dc-px: 992px;
-    --dc-py: 362px;
-    --dc-pf: 12px;
-    --dc-turn: -1.5deg;
 
-    /* The page is the ground: no plate, and the crop at the foot is where the
-       section ends */
-    overflow: hidden;
     font: 13px/1.4 var(--ss-font);
     color: var(--ss-text-strong);
   }
 
-  /* ---- The counter: the orders board, whole across, off the bottom ---- */
-
-  .dc-window {
-    position: absolute;
-    top: var(--gutter);
-    left: 120px;
-    width: 976px;
-    height: 1200px;
-    background: var(--ss-canvas);
-    box-shadow: var(--ss-shadow-hero);
-  }
-
-  .dc-window .ss-window__body {
-    display: flex;
-  }
+  /* ---- The shop's orders board ---- */
 
   /* The phone covers the sidebar: what is on it ends under the phone's edge */
   .dc-side {
@@ -233,14 +180,6 @@
 
   .dc-view {
     width: 136px;
-  }
-
-  /* The right margin is where the slips lie: the board stops short of it */
-  .dc-board {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-right: 100px;
   }
 
   /* Where an order is, as a dot in its column's colour: on the column and on
@@ -491,40 +430,7 @@
     background: var(--ss-ink-2);
   }
 
-  .dc-carry {
-    z-index: 20;
-  }
-
-  .dc-carry[data-go] .ss-fly__lift {
-    animation-name: dc-carry;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
-  }
-
-  /* The dot takes the new column's colour as the ticket nears it */
-  .dc-carry .dc-dot {
-    transition-delay: 0.5s;
-  }
-
-  .dc-rest {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-  }
-
   /* ---- The customer's phone ---- */
-
-  .dc-phone {
-    position: absolute;
-    top: var(--dc-phone-y);
-    left: var(--dc-phone-x);
-    z-index: 10;
-    box-shadow: var(--ss-shadow-satellite), 0 30px 50px -24px rgba(74, 52, 28, 0.42);
-  }
-
-  /* Behind the status bar the screen turns with the camera, never at a cut */
-  .dc-phone .ss-phone__screen {
-    transition: background-color 0.4s ease;
-  }
 
   /* A finger on the glass: a soft ring where it taps */
   .dc-tap {
@@ -568,23 +474,6 @@
 
   .op i {
     font-style: normal;
-  }
-
-  /* Between one customer and the next the page goes blank, then the next
-     shop's page comes up */
-  .op::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    background: var(--op-paper);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-
-  .op[data-wipe]::after {
-    opacity: 1;
   }
 
   .op-bar {
@@ -912,7 +801,7 @@
     transition: opacity 0.35s ease;
   }
 
-  /* It comes up as the slip lifts away, over the sheet the slip has left */
+  /* It comes up as the bill goes down */
   .op-status[data-on] {
     opacity: 1;
     transition-delay: 0.08s;
@@ -1202,241 +1091,6 @@
     color: var(--dc-slip-ink);
   }
 
-  /* ---- The camera, before the page: the shop's QR card on a table, the
-     viewfinder's corners, and the link the phone offers once it reads the
-     code. In the phone's points: the code sits at (201, 300) ---- */
-  .cam {
-    position: absolute;
-    inset: 0;
-    z-index: 15;
-    overflow: hidden;
-    background: radial-gradient(120% 70% at 50% 28%, #54443a 0%, #2a211b 55%, #15110d 100%);
-    color: #fff;
-    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
-  }
-
-  .cam:not([data-on]) {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-
-  .cam-scene {
-    position: absolute;
-    inset: 0;
-    transform: translateY(80px) scale(0.56) rotate(-6deg);
-    transform-origin: 201px 300px;
-    transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1);
-  }
-
-  .cam[data-near] .cam-scene {
-    transform: none;
-  }
-
-  .cam-table {
-    position: absolute;
-    top: 52%;
-    right: -60%;
-    bottom: -40%;
-    left: -60%;
-    background:
-      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 38px),
-      linear-gradient(#a8754c, #6e4629);
-    transform: perspective(700px) rotateX(48deg);
-    transform-origin: 50% 0;
-  }
-
-  .cam-tent {
-    position: absolute;
-    top: 147px;
-    left: 86px;
-    display: grid;
-    justify-items: center;
-    gap: 12px;
-    width: 230px;
-    padding: 16px 16px 18px;
-    border-radius: 16px;
-    background: #fffdf8;
-    color: #1b1916;
-    box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.25);
-  }
-
-  .cam-tent__head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 40px;
-    font: 650 18px/1.1 var(--dc-display);
-    letter-spacing: -0.01em;
-  }
-
-  .cam-tent__head img,
-  .cam-link img {
-    border-radius: 8px;
-    object-fit: cover;
-    background: #fff;
-    box-shadow: 0 0 0 1px rgba(31, 26, 22, 0.1);
-  }
-
-  .cam-qr {
-    display: block;
-    width: 170px;
-    height: 170px;
-    background: #fff;
-  }
-
-  .cam-qr svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .cam-qr--blank {
-    background: repeating-conic-gradient(#1b1916 0 25%, #fff 0 50%) 0 0 / 17px 17px;
-  }
-
-  .cam-tent__say {
-    font: 600 15px/1.2 var(--dc-display);
-    color: #645f56;
-  }
-
-  .cam-frame {
-    position: absolute;
-    top: 300px;
-    left: 201px;
-    width: 250px;
-    height: 250px;
-    margin: -125px 0 0 -125px;
-    color: rgba(255, 255, 255, 0.9);
-    transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1), color 0.25s ease;
-  }
-
-  .cam[data-found] .cam-frame {
-    color: #ffd43b;
-    transform: scale(0.8);
-  }
-
-  .cam-frame > i {
-    position: absolute;
-    width: 38px;
-    height: 38px;
-    border: 0 solid currentColor;
-  }
-
-  .cam-frame > i:nth-child(1) { top: 0; left: 0; border-width: 5px 0 0 5px; border-top-left-radius: 14px; }
-  .cam-frame > i:nth-child(2) { top: 0; right: 0; border-width: 5px 5px 0 0; border-top-right-radius: 14px; }
-  .cam-frame > i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 5px 5px; border-bottom-left-radius: 14px; }
-  .cam-frame > i:nth-child(4) { right: 0; bottom: 0; border-width: 0 5px 5px 0; border-bottom-right-radius: 14px; }
-
-  .cam-line {
-    position: absolute;
-    right: 10%;
-    left: 10%;
-    height: 3px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, transparent, #ffd43b 20%, #fff 50%, #ffd43b 80%, transparent);
-    box-shadow: 0 0 12px rgba(255, 212, 59, 0.8);
-    animation: cam-scan 1.3s ease-in-out infinite alternate;
-    transition: opacity 0.2s ease;
-  }
-
-  .cam[data-found] .cam-line {
-    opacity: 0;
-  }
-
-  .cam-mode {
-    position: absolute;
-    top: 14px;
-    left: 50%;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.45);
-    color: #ffd43b;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: translateX(-50%);
-  }
-
-  .cam-link {
-    position: absolute;
-    top: 486px;
-    left: 50%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 312px;
-    margin-left: -156px;
-    padding: 10px 16px 10px 10px;
-    border-radius: 20px;
-    background: #ffd43b;
-    color: #1b1916;
-    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
-  }
-
-  .cam[data-found] .cam-link {
-    opacity: 1;
-    transform: none;
-  }
-
-  .cam-link > span {
-    display: grid;
-    min-width: 0;
-  }
-
-  .cam-link b {
-    overflow: hidden;
-    font-size: 15px;
-    font-weight: 700;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .cam-link b + span {
-    font-size: 13.5px;
-    color: rgba(27, 25, 22, 0.75);
-  }
-
-  .cam-foot {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    justify-items: center;
-    gap: 18px;
-    height: 170px;
-    padding-top: 18px;
-    background: rgba(0, 0, 0, 0.6);
-  }
-
-  .cam-modes {
-    display: flex;
-    gap: 22px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  .cam-modes b {
-    color: #ffd43b;
-    font-weight: 600;
-  }
-
-  .cam-shutter {
-    width: 74px;
-    height: 74px;
-    border: 5px solid #fff;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: inset 0 0 0 4px #000;
-  }
-
   /* Behind the bill when it is up: the menu dims */
   .op-dim {
     position: absolute;
@@ -1459,7 +1113,7 @@
   }
 
   /* The paper bill: away below the screen, peeking with its total, up, or
-     gone down once the slip has left it. Its shadow follows the torn edge. */
+     gone down once it is sent. Its shadow follows the torn edge. */
   .op-sheet {
     position: absolute;
     right: 0;
@@ -1560,10 +1214,6 @@
     filter: drop-shadow(0 1px 1px rgba(74, 52, 28, 0.08)) drop-shadow(0 6px 10px rgba(74, 52, 28, 0.12));
   }
 
-  .op-slip[data-lifted] {
-    visibility: hidden;
-  }
-
   .op-hint {
     margin: 14px 20px 10px;
     font-size: 14px;
@@ -1594,8 +1244,8 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* ---- The paper bill. Every size is in em: one drawing on the phone, in
-     flight and on the pile ---- */
+  /* ---- The paper bill. Every size is in em: its font size sets how large it
+     is drawn ---- */
 
   .dc-bill {
     --tooth: 0.75em;
@@ -1705,336 +1355,7 @@
     animation: dc-stamp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
-  /* The stamp landed once, on the phone: in flight and on the pile it is
-     already there */
-  .dc-flight .dc-stamp,
-  .dc-pile .dc-stamp {
-    animation: none;
-  }
-
-  /* ---- The slip in flight, from the phone to the pile. Drawn at the
-     pile's size and placed at the pile; it starts scaled down over the
-     slip on the phone. x and y travel on different curves, so it arcs ---- */
-
-  .dc-flight {
-    position: absolute;
-    z-index: 30;
-    font-size: var(--dc-pf);
-    pointer-events: none;
-    transform: translateX(var(--fx));
-  }
-
-  .dc-flight__y {
-    transform: translateY(var(--fy)) scale(var(--fs));
-    transform-origin: 0 0;
-  }
-
-  .dc-flight__turn {
-    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 6px 10px rgba(74, 52, 28, 0.16));
-  }
-
-  .dc-flight[data-go] {
-    transform: none;
-    transition: transform var(--send) cubic-bezier(0.45, 0, 0.25, 1);
-  }
-
-  .dc-flight[data-go] .dc-flight__y {
-    transform: none;
-    transition: transform var(--send) cubic-bezier(0.3, 0.55, 0.2, 1);
-  }
-
-  .dc-flight[data-go] .dc-flight__turn {
-    animation: dc-send var(--send) cubic-bezier(0.33, 0.8, 0.3, 1) both;
-  }
-
-  /* ---- The shop's pile of slips: two that came in earlier, and the place
-     the story's bill lands ---- */
-
-  .dc-pile {
-    position: absolute;
-    top: var(--dc-py);
-    left: var(--dc-px);
-    z-index: 5;
-    font-size: var(--dc-pf);
-  }
-
-  .dc-old {
-    position: absolute;
-    top: 0;
-    left: 0;
-  }
-
-  .dc-old .dc-bill {
-    height: 30em;
-    filter: none;
-  }
-
-  .dc-old[data-i='0'] {
-    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.14)) drop-shadow(0 4px 6px rgba(74, 52, 28, 0.12));
-    transform: translate(-0.4em, 1.8em) rotate(3deg);
-  }
-
-  .dc-old[data-i='1'] {
-    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.14)) drop-shadow(0 4px 6px rgba(74, 52, 28, 0.12));
-    transform: translate(-0.7em, 0.8em) rotate(-3.5deg);
-  }
-
-  .dc-old__head {
-    display: flex;
-    justify-content: center;
-    min-height: 1.6em;
-  }
-
-  .dc-old__line {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 1.6em;
-  }
-
-  .dc-old__line:nth-child(2) {
-    justify-content: center;
-    margin-bottom: 0.6em;
-  }
-
-  .dc-pile__top {
-    position: relative;
-    z-index: 2;
-    visibility: hidden;
-  }
-
-  .dc-pile__turn {
-    filter: drop-shadow(0 1px 0 rgba(27, 25, 22, 0.16)) drop-shadow(0 8px 10px rgba(74, 52, 28, 0.2));
-    transform: rotate(var(--dc-turn));
-  }
-
-  .dc-pile__top[data-state='landed'] {
-    visibility: visible;
-  }
-
-  /* Gone the way slips go: down off the stage, whole */
-  .dc-pile__top[data-state='gone'] {
-    visibility: visible;
-    transform: translateY(calc(var(--dc-h) - var(--dc-py) + 40px));
-    transition: transform 0.45s cubic-bezier(0.5, 0, 0.8, 0.5);
-  }
-
-  /* ---- Compact: one thing at a time. The steps over the stage, then the
-     phone and the shop's board, taking turns ---- */
-
-  &.dc--compact .ss-stage {
-    --gutter: 12px;
-    --dc-h: 640px;
-    --dc-phone-x: 64px;
-    --dc-phone-y: 54px;
-  }
-
-  .dc-steps {
-    position: absolute;
-    top: 8px;
-    right: 12px;
-    left: 12px;
-    display: flex;
-    justify-content: space-between;
-    margin: 0;
-    padding: 3px;
-    border-radius: 12px;
-    background: var(--ss-ink-2);
-    list-style: none;
-  }
-
-  .dc-steps li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding: 0 11px 0 6px;
-    border-radius: 9px;
-    color: var(--ss-text);
-    font-size: 12.5px;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
-  }
-
-  .dc-steps i {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--ss-ink-3);
-    color: var(--ss-text);
-    font: normal 600 11px/1 var(--dc-font);
-    transition: background-color 0.35s ease, color 0.35s ease;
-  }
-
-  .dc-steps li[data-state='now'] {
-    background: var(--ss-surface);
-    color: var(--ss-text-strong);
-    font-weight: 600;
-    box-shadow: 0 0 0 1px rgba(27, 25, 22, 0.06), 0 1px 3px rgba(27, 25, 22, 0.12);
-  }
-
-  .dc-steps li[data-state='now'] i {
-    background: var(--shop);
-    color: #fff;
-  }
-
-  /* Green is done */
-  .dc-steps li[data-state='done'] i {
-    background: var(--ss-success-soft);
-    color: var(--ss-success-text);
-  }
-
-  .dc-scene {
-    position: absolute;
-    inset: 0;
-    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
-  }
-
-  .dc-scene:not([data-on]) {
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.5, 0, 0.75, 0.3), visibility 0s 0.5s;
-  }
-
-  .dc-scene[data-scene='phone']:not([data-on]) {
-    transform: translateX(-44px) scale(0.96);
-  }
-
-  .dc-scene[data-scene='board']:not([data-on]) {
-    transform: translateX(44px) scale(0.96);
-  }
-
-  /* The paid slip goes up and away off a sheet that stays put, and the
-     order's page comes up after it */
-  &.dc--compact .op-slip[data-lifted] {
-    visibility: visible;
-    animation: dc-away 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  &.dc--compact .op-sheet[data-state='sent'] {
-    transform: none;
-  }
-
-  &.dc--compact .op-status[data-on] {
-    transition-delay: 0.35s;
-  }
-
-  /* The shop's board, a phone's width across */
-  .mb-window {
-    position: absolute;
-    top: 54px;
-    left: 12px;
-    width: 366px;
-    height: 574px;
-    background: var(--ss-canvas);
-    box-shadow: var(--ss-shadow-hero);
-  }
-
-  .mb-window .ss-window__body {
-    display: flex;
-  }
-
-  .mb-main {
-    flex: 1;
-    min-width: 0;
-    padding: 0 14px;
-  }
-
-  .mb-main .dc-head {
-    height: 50px;
-  }
-
-  .mb-main .dc-title {
-    font-size: 20px;
-  }
-
-  .mb-main .dc-view {
-    width: 120px;
-  }
-
-  .mb-group + .mb-group {
-    margin-top: 5px;
-  }
-
-  .mb-group .dc-col__head {
-    padding-bottom: 7px;
-  }
-
-  .mb-group__list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .mb-group .ss-collapse {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .mb-group .dc-gap {
-    padding-bottom: 8px;
-  }
-
-  .mb-group__list > .dc-slip {
-    margin-bottom: 8px;
-  }
-
-  /* Wider than the wide design's columns: one line for each item, and larger */
-  .mb-main .dc-card:not(.mb-row) {
-    padding: 13px 14px 19px;
-  }
-
-  .mb-main .dc-card__no {
-    font-size: 21px;
-  }
-
-  .mb-main .dc-card__age,
-  .mb-main .dc-card__meta {
-    font-size: 12px;
-  }
-
-  .mb-main .dc-card__line {
-    grid-template-columns: 18px minmax(0, 1fr) auto;
-    font-size: 13.5px;
-    line-height: 19px;
-  }
-
-  .mb-main .dc-card__dish i {
-    font-size: 12.5px;
-  }
-
-  .mb-main .dc-amount {
-    font-size: 17px;
-  }
-
-  .mb-main .dc-step {
-    min-height: 36px;
-  }
-
-  .mb-main .mb-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 12px 14px;
-  }
-
-  .mb-main .mb-row .dc-card__no {
-    font-size: 15px;
-  }
-
-  .mb-row__meta {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    font-size: 12px;
-    color: var(--ss-text);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .cam-line,
     .op-live i {
       animation: none;
     }

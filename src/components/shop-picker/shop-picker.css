@@ -1,130 +1,205 @@
-/* The shop-type picker. The question sits in the page's own type, and the
-   demo of the shop picked under it. */
-
-.sp-types {
+/* The hero's demo. The choice of shop comes first, then on a phone the demo
+   itself, then the button. From 1020px the button sits beside the choice, so
+   it is on the first screen too. */
+.sp {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  margin: 2.5rem 0 0;
-  padding: 0;
-  border: 0;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0.85rem;
+}
+
+/* One track, with the chosen kind in ink */
+.sp-types {
+  display: flex;
+  gap: 0.125rem;
   min-inline-size: 0;
-}
-
-/* Phone: visible tappable chips, not a tall stack of cards. */
-@media (max-width: 699px) {
-  .sp-types {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .sp-type {
-    flex: 1 1 calc(50% - 0.5rem);
-    min-height: 3rem;
-    padding: 0.7rem 0.85rem;
-    border-radius: var(--radius-control);
-    align-items: center;
-    text-align: center;
-  }
-
-  .sp-type__name {
-    font-size: 1rem;
-    width: 100%;
-  }
-
-  .sp-type__line {
-    display: none;
-  }
-}
-
-@media (min-width: 700px) {
-  .sp-types {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 1100px) {
-  .sp-types {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-tint);
 }
 
 .sp-type {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 1.15rem 1.25rem 1.2rem;
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-  box-shadow: var(--shadow-card);
-  color: inherit;
-  text-align: start;
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.7rem;
+  border-radius: var(--radius-small);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
-  transition: box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .sp-type:hover {
-  box-shadow: var(--shadow-card-over);
+  background: var(--color-tint);
 }
 
-/* The chosen kind has an ink ring, as in the dashboard's setup. */
 .sp-type[data-on] {
-  box-shadow: 0 0 0 2px var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .sp-type:focus-within:has(:focus-visible) {
   outline: 2px solid var(--color-ink);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
+/* The narrowest phones: all four still fit on one line */
+@media (max-width: 22.49rem) {
+  .sp-type {
+    padding-inline: 0.3rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* The tap is the whole height of the track: 48px */
 .sp-type input {
   position: absolute;
-  inset: 0;
+  inset: -0.25rem 0;
   margin: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.sp-type__name {
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.sp-type__line {
-  color: var(--color-ink-soft);
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-.sp-result {
-  margin-top: 2.25rem;
-}
-
-.sp-result__lead {
-  max-width: 42rem;
-  margin: 0;
-  color: var(--color-ink-soft);
-  font-size: 1.05rem;
-  line-height: 1.55;
-}
-
-.sp-stage {
+.sp-demo {
+  order: 1;
   width: 100%;
-  margin-top: 1.25rem;
+  margin: 0.5rem auto 0;
+}
+
+/* On a short screen the demo is drawn smaller rather than cut: a phone's
+   browser bars take about 180px. The lower limit keeps its words readable. A
+   tablet's upper limit keeps the narrow design at a phone's size, so the wide
+   one starts with the page's wide padding, at 1020px. */
+@media (max-width: 63.7499rem) {
+  .sp-demo {
+    max-width: clamp(18.3rem, calc((100svh - 21.5rem) * 0.62), 28.15rem);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .sp-demo {
+    max-width: max(18.3rem, calc((100svh - 17.75rem) * 0.62));
+  }
+}
+
+/* With a phone browser's bars showing, the line above the headline gives its
+   place to the demo, so the Pay button is on the first screen. */
+@media (max-width: 39.99rem) and (max-height: 44rem) {
+  .hero-head .entry {
+    display: none;
+  }
+}
+
+.sp-go {
+  display: flex;
+  order: 2;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.sp-qr {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 8.5rem;
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.sp-more {
+  display: grid;
+  order: 3;
+  gap: 1.75rem;
+  margin-top: 0.75rem;
+}
+
+.sp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 39.99rem) {
+  .sp-go .btn,
+  .sp-dashboard {
+    width: 100%;
+  }
+
+  .sp-more > :last-child {
+    order: -1;
+  }
+}
+
+@media (min-width: 40rem) {
+  .sp-type {
+    padding-inline: 1.15rem;
+  }
+}
+
+@media (min-width: 63.75rem) {
+  .sp {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 2rem;
+    margin-top: 1.1rem;
+  }
+
+  .sp-types {
+    justify-self: start;
+  }
+
+  .sp-go {
+    order: 0;
+    margin-top: 0;
+  }
+
+  .sp-demo,
+  .sp-more {
+    grid-column: 1 / -1;
+  }
+
+  /* The same here, down to the narrowest column that still has the phone and
+     the board side by side. */
+  .sp-demo {
+    max-width: max(58.75rem, calc((100svh - 18rem) * 1.871));
+  }
+
+  .sp-more {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 4rem;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .sp-qr {
+    display: flex;
+  }
 }
 
 /* ---- The stage ----
-   The phone and the board are the hero demo's (counter-demo.css, class `dc`).
+   What the phone and the board look like is in counter-demo.css (class `dc`).
    What is here is where they stand, and what only these shops have: a menu
    without photos, and the call from the table. Sizes inside a phone are in the
    phone's own points; the kit scales the screen. A rule that changes one of
-   the hero's own names `.dc .sp-scene` first, so it wins in any order. */
+   those looks names `.dc .sp-scene` first, so it wins in any order. */
+
+.sp-stage {
+  width: 100%;
+  margin: 0;
+}
 
 .sp-scene {
   position: absolute;
@@ -482,46 +557,4 @@
 
 .sp-callcard .sp-said {
   font-size: 14px;
-}
-
-/* Above the stage, so the phone's shadow stops at these cards */
-.sp-links {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 800px) {
-  .sp-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-}
-
-.sp-link {
-  display: flex;
-  flex: 1 1 16rem;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  max-width: 36rem;
-  padding: 1rem 1.25rem 1.1rem;
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-  box-shadow: var(--shadow-card);
-}
-
-.sp-link__name {
-  font-weight: 600;
-}
-
-.sp-link__go {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  margin-top: 0.2rem;
 }

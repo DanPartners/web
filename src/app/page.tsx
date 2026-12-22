@@ -3,18 +3,16 @@ import Link from "next/link";
 import { Faq } from "@/components/faq";
 import { FeatureCard } from "@/components/feature-page";
 import { FeeBreakdown } from "@/components/fee-breakdown";
-import { HeroDemo } from "@/components/hero-demo";
-import { HeroCtas, HeroShopProvider } from "@/components/hero-shop";
 import { L } from "@/components/l";
 import { setupPoints } from "@/components/menu-setup";
 import { OrderFlow } from "@/components/order-flow";
 import { ShopPicker } from "@/components/shop-picker/shop-picker";
 import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
-import { demos } from "@/lib/demos";
 import { featureBySlug, type Feature } from "@/lib/features";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
 import { qrSvg } from "@/lib/qr";
+import { shopTypes, type ShopTypeId } from "@/lib/shop-picker";
 import { homeHighlights, movedHomeAnchors } from "@/lib/site-pages";
 import { businesses } from "@/lib/your-business";
 import { site } from "@/site";
@@ -38,81 +36,79 @@ export const revalidate = 3600;
 export default async function Home() {
   const pricing = await getPricing();
   const copy = pricingCopy(pricing);
-  const qrs = await Promise.all(demos.map((shop) => qrSvg(shop.href)));
+  const qrs = Object.fromEntries(
+    await Promise.all(shopTypes.map(async (type) => [type.id, await qrSvg(type.demos[0].href)] as const)),
+  ) as Record<ShopTypeId, string>;
   const waHref = site.whatsapp.trim();
   const mailHref = site.email.trim() ? `mailto:${site.email.trim()}` : "";
   return (
     <SiteShell home>
       <script dangerouslySetInnerHTML={{ __html: forwardScript }} />
-      {/* Hero */}
+      {/* Hero: what Dan is in one line, then the demo of the kind of shop picked. */}
       <section id="top" className="overflow-x-clip">
-        <HeroShopProvider>
-          <div className={`hero-head ${wrap} pt-10`}>
-            <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-16">
-              <div>
-                <p className="entry hero-in m-0">
-                  <span className="entry__word" lang="zh-Hant">
-                    單
-                  </span>
-                  <span className="entry__say">
-                    daan<sup>1</sup>
-                  </span>
-                  <span className="entry__class">
-                    <L en="noun" zh="名詞" />
-                  </span>
-                  <span>
-                    <L en="an order slip; the bill" zh="訂單；賬單" />
-                  </span>
-                </p>
-                <h1 className="display hero-in m-0 mt-5" style={{ ["--d" as string]: 1 }}>
-                  <L
-                    en="Customers order and pay on their phones. You keep the till you already have."
-                    zh="顧客用手機下單付款。你可保留現有收銀機。"
-                  />
-                </h1>
-              </div>
-              <div className="hero-in lg:pt-1" style={{ ["--d" as string]: 2 }}>
-                <p className="lead m-0">
-                  <L
-                    en="Paid collection or table orders land on your orders board. Menus and kitchen tickets can be in English, Chinese, or both. We are starting with "
-                    zh="已付款的自取或堂食訂單會送到訂單板。餐牌及廚房單據可用英文、中文或兩者。我們先由"
-                  />
-                  <Link className="link" href="/takeaways">
-                    <L en="takeaways" zh="外賣店" />
-                  </Link>
-                  <L en="." zh="開始。" />
-                </p>
-                <HeroCtas qrs={qrs} />
-                <ul className="hero-trust m-0 mt-4">
-                  <li>
-                    <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />
-                  </li>
-                  <li>
-                    <L en="Runs beside your current till. No hardware swap on day one." zh="與現有收銀機並行。第一天無需更換硬件。" />
-                  </li>
-                </ul>
-                <p className="mb-0 mt-3 text-sm leading-relaxed text-ink-soft">
-                  <Link className="link whitespace-nowrap" href="/pricing">
-                    <L en="See pricing" zh="查看價錢" />
-                  </Link>
-                </p>
-              </div>
-            </div>
-
-            <figure className="hero-demo m-0 mt-8 min-[63.75rem]:mt-3" aria-labelledby="demo-cap">
-              <figcaption id="demo-cap" className="sr-only">
+        <div className={`hero-head ${wrap}`}>
+          <p className="entry hero-in m-0">
+            <span className="entry__word" lang="zh-Hant">
+              單
+            </span>
+            <span className="entry__say">
+              daan<sup>1</sup>
+            </span>
+            <span className="entry__class">
+              <L en="noun" zh="名詞" />
+            </span>
+            <span>
+              <L en="an order slip; the bill" zh="訂單；賬單" />
+            </span>
+          </p>
+          <h1 className="display hero-in m-0" style={{ ["--d" as string]: 1 }}>
+            <span data-l="en" lang="en">
+              Online orders and payments for small UK businesses
+            </span>
+            {/* Two halves that stay whole: a narrow screen breaks between them, never inside 處理. */}
+            <span data-l="zh" lang="zh-Hant">
+              <span className="inline-block">為英國小型企業處理</span>
+              <span className="inline-block">網上訂單及付款</span>
+            </span>
+          </h1>
+          {/* Dan's line (DAN-192): word for word in both languages, never reworded. */}
+          <p className="lead hero-in m-0" style={{ ["--d" as string]: 1 }}>
+            <L en="One slip, from their phone to your shop." zh="一張單，由顧客手機直達店舖。" />
+          </p>
+          <ShopPicker
+            qrs={qrs}
+            lead={
+              <p className="lead m-0 mt-5">
                 <L
-                  en="An animated illustration of Dan in use. It switches between demo shops. A customer scans the shop's QR code, adds a dish on the shop's ordering page, opens the bill and pays by card. The paid bill joins the shop's order slips and the order appears on the shop's orders board. Staff accept it and mark it ready, and the customer's phone shows that the order is ready to collect."
-                  zh="Dan 使用情況的動畫示意。畫面會在示範店舖之間轉換。顧客掃描店舖的二維碼，在店舖的下單網頁加入食品、打開賬單並以銀行卡付款。已付的賬單加入店舖的訂單單據，訂單亦出現在店舖的訂單板上。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。"
+                  en="Paid collection or table orders land on your orders board. Menus and kitchen tickets can be in English, Chinese, or both. We are starting with "
+                  zh="已付款的自取或堂食訂單會送到訂單板。餐牌及廚房單據可用英文、中文或兩者。我們先由"
                 />
-              </figcaption>
-              <HeroDemo qrs={qrs} />
-            </figure>
-          </div>
-        </HeroShopProvider>
+                <Link className="link" href="/takeaways">
+                  <L en="takeaways" zh="外賣店" />
+                </Link>
+                <L en="." zh="開始。" />
+              </p>
+            }
+          >
+            <ul className="hero-trust m-0 mt-4">
+              <li>
+                <L en="No call or sales pitch required. Nothing is charged." zh="無需通話，亦無需聽取銷售介紹。不會從銀行卡扣款。" />
+              </li>
+              <li>
+                <L en={copy.heroNoteEn} zh={copy.heroNoteZh} />
+              </li>
+              <li>
+                <L en="Runs beside your current till. No hardware swap on day one." zh="與現有收銀機並行。第一天無需更換硬件。" />
+              </li>
+            </ul>
+            <p className="mb-0 mt-3 text-sm leading-relaxed text-ink-soft">
+              <Link className="link whitespace-nowrap" href="/pricing">
+                <L en="See pricing" zh="查看價錢" />
+              </Link>
+            </p>
+          </ShopPicker>
+        </div>
       </section>
-
-      <ShopPicker />
 
       <OrderFlow summary />
 

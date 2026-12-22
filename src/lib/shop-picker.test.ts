@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { demos } from "./demos.ts";
-import { pickerHrefs, shopTypeById, shopTypes, type FlowShop } from "./shop-picker.ts";
+import { firstShopType, pickerHrefs, shopTypeById, shopTypes, type FlowShop } from "./shop-picker.ts";
 import { site } from "../site.ts";
 
 test("the four shop types, and only those, in the order a visitor reads them", () => {
@@ -10,6 +10,11 @@ test("the four shop types, and only those, in the order a visitor reads them", (
     ["stall", "takeaway", "cafe", "restaurant"],
   );
   assert.equal(shopTypeById("missing"), undefined);
+});
+
+test("a takeaway's demo plays on landing", () => {
+  assert.equal(firstShopType, "takeaway");
+  assert.equal(shopTypeById(firstShopType)?.demos[0]?.id, "pearl-party");
 });
 
 test("each type links only to the demos Ryan named", () => {
@@ -71,7 +76,7 @@ test("every shop in the miniature has its own logo, two categories and two dishe
   }
 });
 
-test("the two shops the hero also shows are drawn from the same data", () => {
+test("the two older demo shops are drawn from src/lib/demos.ts", () => {
   for (const [id, demo] of [["stall", demos[0]], ["takeaway", demos[1]]] as const) {
     const flow = shopTypeById(id)?.flow;
     assert.equal(flow?.nameZh, demo.nameZh, id);
@@ -90,8 +95,7 @@ test("copy is formal, names the shop 店舖, and has no em dash", () => {
   assert.match(text, /Dan Pro/);
   assert.doesNotMatch(text, /唔|喺|嘅|咗|啲|冇|佢/);
   for (const type of shopTypes) {
-    assert.ok(type.lineEn.length > 10 && type.lineZh.length > 4, type.id);
-    assert.equal(type.lineEn.includes("\n"), false);
+    assert.ok(type.resultEn.length > 10 && type.resultZh.length > 4, type.id);
     assert.ok(type.demos.length >= 1, type.id);
   }
 });
