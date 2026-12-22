@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   },
   // Server-rendered so public prices can be read from Stripe and revalidated.
   // A static export cannot refresh those prices after the build.
+  experimental: {
+    // Every build starts clean. The hosting carries this cache from one build to
+    // the next, and on 22 December 2026 it gave the new pages the old
+    // globals.css: old colours and corners, and no style for a new class.
+    turbopackFileSystemCacheForBuild: false,
+  },
   poweredByHeader: false,
   devIndicators: false,
   trailingSlash: true,
