@@ -1,10 +1,9 @@
 import { site } from "../site.ts";
 
 /**
- * Demonstration shops for the home page hero.
+ * The two older demonstration shops, Takoyaki Party and Pearl Party, as the
+ * home page's demo draws them (src/lib/shop-picker.ts).
  *
- * Add a shop here and the hero's shop chips, its QR code, its link and its
- * photos follow.
  * Names, prices and colours are copied from the live demo shops, which are
  * shops in the Dan cloud (order.dan.partners/demo and /pearl-party). Their
  * photos and logos are the cloud's own (DAN-115): each row ends with the
@@ -13,9 +12,9 @@ import { site } from "../site.ts";
  * a picture by a hash of it, so an id only changes when Dan replaces that
  * photo in the admin app; then copy the new id here.
  *
- * The preview shows the first PREVIEW_COUNT items. Keep those Chinese names
- * in formal written Chinese. Later items keep the live menu's own names,
- * including a few colloquial ones, and are not shown on this page.
+ * The demo draws the first two items of each. Keep the first PREVIEW_COUNT
+ * Chinese names in formal written Chinese. Later items keep the live menu's
+ * own names, including a few colloquial ones, and are not shown.
  */
 
 export const PREVIEW_COUNT = 4;
@@ -119,8 +118,3 @@ export const demos: readonly DemoShop[] = [
     ]),
   },
 ];
-
-export function demoHostPath(href: string): string {
-  const url = new URL(href);
-  return `${url.host}${url.pathname === "/" ? "" : url.pathname}`;
-}

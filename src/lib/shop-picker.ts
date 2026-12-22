@@ -2,7 +2,7 @@ import { site } from "../site.ts";
 import { cloudPicture, demos, gbp, type DemoShop, type DemoTab } from "./demos.ts";
 
 /**
- * The home page asks which shop type fits, then shows that type's demo.
+ * The home page opens with a demo, and the visitor picks the kind of shop.
  *
  * The five demos are the ones Ryan named on 16 Dec 2026. Stall is Takoyaki
  * Party. Takeaway is Pearl Party. Cafe is Mill Lane Café.
@@ -21,6 +21,9 @@ import { cloudPicture, demos, gbp, type DemoShop, type DemoTab } from "./demos.t
  */
 
 export type ShopTypeId = "stall" | "takeaway" | "cafe" | "restaurant";
+
+/** The kind of shop the page opens with (DAN-203). Dan starts with takeaways. */
+export const firstShopType: ShopTypeId = "takeaway";
 
 export type PickerDemo = {
   id: string;
@@ -72,8 +75,6 @@ export type ShopType = {
   id: ShopTypeId;
   nameEn: string;
   nameZh: string;
-  lineEn: string;
-  lineZh: string;
   resultEn: string;
   resultZh: string;
   demos: readonly PickerDemo[];
@@ -85,7 +86,7 @@ export type ShopType = {
 
 const order = (path: string) => `${site.orderOrigin}/${path}`;
 
-/** What the miniature draws of a demo shop the hero also shows. */
+/** What the miniature draws of one of the two older demo shops. */
 const drawn = (shop: DemoShop) => ({
   nameEn: shop.nameEn,
   nameZh: shop.nameZh,
@@ -104,8 +105,6 @@ export const shopTypes: readonly ShopType[] = [
     id: "stall",
     nameEn: "Stall",
     nameZh: "檔口",
-    lineEn: "A short menu at a counter. Customers order, pay and collect.",
-    lineZh: "櫃檯上的簡短餐牌。顧客下單、付款，然後取餐。",
     resultEn: "Takoyaki Party is the stall demo. A customer orders at the counter, pays by card, and collects when it is ready.",
     resultZh: "章魚燒派對是檔口示範。顧客在櫃檯下單，以銀行卡付款，準備好後取餐。",
     demos: [
@@ -129,8 +128,6 @@ export const shopTypes: readonly ShopType[] = [
     id: "takeaway",
     nameEn: "Takeaway",
     nameZh: "外賣店",
-    lineEn: "Customers order ahead on your page, then collect.",
-    lineZh: "顧客在你的網頁預先下單，然後到店自取。",
     resultEn: "Pearl Party is the takeaway demo. Customers order a drink for collection on the shop's own ordering site.",
     resultZh: "珍珠派對是外賣店示範。顧客在店舖自己的點餐網站下單自取。",
     demos: [
@@ -155,8 +152,6 @@ export const shopTypes: readonly ShopType[] = [
     id: "cafe",
     nameEn: "Cafe",
     nameZh: "咖啡店",
-    lineEn: "Customers skip the queue, or order from the table.",
-    lineZh: "顧客無須排隊，或在餐桌下單。",
     resultEn: "Mill Lane Café is the cafe demo. A customer orders before reaching the counter, pays, and collects.",
     resultZh: "磨坊巷咖啡店舖是咖啡店示範。顧客在抵達櫃檯前下單、付款，然後取餐。",
     demos: [
@@ -193,8 +188,6 @@ export const shopTypes: readonly ShopType[] = [
     id: "restaurant",
     nameEn: "Restaurant",
     nameZh: "餐廳",
-    lineEn: "Guests order at the table from a QR code.",
-    lineZh: "顧客掃描二維碼，在餐桌下單。",
     resultEn: "Two restaurant demos. The Oak Room is table service. Elm & Co is the Dan Pro restaurant, so a guest can also call staff from the table.",
     resultZh: "兩個餐廳示範。橡木廳餐廳提供餐桌點餐。Elm & Co 是 Dan Pro 餐廳，客人亦可在餐桌召喚職員。",
     demos: [

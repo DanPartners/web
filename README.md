@@ -30,7 +30,7 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 
 | Home part | Detail page |
 | --- | --- |
-| Hero and the live demo | |
+| Hero: the headline, the demo by kind of shop, the fee | |
 | How it works: the four steps, titles only (`<OrderFlow summary />`) | `/how-it-works/` |
 | Six feature cards (`homeHighlights` in `src/lib/site-pages.ts`) | `/features/` |
 | Pricing: the three fee cards and the launch offer (`<FeeBreakdown summary />`) | `/pricing/` |
@@ -50,19 +50,28 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 
 `src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that each moved anchor's new page has that id, and that the six home cards are real features.
 
-## The hero demo
+## The demo
 
-The hero is a live, looping demo of Dan in use (`src/components/counter-demo`): a customer adds a dish on the shop's ordering page, opens the paper bill and pays; the bill is stamped PAID, leaves the phone and lands on the shop's pile of order slips. On a wide screen the order also lands on the orders board. The phone is drawn after the real ordering site (DanPartners/order) and the board after the real dashboard (DanPartners/dashboard), in the look of 22 Dec 2026 (DAN-191). It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. The copy does not call the slips a kitchen printer.
+The home page opens with one demo, straight under the headline and Dan's line (DAN-203). Dan's line, "One slip, from their phone to your shop." / 一張單，由顧客手機直達店舖。, is used word for word in both languages. The visitor picks stall, takeaway, cafe or restaurant (`src/components/shop-picker`), and that shop's story plays: a customer adds an item on the shop's ordering page, opens the paper bill and pays, the bill is stamped PAID, and the order lands on the shop's orders board, where staff accept it and mark it ready. A restaurant's order is sent from the table and paid for at the counter, with the Dan Pro call from the table beside it. The end is held for a moment, then the story starts again. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. A caption for screen readers tells the same story in words.
 
-Above the demo, the shop chips switch shops, and a card holds the shown shop's real QR code (drawn on the server by `src/lib/qr.ts`, npm `qrcode`), so a visitor can order at the demo shop on their own phone.
+A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picker.ts`), so there is a demo to see on landing. The button and the QR code open the live demo of the shop that is picked. The codes are drawn on the server (`src/lib/qr.ts`, npm `qrcode`), and only a computer shows them.
 
-It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` beside the component records how the demo was filmed and checked, what is unresolved, and how to film it again.
+| Kind of shop | Live demo |
+| --- | --- |
+| Stall | Takoyaki Party (`order.dan.partners/demo`) |
+| Takeaway | Pearl Party (`order.dan.partners/pearl-party`, and `pearl-party.dan.partners`, the shop's own address) |
+| Cafe | Mill Lane Café (`order.dan.partners/mill-lane`) |
+| Restaurant | The Oak Room (`order.dan.partners/the-oak-room`) and Elm & Co (`order.dan.partners/elm-and-co`), which is marked as the Dan Pro restaurant |
 
-The demo has two designs and picks one from the width of its column: wide from 940px (the phone, the board and the slips, all at once) and compact below (one thing at a time: the phone, the shop's board, then the phone again), shown centred and no wider than 480px from 560px. `counter-demo.tsx` is the story. What the phone and the board look like is in `parts.tsx`, which the shop-type demo below uses too, so when the apps change, the drawing is changed once. The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.hero-demo` in `src/app/globals.css` keeps the wide design from starting before the page's wide padding.
+The copy and the links live in `src/lib/shop-picker.ts`.
+
+It has two designs and picks one from the width of its column: wide from 940px (the phone over the orders board) and compact below (the phone alone, and for a restaurant the call from the table under it), shown centred and no wider than 480px from 560px. `flow.tsx` is the story. What the phone and the board look like is in `src/components/counter-demo` (`parts.tsx` and `counter-demo.css`), so when the apps change, the drawing is changed once. The phone is drawn after the real ordering site (DanPartners/order) and the board after the real dashboard (DanPartners/dashboard), in the look of 22 Dec 2026 (DAN-191). The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.sp-demo` in `shop-picker.css` keeps the wide design from starting before the page's wide padding, at 1020px.
+
+**The demo is on the first screen.** The headline is kept short for that, and `.sp-demo` draws the demo smaller on a short screen, down to a size that still reads. It is whole at 390 by 844, 768 by 1024, and from 1440 by 790 up. An iPhone with Safari's bars showing sees the first 87% of it. Measure again after changing anything above it.
+
+It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` in `src/components/counter-demo` records how the demo was checked, what is unresolved, and how to film it.
 
 The skill itself is not in the repo. `skills-lock.json` records its source and commit; `npx skills add benjitaylor/skills --skill stageshow` installs it into `.agents/` (ignored by git).
-
-Under the hero, the page asks which shop type fits (`src/components/shop-picker`). The visitor chooses stall, takeaway, cafe or restaurant. The page then plays one StageShow for that type, a miniature of the ordering phone and the orders board, and links the demo. Stall is Takoyaki Party (`order.dan.partners/demo`). Takeaway is Pearl Party (`order.dan.partners/pearl-party` and `pearl-party.dan.partners`, the shop's own address). Cafe is Mill Lane Café (`order.dan.partners/mill-lane`). Restaurant shows The Oak Room (`order.dan.partners/the-oak-room`) and Elm & Co (`order.dan.partners/elm-and-co`). Elm & Co is marked as the Dan Pro restaurant. The copy and the links live in `src/lib/shop-picker.ts`.
 
 ## Features pages
 
@@ -110,8 +119,8 @@ All links live in `src/site.ts`:
 - `siteUrl`: this site's own address (`https://www.dan.partners`). The share image, `robots.txt` and `sitemap.xml` use it.
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
-- `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the first shop in the hero, whose QR code is drawn on the server (npm `qrcode`), so no QR service is called. It is a collection order. Nothing is charged.
-- `orderOrigin`: the ordering site. Demo shops in `src/lib/demos.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
+- `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the stall in the home page's demo. It is a collection order. Nothing is charged.
+- `orderOrigin`: the ordering site. The demo shops in `src/lib/demos.ts` and `src/lib/shop-picker.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
 - `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
 - `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app.
@@ -144,4 +153,4 @@ python3 scripts/subset-zh-font.py "NotoSansTC[wght].ttf"
 
 ## Motion
 
-The hero demo leads. The rest of the page only arrives: CSS, plus a small IntersectionObserver for scroll reveals (`src/components/motion.tsx`). Everything is under `prefers-reduced-motion: no-preference`; with reduced motion the page is static and the demo shows its still.
+The demo leads. The rest of the page only arrives: CSS, plus a small IntersectionObserver for scroll reveals (`src/components/motion.tsx`). Everything is under `prefers-reduced-motion: no-preference`; with reduced motion the page is static and the demo shows its still.

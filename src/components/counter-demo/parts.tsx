@@ -12,10 +12,10 @@ import { Bar } from '@/stageshow/kit/window'
 // Dan's two apps as the home page draws them: the customer's phone, after the
 // ordering site (DanPartners/order: menu-screen.tsx, bill-sheet.tsx,
 // order-status.tsx), and the shop's orders board, after the dashboard
-// (DanPartners/dashboard: orders-board.tsx). The hero's demo and the demo under
-// "Which shop type best fits?" are made of these same parts, so a change to how
-// the apps look is made here once. Their styles are in counter-demo.css, under
-// the class `dc`.
+// (DanPartners/dashboard: orders-board.tsx). The demo the page opens with
+// (shop-picker/flow.tsx) is made of these parts for every kind of shop, so a
+// change to how the apps look is made here once. Their styles are in
+// counter-demo.css, under the class `dc`.
 
 /** Where an order is on the shop's board */
 export type Tone = 'new' | 'prep' | 'ready'
@@ -43,17 +43,17 @@ export const Paid = () => (
 /** To pay, in amber: a table's order that is paid for at the counter */
 const ToPay = () => <Badge className="dc-paid dc-paid--to">To pay</Badge>
 
-/** The order the story is about, as it is drawn in a column and in flight,
+/** The order the story is about, as it is drawn in a column and between two,
  * after the dashboard's ticket: the number with Paid beside it, its stage as a
  * dot, each item by its number with both names, and one row at the foot: the
  * total, and the one step it waits for. That reads as the column asks: Accept
  * in New, Ready once it is being prepared, Collected once it is ready. A
  * table's order names its table. One still `held` to be paid lies flat and
  * grey, and its step is Mark Paid. */
-export function OrderCard({ tone, ready = false, names, order, table, held = false }: { tone: Tone; ready?: boolean; names?: { card?: string; action?: string }; order: DrawnOrder; table?: string; held?: boolean }) {
+export function OrderCard({ tone, ready = false, names, order, table, held = false }: { tone: Tone; ready?: boolean; names?: { action?: string }; order: DrawnOrder; table?: string; held?: boolean }) {
   const action = tone === 'ready' ? 'collect' : tone === 'prep' && ready ? 'ready' : 'accept'
   return (
-    <div className="dc-slip" data-target={names?.card} data-held={held || undefined}>
+    <div className="dc-slip" data-held={held || undefined}>
       <div className="dc-card" data-tone={tone}>
         <div className="dc-card__top">
           <span className="dc-card__no">{order.no}</span>
@@ -416,10 +416,9 @@ export function PayButton({ state, does, did }: { state: Pay; does: string; did:
 
 /**
  * The paper bill, as the ordering site prints it: the shop, what the bill is,
- * the lines and the total. Every size is in em, so the slip on the phone, in
- * flight and on the pile is one drawing at three font sizes. Paid, it is
- * stamped and carries its order number. A table's bill names its table, and is
- * stamped Sent: it is paid for at the counter.
+ * the lines and the total. Every size is in em, so its font size sets how large
+ * it is drawn. Paid, it is stamped and carries its order number. A table's bill
+ * names its table, and is stamped Sent: it is paid for at the counter.
  */
 export function Slip({ order, paid, table }: { order: DrawnOrder; paid: boolean; table?: string }) {
   return (

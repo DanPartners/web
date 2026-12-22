@@ -1,4 +1,4 @@
-/* The payments and tills table, and the shop chips and QR card over the hero demo. */
+/* The payments and tills table. */
 @layer components {
 .works-card {
   margin-top: 2.5rem;
@@ -140,85 +140,6 @@
   .works tr:last-child th,
   .works tr:last-child td {
     border-bottom: 0;
-  }
-}
-
-.hero-shops {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.25rem;
-}
-
-.hero-shop {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  padding: 0.25rem 0.9rem 0.25rem 0.375rem;
-  border: 1px solid var(--color-edge);
-  border-radius: var(--radius-control);
-  background: var(--color-card);
-  color: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
-  cursor: pointer;
-}
-
-.hero-shop img {
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--radius-small);
-  background: #fff;
-  object-fit: cover;
-}
-
-.hero-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.hero-ctas__customer {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-/*
- * The shown shop's ordering demo as a QR code, for a visitor on a computer to
- * scan with their phone. A phone visitor taps the button instead.
- */
-.hero-ctas__qr {
-  display: none;
-  align-items: center;
-  gap: 0.5rem;
-  max-width: 7.5rem;
-  color: var(--color-ink-soft);
-  font-size: 0.75rem;
-  line-height: 1.3;
-}
-
-@media (max-width: 39.99rem) {
-  .hero-shops {
-    margin-bottom: 0.85rem;
-  }
-
-  .hero-shop {
-    min-height: 2.75rem;
-  }
-
-  .hero-ctas > *,
-  .hero-ctas__customer > .btn {
-    flex: 1 1 100%;
-  }
-}
-
-@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
-  .hero-ctas__qr {
-    display: flex;
   }
 }
 }

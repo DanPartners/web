@@ -226,7 +226,7 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
 
   return {
     // Search results show about 155 characters: keep this under 160.
-    metaDescriptionEn: `Customers order and pay on their phones. Your own page, beside the till you have. ${free} a month on the Free plan.`,
+    metaDescriptionEn: `Online orders and payments for small UK businesses. Customers order and pay on their phones. ${free} a month on the Free plan.`,
     metaFreeEn: `${free} a month on the Free plan.`,
     metaPricingEn: `What a shop pays for Dan: ${free} a month on the Free plan, and a capped fee on card payments through Dan only.`,
     heroEn: joinParts([

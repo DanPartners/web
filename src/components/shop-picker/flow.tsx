@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { AddButton, AllergenMark, BillHead, BoardHead, Column, DishCard, MenuHead, OrderCard, OrderPage, PayButton, QuietCard, ShopBar, ShopHero, Sidebar, Slip, Ticker, type DrawnOrder, type Tone } from "@/components/counter-demo/parts";
 import "@/components/counter-demo/counter-demo.css";
 import type { Act } from "@/stageshow/kit/act";
@@ -12,16 +12,19 @@ import { Icon } from "@/stageshow/kit/parts/Icon";
 import { Phone } from "@/stageshow/kit/phone";
 import { Stage } from "@/stageshow/kit/stage";
 import { Window } from "@/stageshow/kit/window";
+import { L } from "@/components/l";
 import type { FlowDish, FlowShop, ShopType } from "@/lib/shop-picker";
 import "./shop-picker.css";
 
 /**
- * One StageShow for the shop type the visitor picked. The phone and the board
- * are the hero demo's own (counter-demo/parts.tsx); this file is the story. A
- * stall, takeaway or cafe pays by card: the order lands in New once it is
- * paid, staff accept it and mark it ready, and the phone says so. A restaurant
- * orders at the table and pays at the counter, so its order waits in New, To
- * pay. Elm & Co, beside it, is the Dan Pro call from the table.
+ * One StageShow for the shop type the visitor picked, and the first thing the
+ * home page shows. What the phone and the board look like is in
+ * counter-demo/parts.tsx; this file is the story. A stall, takeaway or cafe
+ * pays by card: the order lands in New once it is paid, staff accept it and
+ * mark it ready, and the phone says so. A restaurant orders at the table and
+ * pays at the counter, so its order waits in New, To pay. Elm & Co, beside it,
+ * is the Dan Pro call from the table. The end is held for a moment, then the
+ * story starts again.
  */
 
 /**
@@ -35,7 +38,10 @@ type S = { beat: Beat; tap: Tap | null };
 
 const START: S = { beat: 0, tap: null };
 
-/** The first design is for a column 940 wide and up, as the hero's is. The second is a phone's width. */
+/** How long the end is held before the story starts again. */
+const HOLD = 3200;
+
+/** The first design is for a column 940 wide and up. The second is a phone's width. */
 const WIDE = { width: 1240, height: 620, phone: 280 };
 const COMPACT = { width: 390, phone: 262, height: 592, heightWithCall: 716 };
 
@@ -61,6 +67,8 @@ const scriptFor = (counter: boolean) =>
     if (counter) {
       await a.wait(1300);
       await a.set({ beat: 6 });
+      await a.wait(HOLD);
+      await a.set({ beat: 0, tap: null });
       return;
     }
     await a.wait(wide ? 700 : 1300);
@@ -70,6 +78,8 @@ const scriptFor = (counter: boolean) =>
     if (wide) await a.click("step");
     await a.set({ beat: 7 });
     if (wide) await a.move("rest");
+    await a.wait(HOLD);
+    await a.set({ beat: 0, tap: null });
   };
 
 /** The order this shop's customer sends: one of the first dish. */
@@ -320,27 +330,98 @@ function Scene({ type, s, layout }: { type: ShopType; s: S; layout: "wide" | "co
 const cardScript = scriptFor(false);
 const counterScript = scriptFor(true);
 
+/** The faces load once per page: coming back to the home page need not wait. */
+let facesLoaded = false;
+
+/**
+ * Holds the stage back until its own faces have loaded. The kit's Roll and
+ * Button measure their words once, so a face that arrives late leaves them cut
+ * short.
+ */
+function useFaces(host: RefObject<HTMLDivElement | null>) {
+  const [ready, setReady] = useState(facesLoaded);
+  useEffect(() => {
+    if (facesLoaded) return;
+    let live = true;
+    let frame = 0;
+    const done = () => {
+      facesLoaded = true;
+      if (live) setReady(true);
+    };
+    const fonts = document.fonts;
+    const probes = [...(host.current?.querySelectorAll<HTMLElement>(".dc-faces > *") ?? [])];
+    if (!fonts || !probes.length) return void done();
+    const bare = (name: string) => name.trim().replace(/^["']|["']$/g, "");
+    const wanted = probes.map((el) => {
+      const cs = getComputedStyle(el);
+      return { family: bare(cs.fontFamily.split(",")[0]), font: `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}` };
+    });
+    const declared = () => wanted.every((want) => [...fonts].some((face) => bare(face.family) === want.family));
+    const started = performance.now();
+    // A stylesheet that declares the faces may still be on its way
+    const poll = () => {
+      if (declared() || performance.now() - started > 1200) return void Promise.all(wanted.map((want) => fonts.load(want.font))).then(done, done);
+      frame = requestAnimationFrame(poll);
+    };
+    poll();
+    const late = setTimeout(done, 3000);
+    return () => {
+      live = false;
+      cancelAnimationFrame(frame);
+      clearTimeout(late);
+    };
+  }, [host]);
+  return ready;
+}
+
+/** The story in words, for a visitor who cannot see it: one for a shop paid by card, one for the restaurants. */
+const CAPTION = {
+  card: {
+    en: "An animated illustration of Dan in use. A customer adds an item on the shop's ordering page, opens the bill and pays by card. The order appears on the shop's orders board. Staff accept it and mark it ready, and the customer's phone shows that the order is ready to collect.",
+    zh: "Dan 使用情況的動畫示意。顧客在店舖的下單網頁加入食品、打開賬單並以銀行卡付款。訂單隨即出現在店舖的訂單板上。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。",
+  },
+  counter: {
+    en: "An animated illustration of Dan in use. At The Oak Room, a customer adds an item from the table, opens the bill and sends the order, to pay at the counter. The order waits on the orders board until it is paid. At Elm & Co, a customer asks for water from the table, and the phone shows that staff have seen it.",
+    zh: "Dan 使用情況的動畫示意。在橡木廳餐廳，顧客在餐桌加入食品、打開賬單並送出訂單，然後到櫃檯付款。訂單在訂單板上等候付款。在 Elm & Co，顧客在餐桌要求送水，手機隨即顯示職員已看到。",
+  },
+};
+
 export function ShopFlow({ type }: { type: ShopType }) {
+  const host = useRef<HTMLDivElement>(null);
+  const ready = useFaces(host);
   const counter = type.flow.pay === "counter";
+  const caption = CAPTION[type.flow.pay];
   return (
-    <div className="dc-frame sp-stage" data-testid={`shop-flow-${type.id}`}>
-      <div className="dc-host">
-        <Stage<S>
-          key={type.id}
-          width={WIDE.width}
-          height={WIDE.height}
-          compact={{ below: 940, width: COMPACT.width, height: type.also ? COMPACT.heightWithCall : COMPACT.height }}
-          fill
-          play="once"
-          initial={START}
-          poster={{ beat: counter ? 6 : 7, tap: null }}
-          script={counter ? counterScript : cardScript}
-          cursor={{ at: { wide: "rest", compact: "rest" }, idle: 500 }}
-          className="dc"
-        >
-          {(s, _rect, layout) => <Scene type={type} s={s} layout={layout} />}
-        </Stage>
+    <figure className="dc-frame sp-stage" data-testid={`shop-flow-${type.id}`}>
+      <figcaption className="sr-only">
+        <L en={caption.en} zh={caption.zh} />
+      </figcaption>
+      <div ref={host} className="dc-host" aria-hidden>
+        <span className="dc-faces">
+          <span>0</span>
+          <b>0</b>
+          <i>0</i>
+          <em>0</em>
+        </span>
+        {ready ? (
+          <Stage<S>
+            key={type.id}
+            width={WIDE.width}
+            height={WIDE.height}
+            compact={{ below: 940, width: COMPACT.width, height: type.also ? COMPACT.heightWithCall : COMPACT.height }}
+            fill
+            initial={START}
+            poster={{ beat: counter ? 6 : 7, tap: null }}
+            script={counter ? counterScript : cardScript}
+            cursor={{ at: { wide: "rest", compact: "rest" }, idle: 500 }}
+            className="dc"
+          >
+            {(s, _rect, layout) => <Scene type={type} s={s} layout={layout} />}
+          </Stage>
+        ) : (
+          <div className="dc-hold" />
+        )}
       </div>
-    </div>
+    </figure>
   );
 }
