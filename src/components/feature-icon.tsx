@@ -5,6 +5,7 @@ import {
   Bike,
   CalendarClock,
   CalendarDays,
+  Clock,
   CreditCard,
   FileSpreadsheet,
   FileUp,
@@ -44,8 +45,10 @@ const icons: Record<FeatureSlug, LucideIcon> = {
   "own-web-address": Globe,
   "stock-counts": Package,
   "promo-codes": TicketPercent,
+  "table-bookings": CalendarDays,
   "table-calls": BellRing,
   "kitchen-screens": Monitor,
+  "menus-by-time-of-day": Clock,
   "menu-languages": Languages,
   "ai-assistant": Sparkles,
   "own-ordering-site": Palette,
@@ -53,7 +56,6 @@ const icons: Record<FeatureSlug, LucideIcon> = {
 
 const comingIcons: Record<string, LucideIcon> = {
   loyalty: HeartHandshake,
-  bookings: CalendarDays,
   "sales-reports": FileSpreadsheet,
   "scheduled-orders": CalendarClock,
 };

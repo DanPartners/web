@@ -77,7 +77,7 @@ const cards: {
     titleZh: "以手機召喚職員",
     bodyEn:
       "Guests at a table can call staff from their phone for water, cutlery, napkins, someone to come over or the bill. Staff see the call on the floor plan, with a sound.",
-    bodyZh: "餐桌上的客人可用手機召喚職員，要求清水、餐具、餐巾、職員到場或結賬。職員會在座位圖上看到召喚，並聽到提示聲。",
+    bodyZh: "餐桌上的客人可用手機召喚職員，要求清水、餐具、餐巾、職員到場或結賬。職員會在枱位圖上看到召喚，並聽到提示聲。",
     pro: true,
   },
   {

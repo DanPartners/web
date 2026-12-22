@@ -3,16 +3,16 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { comingWithPro, featureBySlug, featureGroups, features, featuresIn } from "./features.ts";
 
-test("twenty built features in three groups, each slug once", () => {
-  assert.equal(features.length, 20);
-  assert.equal(new Set(features.map((feature) => feature.slug)).size, 20);
+test("twenty-two built features in three groups, each slug once", () => {
+  assert.equal(features.length, 22);
+  assert.equal(new Set(features.map((feature) => feature.slug)).size, 22);
   assert.deepEqual(
     featureGroups.map((group) => group.key),
     ["ordering", "shop", "pro"],
   );
   assert.equal(featuresIn("ordering").length, 7);
   assert.equal(featuresIn("shop").length, 5);
-  assert.equal(featuresIn("pro").length, 8);
+  assert.equal(featuresIn("pro").length, 10);
   for (const feature of features) {
     assert.match(feature.slug, /^[a-z]+(-[a-z]+)*$/, feature.slug);
   }
@@ -59,7 +59,7 @@ test("Dan Pro features have no demo button: the demo shops are on Dan Basic", ()
 test("the Coming list is decided for Dan Pro, not built, and has no page", () => {
   assert.deepEqual(
     comingWithPro.map((item) => item.key),
-    ["loyalty", "bookings", "sales-reports", "scheduled-orders"],
+    ["loyalty", "sales-reports", "scheduled-orders"],
   );
   for (const item of comingWithPro) {
     assert.equal(featureBySlug(item.key), undefined);
@@ -80,6 +80,7 @@ test("copy keeps to the website's rules (DAN-106, DAN-148)", () => {
     /發佈/, // 發布
     /導入/, // import is 匯入
     /看板/, // the website's board is 訂單板
+    /座位圖|平面圖/, // the floor plan is 枱位圖, as in the dashboard
   ];
   for (const pattern of banned) {
     assert.equal(pattern.test(text), false, pattern.toString());

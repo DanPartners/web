@@ -61,8 +61,8 @@ export default async function PricingPage() {
           {/* Dan Pro's price is undecided: name features, never a price. */}
           <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
             <L
-              en="Dan Pro, a paid plan with more, is on the way. It includes an AI assistant and Dan MCP, stock counts, promo codes, kitchen screens, calls from tables, menu languages, and your own web address, such as yourshop.dan.partners or your own domain. Loyalty and stamp cards are coming with Dan Pro. To find out more, "
-              zh="Dan Pro 付費計劃即將推出，功能更多，包括 AI 助手及 Dan MCP、存貨數量、優惠碼、廚房畫面、餐桌召喚、餐牌語言，以及店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）。會員計劃及印花卡亦即將隨 Dan Pro 推出。如欲了解更多，"
+              en="Dan Pro, a paid plan with more, is on the way. It includes table bookings, menus by time of day, an AI assistant and Dan MCP, stock counts, promo codes, kitchen screens, calls from tables, menu languages, and your own web address, such as yourshop.dan.partners or your own domain. Loyalty and stamp cards are coming with Dan Pro. To find out more, "
+              zh="Dan Pro 付費計劃即將推出，功能更多，包括訂座、時段餐牌、AI 助手及 Dan MCP、存貨數量、優惠碼、廚房畫面、餐桌召喚、餐牌語言，以及店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）。會員計劃及印花卡亦即將隨 Dan Pro 推出。如欲了解更多，"
             />
             <Link className="link" href="/contact">
               <L en="talk to us" zh="歡迎與我們聯絡" />

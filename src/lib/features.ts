@@ -30,8 +30,10 @@ export type FeatureSlug =
   | "own-web-address"
   | "stock-counts"
   | "promo-codes"
+  | "table-bookings"
   | "table-calls"
   | "kitchen-screens"
+  | "menus-by-time-of-day"
   | "menu-languages"
   | "ai-assistant"
   | "own-ordering-site";
@@ -233,7 +235,7 @@ export const features: Feature[] = [
     introEn:
       "Every table on your floor plan has a QR card of its own. The first scan opens the table, the rest of the party join with the same card, and every phone adds to one bill for the table.",
     introZh:
-      "座位圖上的每張餐桌都有專屬 QR 碼卡。第一次掃描即開啟餐桌，同桌其他客人用同一張卡加入，每部手機都加到同一張餐桌賬單。",
+      "枱位圖上的每張餐桌都有專屬 QR 碼卡。第一次掃描即開啟餐桌，同桌其他客人用同一張卡加入，每部手機都加到同一張餐桌賬單。",
     points: [
       {
         en: "Each line on the bill says who added it, and anyone at the table can send the order.",
@@ -575,14 +577,14 @@ export const features: Feature[] = [
     slug: "floor-plan",
     group: "shop",
     nameEn: "Floor plan",
-    nameZh: "座位圖",
+    nameZh: "枱位圖",
     lineEn: "Your tables, live: which are busy, what each has ordered, and what is still to pay.",
     lineZh: "即時顯示各餐桌狀況：哪些有客、已點甚麼，以及尚未付款的金額。",
     headlineEn: "See every table at a glance.",
     headlineZh: "一眼看清每張餐桌。",
     introEn:
       "The floor plan shows your tables as tiles, in areas such as Inside and Outside. Each says whether it is free or busy, for how long, and what its orders come to.",
-    introZh: "座位圖以方格顯示各餐桌，並可分區，例如室內及室外。每格顯示餐桌空閒或有客、已坐多久，以及訂單總額。",
+    introZh: "枱位圖以方格顯示各餐桌，並可分區，例如室內及室外。每格顯示餐桌空閒或有客、已坐多久，以及訂單總額。",
     points: [
       {
         en: "Tap a table for its open orders, then add an order, mark it paid, move it to another table or print the bill.",
@@ -604,7 +606,7 @@ export const features: Feature[] = [
     notes: [
       {
         en: "The floor plan shows while table orders are on. Every device follows a change at once.",
-        zh: "開啟堂食後即會顯示座位圖。任何變更會即時同步到所有裝置。",
+        zh: "開啟堂食後即會顯示枱位圖。任何變更會即時同步到所有裝置。",
       },
     ],
     shot: {
@@ -613,7 +615,7 @@ export const features: Feature[] = [
       width: 1920,
       height: 1200,
       altEn: "The floor plan in the dashboard, with busy tables and one table's menu open: a new order, mark paid, move or print the bill.",
-      altZh: "控制台的座位圖，顯示有客的餐桌，並打開了其中一張餐桌的選單，可新增訂單、標示已付款、轉桌或列印賬單。",
+      altZh: "控制台的枱位圖，顯示有客的餐桌，並打開了其中一張餐桌的選單，可新增訂單、標示已付款、轉桌或列印賬單。",
     },
     related: ["table-ordering", "table-calls", "orders-board"],
   },
@@ -855,6 +857,60 @@ export const features: Feature[] = [
     related: ["menu-and-allergens", "ways-to-pay", "sales"],
   },
   {
+    slug: "table-bookings",
+    group: "pro",
+    nameEn: "Table bookings",
+    nameZh: "訂座",
+    lineEn: "Guests book a table on your ordering site, and staff add phone bookings and walk-ins.",
+    lineZh: "顧客在你的點餐網站訂座，職員亦可加入電話訂座及即場入座的客人。",
+    headlineEn: "Take bookings without answering the phone.",
+    headlineZh: "無需接聽電話，也能接受訂座。",
+    introEn:
+      "Guests choose how many people, the day and a time with a table free, and the booking is confirmed at once. Staff see each day's bookings on one page, and the floor plan shows which tables are booked.",
+    introZh: "顧客選擇人數、日期及仍有空桌的時間，訂座即時確認。職員可在同一頁面查看每日的訂座，枱位圖亦會顯示哪些餐桌已被預訂。",
+    points: [
+      {
+        en: "Dan gives each booking the smallest table that fits, and never books one table twice for the same time.",
+        zh: "Dan 會為每個訂座安排座位足夠而最小的餐桌，同一餐桌不會在同一時間被重複預訂。",
+      },
+      {
+        en: "You set the days and hours for bookings, how long each lasts, how far ahead guests can book, and the largest party.",
+        zh: "你可設定接受訂座的日子及時間、每次訂座的時長、可提前多少天訂座，以及人數上限。",
+      },
+      {
+        en: "The guest gets an email in English or Chinese, with a link to see or cancel the booking.",
+        zh: "顧客會收到英文或中文的確認電郵，並可透過電郵內的連結查看或取消訂座。",
+      },
+      {
+        en: "A free table shows its next booking from two hours before. If nobody has come, it says Late.",
+        zh: "空桌會在訂座開始前兩小時顯示該訂座；客人逾時未到，則會標示「遲到」。",
+      },
+    ],
+    notes: [
+      {
+        en: "Bookings need table orders on, and the number of seats set for your tables.",
+        zh: "使用訂座前，須先開啟堂食，並設定餐桌的座位數目。",
+      },
+      {
+        en: "Dan takes no deposit, and guests do not choose their table.",
+        zh: "Dan 不收取訂金，顧客亦不能自選餐桌。",
+      },
+      {
+        en: "To change a booking, a guest cancels it and books again, or calls you.",
+        zh: "如要更改訂座，顧客可取消後重新訂座，或致電店舖。",
+      },
+    ],
+    shot: {
+      src: "/features/table-bookings.webp",
+      kind: "phone",
+      width: 780,
+      height: 1688,
+      altEn: "Booking a table on a phone: how many people, the day, and the times with a table free.",
+      altZh: "在手機上訂座：選擇人數、日期及時間。",
+    },
+    related: ["floor-plan", "table-ordering", "table-calls"],
+  },
+  {
     slug: "table-calls",
     group: "pro",
     nameEn: "Calls from tables",
@@ -865,7 +921,7 @@ export const features: Feature[] = [
     headlineZh: "客人無需揮手，也能召喚職員。",
     introEn:
       "A phone at a table has Call staff above the menu. The guest picks what they need, with nothing to type, and staff see it on the floor plan with a sound.",
-    introZh: "餐桌上的手機在餐牌上方設有「召喚職員」。客人選擇所需即可，無需輸入文字；職員會在座位圖上看到召喚，並聽到提示聲。",
+    introZh: "餐桌上的手機在餐牌上方設有「召喚職員」。客人選擇所需即可，無需輸入文字；職員會在枱位圖上看到召喚，並聽到提示聲。",
     points: [
       {
         en: "Water, cutlery, napkins, someone to come over, or the bill.",
@@ -873,7 +929,7 @@ export const features: Feature[] = [
       },
       {
         en: "Waiting calls show at the top of the floor plan, oldest first, with a bell on the table.",
-        zh: "等候中的召喚會按先後顯示在座位圖頂部，餐桌上亦會顯示鈴鐺。",
+        zh: "等候中的召喚會按先後顯示在枱位圖頂部，餐桌上亦會顯示鈴鐺。",
       },
       {
         en: "Staff tap Seen, and the guest's phone says staff have seen it.",
@@ -887,7 +943,7 @@ export const features: Feature[] = [
     notes: [
       {
         en: "Calls reach staff while someone has the floor plan open, so keep it open on a device staff can see.",
-        zh: "必須有人開啟座位圖，職員才會收到召喚，請在職員看得到的裝置上保持開啟。",
+        zh: "必須有人開啟枱位圖，職員才會收到召喚，請在職員看得到的裝置上保持開啟。",
       },
       {
         en: "Asking for the bill only tells staff. The table can keep ordering until the bill is printed.",
@@ -900,7 +956,7 @@ export const features: Feature[] = [
       width: 1920,
       height: 1200,
       altEn: "The floor plan with calls from tables waiting at the top.",
-      altZh: "座位圖頂部列出餐桌正在等候的呼叫。",
+      altZh: "枱位圖頂部列出餐桌正在等候的呼叫。",
     },
     related: ["table-ordering", "floor-plan", "kitchen-screens"],
   },
@@ -954,6 +1010,60 @@ export const features: Feature[] = [
       altZh: "廚房頁面，列出每個工作站的單據，其中兩張訂單已逾時。",
     },
     related: ["kitchen-printing", "orders-board", "table-calls"],
+  },
+  {
+    slug: "menus-by-time-of-day",
+    group: "pro",
+    nameEn: "Menus by time of day",
+    nameZh: "時段餐牌",
+    lineEn: "Breakfast, lunch and dinner menus, each shown only in its own hours.",
+    lineZh: "早餐、午餐及晚餐餐牌，各自只在指定時段顯示。",
+    headlineEn: "Breakfast in the morning, dinner in the evening.",
+    headlineZh: "早上供應早餐，晚上供應晚餐。",
+    introEn:
+      "Make a menu for each part of your day, give it its hours for each weekday, and tick the categories it serves. Your ordering page changes over by itself, so guests see only what you are serving now.",
+    introZh: "為每個時段建立餐牌，設定星期一至日的供應時間，並勾選供應的類別。點餐網頁會按時自動轉換，顧客只會看到現正供應的項目。",
+    points: [
+      {
+        en: "The page says what is on and until when, such as Breakfast until 11:30.",
+        zh: "網頁會顯示現正供應的餐牌及結束時間，例如「早餐供應至 11:30」。",
+      },
+      {
+        en: "The time is checked as an order is sent. An item no longer served is taken off, the guest is told which, and can send the rest.",
+        zh: "送出訂單時會核對時間。已停止供應的項目會從訂單移除並告知顧客，其餘項目仍可送出。",
+      },
+      {
+        en: "Staff can still add any item to an order, whatever the time.",
+        zh: "職員可隨時將任何項目加入訂單，不受時段限制。",
+      },
+      {
+        en: "A category can be on more than one menu. A category on no menu is served all day.",
+        zh: "同一類別可加入多份餐牌；未加入任何餐牌的類別則全日供應。",
+      },
+    ],
+    notes: [
+      {
+        en: "Each item keeps one price, whatever the time.",
+        zh: "每個項目只設一個價錢，不會隨時段改變。",
+      },
+      {
+        en: "You still open and close the shop yourself.",
+        zh: "店舖的開關仍由你自行控制。",
+      },
+      {
+        en: "Without Dan Pro, your whole menu is served all day.",
+        zh: "未使用 Dan Pro 時，整份餐牌全日供應。",
+      },
+    ],
+    shot: {
+      src: "/features/menus-by-time-of-day.webp",
+      kind: "screen",
+      width: 1920,
+      height: 1200,
+      altEn: "Menus by time of day in the dashboard: breakfast, lunch and dinner, each with its hours and categories.",
+      altZh: "控制台的時段餐牌：早餐、午餐及晚餐，各有供應時間及類別。",
+    },
+    related: ["menu-and-allergens", "ordering-page", "menu-languages"],
   },
   {
     slug: "menu-languages",
@@ -1110,13 +1220,6 @@ export const comingWithPro: { key: string; nameEn: string; nameZh: string; lineE
     nameZh: "會員計劃及印花卡",
     lineEn: "For your regular customers, to bring them back.",
     lineZh: "為熟客而設，吸引他們再次光臨。",
-  },
-  {
-    key: "bookings",
-    nameEn: "Table bookings",
-    nameZh: "訂座",
-    lineEn: "Guests book a table on your ordering site, and staff add phone bookings. Dan gives each booking a table with enough seats, and the floor plan shows what is booked.",
-    lineZh: "顧客在你的點餐網站訂座，職員亦可加入電話訂座。Dan 為每個訂座安排座位足夠的餐桌，平面圖會顯示已訂的時段。",
   },
   {
     key: "sales-reports",
