@@ -1,4 +1,5 @@
 import { site } from "../site.ts";
+import { cloudPicture, demos, gbp, type DemoShop, type DemoTab } from "./demos.ts";
 
 /**
  * The home page asks which shop type fits, then shows that type's demo.
@@ -10,10 +11,11 @@ import { site } from "../site.ts";
  * Pearl Party's own address, pearl-party.dan.partners, is switched on in the
  * cloud (DAN-119). The shared address stays order.dan.partners/pearl-party.
  *
- * Names, prices and colours for the two older demos match src/lib/demos.ts.
- * Mill Lane, The Oak Room and Elm & Co match the cloud's seeds. The miniature
- * only draws dishes those shops actually sell. Elm & Co's stage is the Dan Pro
- * call from the table, not a menu this page invents.
+ * What the miniature draws for the two older demos comes from src/lib/demos.ts.
+ * Mill Lane, The Oak Room and Elm & Co are copied from the live demo shops: a
+ * picture's id only changes when Dan replaces that picture in the admin app,
+ * and then the new id is copied here. The miniature only draws dishes those
+ * shops sell. Elm & Co's phone is the Dan Pro call from the table.
  *
  * DRAFT Chinese: formal written Chinese (書面語), to be checked before launch.
  */
@@ -34,9 +36,13 @@ export type PickerDemo = {
 };
 
 export type FlowDish = {
+  number: number;
   nameEn: string;
   nameZh: string;
   price: string;
+  /** Its photo in the cloud. A menu without photos is a list, and says what each dish is instead. */
+  thumb?: string;
+  descriptionEn?: string;
 };
 
 /** One shop drawn inside a StageShow flow. */
@@ -44,9 +50,17 @@ export type FlowShop = {
   nameEn: string;
   nameZh: string;
   colour: string;
+  logo: string;
   /** What the ordering bar says the order is for. */
   whereEn: string;
+  /** The table the phone is at, when it is at one. */
+  tableEn?: string;
   heroEn: string;
+  /** Two of the live menu's categories, which of them is in view, and how many items that one holds. */
+  tabs: readonly [DemoTab, DemoTab];
+  tab: 0 | 1;
+  count: number;
+  /** The first two of them. The order is for the first. */
   dishes: readonly FlowDish[];
   /** Collection demos pay by card. The Oak Room's table pays at the counter. */
   pay: "card" | "counter";
@@ -71,6 +85,20 @@ export type ShopType = {
 
 const order = (path: string) => `${site.orderOrigin}/${path}`;
 
+/** What the miniature draws of a demo shop the hero also shows. */
+const drawn = (shop: DemoShop) => ({
+  nameEn: shop.nameEn,
+  nameZh: shop.nameZh,
+  colour: shop.colour,
+  logo: shop.logo,
+  tabs: shop.tabs,
+  tab: 0 as const,
+  count: shop.firstCount,
+  dishes: shop.items.slice(0, 2).map(({ number, nameEn, nameZh, pricePence, thumb }) => ({ number, nameEn, nameZh, price: gbp(pricePence), thumb })),
+});
+
+const [takoyakiParty, pearlParty] = demos;
+
 export const shopTypes: readonly ShopType[] = [
   {
     id: "stall",
@@ -91,15 +119,9 @@ export const shopTypes: readonly ShopType[] = [
       },
     ],
     flow: {
-      nameEn: "Takoyaki Party",
-      nameZh: "章魚燒派對",
-      colour: "#d9480f",
+      ...drawn(takoyakiParty),
       whereEn: "Order for collection",
       heroEn: "Order at the counter, pay, and collect.",
-      dishes: [
-        { nameEn: "Original Osaka", nameZh: "元祖大阪", price: "£7.00" },
-        { nameEn: "Molten Egg & 3.7 Milk", nameZh: "3.7牛乳流心玉子", price: "£7.75" },
-      ],
       pay: "card",
     },
   },
@@ -123,15 +145,9 @@ export const shopTypes: readonly ShopType[] = [
       },
     ],
     flow: {
-      nameEn: "Pearl Party",
-      nameZh: "珍珠派對",
-      colour: "#7b4fa6",
+      ...drawn(pearlParty),
       whereEn: "Order for collection",
       heroEn: "Order ahead on your phone, then collect.",
-      dishes: [
-        { nameEn: "Classic Pearl Milk Tea", nameZh: "珍珠奶茶", price: "£4.50" },
-        { nameEn: "Brown Sugar Pearl Milk", nameZh: "黑糖珍珠鮮奶", price: "£5.20" },
-      ],
       pay: "card",
     },
   },
@@ -157,11 +173,18 @@ export const shopTypes: readonly ShopType[] = [
       nameEn: "Mill Lane Café",
       nameZh: "磨坊巷咖啡店舖",
       colour: "#3d6b4f",
+      logo: cloudPicture("mill-lane", "746a2bacb90a7510b706aa56d075bc2f7e9029f4824da8f4066f12dd6b9663fd"),
       whereEn: "Order for collection",
       heroEn: "Skip the queue. Order before you reach the counter.",
+      tabs: [
+        { en: "Coffee", zh: "咖啡" },
+        { en: "Tea and cold drinks", zh: "茶與冷飲" },
+      ],
+      tab: 0,
+      count: 2,
       dishes: [
-        { nameEn: "Flat white", nameZh: "馥芮白", price: "£3.40" },
-        { nameEn: "Bacon roll", nameZh: "煙肉卷", price: "£5.50" },
+        { number: 1, nameEn: "Flat white", nameZh: "馥芮白", price: "£3.40", thumb: cloudPicture("mill-lane", "e7e2141049309d5a4647966a4723f673746650dc7b84e1b10f477fd54d9fe74d") },
+        { number: 2, nameEn: "Cappuccino", nameZh: "卡布奇諾", price: "£3.50", thumb: cloudPicture("mill-lane", "7f8d37f26a839a3988e36bd6c38ef37da9bf480294e609775892b6fcbe9490a0") },
       ],
       pay: "card",
     },
@@ -186,7 +209,7 @@ export const shopTypes: readonly ShopType[] = [
       {
         id: "elm-and-co",
         nameEn: "Elm & Co",
-        nameZh: "榆樹商店舖",
+        nameZh: "榆樹小館",
         href: order("elm-and-co"),
         pro: true,
         noteEn: "Open the Elm & Co demo",
@@ -197,21 +220,40 @@ export const shopTypes: readonly ShopType[] = [
       nameEn: "The Oak Room",
       nameZh: "橡木廳餐廳",
       colour: "#6b3e2e",
+      logo: cloudPicture("the-oak-room", "9dac83b31be48ff3e41d38aa3887a1e8affe058ef836323f30b3a6c263480d54"),
       whereEn: "Eat in · Table 4",
+      tableEn: "Table 4",
       heroEn: "Scan the code on the table and order.",
+      tabs: [
+        { en: "Starters", zh: "前菜" },
+        { en: "Mains", zh: "主菜" },
+      ],
+      tab: 1,
+      count: 4,
       dishes: [
-        { nameEn: "Fish and chips", nameZh: "炸魚薯條", price: "£16.50" },
-        { nameEn: "Soup of the day", nameZh: "是日例湯", price: "£6.50" },
+        { number: 4, nameEn: "Fish and chips", nameZh: "炸魚薯條", price: "£16.50", descriptionEn: "Beer-battered haddock, chips, mushy peas and tartare sauce." },
+        { number: 5, nameEn: "Steak and ale pie", nameZh: "牛排啤酒餡餅", price: "£17.00", descriptionEn: "Slow-cooked beef in ale, under a shortcrust lid, with mash and greens." },
       ],
       pay: "counter",
     },
     also: {
       nameEn: "Elm & Co",
-      nameZh: "榆樹商店舖",
+      nameZh: "榆樹小館",
       colour: "#1e4d7b",
+      logo: cloudPicture("elm-and-co", "6deb9282660d1d9889332b1df2497864d4fbbf7df4cd2a8ed9797620cb62f673"),
       whereEn: "Eat in · Table 2",
-      heroEn: "Dan Pro. Call staff from the table.",
-      dishes: [],
+      tableEn: "Table 2",
+      heroEn: "Order and pay from your table. We bring it to you.",
+      tabs: [
+        { en: "Small plates", zh: "小食" },
+        { en: "Large plates", zh: "主菜" },
+      ],
+      tab: 0,
+      count: 3,
+      dishes: [
+        { number: 1, nameEn: "Burrata, heritage tomato and basil", nameZh: "布拉塔芝士配番茄羅勒", price: "£9.50", descriptionEn: "Creamy burrata with heritage tomatoes, basil and olive oil." },
+        { number: 2, nameEn: "Crispy squid, lemon aioli", nameZh: "香脆魷魚配檸檬蒜蓉蛋黃醬", price: "£8.50", descriptionEn: "Lightly floured squid, fried crisp, with lemon aioli." },
+      ],
       pay: "counter",
       pro: true,
     },

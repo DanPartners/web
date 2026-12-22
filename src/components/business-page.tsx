@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { L } from "@/components/l";
-import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
+import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
 import { businesses, type BusinessCopy } from "@/lib/your-business";
@@ -47,7 +47,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
         </div>
       </section>
 
-      <section className={`border-t border-line bg-card ${section}`}>
+      <section className={deepSection}>
         <div className={wrap}>
           <SectionHead
             eyebrow={<L en="How this shop uses Dan" zh="這類店舖如何使用 Dan" />}
@@ -110,7 +110,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
         </div>
       </section>
 
-      <section className={`border-y border-line bg-paper-deep ${section}`} aria-labelledby="type-pricing">
+      <section className={deepSection} aria-labelledby="type-pricing">
         <div className={wrap}>
           <SectionHead
             eyebrow={<L en="Pricing" zh="價錢" />}
@@ -155,8 +155,8 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
                 <L en={copy.feeSettlementEn} zh={copy.feeSettlementZh} />
               </p>
               {copy.feePromoEn ? (
-                <p className="m-0 flex flex-col gap-2 rounded-xl bg-seal-soft p-4 sm:flex-row sm:items-baseline sm:gap-3">
-                  <span className="shrink-0 text-[0.9375rem] font-semibold text-seal">
+                <p className="m-0 flex flex-col gap-2 rounded-tile bg-seal-soft p-4 sm:flex-row sm:items-baseline sm:gap-3">
+                  <span className="shrink-0 text-[0.9375rem] font-semibold text-seal-deep">
                     <L en="Launch offer" zh="推廣優惠" />
                   </span>
                   <span className="font-medium">
@@ -180,7 +180,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
           <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
             {others.map((item) => (
               <li key={item.slug} className="m-0">
-                <Link href={`/${item.slug}`} className="card block h-full p-6 no-underline transition-colors hover:border-line-strong">
+                <Link href={`/${item.slug}`} className="card block h-full p-6 no-underline">
                   <h2 className="m-0 text-xl font-semibold tracking-[-0.015em]">
                     <L en={item.nameEn} zh={item.nameZh} />
                   </h2>

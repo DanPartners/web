@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
             </p>
             <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">
               {parts.map((part) => (
-                <a key={part.hash} className="btn btn-ink btn-sm" href={`#${part.hash}`}>
+                <a key={part.hash} className="btn btn-line btn-sm" href={`#${part.hash}`}>
                   <L en={part.en} zh={part.zh} />
                 </a>
               ))}

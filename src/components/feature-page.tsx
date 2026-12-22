@@ -4,7 +4,7 @@ import { FeatureTile } from "@/components/feature-icon";
 import { FeatureShot } from "@/components/feature-shot";
 import { IntentLink } from "@/components/intent-link";
 import { L } from "@/components/l";
-import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
+import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
 import { demos } from "@/lib/demos";
 import { featureBySlug, featureGroups, type Feature, type FeatureDemo } from "@/lib/features";
 import { site } from "@/site";
@@ -60,7 +60,7 @@ export function FeatureCard({
     return (
       <IntentLink
         href={`/features/${feature.slug}`}
-        className="card group flex h-full items-start gap-4 p-5 no-underline transition-colors hover:border-line-strong"
+        className="card group flex h-full items-start gap-4 p-5 no-underline"
       >
         <FeatureTile slug={feature.slug} small />
         <div className="min-w-0 flex-1">
@@ -81,7 +81,7 @@ export function FeatureCard({
   return (
     <IntentLink
       href={`/features/${feature.slug}`}
-      className="card group flex h-full flex-col p-6 no-underline transition-colors hover:border-line-strong"
+      className="card group flex h-full flex-col p-6 no-underline"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <FeatureTile slug={feature.slug} />
@@ -150,7 +150,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
         </div>
       </section>
 
-      <section className={`border-t border-line bg-card ${section}`}>
+      <section className={deepSection}>
         <div className={wrap}>
           <div className="grid gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div className="reveal">
@@ -160,7 +160,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
                   <li key={point.en} className="m-0 flex gap-4 border-t border-line pt-4 text-base leading-relaxed">
                     <span
                       aria-hidden
-                      className="grid size-7 flex-none place-items-center rounded-full bg-seal-soft text-[0.8125rem] font-semibold text-seal"
+                      className="grid size-7 flex-none place-items-center rounded-full bg-card text-[0.8125rem] font-semibold tabular-nums"
                     >
                       {i + 1}
                     </span>
@@ -184,7 +184,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl bg-paper-deep p-6">
+              <div className="card p-6">
                 <h2 className="m-0 flex flex-wrap items-center gap-2 text-lg font-semibold tracking-[-0.01em]">
                   <L en="Which plan" zh="適用計劃" />
                   {pro ? <ProBadge /> : null}

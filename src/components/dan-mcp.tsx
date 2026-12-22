@@ -40,7 +40,7 @@ const cannotDo: { en: string; zh: string }[] = [
  */
 export function DanMcp() {
   return (
-    <section id="mcp" className={`border-t border-line bg-paper-deep ${section}`} aria-labelledby="mcp-title">
+    <section id="mcp" className={section} aria-labelledby="mcp-title">
       <div className={wrap}>
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-16">
           <div>
@@ -72,13 +72,13 @@ export function DanMcp() {
 
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <div className="reveal">
-                <p className="m-0 text-sm font-semibold text-seal">
+                <p className="m-0 text-sm font-semibold">
                   <L en="What AI can do" zh="AI 可以做的事" />
                 </p>
                 <ul className="m-0 mt-3 grid list-none gap-2.5 p-0">
                   {canDo.map((point) => (
                     <li key={point.en} className="flex items-start gap-2.5">
-                      <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-seal-soft text-seal">
+                      <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ok-soft text-ok-ink">
                         <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
                       </span>
                       <p className="m-0 pt-0.5 text-[0.9375rem] font-medium leading-snug">

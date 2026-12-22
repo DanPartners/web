@@ -1,6 +1,6 @@
 import { Clock, QrCode, type LucideIcon } from "lucide-react";
 import { L } from "@/components/l";
-import { SectionHead, section, wrap } from "@/components/site-frame";
+import { SectionHead, deepSection, wrap } from "@/components/site-frame";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
@@ -27,7 +27,7 @@ const cases: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; 
 
 export function UseCases() {
   return (
-    <section id="uses" className={`border-t border-line bg-card ${section}`}>
+    <section id="uses" className={deepSection}>
       <div className={wrap}>
         <SectionHead
           eyebrow={<L en="Use cases" zh="使用方式" />}

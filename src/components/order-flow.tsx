@@ -61,7 +61,7 @@ const steps: { key: string; icon: LucideIcon; title: ReactNode; body: ReactNode 
  */
 export function OrderFlow({ summary = false }: { summary?: boolean }) {
   return (
-    <section id="how" className={`border-y border-line bg-paper-deep ${section}`}>
+    <section id="how" className={section}>
       <div className={wrap}>
         <SectionHead eyebrow={<L en="How it works" zh="運作方式" />} title={<L en="From the phone to the shop" zh="由手機到店舖" />}>
           {summary ? (
@@ -78,7 +78,7 @@ export function OrderFlow({ summary = false }: { summary?: boolean }) {
           className={`m-0 grid list-none p-0 sm:grid-cols-2 lg:grid-cols-4 ${summary ? "mt-10 grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10" : "mt-12 grid-cols-1 gap-x-10 gap-y-10"}`}
         >
           {steps.map((step, i) => (
-            <li key={step.key} className="reveal m-0 border-t border-line-strong pt-6" style={{ ["--d" as string]: i }}>
+            <li key={step.key} className="reveal m-0 border-t border-edge pt-6" style={{ ["--d" as string]: i }}>
               <div className="flex items-center gap-4">
                 <span aria-hidden className="tile">
                   <step.icon strokeWidth={1.75} />

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pickerHrefs, shopTypeById, shopTypes } from "./shop-picker.ts";
+import { demos } from "./demos.ts";
+import { pickerHrefs, shopTypeById, shopTypes, type FlowShop } from "./shop-picker.ts";
 import { site } from "../site.ts";
 
 test("the four shop types, and only those, in the order a visitor reads them", () => {
@@ -43,8 +44,40 @@ test("the miniature uses each demo's own dishes, and Elm & Co is the call from t
   const elm = shopTypeById("restaurant")?.also;
   assert.equal(elm?.pro, true);
   assert.equal(elm?.nameEn, "Elm & Co");
-  assert.deepEqual(elm?.dishes, []);
+  assert.equal(elm?.nameZh, "榆樹小館");
+  assert.equal(elm?.tableEn, "Table 2");
   assert.equal(shopTypeById("stall")?.also, undefined);
+});
+
+test("every shop in the miniature has its own logo, two categories and two dishes", () => {
+  const shops = shopTypes.flatMap((type) => [type.flow, type.also]).filter((shop): shop is FlowShop => Boolean(shop));
+  assert.equal(shops.length, 5);
+  for (const shop of shops) {
+    assert.ok(shop.logo.startsWith(`${site.cloudOrigin}/`), shop.nameEn);
+    assert.ok(shop.nameZh.length > 0, shop.nameEn);
+    assert.equal(shop.tabs.length, 2, shop.nameEn);
+    assert.equal(shop.dishes.length, 2, shop.nameEn);
+    assert.ok(shop.count >= shop.dishes.length, shop.nameEn);
+    for (const dish of shop.dishes) {
+      assert.match(dish.price, /^£\d+\.\d\d$/, dish.nameEn);
+      assert.ok(dish.nameZh.length > 0, dish.nameEn);
+      // A dish shows its photo, or on a menu without photos says what it is.
+      assert.ok(dish.thumb ? dish.thumb.startsWith(`${site.cloudOrigin}/`) : dish.descriptionEn, dish.nameEn);
+    }
+    // A menu is photo cards or rows, never both.
+    assert.equal(new Set(shop.dishes.map((dish) => Boolean(dish.thumb))).size, 1, shop.nameEn);
+    // At a table, the bar names the table the order goes to.
+    if (shop.tableEn) assert.ok(shop.whereEn.endsWith(shop.tableEn), shop.nameEn);
+  }
+});
+
+test("the two shops the hero also shows are drawn from the same data", () => {
+  for (const [id, demo] of [["stall", demos[0]], ["takeaway", demos[1]]] as const) {
+    const flow = shopTypeById(id)?.flow;
+    assert.equal(flow?.nameZh, demo.nameZh, id);
+    assert.equal(flow?.logo, demo.logo, id);
+    assert.deepEqual(flow?.dishes.map((dish) => dish.thumb), demo.items.slice(0, 2).map((item) => item.thumb), id);
+  }
 });
 
 test("copy is formal, names the shop 店舖, and has no em dash", () => {

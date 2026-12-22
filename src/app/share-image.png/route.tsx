@@ -9,9 +9,9 @@ import { shareImage } from "@/lib/share-image";
  */
 export const dynamic = "force-static";
 
-const paper = "#f6f1e7";
+const paper = "#f4efe4";
 const ink = "#1b1916";
-const inkSoft = "#5f5a50";
+const inkSoft = "#645f56";
 const seal = "#b83a2e";
 
 export function GET() {

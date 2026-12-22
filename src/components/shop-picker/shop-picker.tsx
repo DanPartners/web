@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { L } from "@/components/l";
 import { ShopFlow } from "@/components/shop-picker/flow";
-import { SectionHead, section, wrap } from "@/components/site-frame";
+import { SectionHead, deepSection, wrap } from "@/components/site-frame";
 import { shopTypes, type ShopTypeId } from "@/lib/shop-picker";
 
 /**
@@ -16,7 +16,7 @@ export function ShopPicker() {
   const type = shopTypes.find((item) => item.id === chosen);
 
   return (
-    <section id="shop-type" className={`border-t border-line bg-card ${section}`}>
+    <section id="shop-type" className={deepSection}>
       <div className={wrap}>
         <SectionHead
           eyebrow={<L en="Your shop" zh="你的店舖" />}
@@ -68,7 +68,7 @@ export function ShopPicker() {
                 <li key={demo.id} className="m-0">
                   <div className="sp-link">
                     {demo.pro ? (
-                      <span className="sp-link__pro">
+                      <span className="plan-badge">
                         <L en="Dan Pro restaurant" zh="Dan Pro 餐廳" />
                       </span>
                     ) : null}

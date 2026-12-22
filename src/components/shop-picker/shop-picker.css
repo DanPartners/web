@@ -1,7 +1,5 @@
-/* The shop-type picker. The question sits in the page's own type.
-   The stage inside copies the ordering site: warm paper, the shop's colour,
-   Bricolage for the phone. Sizes inside a phone are in the phone's own
-   points; the kit scales the screen. */
+/* The shop-type picker. The question sits in the page's own type, and the
+   demo of the shop picked under it. */
 
 .sp-types {
   display: grid;
@@ -26,7 +24,7 @@
     flex: 1 1 calc(50% - 0.5rem);
     min-height: 3rem;
     padding: 0.7rem 0.85rem;
-    border-radius: 999px;
+    border-radius: var(--radius-control);
     align-items: center;
     text-align: center;
   }
@@ -60,23 +58,28 @@
   align-items: flex-start;
   gap: 0.35rem;
   margin: 0;
-  padding: 1.1rem 1.15rem 1.15rem;
-  border: 1px solid var(--color-line-strong);
+  padding: 1.15rem 1.25rem 1.2rem;
   border-radius: var(--radius-card);
   background: var(--color-card);
+  box-shadow: var(--shadow-card);
   color: inherit;
   text-align: start;
   cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: box-shadow 0.15s ease;
 }
 
 .sp-type:hover {
-  border-color: var(--color-ink);
+  box-shadow: var(--shadow-card-over);
 }
 
+/* The chosen kind has an ink ring, as in the dashboard's setup. */
 .sp-type[data-on] {
-  border-color: var(--color-seal);
-  box-shadow: inset 0 0 0 1px var(--color-seal);
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+
+.sp-type:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
 }
 
 .sp-type input {
@@ -116,498 +119,374 @@
   margin-top: 1.25rem;
 }
 
-@media (max-width: 799px) {
-  .sp-stage {
-    max-width: 26rem;
-    margin-inline: auto;
-  }
-}
+/* ---- The stage ----
+   The phone and the board are the hero demo's (counter-demo.css, class `dc`).
+   What is here is where they stand, and what only these shops have: a menu
+   without photos, and the call from the table. Sizes inside a phone are in the
+   phone's own points; the kit scales the screen. A rule that changes one of
+   the hero's own names `.dc .sp-scene` first, so it wins in any order. */
 
 .sp-scene {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  box-sizing: border-box;
-  height: 100%;
-  padding: 28px 32px;
+  position: absolute;
+  inset: 0;
 }
 
-.sp-scene[data-layout="compact"] {
-  flex-direction: column;
-  gap: 16px;
-  padding: 18px 16px 20px;
+/* The page goes on under this stage, so its shadows are not cut at its edge */
+.sp-stage .ss-stage {
+  overflow: visible;
 }
 
-.sp-device {
-  flex: none;
-  filter: drop-shadow(0 18px 30px rgba(74, 52, 28, 0.18));
+.sp-rest {
+  position: absolute;
+  top: 112px;
+  left: 860px;
+  width: 1px;
+  height: 1px;
 }
 
+/* The board, whole, with the phone over its sidebar */
 .sp-window {
-  flex: 1 1 auto;
-  align-self: stretch;
-  min-width: 0;
-  max-height: 460px;
+  position: absolute;
+  top: 40px;
+  left: 120px;
+  width: 1080px;
+  height: 540px;
+  background: var(--ss-canvas);
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.sp-window .ss-window__body {
+  display: flex;
+}
+
+.sp-board {
+  --gap: 16px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+/* The second restaurant's phone covers the last column, whole */
+.sp-scene[data-also] .sp-board {
+  margin-right: -14px;
+}
+
+.dc .sp-scene .dc-col__head {
+  box-sizing: border-box;
+  height: 30px;
+}
+
+/* The order the story is about: one ticket that comes down into New, then
+   crosses to each column's space as it opens */
+.sp-order {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: calc((100% - 2 * var(--gap)) / 3);
+  opacity: 0;
+  transform: translate(calc(var(--at) * (100% + var(--gap))), -14px);
+}
+
+.sp-order[data-on] {
+  opacity: 1;
+  transform: translate(calc(var(--at) * (100% + var(--gap))), 0);
+  transition:
+    transform 0.62s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.25s ease 0.2s;
 }
 
 .sp-phone {
-  --sp-paper: #f8f4ee;
-  --sp-ink: #1f1a16;
-  --sp-soft: #656159;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  background: var(--sp-paper);
-  color: var(--sp-ink);
-  font-family: var(--font-bricolage, "Bricolage Grotesque"), var(--font-dm-sans, "DM Sans"), sans-serif;
-  font-size: 16px;
-  line-height: 1.35;
+  position: absolute;
+  top: 16px;
+  left: 40px;
+  z-index: 10;
+  box-shadow:
+    var(--ss-shadow-satellite),
+    0 30px 50px -24px rgba(74, 52, 28, 0.42);
 }
 
-.sp-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px 12px;
-  background: #fffdf8;
+.sp-phone--also {
+  right: 40px;
+  left: auto;
 }
 
-.sp-mark {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 10px;
-  background: var(--shop);
+.sp-scene[data-layout="compact"] .sp-phone {
+  top: 8px;
+  left: 64px;
 }
 
-.sp-bar__who {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
+/* One dish on the bill: the sheet is only as tall as what is on it, and the
+   stamp comes down beside the dish's name */
+.dc .sp-scene .op-sheet,
+.dc .sp-scene .op-sheet__paper {
+  height: auto;
 }
 
-.sp-bar__who b {
-  overflow: hidden;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.dc .sp-scene .op-sheet__paper {
+  padding-bottom: 46px;
 }
 
-.sp-bar__who b i,
-.sp-dish__text i,
-.sp-elm header i {
-  margin-left: 0.35em;
-  color: var(--sp-soft);
-  font-style: normal;
-  font-weight: 500;
-  font-size: 0.86em;
+.dc .sp-scene .dc-stamp {
+  top: 58%;
+  left: 55%;
 }
 
-.sp-bar__who span {
-  color: var(--sp-soft);
-  font-size: 12px;
-}
-
-.sp-lang {
-  display: flex;
-  gap: 6px;
-  flex: none;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-
-.sp-lang b {
-  font-weight: 700;
-}
-
-.sp-lang span {
-  color: var(--sp-soft);
-}
-
-.sp-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 0;
-  padding: 0 14px 12px;
-}
-
-.sp-menu[data-dim] {
-  opacity: 0.45;
-}
-
-.sp-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 16px;
-  border-radius: 18px;
-  background: var(--shop);
-  color: #fff;
-}
-
-.sp-hero strong {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-.sp-hero p {
+/* A menu without photos: rows on one card */
+.sp-rows {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.sp-open {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.sp-dishes {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--op-card);
+  box-shadow: var(--op-card-shadow);
   list-style: none;
 }
 
-.sp-dishes li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 8px;
-  padding: 12px;
-  border-radius: 16px;
-  background: #fffdf8;
-  box-shadow: 0 1px 2px rgba(31, 26, 22, 0.06);
+.sp-rows li {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
 }
 
-.sp-dish__text {
+.sp-rows li + li {
+  border-top: 1px solid rgba(27, 25, 22, 0.07);
+}
+
+.sp-row__no {
+  width: 22px;
+  flex: none;
+  color: var(--op-shop-ink);
+}
+
+.sp-row__no,
+.sp-rows b {
+  font: 600 17px/1.35 var(--dc-display);
+  letter-spacing: -0.01em;
+}
+
+.sp-row__text {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
 }
 
-.sp-dish__text b {
-  font-size: 16px;
-  font-weight: 700;
+.sp-row__text > span {
+  color: var(--op-soft);
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-.sp-dish__foot {
+.dc .sp-scene .sp-row__text > .op-dish__mark {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.sp-row__end {
   display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* The + that becomes − 1 + once the dish is in the order */
+.sp-qty {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font: 600 16px/1 var(--dc-display);
 }
 
-.sp-plus {
+.sp-qty > :not(.op-plus) {
+  display: none;
+}
+
+.sp-qty[data-on] > * {
   display: grid;
-  width: 36px;
-  height: 36px;
   place-items: center;
-  border-radius: 999px;
-  background: var(--shop);
-  color: #fff;
 }
 
-.sp-plus[data-on] {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--shop) 35%, white);
+.sp-qty__less {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--op-tint);
+  font-size: 20px;
 }
 
-.sp-in {
-  grid-column: 1 / -1;
-  color: var(--shop);
-  font-size: 13px;
+.dc .sp-scene .sp-qty[data-on] .op-plus {
+  width: 40px;
+  height: 40px;
+}
+
+/* Call staff: the button beside the bill, what it has heard back, and the
+   sheet of choices */
+.dc .sp-scene .sp-pro {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
   font-weight: 600;
 }
 
-.sp-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: auto;
-  padding: 12px 14px 22px;
-  border-radius: 22px 22px 0 0;
-  background: #fffdf8;
-  box-shadow: 0 -8px 24px rgba(31, 26, 22, 0.08);
-}
-
-.sp-sheet[data-open] {
-  box-shadow: 0 -16px 40px rgba(31, 26, 22, 0.16);
-}
-
-.sp-peek {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.sp-peek b {
-  display: block;
-  font-size: 15px;
-}
-
-.sp-peek span span {
-  color: var(--sp-soft);
-  font-size: 13px;
-}
-
-.sp-peek strong {
-  font-variant-numeric: tabular-nums;
-  font-size: 18px;
-}
-
-.sp-bill {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding-top: 4px;
-  border-top: 1px dashed rgba(31, 26, 22, 0.2);
-  font-size: 15px;
-}
-
-.sp-bill p {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 0;
-}
-
-.sp-bill i {
-  display: block;
-  color: var(--sp-soft);
-  font-size: 12px;
-  font-style: normal;
-}
-
-.sp-bill__total {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.sp-pay {
-  display: grid;
-  height: 48px;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--shop);
-  color: #fff;
-  font-weight: 700;
-}
-
-.sp-pay span {
+.sp-callbtn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--op-card);
+  box-shadow: inset 0 0 0 1px rgba(27, 25, 22, 0.16);
+  font: 600 16px/1 var(--dc-display);
+  white-space: nowrap;
 }
 
-.sp-pay[data-done] {
-  background: #2f7d4f;
+.sp-said {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  line-height: 22px;
+  white-space: nowrap;
 }
 
-.sp-after {
-  margin: 0;
-  color: var(--sp-soft);
-  font-size: 13px;
-  text-align: center;
+.sp-said i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c98a1b;
+}
+
+/* Green is seen to */
+.sp-said[data-seen] {
+  color: var(--op-ok);
+}
+
+.sp-dock {
+  position: absolute;
+  bottom: 34px;
+  left: 12px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.sp-dock .sp-said {
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--op-card);
+}
+
+.sp-dock .sp-said,
+.sp-dock .sp-callbtn {
+  box-shadow:
+    0 0 0 1px rgba(27, 25, 22, 0.05),
+    0 16px 32px -12px rgba(74, 52, 28, 0.3),
+    0 4px 10px -4px rgba(27, 25, 22, 0.12);
 }
 
 .sp-call {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 8px 16px 20px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 22px 20px 40px;
+  border-radius: 16px 16px 0 0;
+  background: var(--op-card);
+  transform: translateY(105%);
+  transition: transform 0.42s cubic-bezier(0.5, 0, 0.75, 0.3) 0.12s;
 }
 
-.sp-call__kicker {
-  margin: 0;
-  color: var(--shop);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.sp-call[data-open] {
+  transform: none;
 }
 
-.sp-call strong {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+.sp-call__title {
+  font: 600 21px/1.25 var(--dc-display);
+  letter-spacing: -0.015em;
+}
+
+.sp-call p {
+  margin: 5px 0 0;
+  color: var(--op-soft);
+  font-size: 15px;
 }
 
 .sp-call ul {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin: 0;
+  margin: 16px 0;
   padding: 0;
   list-style: none;
 }
 
 .sp-call li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #fffdf8;
-  font-weight: 600;
+  display: grid;
+  min-height: 72px;
+  place-items: center;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--op-tint);
+  font: 600 17px/1.25 var(--dc-display);
+  text-align: center;
+  transition: background-color 0.2s ease;
 }
 
 .sp-call li[data-on] {
-  box-shadow: inset 0 0 0 2px var(--shop);
+  background: rgba(27, 25, 22, 0.17);
 }
 
-.sp-call li i {
-  color: #2f7d4f;
-  font-style: normal;
-  font-size: 13px;
-}
-
-.sp-call > p:last-child {
-  margin: 0;
-  color: var(--sp-soft);
-  font-size: 14px;
-}
-
-.sp-board {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100%;
-  padding: 16px;
-  background: #f4efe4;
-  color: #1b1916;
-  font-family: var(--font-dm-sans, "DM Sans"), sans-serif;
-}
-
-.sp-board header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.sp-board header b {
-  font-size: 18px;
-}
-
-.sp-board header span {
-  color: #645f56;
-  font-size: 13px;
-}
-
-.sp-cols {
+.sp-call__bill {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  min-height: 0;
-  flex: 1;
-}
-
-.sp-cols section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  height: 54px;
+  place-items: center;
   border-radius: 12px;
-  background: #fffdf8;
+  background: var(--shop);
+  color: #fff;
+  font: 600 18px/1 var(--dc-display);
 }
 
-.sp-cols section > span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.sp-call__bill + p {
+  margin-top: 8px;
 }
 
-.sp-cols section:nth-child(1) > span {
-  color: #1f9d55;
-}
-
-.sp-cols section:nth-child(2) > span {
-  color: #2f6fdb;
-}
-
-.sp-cols section:nth-child(3) > span {
-  color: #c8402f;
-}
-
-.sp-cols article {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 10px;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(27, 25, 22, 0.08);
-  font-size: 13px;
-}
-
-.sp-cols article[data-quiet] {
-  opacity: 0.55;
-}
-
-.sp-cols article b {
-  font-variant-numeric: tabular-nums;
-}
-
-.sp-cols section[data-on] article:not([data-quiet]) {
-  box-shadow: inset 0 0 0 2px var(--ss-accent, #b83a2e);
-}
-
-.sp-elm {
-  width: min(100%, 320px);
-  padding: 12px 14px;
+/* On a phone the call is one card under the first phone */
+.dc .sp-scene .sp-callcard {
+  position: absolute;
+  bottom: 14px;
+  left: 12px;
+  z-index: 11;
+  width: 366px;
+  height: auto;
+  padding: 4px 0 14px;
   border-radius: 16px;
-  background: #fffdf8;
-  color: #1f1a16;
-  box-shadow: 0 10px 24px rgba(74, 52, 28, 0.12);
-  font-family: var(--font-bricolage, "Bricolage Grotesque"), sans-serif;
+  background: var(--op-card);
+  box-shadow: var(--op-card-shadow);
 }
 
-.sp-elm header {
+.sp-callcard__row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+  padding: 0 16px;
 }
 
-.sp-elm header b {
+.sp-callcard .sp-callbtn {
+  height: 42px;
+  padding: 0 15px;
   font-size: 15px;
 }
 
-.sp-elm p {
-  margin: 6px 0 0;
-  color: #656159;
-  font-size: 13px;
+.sp-callcard .sp-said {
+  font-size: 14px;
 }
 
-.sp-elm__call {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 8px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--shop) 12%, white);
-  color: #1f1a16;
-  font-weight: 600;
-}
-
+/* Above the stage, so the phone's shadow stops at these cards */
 .sp-links {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -630,32 +509,14 @@
   align-items: flex-start;
   gap: 0.35rem;
   max-width: 36rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--color-line);
+  padding: 1rem 1.25rem 1.1rem;
   border-radius: var(--radius-card);
   background: var(--color-card);
-  text-decoration: none;
-}
-
-.sp-link:hover {
-  border-color: var(--color-ink);
+  box-shadow: var(--shadow-card);
 }
 
 .sp-link__name {
   font-weight: 600;
-}
-
-.sp-link__pro {
-  color: var(--color-seal);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.sp-link__addr {
-  color: var(--color-ink-soft);
-  font-size: 0.9rem;
 }
 
 .sp-link__go {

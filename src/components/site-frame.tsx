@@ -9,6 +9,8 @@ import { site } from "@/site";
 /** 1160px of content. From 1020px the side padding matches the hero demo's gutter. */
 export const wrap = "mx-auto w-full max-w-[77.5rem] px-5 sm:px-6 min-[63.75rem]:px-10";
 export const section = "py-20 lg:py-28";
+/** A page's parts take turns on two tones of paper, with no line between them. White is only ever a card. */
+export const deepSection = `bg-paper-deep ${section}`;
 
 function href(home: boolean, hash: string) {
   return home ? `#${hash}` : `/#${hash}`;

@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
 import { L } from "@/components/l";
-import { SectionHead, section, wrap } from "@/components/site-frame";
+import { SectionHead, deepSection, wrap } from "@/components/site-frame";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
@@ -23,7 +23,7 @@ export const setupPoints: { en: string; zh: string }[] = [
 
 export function MenuSetup() {
   return (
-    <section id="setup" className={`border-y border-line bg-paper-deep ${section}`}>
+    <section id="setup" className={deepSection}>
       <div className={wrap}>
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
@@ -47,7 +47,7 @@ export function MenuSetup() {
           <ul className="m-0 grid list-none gap-3 p-0">
             {setupPoints.map((point) => (
               <li key={point.en} className="card flex items-start gap-3 p-4 sm:p-5">
-                <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-seal-soft text-seal">
+                <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ok-soft text-ok-ink">
                   <Check className="h-4 w-4" strokeWidth={2.25} />
                 </span>
                 <p className="m-0 text-base font-medium leading-snug">

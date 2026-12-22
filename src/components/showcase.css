@@ -13,8 +13,8 @@
   display: block;
   margin-bottom: 0.2rem;
   color: var(--color-ink-soft);
-  font-size: 0.75rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.3;
 }
 
@@ -37,20 +37,20 @@
 .works-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.65rem;
-  border-radius: 999px;
+  padding: 0.1875rem 0.5625rem;
+  border-radius: var(--radius-small);
   font-size: 0.875rem;
-  font-weight: 650;
-  line-height: 1.45;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .works-pill--supported {
-  background: var(--color-seal-soft);
-  color: var(--color-seal);
+  background: var(--color-ok-soft);
+  color: var(--color-ok-ink);
 }
 
 .works-pill--planned {
-  border: 1px solid var(--color-line-strong);
+  background: var(--color-tint);
   color: var(--color-ink-soft);
 }
 
@@ -79,9 +79,9 @@
   .works tr {
     margin-bottom: 0.75rem;
     padding: 1rem 1.05rem 1.05rem;
-    border: 1px solid var(--color-line);
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     background: var(--color-card);
+    box-shadow: var(--shadow-card);
   }
 
   .works tr:last-child {
@@ -103,9 +103,9 @@
 @media (min-width: 48rem) {
   .works-card {
     overflow: hidden;
-    border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
     background: var(--color-card);
+    box-shadow: var(--shadow-card);
   }
 
   .works-k {
@@ -121,10 +121,11 @@
   }
 
   .works thead th {
-    background: #fbf7f0;
+    padding-block: 0.85rem;
+    background: var(--color-bar);
     color: var(--color-ink-soft);
-    font-size: 0.8125rem;
-    font-weight: 650;
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
   .works th[scope="row"] {
@@ -154,13 +155,13 @@
   align-items: center;
   gap: 0.55rem;
   min-height: 2.75rem;
-  padding: 0.25rem 0.85rem 0.25rem 0.3rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 999px;
+  padding: 0.25rem 0.9rem 0.25rem 0.375rem;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
   background: var(--color-card);
   color: inherit;
   font-size: 0.9375rem;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
 }
@@ -168,7 +169,7 @@
 .hero-shop img {
   width: 2rem;
   height: 2rem;
-  border-radius: 999px;
+  border-radius: var(--radius-small);
   background: #fff;
   object-fit: cover;
 }

@@ -14,9 +14,9 @@
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem 1.25rem 1.4rem;
-  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-card);
-  background: #f4efe4;
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
   color: var(--color-ink);
 }
 
@@ -35,8 +35,8 @@
 }
 
 .mcp-chat__via {
-  font-size: 0.8125rem;
-  font-weight: 550;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-ink-soft);
 }
 
@@ -45,10 +45,10 @@
   gap: 0.75rem;
 }
 
+/* As in the dashboard's assistant: the owner's words on a tint, the answer plain. */
 .mcp-chat__bubble {
   max-width: 92%;
-  padding: 0.85rem 1rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-tile);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.45;
@@ -56,17 +56,13 @@
 
 .mcp-chat__bubble--owner {
   justify-self: end;
-  border-bottom-right-radius: 0.35rem;
-  background: var(--color-seal);
-  color: #fff;
+  padding: 0.75rem 1rem;
+  background: var(--color-tint);
 }
 
 .mcp-chat__bubble--ai {
   justify-self: start;
-  border-bottom-left-radius: 0.35rem;
-  border: 1px solid var(--color-line-strong);
-  background: var(--color-card);
-  color: var(--color-ink);
+  padding: 0.25rem 0;
 }
 
 @media (min-width: 40rem) {

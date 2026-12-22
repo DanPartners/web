@@ -1,11 +1,11 @@
 import { L } from "@/components/l";
-import { SectionHead, section, wrap } from "@/components/site-frame";
+import { SectionHead, deepSection, wrap } from "@/components/site-frame";
 import { faqItems } from "@/lib/faq";
 
 /** Honest fit and cost answers, on the home page and Pricing. */
 export function Faq({ compact = false }: { compact?: boolean }) {
   return (
-    <section id="faq" className={`border-t border-line ${compact ? "py-16 lg:py-20" : section}`} aria-labelledby="faq-title">
+    <section id="faq" className={compact ? "py-16 lg:py-20" : deepSection} aria-labelledby="faq-title">
       <div className={wrap}>
         <SectionHead
           eyebrow={<L en="Questions" zh="常見問題" />}

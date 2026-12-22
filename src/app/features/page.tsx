@@ -5,7 +5,7 @@ import { DanMcp } from "@/components/dan-mcp";
 import { FeatureTile } from "@/components/feature-icon";
 import { FeatureCard, ProBadge } from "@/components/feature-page";
 import { L } from "@/components/l";
-import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
+import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
 import { comingWithPro, featureGroups, featuresIn } from "@/lib/features";
 import { shareImage } from "@/lib/share-image";
 import { site } from "@/site";
@@ -25,8 +25,6 @@ export const metadata: Metadata = {
   openGraph: { title, description, siteName: "Dan", locale: "en_GB", type: "website", images: [shareImage] },
   twitter: { card: "summary_large_image", images: [shareImage] },
 };
-
-const backgrounds = ["", "border-t border-line bg-card", "border-y border-line bg-paper-deep"];
 
 export default function FeaturesPage() {
   return (
@@ -48,14 +46,14 @@ export default function FeaturesPage() {
             </p>
             <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">
               {featureGroups.map((group) => (
-                <a key={group.key} className="btn btn-ink btn-sm" href={`#${group.key}`}>
+                <a key={group.key} className="btn btn-line btn-sm" href={`#${group.key}`}>
                   <L en={group.nameEn} zh={group.nameZh} />
                 </a>
               ))}
-              <a className="btn btn-ink btn-sm" href="#mcp">
+              <a className="btn btn-line btn-sm" href="#mcp">
                 <L en="Dan MCP" zh="Dan MCP" />
               </a>
-              <a className="btn btn-ink btn-sm" href="#coming">
+              <a className="btn btn-line btn-sm" href="#coming">
                 <L en="Coming soon" zh="即將推出" />
               </a>
             </nav>
@@ -67,7 +65,7 @@ export default function FeaturesPage() {
         <section
           key={group.key}
           id={group.key}
-          className={`scroll-mt-16 ${backgrounds[i] ?? ""} ${section}`}
+          className={`scroll-mt-16 ${i % 2 ? section : deepSection}`}
           aria-labelledby={`${group.key}-title`}
         >
           <div className={wrap}>
@@ -97,7 +95,7 @@ export default function FeaturesPage() {
       {/* Dan MCP, which was on the home page before DAN-151. */}
       <DanMcp />
 
-      <section id="coming" className={`scroll-mt-16 border-t border-line ${section}`} aria-labelledby="coming-title">
+      <section id="coming" className={`scroll-mt-16 ${deepSection}`} aria-labelledby="coming-title">
         <div className={wrap}>
           <SectionHead
             eyebrow={<L en="Coming with Dan Pro" zh="即將隨 Dan Pro 推出" />}

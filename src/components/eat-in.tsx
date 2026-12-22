@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { L } from "@/components/l";
-import { SectionHead, section, wrap } from "@/components/site-frame";
+import { SectionHead, deepSection, wrap } from "@/components/site-frame";
 import type { FeatureSlug } from "@/lib/features";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
@@ -65,9 +65,9 @@ const cards: {
     titleEn: "New orders",
     titleZh: "新單",
     bodyEn:
-      "A card order is paid when the customer orders, and arrives on the board under New, Paid. If the shop cannot take it, Reject refunds the customer in full through Stripe. The refund can take a few days to reach the card.",
+      "A card order is paid when the customer orders, and arrives on the board in New, marked Paid. If the shop cannot take it, Reject refunds the customer in full through Stripe. The refund can take a few days to reach the card.",
     bodyZh:
-      "以銀行卡付款的訂單在顧客下單時已經付款，並會出現在訂單板「新單」欄的「已付款」部分。若店舖無法接單，可按「拒絕」，經 Stripe 向顧客全數退款。退款或需數天才會退回銀行卡。",
+      "以銀行卡付款的訂單在顧客下單時已經付款，並會出現在訂單板的「新單」，標示為「已付款」。若店舖無法接單，可按「拒絕」，經 Stripe 向顧客全數退款。退款或需數天才會退回銀行卡。",
   },
   {
     key: "call",
@@ -98,7 +98,7 @@ const cards: {
  */
 export function EatIn() {
   return (
-    <section id="eat-in" className={`border-t border-line ${section}`} aria-labelledby="eat-in-title">
+    <section id="eat-in" className={deepSection} aria-labelledby="eat-in-title">
       <div className={wrap}>
         <SectionHead
           eyebrow={<L en="Eat-in and counters" zh="堂食及櫃檯" />}

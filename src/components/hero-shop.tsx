@@ -61,7 +61,7 @@ export function HeroCtas({ qrs }: { qrs: readonly string[] }) {
           <ArrowRight aria-hidden strokeWidth={2} />
         </a>
         <div className="hero-ctas__qr" data-testid="hero-qr">
-          <DemoQr svg={qrs[shown] ?? qrs[0]} label={`QR code for the ${shop.nameEn} demo ordering page`} className="size-14 rounded-lg p-0.5" />
+          <DemoQr svg={qrs[shown] ?? qrs[0]} label={`QR code for the ${shop.nameEn} demo ordering page`} className="size-14 p-0.5" />
           <span>
             <L en="Or scan with your phone" zh="或以手機掃描" />
           </span>

@@ -31,11 +31,12 @@ export function LangSwitch() {
     }
   }
 
-  const base = "min-h-9 min-w-11 rounded-[0.4375rem] px-2.5 text-sm font-semibold transition-colors";
-  const on = "bg-ink text-paper";
+  // A tint track with the chosen one raised, 4px inside its 44px tap, as in both apps (DAN-191).
+  const base = "relative isolate min-h-11 min-w-12 cursor-pointer rounded-control px-3 text-sm font-medium transition-colors";
+  const on = "text-ink before:absolute before:inset-1 before:-z-10 before:rounded-small before:bg-card before:shadow-knob";
   const off = "text-ink-soft hover:text-ink";
   return (
-    <div role="group" aria-label="Language / 語言" className="inline-flex gap-0.5 rounded-[0.625rem] border border-line-strong p-[0.1875rem]">
+    <div role="group" aria-label="Language / 語言" className="inline-flex rounded-control bg-tint">
       <button type="button" onClick={() => choose("en")} aria-pressed={lang === "en"} lang="en" className={`${base} ${lang === "en" ? on : off}`}>
         EN
       </button>

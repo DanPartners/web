@@ -9,7 +9,7 @@ import { L } from "@/components/l";
 import { setupPoints } from "@/components/menu-setup";
 import { OrderFlow } from "@/components/order-flow";
 import { ShopPicker } from "@/components/shop-picker/shop-picker";
-import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
+import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
 import { demos } from "@/lib/demos";
 import { featureBySlug, type Feature } from "@/lib/features";
 import { getPricing } from "@/lib/get-pricing";
@@ -117,7 +117,7 @@ export default async function Home() {
       <OrderFlow summary />
 
       {/* Features: six of them, each opening its own page. */}
-      <section id="features" className={section}>
+      <section id="features" className={deepSection}>
         <div className={wrap}>
           <SectionHead
             eyebrow={<L en="What is included" zh="功能" />}
@@ -147,7 +147,7 @@ export default async function Home() {
       </section>
 
       {/* Pricing: the three figures. The Pricing page has the worked examples. */}
-      <section id="pricing" className={`border-t border-line bg-card ${section}`}>
+      <section id="pricing" className={section}>
         <div className={wrap}>
           <SectionHead eyebrow={<L en="Pricing" zh="價錢" />} title={<L en={copy.pricingTitleEn} zh={copy.pricingTitleZh} />}>
             <p className="m-0">
@@ -180,7 +180,7 @@ export default async function Home() {
       </section>
 
       {/* Your business: one link per kind of shop. */}
-      <section id="business" className={`border-t border-line ${section}`}>
+      <section id="business" className={deepSection}>
         <div className={wrap}>
           <SectionHead
             eyebrow={<L en="Your business" zh="你的業務" />}
@@ -196,7 +196,7 @@ export default async function Home() {
           <ul className="reveal m-0 mt-10 flex list-none flex-wrap gap-3 p-0">
             {businesses.map((business) => (
               <li key={business.slug} className="m-0">
-                <Link href={`/${business.slug}`} className={`btn ${business.lead ? "btn-seal" : "btn-ink"}`}>
+                <Link href={`/${business.slug}`} className={`btn ${business.lead ? "btn-seal" : "btn-line"}`}>
                   <L en={business.nameEn} zh={business.nameZh} />
                   {business.lead ? (
                     <span className="text-sm font-medium opacity-80">

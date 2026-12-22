@@ -4,7 +4,7 @@ export function DemoQr({ svg, label, className = "size-24" }: { svg: string; lab
     <div
       role="img"
       aria-label={label}
-      className={`qr block shrink-0 rounded-xl border border-line bg-white p-1 [&_svg]:block [&_svg]:size-full ${className}`}
+      className={`qr block shrink-0 rounded-tile bg-white p-1 shadow-knob [&_svg]:block [&_svg]:size-full ${className}`}
       // The SVG is made on the server from our own URL, not from user input.
       dangerouslySetInnerHTML={{ __html: svg }}
     />

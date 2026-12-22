@@ -20,7 +20,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="mt-8 grid max-w-xl gap-4" onSubmit={submit}>
+    <form className="card mt-8 grid max-w-xl gap-4 p-5 sm:p-7" onSubmit={submit}>
       <label className="grid gap-1.5 text-sm font-semibold">
         <L en="Your name" zh="姓名" />
         <input required name="name" autoComplete="name" className="contact-field" />

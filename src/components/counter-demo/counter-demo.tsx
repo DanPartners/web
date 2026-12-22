@@ -2,32 +2,25 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import type { Act } from '@/stageshow/kit/act'
-import { Badge } from '@/stageshow/kit/controls/Badge'
-import { Button } from '@/stageshow/kit/controls/Button'
-import { Segmented } from '@/stageshow/kit/controls/Segmented'
 import type { Rect } from '@/stageshow/kit/measure'
 import { Collapse } from '@/stageshow/kit/motion/Collapse'
 import { Fly } from '@/stageshow/kit/motion/Fly'
-import { Roll } from '@/stageshow/kit/motion/Roll'
-import { States } from '@/stageshow/kit/motion/States'
-import { Icon } from '@/stageshow/kit/parts/Icon'
-import { Spinner } from '@/stageshow/kit/parts/Spinner'
 import { Phone } from '@/stageshow/kit/phone'
 import { Stage } from '@/stageshow/kit/stage'
 import { Bar, Window } from '@/stageshow/kit/window'
 import './counter-demo.css'
+import { BillHead, BoardHead, Column, ColumnHead, DishCard, MenuHead, OrderCard, OrderPage, Paid, PayButton, QuietCard, ShopBar, ShopHero, Sidebar, Slip, Ticker, type Pay, type Status, type Tone } from './parts'
 import { demoHostPath, demos } from '@/lib/demos'
 import { shopOrder, type ShopOrder } from '@/lib/shop-order'
 
 // Dan's homepage hero. A customer scans the shop's QR code, and the phone
 // opens the shop's ordering page. They add a dish, open the paper bill, pay,
 // and the bill is stamped PAID. The shop takes the order on its orders board,
-// accepts it and marks it ready, and the customer's phone says so. The phone
-// is drawn after the real ordering site (DanPartners/order: menu-screen.tsx,
-// bill-sheet.tsx, order-status.tsx). The bill is one object throughout: the
-// slip on the phone, the slip in flight and the slip on the pile are the same
-// component at the same proportions. REHEARSAL.md beside this file records
-// how it was checked.
+// accepts it and marks it ready, and the customer's phone says so. This file is
+// the story; what the phone and the board look like is in parts.tsx, after the
+// two real apps. The bill is one object throughout: the slip on the phone, the
+// slip in flight and the slip on the pile are the same component at the same
+// proportions. REHEARSAL.md beside this file records how it was checked.
 
 /**
  * Two designs, chosen by the width of the column the demo sits in:
@@ -51,9 +44,6 @@ const STEPS = ['Scan', 'Order', 'The shop', 'Ready'] as const
 const SEND = 1250
 
 type Sheet = 'peek' | 'open' | 'sent'
-type Pay = 'idle' | 'busy' | 'done'
-type Status = 'new' | 'preparing' | 'ready'
-type Tone = 'new' | 'prep' | 'ready'
 type Flight = { from: Rect; to: Rect; go: boolean }
 type Carry = Flight & { tones: [Tone, Tone] }
 type Tap = { at: Rect; id: number }
@@ -290,156 +280,42 @@ const scriptFor = (variant: Variant) =>
     await a.wait(300)
   }
 
-/** A quantity in a fixed track, so the × signs line up whatever the figure. */
-function Qty({ n }: { n: number }) {
-  return (
-    <span className="dc-qty">
-      <span>{n}</span>×
-    </span>
-  )
-}
-
-/** The order the story is about, as it is drawn in a column and in flight.
- * Its one action reads as the column asks: Accept in New, Ready once it is
- * being prepared, Collected once it is ready. */
-function OrderCard({ tone, ready = false, names, order }: { tone: Tone; ready?: boolean; names?: { card?: string; action?: string }; order: ShopOrder }) {
-  const action = tone === 'ready' ? 'collect' : tone === 'prep' && ready ? 'ready' : 'accept'
-  return (
-    <div className="dc-slip" data-target={names?.card}>
-      <div className="dc-card" data-tone={tone}>
-        <div className="dc-card__top">
-          <span className="dc-card__no">{order.no}</span>
-          <span className="dc-card__age">now</span>
-        </div>
-        <div className="dc-card__meta">Online · Collection</div>
-        <Badge className="dc-paid">Paid by card</Badge>
-        {order.lines.map((l) => (
-          <div key={l.name} className="dc-card__line">
-            <Qty n={l.qty} />
-            {/* Thumbs are already small webps. The stage scales its own pixels. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="dc-mini" src={l.thumb} alt="" width={32} height={24} />
-            <span className="dc-card__dish">{l.name}</span>
-          </div>
-        ))}
-        <div className="dc-card__total">
-          <span className="dc-amount">{order.total}</span>
-        </div>
-        <div className="dc-card__actions">
-          {/* One button whose words change on it, in a box that holds the longer */}
-          <Button variant="primary" data-target={names?.action}>
-            <States value={action} states={{ accept: 'Accept', ready: 'Ready', collect: 'Collected' }} />
-          </Button>
-          <Button variant="ghost">Edit</Button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/** An order that was there before the story. Its number and channel are real
- * and the rest is filler. */
-function QuietCard({ tone, no, channel, age, lines, paid, action = 56, bare }: { tone: Tone; no?: string; channel?: string; age?: string; lines: number[]; paid?: boolean; action?: number; bare?: boolean }) {
-  return (
-    <div className="dc-slip">
-      <div className="dc-card" data-tone={tone}>
-        {bare ? (
-          <>
-            <div className="dc-card__top">
-              <Bar w={52} h={11} r={3} tone={4} />
-              <Bar w={18} h={6} tone={2} />
-            </div>
-            <div className="dc-card__meta">
-              <Bar w={96} h={6} tone={2} />
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="dc-card__top">
-              <span className="dc-card__no">{no}</span>
-              <span className="dc-card__age">{age}</span>
-            </div>
-            <div className="dc-card__meta">{channel}</div>
-          </>
-        )}
-        {paid && !bare && <Badge className="dc-paid dc-paid--quiet">Paid by card</Badge>}
-        {lines.map((w, i) => (
-          <div key={i} className="dc-card__line">
-            <Bar w={14} h={6} tone={3} />
-            <Bar w={w} h={6} tone={3} />
-          </div>
-        ))}
-        <div className="dc-card__total">
-          <Bar w={46} h={9} r={3} tone={4} />
-        </div>
-        <div className="dc-card__actions">
-          <Bar w={action} h={28} r={6} tone={2} />
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function Column({ tone, label, count, children }: { tone: Tone; label: string; count: number; children: ReactNode }) {
-  return (
-    <section className="dc-col" data-tone={tone}>
-      <header className="dc-col__head">
-        <span className="dc-col__label">{label}</span>
-        <span className="dc-col__count">
-          <Roll>{String(count)}</Roll>
-        </span>
-      </header>
-      <div className="dc-col__list">{children}</div>
-    </section>
-  )
-}
-
 function Board({ s }: { s: S }) {
   const order = shopOrder(s.shop)
   return (
     <Window url="online.dan.partners" className="dc-window">
-      <aside className="dc-side">
-        {[64, 78, 52, 70, 58, 84, 62].map((w, i) => (
-          <div key={i} className="dc-nav" data-on={i === 0 || undefined}>
-            <Bar w={12} h={12} r={3} tone={i === 0 ? 4 : 3} />
-            <Bar w={w} h={6} tone={i === 0 ? 4 : 2} />
-          </div>
-        ))}
-      </aside>
+      <Sidebar />
       <main className="dc-main">
-        <div className="dc-head">
-          <span className="dc-title">Orders</span>
-          <Segmented className="dc-view" items={['Board', 'List']} value={0} />
-        </div>
+        <BoardHead />
         <div className="dc-board">
-          <Column tone="new" label="New" count={2 + (s.seen && s.shownNew ? 1 : 0)}>
+          <Column tone="new" count={2 + (s.seen && s.shownNew ? 1 : 0)}>
             <Collapse open={s.inNew} reveal="drop" data-target="new-slot">
               <div className="dc-gap" data-hidden={!s.shownNew || undefined}>
                 <OrderCard tone="new" order={order} names={{ card: 'card-new', action: 'accept' }} />
               </div>
             </Collapse>
-            <QuietCard tone="new" no="#1856" channel="Collection" age="2m" lines={[92, 70]} paid />
-            <QuietCard tone="new" no="#1855" channel="Delivery" age="4m" lines={[84, 92, 66]} />
+            <QuietCard tone="new" no="#1856" channel="Collection" at="12:39 (2m)" lines={[92, 70]} />
+            <QuietCard tone="new" no="#1855" channel="Delivery" at="12:37 (4m)" lines={[84, 92, 66]} />
             <QuietCard tone="new" lines={[76, 90]} bare />
           </Column>
-          <Column tone="prep" label="Preparing" count={2 + (s.arrived && s.shownPrep && s.inPrep ? 1 : 0)}>
+          <Column tone="prep" count={2 + (s.arrived && s.shownPrep && s.inPrep ? 1 : 0)}>
             <Collapse open={s.inPrep} reveal="drop" data-target="prep-slot">
               <div className="dc-gap" data-hidden={!s.arrived || !s.shownPrep || undefined}>
                 <OrderCard tone="prep" ready={s.ready} order={order} names={{ card: 'card-prep', action: 'ready-btn' }} />
               </div>
             </Collapse>
-            <QuietCard tone="prep" no="#1854" channel="Collection" age="9m" lines={[92, 76, 88]} />
-            <QuietCard tone="prep" no="#1853" channel="Delivery" age="12m" lines={[72, 96]} />
+            <QuietCard tone="prep" no="#1854" channel="Collection" at="12:32 (9m)" lines={[92, 76, 88]} />
+            <QuietCard tone="prep" no="#1853" channel="Delivery" at="12:29 (12m)" lines={[72, 96]} />
             <QuietCard tone="prep" lines={[90, 64, 80]} bare />
           </Column>
-          <Column tone="ready" label="Ready" count={2 + (s.arrivedReady && s.inReady ? 1 : 0)}>
+          <Column tone="ready" count={2 + (s.arrivedReady && s.inReady ? 1 : 0)}>
             <Collapse open={s.inReady} reveal="drop" data-target="ready-slot">
               <div className="dc-gap" data-hidden={!s.arrivedReady || undefined}>
                 <OrderCard tone="ready" order={order} names={{ card: 'card-ready' }} />
               </div>
             </Collapse>
-            <QuietCard tone="ready" no="#1852" channel="Collection" age="18m" lines={[92, 64, 82]} paid action={72} />
-            <QuietCard tone="ready" no="#1851" channel="Collection" age="21m" lines={[80, 92]} />
+            <QuietCard tone="ready" no="#1852" channel="Collection" at="12:23 (18m)" lines={[92, 64, 82]} />
+            <QuietCard tone="ready" no="#1851" channel="Collection" at="12:20 (21m)" lines={[80, 92]} />
             <QuietCard tone="ready" lines={[70, 92, 60]} bare />
           </Column>
         </div>
@@ -448,33 +324,24 @@ function Board({ s }: { s: S }) {
   )
 }
 
-/** An order that was there before the story, as one short slip in a list */
-function QuietRow({ tone, no, channel, age, w }: { tone: Tone; no: string; channel: string; age: string; w: number }) {
+/** An order that was there before the story, as one short ticket in a list */
+function QuietRow({ tone, no, channel, at }: { tone: Tone; no: string; channel: string; at: string }) {
   return (
     <div className="dc-slip">
       <div className="dc-card mb-row" data-tone={tone}>
         <span className="dc-card__no">{no}</span>
-        <span className="mb-row__meta">
-          {channel} · {age}
-        </span>
-        <Bar w={w} h={6} tone={3} />
+        <Paid />
+        <span className="mb-row__meta">{channel}</span>
+        <span className="dc-card__age">{at}</span>
       </div>
     </div>
   )
 }
 
-function Group({ tone, label, count, children }: { tone: Tone; label: string; count: number; children: ReactNode }) {
+function Group({ tone, count, children }: { tone: Tone; count: number; children: ReactNode }) {
   return (
     <section className="mb-group" data-tone={tone}>
-      <header className="mb-group__head">
-        <span className="mb-group__label">
-          <i />
-          {label}
-        </span>
-        <span className="dc-col__count">
-          <Roll>{String(count)}</Roll>
-        </span>
-      </header>
+      <ColumnHead tone={tone} count={count} />
       <div className="mb-group__list">{children}</div>
     </section>
   )
@@ -488,149 +355,33 @@ function MiniBoard({ s }: { s: S }) {
   return (
     <Window url="online.dan.partners" className="mb-window">
       <main className="mb-main">
-        <div className="dc-head">
-          <span className="dc-title">Orders</span>
-          <Segmented className="dc-view" items={['Board', 'List']} value={0} />
-        </div>
-        <Group tone="new" label="New" count={1 + (s.seen && s.shownNew ? 1 : 0)}>
+        <BoardHead />
+        <Group tone="new" count={1 + (s.seen && s.shownNew ? 1 : 0)}>
           <Collapse open={s.inNew} reveal="drop" data-target="new-slot">
             <div className="dc-gap" data-hidden={!s.shownNew || undefined}>
               <OrderCard tone="new" order={order} names={{ card: 'card-new', action: 'accept' }} />
             </div>
           </Collapse>
-          <QuietRow tone="new" no="#1856" channel="Collection" age="2m" w={70} />
+          <QuietRow tone="new" no="#1856" channel="Collection" at="12:39 (2m)" />
         </Group>
-        <Group tone="prep" label="Preparing" count={1 + (s.arrived && s.shownPrep && s.inPrep ? 1 : 0)}>
+        <Group tone="prep" count={1 + (s.arrived && s.shownPrep && s.inPrep ? 1 : 0)}>
           <Collapse open={s.inPrep} reveal="drop" data-target="prep-slot">
             <div className="dc-gap" data-hidden={!s.arrived || !s.shownPrep || undefined}>
               <OrderCard tone="prep" ready={s.ready} order={order} names={{ card: 'card-prep', action: 'ready-btn' }} />
             </div>
           </Collapse>
-          <QuietRow tone="prep" no="#1854" channel="Collection" age="9m" w={84} />
+          <QuietRow tone="prep" no="#1854" channel="Collection" at="12:32 (9m)" />
         </Group>
-        <Group tone="ready" label="Ready" count={1 + (s.arrivedReady && s.inReady ? 1 : 0)}>
+        <Group tone="ready" count={1 + (s.arrivedReady && s.inReady ? 1 : 0)}>
           <Collapse open={s.inReady} reveal="drop" data-target="ready-slot">
             <div className="dc-gap" data-hidden={!s.arrivedReady || undefined}>
               <OrderCard tone="ready" order={order} names={{ card: 'card-ready' }} />
             </div>
           </Collapse>
-          <QuietRow tone="ready" no="#1852" channel="Collection" age="18m" w={62} />
+          <QuietRow tone="ready" no="#1852" channel="Collection" at="12:23 (18m)" />
         </Group>
       </main>
     </Window>
-  )
-}
-
-/**
- * The paper bill, as the ordering site prints it: the shop, what the bill is,
- * the lines and the total. Every size is in em, so the slip on the phone, in
- * flight and on the pile is one drawing at three font sizes. Paid, it is
- * stamped and carries its order number.
- */
-function Slip({ order, paid }: { order: ShopOrder; paid: boolean }) {
-  return (
-    <div className="dc-bill" style={{ ['--shop' as string]: order.shop.colour }}>
-      <p className="dc-bill__shop">{order.shop.nameEn}</p>
-      <p className="dc-bill__what">
-        <States value={paid ? 'paid' : 'bill'} states={{ bill: 'Bill · Number given once paid', paid: `Order ${order.no} · Collection` }} />
-      </p>
-      <ul className="dc-bill__lines">
-        {order.lines.map((l) => (
-          <li key={l.name}>
-            <span>
-              <b>{l.qty} ×</b> {l.name}
-            </span>
-            <span>{l.price}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="dc-bill__total">
-        <span>Total</span>
-        <strong>{order.total}</strong>
-      </p>
-      {paid && <span className="dc-stamp">Paid</span>}
-    </div>
-  )
-}
-
-function WalletGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
-      <rect x="3" y="6" width="18" height="13" rx="3" />
-      <path d="M3 10h18" />
-      <path d="M16 14.5h2" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function Plus() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  )
-}
-
-const STATUS_SAYS: Record<Status, string> = {
-  new: 'Sent. Waiting for the shop to accept it.',
-  preparing: 'Your order: being prepared.',
-  ready: 'Ready to collect.',
-}
-const STATIONS = ['Received', 'Being prepared', 'Ready to collect', 'Collected']
-const STATION: Record<Status, number> = { new: 0, preparing: 1, ready: 2 }
-
-/** The order's own page once it is paid, after the ordering site's: the
- * order number, what is happening to it, its stations, and when it is
- * ready, a banner in the shop's colour over the top. */
-function OrderStatus({ s, order }: { s: S; order: ShopOrder }) {
-  const at = STATION[s.status]
-  return (
-    <div className="op-status" data-on={s.sheet === 'sent' || undefined}>
-      <Collapse open={s.status === 'ready'} reveal="drop">
-        <div className="op-ready-gap">
-          <section className="op-ready">
-            <span className="op-ready__shape" data-i="0" />
-            <span className="op-ready__shape" data-i="1" />
-            <span className="op-ready__text">
-              <strong>Your order is ready</strong>
-              <span>Show {order.no} at the counter to collect it.</span>
-            </span>
-            <span className="op-ready__no">{order.no}</span>
-          </section>
-        </div>
-      </Collapse>
-      <section className="op-track">
-        <div className="op-track__top">
-          <span>
-            <span className="op-kicker">Order number</span>
-            <strong className="op-track__no">{order.no}</strong>
-          </span>
-          <span className="op-live">
-            <i />
-            Live
-          </span>
-        </div>
-        <p className="op-track__says">
-          <States align="start" value={s.status} states={STATUS_SAYS} />
-        </p>
-        <div className="op-stations" style={{ ['--at' as string]: at } as CSSProperties}>
-          <span className="op-stations__rail">
-            <span className="op-stations__fill" />
-          </span>
-          <ol>
-            {STATIONS.map((label, i) => (
-              <li key={label} data-state={i < at ? 'done' : i === at ? 'now' : undefined}>
-                <span className="op-stations__dot">{i < at ? <Icon name="check" size={13} stroke={3} /> : null}</span>
-                {label}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <p className="op-status__paid">
-        Paid by card · <b>{order.total}</b>
-      </p>
-    </div>
   )
 }
 
@@ -687,80 +438,19 @@ function Camera({ s, order, qr }: { s: S; order: ShopOrder; qr?: string }) {
 function OrderPhone({ s, qr }: { s: S; qr?: string }) {
   const order = shopOrder(s.shop)
   const shop = order.shop
-  const [tabA, tabB] = shop.tabs
   const count = s.added ? order.lines.length : order.before.count
   const total = s.added ? order.total : order.before.total
   const dishes = order.lines.slice(0, 2)
   return (
     <div className="op" style={{ ['--shop' as string]: shop.colour } as CSSProperties} data-wipe={s.wipe || undefined}>
-      <header className="op-bar">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shop.logo} alt="" width={44} height={44} />
-        <span className="op-bar__who">
-          <span className="op-bar__name">
-            {shop.nameEn} <i>{shop.nameZh}</i>
-          </span>
-          <span className="op-bar__for">
-            <i className="op-dot" />
-            Order for collection
-          </span>
-        </span>
-        <span className="op-lang">
-          <b>EN</b>
-          <span>中文</span>
-        </span>
-      </header>
+      <ShopBar shop={shop} says="Order for collection" />
 
       <div className="op-menu">
-        <section className="op-hero">
-          <span className="op-hero__shape" data-i="0" />
-          <span className="op-hero__shape" data-i="1" />
-          <span className="op-hero__shape" data-i="2" />
-          <span className="op-open">
-            <i />
-            Open now
-          </span>
-          <strong>{shop.nameEn}</strong>
-          <span className="op-hero__zh">{shop.nameZh}</span>
-          <p>Order ahead on your phone, pay, and skip the queue.</p>
-        </section>
-
-        <nav className="op-tabs">
-          <span data-on>
-            {tabA.en} <i>{tabA.zh}</i>
-          </span>
-          <span>
-            {tabB.en} <i>{tabB.zh}</i>
-          </span>
-        </nav>
-
-        <div className="op-sec">
-          <b>
-            {tabA.en} <i>{tabA.zh}</i>
-          </b>
-          <span>{shop.firstCount} on the menu</span>
-        </div>
-
+        <ShopHero shop={shop} says="Order ahead on your phone, pay, and skip the queue." />
+        <MenuHead tabs={shop.tabs} count={shop.firstCount} />
         <ul className="op-dishes">
           {dishes.map((d, i) => (
-            <li key={d.name}>
-              <div className="op-dish__photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={d.thumb} alt="" width={180} height={135} />
-                <span className="op-dish__no">{d.number}</span>
-                {(i === 0 ? s.added : true) && <span className="op-dish__in">1 in your order</span>}
-              </div>
-              <div className="op-dish__text">
-                <span className="op-dish__name">{d.name}</span>
-                <span className="op-dish__zh">{d.nameZh}</span>
-                <span className="op-dish__foot">
-                  <span>from {d.price}</span>
-                  <span className="op-plus" data-target={i === 0 ? 'add' : undefined}>
-                    <Plus />
-                  </span>
-                </span>
-              </div>
-            </li>
+            <DishCard key={d.name} dish={d} added={i > 0 || s.added} target={i === 0 ? 'add' : undefined} />
           ))}
         </ul>
       </div>
@@ -771,64 +461,18 @@ function OrderPhone({ s, qr }: { s: S; qr?: string }) {
         <div className="op-sheet__paper">
           <span className="op-sheet__handle" />
           <div className="op-sheet__head" data-target="peek">
-            <States
-              value={s.sheet === 'peek' ? 'peek' : 'open'}
-              states={{
-                peek: (
-                  <span className="op-peek">
-                    <span>
-                      <b>
-                        Your bill · <Roll>{`${count} items`}</Roll>
-                      </b>
-                      <span className="op-peek__hint">{s.added ? <span className="op-ticker">+ 1 × {order.lines[0].name}</span> : 'Slide up or tap to read it'}</span>
-                    </span>
-                    <strong>
-                      <Roll>{total}</Roll>
-                    </strong>
-                  </span>
-                ),
-                open: (
-                  <span className="op-peek">
-                    <b>Your bill</b>
-                    <span className="op-close">
-                      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
-                        <path d="M4 6l4 4 4-4" />
-                      </svg>
-                    </span>
-                  </span>
-                ),
-              }}
-            />
+            <BillHead open={s.sheet !== 'peek'} count={count} total={total} says={s.added ? <Ticker>+ 1 × {order.lines[0].name}</Ticker> : 'Slide up or tap to read it'} shop={shop.nameEn} />
           </div>
           <div className="op-slip" data-target="bill-slip" data-lifted={s.lifted || undefined}>
             <Slip order={order} paid={s.stamped} />
           </div>
           <p className="op-hint">Pay to send your order to the shop.</p>
-          <div className="op-pay" data-target="pay" data-state={s.pay}>
-            <States
-              value={s.pay}
-              states={{
-                idle: (
-                  <span className="op-pay__label">
-                    <WalletGlyph />
-                    Pay {order.total}
-                  </span>
-                ),
-                busy: <Spinner size={22} />,
-                done: (
-                  <span className="op-pay__label">
-                    <Icon name="check" size={22} stroke={2.4} />
-                    Paid
-                  </span>
-                ),
-              }}
-            />
-          </div>
+          <PayButton state={s.pay} does={`Pay ${order.total}`} did="Paid" />
         </div>
       </div>
 
       {/* Over the bill sheet, so the emptied sheet is never seen as a second bill */}
-      <OrderStatus s={s} order={order} />
+      <OrderPage on={s.sheet === 'sent'} status={s.status} order={order} />
 
       <Camera s={s} order={order} qr={qr} />
     </div>
@@ -955,7 +599,7 @@ export function CounterDemo({ shop = 0, onShop, qrs }: { shop?: number; onShop?:
             {(s) => {
               const order = shopOrder(s.shop)
               const phone = (
-                <Phone width={DESIGN[variant].phone} frame="pro" time="12:41" dark={s.camera} wallpaper={s.camera ? '#000' : '#f8f4ec'} className="dc-phone">
+                <Phone width={DESIGN[variant].phone} frame="pro" time="12:41" dark={s.camera} wallpaper={s.camera ? '#000' : '#f4efe4'} className="dc-phone">
                   <OrderPhone s={s} qr={qrs?.[s.shop]} />
                 </Phone>
               )
