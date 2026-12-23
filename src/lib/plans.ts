@@ -40,9 +40,9 @@ export const planRows: PlanRow[] = [
     nameZh: "點餐網頁",
     basicEn: "Your colour and logo, on a Dan web address",
     basicZh: "採用店舖的顏色及標誌，使用 Dan 的網址",
-    proEn: "Also your own web address, or a site designed for your shop",
-    proZh: "另可使用自己的網址，或採用專為店舖設計的網站",
-    pro: ["own-web-address", "own-ordering-site"],
+    proEn: "Also your own web address",
+    proZh: "另可使用自己的網址",
+    pro: ["own-web-address"],
   },
   {
     key: "menu",

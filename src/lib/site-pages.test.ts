@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import nextConfig from "../../next.config.ts";
 import { featureBySlug } from "./features.ts";
 import { headerNav, homeHighlights, movedHomeAnchors, sitePaths } from "./site-pages.ts";
 
@@ -64,6 +65,17 @@ test("old home page links go to a page in the sitemap that has that part", () =>
   // The parts the home page still sums up are not sent anywhere.
   for (const kept of ["how", "features", "pricing", "business", "contact", "fee", "top"]) {
     assert.equal(movedHomeAnchors[kept], undefined, kept);
+  }
+});
+
+test("a page that has gone leads to one that is there, and may come back (DAN-248)", async () => {
+  const moved = (await nextConfig.redirects?.()) as { source: string; destination: string; permanent: boolean }[];
+  assert.deepEqual(moved.map((page) => page.source), ["/features/own-ordering-site"]);
+  const paths = sitePaths();
+  for (const page of moved) {
+    assert.ok(paths.includes(`${page.destination}/`), page.destination);
+    assert.equal(paths.includes(`${page.source}/`), false, page.source);
+    assert.equal(page.permanent, false, page.source);
   }
 });
 
