@@ -52,8 +52,13 @@
 
 html {
   background: var(--color-paper);
-  scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -279,6 +284,13 @@ p {
 
   .btn:active {
     transform: scale(0.97);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
   }
 
   .btn svg {
@@ -533,8 +545,156 @@ p {
     background: var(--color-card);
     color: inherit;
     font: inherit;
+    /* What is typed is never under 16px: an iPhone zooms the page in on a smaller field. */
+    font-size: 1rem;
+    font-weight: 400;
   }
 
+  .contact-field[aria-invalid="true"] {
+    border-color: var(--color-seal);
+  }
+
+  /* One answer among a few in a form (DAN-196): quiet, then in ink once it is chosen. */
+  .choice {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+  }
+
+  .choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .choice__face {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-tile);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .choice input:hover + .choice__face {
+    border-color: var(--color-line-strong);
+  }
+
+  .choice input:checked + .choice__face {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .choice input:focus-visible + .choice__face {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* The box of a question that takes more than one answer. */
+  .choice__box {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px solid var(--color-ink-faint);
+    border-radius: 0.3125rem;
+  }
+
+  .choice__box svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0;
+  }
+
+  .choice input:checked + .choice__face .choice__box {
+    border-color: var(--color-paper);
+  }
+
+  .choice input:checked + .choice__face .choice__box svg {
+    opacity: 1;
+  }
+
+  /* Words for a page whose code is slow or never comes. The code takes them away when it arrives. */
+  .late {
+    animation: late 0s 8s both;
+  }
+
+  /* The header's menu on a phone or a tablet (DAN-222). The panel hangs from the header, as wide as the screen. */
+  .site-menu__button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .site-menu__button::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-menu__button:hover,
+  .site-menu[open] .site-menu__button {
+    background: var(--color-tint);
+  }
+
+  .site-menu__button svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .site-menu:not([open]) .site-menu__button svg:last-of-type,
+  .site-menu[open] .site-menu__button svg:first-of-type {
+    display: none;
+  }
+
+  .site-menu__panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem 0.5rem 0.75rem;
+    border-block: 1px solid var(--color-line);
+    background: var(--color-bar);
+    box-shadow: var(--shadow-float);
+  }
+
+  .site-menu__panel .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+  }
+
+  /* In line with the logo, whose gutter is wider from here. */
+  @media (width >= 40rem) {
+    .site-menu__panel {
+      padding-inline: 0.75rem;
+    }
+  }
+
+}
+
+@keyframes late {
+  from {
+    visibility: hidden;
+  }
 }
 
 /* The hero's head is short, so the demo under it is on the first screen. */
@@ -572,6 +732,17 @@ p {
  * rest of the page only arrives.
  */
 @media (prefers-reduced-motion: no-preference) {
+  .site-menu[open] .site-menu__panel {
+    animation: menu-in 0.16s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
   .hero-in {
     animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: calc(var(--d, 0) * 90ms);

@@ -56,7 +56,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
           <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2">
             {business.benefits.map((benefit, i) => (
               <li key={benefit.en} className="card reveal m-0 p-6 sm:p-7" style={{ ["--d" as string]: i % 2 }}>
-                <h3 className="m-0 text-xl font-semibold leading-snug tracking-[-0.015em]">
+                <h3 className="m-0 wrap-anywhere text-xl font-semibold leading-snug tracking-[-0.015em]">
                   <L en={benefit.en} zh={benefit.zh} />
                 </h3>
               </li>

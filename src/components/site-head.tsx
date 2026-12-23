@@ -6,7 +6,8 @@ import { useEffect, useRef } from "react";
  * Sticky site header. On a phone it hides while the visitor reads down the
  * page and returns as soon as they scroll up, so the screen stays with the
  * copy and the nav is one gesture away. Desktop stays pinned. Reduced motion
- * keeps the bar in place. Focus inside the header also keeps it visible.
+ * keeps the bar in place. Focus inside the header, or its menu open, also
+ * keeps it visible.
  */
 export function SiteHead({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -29,7 +30,7 @@ export function SiteHead({ children }: { children: React.ReactNode }) {
         lastY = window.scrollY;
         return;
       }
-      if (header.contains(document.activeElement)) {
+      if (header.contains(document.activeElement) || header.querySelector("details[open]")) {
         show();
         lastY = window.scrollY;
         return;

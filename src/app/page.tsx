@@ -195,7 +195,7 @@ export default async function Home() {
                 <Link href={`/${business.slug}`} className={`btn ${business.lead ? "btn-seal" : "btn-line"}`}>
                   <L en={business.nameEn} zh={business.nameZh} />
                   {business.lead ? (
-                    <span className="text-sm font-medium opacity-80">
+                    <span className="text-sm font-medium">
                       <L en="Where we start" zh="我們由此開始" />
                     </span>
                   ) : null}
@@ -225,6 +225,9 @@ export default async function Home() {
               />
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <Link className="btn btn-seal" href="/join">
+                <L en="Get started" zh="開始使用" />
+              </Link>
               {waHref && (
                 <a className="btn btn-paper" href={waHref} target="_blank" rel="noopener noreferrer">
                   WhatsApp

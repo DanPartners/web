@@ -2,7 +2,7 @@
 
 The public site for Dan. Dan takes orders and payments online for small UK businesses, starting with takeaways. Customers order and pay on their phones, for collection or at the table, and the order reaches the shop. Dan's work ends there. Dan is not a till, and it does not run in the shop without an internet connection.
 
-The home page, a How it works page, a Pricing page, a Features page with a page for each feature, a contact page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The contact form opens the visitor's own email app; nothing is sent to a server. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
+The home page, a How it works page, a Pricing page, a Features page with a page for each feature, a page to join Dan, a contact page, a privacy page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The form to join Dan is the one thing the site sends anywhere: to the waiting list in the Dan cloud (see [Joining Dan](#joining-dan)). The contact form opens the visitor's own email app. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque) come from `next/font/google` and are self-hosted at build. The Traditional Chinese font is a subset of Noto Sans TC kept in the repo (see [Chinese font](#chinese-font)). Icons are Lucide.
 
@@ -35,20 +35,22 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 | Six feature cards (`homeHighlights` in `src/lib/site-pages.ts`) | `/features/` |
 | Pricing: the three fee cards and the launch offer (`<FeeBreakdown summary />`) | `/pricing/` |
 | Your business: a link for each kind of shop | the business pages |
-| Contact, with Getting started beside it | `/contact/` |
+| Contact and Get started, with what we set up beside them | `/contact/`, `/join/` |
 
 - **`/how-it-works/`** (`src/app/how-it-works/page.tsx`) has the use cases, the four steps in full, Eat-in and counters, Payments and tills, and Getting started.
 - **`/pricing/`** (`src/app/pricing/page.tsx`) has the fee cards, the worked examples with Stripe's fee, the launch offer, card fees, and the Dan Pro note.
 - **`/features/`** also holds the Dan MCP block (`#mcp`), which was on the home page before.
 - The copy moved as it was. Nothing new is claimed.
 
-**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. On a phone the header shows only the language switch and Log in, as before; the other pages are linked from the home page and the footer. On a phone the header hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on.
+**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. **Get started** is its one filled button, on every page, and opens `/join/`; Log in is a plain link (DAN-222).
+
+**On a phone or a tablet** (under 1024px) the five links are in a menu, `src/components/site-menu.tsx`. It is a `<details>`, so it opens before the page's code has arrived. Escape, a link, a tap anywhere else, or leaving it with the keyboard closes it. Under 640px Log in moves into the menu, and the language switch is one button that says the other language. The header stays one row, 64px tall, from 320px up in both languages: the demo on the first screen depends on it, so measure again after adding anything. On a phone it hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on or its menu is open.
 
 **Old links still work.** A link to a home part that moved, such as `/#eat-in` or `/#mcp`, is sent on to its new place (`/how-it-works/#eat-in`, `/features/#mcp`) by a one-line script in the home page. `/#how`, `/#features`, `/#pricing`, `/#business` and `/#contact` still land on the home summary.
 
 **Feature cards pre-load on intent.** The cards link with `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to a card, not as soon as it scrolls into view, because each feature page carries a large screenshot.
 
-`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that each moved anchor's new page has that id, and that the six home cards are real features.
+`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, and that the six home cards are real features.
 
 ## The demo
 
@@ -72,6 +74,17 @@ It has two designs and picks one from the width of its column: wide from 940px (
 It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` in `src/components/counter-demo` records how the demo was checked, what is unresolved, and how to film it.
 
 The skill itself is not in the repo. `skills-lock.json` records its source and commit; `npx skills add benjitaylor/skills --skill stageshow` installs it into `.agents/` (ignored by git).
+
+## Joining Dan
+
+`/join/` (`src/app/join/page.tsx`, DAN-196) is where a shop asks for an invite. Before it, the form was on `online.dan.partners`. The email is the only answer needed. The kind of shop, its name, the till it uses now, what it would like from Dan, where it heard about Dan, and a message are all optional.
+
+- **It goes straight from the visitor's browser to the Dan cloud** (`joinWaitlist`, DAN-197 and DAN-237), so it works where no email app does, inside Facebook and Instagram too. The answers are read in the admin app, under Waiting list. The visitor is told the same whether the email was on the list already or not.
+- **The choices and what is sent** are in `src/lib/join.ts`, and the form is `src/components/join-form.tsx`. A choice is sent in English whichever language the page is in. The features it offers have the names of their own pages, and a test keeps the two the same.
+- **What was typed stays on the page** when the email has a slip in it, when there have been too many tries (the cloud takes 5 an hour from one internet address), and when nothing arrives. Each of those says so and gives `hello@dan.partners`. Nothing is kept in the browser.
+- **The button waits for the page's code.** Before that, a browser would send the form by itself and nothing would arrive.
+- **A preview build cannot send it.** The live cloud takes the form from `https://www.dan.partners` and nowhere else. To try it, run a cloud of your own that lists this site's address, and build with `NEXT_PUBLIC_DAN_CLOUD_URL=http://localhost:<port>`. Do not send made-up emails to the live list: it is a real one.
+- **The privacy words** are the lines above the button, and `/privacy/` (`src/app/privacy/page.tsx`). They cover this form and this website only. The full notice, for shops and their customers, is a draft with the solicitor.
 
 ## Features pages
 
@@ -121,9 +134,9 @@ All links live in `src/site.ts`:
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the stall in the home page's demo. It is a collection order. Nothing is charged.
 - `orderOrigin`: the ordering site. The demo shops in `src/lib/demos.ts` and `src/lib/shop-picker.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
-- `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
+- `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which takes the form to join Dan (see [Joining Dan](#joining-dan)), and serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
-- `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app.
+- `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app. The form to join Dan and `/privacy` give it too.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
 - `email`: an address. Empty hides the button.
 
@@ -133,7 +146,7 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 
 - **Share image:** `/share-image.png` (`src/app/share-image.png/route.tsx`), made once at build time with `next/og`. WhatsApp, Facebook and the like show it with a shared link. It is English only (the built-in font has no Chinese) and names no price, because apps keep a link's picture for a long time. Its path has a file extension so the site's trailing-slash redirect does not apply. Each page that sets its own `openGraph` must list `shareImage` (`src/lib/share-image.ts`), because a page's `openGraph` replaces the layout's.
 - **Description:** search results show about 155 characters, so `metaDescriptionEn` and `metaPricingEn` in `src/lib/pricing.ts` stay under 160 (a test checks them).
-- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, and `/contact/`, each ending in a slash as the site serves them.
+- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, `/join/`, `/contact/` and `/privacy/`, each ending in a slash as the site serves them.
 - Chinese has no address of its own yet: it is a switch on the same page, so search engines see the English.
 
 ## Language
@@ -142,7 +155,7 @@ The page holds both languages and `<html lang>` picks one. The EN / 中文 switc
 
 ### Chinese font
 
-The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 919 in six files, 278 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 390 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
+The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 957 in six files, 287 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 420 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
 
 `src/lib/zh-font.test.ts` fails when the source has a character the files do not cover. After adding Chinese copy, rebuild them (fonttools and brotli; the font is `ofl/notosanstc` in github.com/google/fonts). A rebuild keeps every character already in the files and only adds:
 

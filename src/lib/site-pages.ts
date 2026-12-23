@@ -8,11 +8,11 @@ import { businesses } from "./your-business.ts";
  */
 
 /** A page the header can mark as the one being shown. */
-export type SitePage = "how-it-works" | "features" | "pricing" | "contact";
+export type SitePage = "how-it-works" | "features" | "pricing" | "contact" | "join";
 
 export type NavLink = { en: string; zh: string } & ({ page: SitePage } | { hash: "business" });
 
-/** The header's links. Your business is a part of the home page, with a page per kind of shop. */
+/** The header's links, and the menu's on a phone. Your business is a part of the home page, with a page per kind of shop. */
 export const headerNav: NavLink[] = [
   { page: "how-it-works", en: "How it works", zh: "運作方式" },
   { page: "features", en: "Features", zh: "功能" },
@@ -54,6 +54,8 @@ export function sitePaths(): string[] {
     ...features.map((feature) => `/features/${feature.slug}/`),
     "/pricing/",
     ...businesses.map((business) => `/${business.slug}/`),
+    "/join/",
     "/contact/",
+    "/privacy/",
   ];
 }
