@@ -293,12 +293,6 @@
     font-weight: 600;
   }
 
-  /* Amber is still to pay */
-  .dc-paid--to {
-    background: #f8e7c4;
-    color: #6e4a05;
-  }
-
   .dc-card__top > :last-child {
     margin-left: auto;
   }
@@ -324,13 +318,6 @@
   .dc-card__meta .dc-dot {
     width: 7px;
     height: 7px;
-  }
-
-  .dc-card__table {
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
   }
 
   .dc-card__lines {
@@ -405,24 +392,6 @@
     min-width: 0;
     min-height: 32px;
     font-weight: 600;
-  }
-
-  .dc-step--paid {
-    background: var(--ss-success);
-  }
-
-  /* An order still to be paid lies flat and grey until it is */
-  .dc-slip[data-held] {
-    filter: none;
-  }
-
-  .dc-slip[data-held] .dc-card {
-    background: #e6e1d7;
-    color: var(--ss-text);
-  }
-
-  .dc-slip[data-held] .dc-dot {
-    background: #c98a1b;
   }
 
   .dc-step--quiet {
@@ -568,23 +537,62 @@
   }
 
   .op-hero {
-    display: grid;
-    justify-items: start;
-    padding: 20px;
+    padding: 16px 20px;
     border-radius: 16px;
     background: radial-gradient(85% 130% at 100% 0%, rgba(255, 255, 255, 0.2), transparent 62%) var(--shop);
     color: #fff;
   }
 
-  .op-open {
+  /* Both names on one line where there is room */
+  .op-hero__names {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+  }
+
+  .op-hero strong {
+    font: 650 28px/1.25 var(--dc-display);
+    letter-spacing: -0.03em;
+  }
+
+  .op-hero__zh {
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  .op-hero p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.95;
+  }
+
+  .op-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .op-hero__facts > span {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 4px 12px;
     border-radius: 8px;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.15);
     font-size: 14px;
     line-height: 20px;
+  }
+
+  .op-hero__facts > .op-open {
+    background: rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+  }
+
+  .op-hero__facts > .op-hero__phone {
+    background: rgba(255, 255, 255, 0.15);
     font-weight: 500;
   }
 
@@ -593,26 +601,6 @@
     height: 8px;
     border-radius: 50%;
     background: #86efac;
-  }
-
-  .op-hero strong {
-    margin-top: 11px;
-    font: 650 34px/1 var(--dc-display);
-    letter-spacing: -0.03em;
-  }
-
-  .op-hero__zh {
-    margin-top: 4px;
-    font-size: 18px;
-    opacity: 0.9;
-  }
-
-  .op-hero p {
-    max-width: 300px;
-    margin: 7px 0 0;
-    font-size: 15px;
-    line-height: 1.5;
-    opacity: 0.95;
   }
 
   .op-tabs {
@@ -861,51 +849,6 @@
   }
 
   /* Still to pay at the counter: what to do now, over the order's own card */
-  .op-counter {
-    margin-bottom: 16px;
-    padding: 20px;
-    border-radius: 16px;
-    background: var(--op-card);
-    box-shadow: var(--op-card-shadow);
-  }
-
-  .op-counter__top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    font: 600 21px/1.2 var(--dc-display);
-    letter-spacing: -0.015em;
-  }
-
-  .op-counter__top b {
-    font-weight: 600;
-  }
-
-  .op-counter__top strong {
-    font: 600 34px/1 var(--dc-display);
-    letter-spacing: -0.025em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .op-counter__next {
-    margin: 14px -12px -12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--op-photo);
-    line-height: 1.4;
-  }
-
-  .op-counter__next b {
-    display: block;
-    font-weight: 600;
-  }
-
-  .op-counter__next span {
-    font-size: 14px;
-    color: var(--op-soft);
-  }
-
   .op-track {
     padding: 20px;
     border-radius: 16px;
@@ -981,6 +924,29 @@
 
   .op-track__says .ss-states__item {
     display: block;
+  }
+
+  /* To pay at the counter: how much, in a tile that sits 8px inside its card */
+  .op-topay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+    margin: 16px -12px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--op-photo);
+  }
+
+  .op-topay b {
+    font-weight: 600;
+  }
+
+  .op-topay strong {
+    font: 600 34px/1 var(--dc-display);
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
   }
 
   /* The stages: four bars side by side, each filling as the order reaches it */

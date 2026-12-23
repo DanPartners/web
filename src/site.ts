@@ -7,6 +7,8 @@
  *   online.dan.partners | 網上單拍檔.
  * - demoUrl: where "See the shop dashboard" goes (the orders board
  *   demo at online.dan.partners). Opens without a sign-in when ?demo=1.
+ * - floorDemoUrl: the floor plan of Elm & Co, the restaurant in the home
+ *   page's demo. It opens without a sign-in too.
  * - orderDemoUrl: the Takoyaki Party demo, the stall in the home page's
  *   demo. It is a collection order, and nothing is charged.
  * - orderOrigin: the ordering site. Demonstration shops and their paths are
@@ -21,6 +23,7 @@ export const site = {
   siteUrl: "https://www.dan.partners",
   loginUrl: "https://online.dan.partners",
   demoUrl: "https://online.dan.partners/shop/orders?demo=1",
+  floorDemoUrl: "https://online.dan.partners/shop/floor?demo=elm-and-co",
   orderDemoUrl: "https://order.dan.partners/demo",
   orderOrigin: "https://order.dan.partners",
   cloudOrigin: "https://cloud.dan.partners",

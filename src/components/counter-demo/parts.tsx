@@ -40,31 +40,25 @@ export const Paid = () => (
   </Badge>
 )
 
-/** To pay, in amber: a table's order that is paid for at the counter */
-const ToPay = () => <Badge className="dc-paid dc-paid--to">To pay</Badge>
-
 /** The order the story is about, as it is drawn in a column and between two,
  * after the dashboard's ticket: the number with Paid beside it, its stage as a
  * dot, each item by its number with both names, and one row at the foot: the
  * total, and the one step it waits for. That reads as the column asks: Accept
- * in New, Ready once it is being prepared, Collected once it is ready. A
- * table's order names its table. One still `held` to be paid lies flat and
- * grey, and its step is Mark Paid. */
-export function OrderCard({ tone, ready = false, names, order, table, held = false }: { tone: Tone; ready?: boolean; names?: { action?: string }; order: DrawnOrder; table?: string; held?: boolean }) {
+ * in New, Ready once it is being prepared, Collected once it is ready. */
+export function OrderCard({ tone, ready = false, names, order }: { tone: Tone; ready?: boolean; names?: { action?: string }; order: DrawnOrder }) {
   const action = tone === 'ready' ? 'collect' : tone === 'prep' && ready ? 'ready' : 'accept'
   return (
-    <div className="dc-slip" data-held={held || undefined}>
+    <div className="dc-slip">
       <div className="dc-card" data-tone={tone}>
         <div className="dc-card__top">
           <span className="dc-card__no">{order.no}</span>
-          {held ? <ToPay /> : <Paid />}
+          <Paid />
           <span className="dc-card__age">12:41 (now)</span>
         </div>
         <div className="dc-card__meta">
           <i className="dc-dot" />
-          {table ? 'Online' : 'Online · Collection'}
+          Online · Collection
         </div>
-        {table && <div className="dc-card__table">{table}</div>}
         <div className="dc-card__lines">
           {order.lines.map((l) => (
             <div key={l.name} className="dc-card__line">
@@ -78,16 +72,10 @@ export function OrderCard({ tone, ready = false, names, order, table, held = fal
         </div>
         <div className="dc-card__foot">
           <span className="dc-amount">{order.total}</span>
-          {held ? (
-            <Button variant="primary" className="dc-step dc-step--paid" data-target={names?.action}>
-              Mark Paid
-            </Button>
-          ) : (
-            // One button whose words change on it, in a box that holds the longer
-            <Button variant="primary" className="dc-step" data-target={names?.action}>
-              <States value={action} states={{ accept: 'Accept', ready: 'Ready', collect: 'Collected' }} />
-            </Button>
-          )}
+          {/* One button whose words change on it, in a box that holds the longer */}
+          <Button variant="primary" className="dc-step" data-target={names?.action}>
+            <States value={action} states={{ accept: 'Accept', ready: 'Ready', collect: 'Collected' }} />
+          </Button>
         </div>
       </div>
     </div>
@@ -96,7 +84,7 @@ export function OrderCard({ tone, ready = false, names, order, table, held = fal
 
 /** An order that was there before the story. Its number, its time and how it
  * leaves are real and the rest is filler. */
-export function QuietCard({ tone, no, channel, table, at, lines, bare }: { tone: Tone; no?: string; channel?: string; table?: string; at?: string; lines: number[]; bare?: boolean }) {
+export function QuietCard({ tone, no, at, lines, bare }: { tone: Tone; no?: string; at?: string; lines: number[]; bare?: boolean }) {
   return (
     <div className="dc-slip">
       <div className="dc-card" data-tone={tone}>
@@ -120,9 +108,8 @@ export function QuietCard({ tone, no, channel, table, at, lines, bare }: { tone:
             </div>
             <div className="dc-card__meta">
               <i className="dc-dot" />
-              {table ? 'Online' : `Online · ${channel}`}
+              Online · Collection
             </div>
-            {table && <div className="dc-card__table">{table}</div>}
           </>
         )}
         <div className="dc-card__lines">
@@ -259,17 +246,24 @@ export function ShopBar({ shop, says, end }: { shop: { nameEn: string; nameZh: s
   )
 }
 
-/** The shop's name on its own colour */
-export function ShopHero({ shop, says }: { shop: { nameEn: string; nameZh: string }; says: string }) {
+/** The shop's banner, as short as the ordering site's: its names on its own colour, that it is open, and where it is.
+ * A guest at a table also reads that the order is brought to them. */
+export function ShopHero({ shop }: { shop: { nameEn: string; nameZh: string; tableLineEn?: string; address?: string; phone?: string } }) {
   return (
     <section className="op-hero">
-      <span className="op-open">
-        <i />
-        Open now
-      </span>
-      <strong>{shop.nameEn}</strong>
-      <span className="op-hero__zh">{shop.nameZh}</span>
-      <p>{says}</p>
+      <div className="op-hero__names">
+        <strong>{shop.nameEn}</strong>
+        <span className="op-hero__zh">{shop.nameZh}</span>
+      </div>
+      {shop.tableLineEn && <p>{shop.tableLineEn}</p>}
+      <div className="op-hero__facts">
+        <span className="op-open">
+          <i />
+          Open now
+        </span>
+        {shop.address && <span>{shop.address}</span>}
+        {shop.phone && <span className="op-hero__phone">{shop.phone}</span>}
+      </div>
     </section>
   )
 }
@@ -298,13 +292,20 @@ export function MenuHead({ tabs, on = 0, count }: { tabs: readonly [Name, Name];
           <SearchGlyph />
         </span>
       </nav>
-      <div className="op-sec">
-        <b>
-          {tabs[on].en} <i>{tabs[on].zh}</i>
-        </b>
-        <span>{count} on the menu</span>
-      </div>
+      <SectionHead name={tabs[on]} count={count} />
     </>
+  )
+}
+
+/** A category's name over its dishes, with how many it holds */
+export function SectionHead({ name, count }: { name: Name; count: number }) {
+  return (
+    <div className="op-sec">
+      <b>
+        {name.en} <i>{name.zh}</i>
+      </b>
+      <span>{count} on the menu</span>
+    </div>
   )
 }
 
@@ -323,8 +324,8 @@ export const AddButton = ({ target }: { target?: string }) => (
   </span>
 )
 
-/** A dish as a card with its photo, on a menu that has photos */
-export function DishCard({ dish, added, target }: { dish: { number: number; name: string; nameZh: string; price: string; thumb: string }; added: boolean; target?: string }) {
+/** A dish as a card with its photo, on a menu that has photos. One with choices is priced from its cheapest. */
+export function DishCard({ dish, added, target }: { dish: { number: number; name: string; nameZh: string; price: string; thumb: string; plain?: boolean }; added: boolean; target?: string }) {
   return (
     <li>
       <div className="op-dish__photo">
@@ -338,7 +339,10 @@ export function DishCard({ dish, added, target }: { dish: { number: number; name
         <span className="op-dish__zh">{dish.nameZh}</span>
         <AllergenMark />
         <span className="op-dish__foot">
-          <span>from {dish.price}</span>
+          <span>
+            {dish.plain ? '' : 'from '}
+            {dish.price}
+          </span>
           <AddButton target={target} />
         </span>
       </div>
@@ -461,8 +465,8 @@ const REACHED = [1, 0.6, 1, 1]
 /** The order's own page once it is sent, after the ordering site's: one card
  * with a dish's photo, the order's number, what is happening to it and its
  * stages as four bars; its bill under that; and when it is ready, a banner in
- * the shop's colour over the top. At a table that pays at the counter, the
- * first card says to go and pay. */
+ * the shop's colour over the top. To pay at the counter, the card says how
+ * much, under the number. */
 export function OrderPage({ on, status, order, table }: { on: boolean; status: Status; order: DrawnOrder; table?: string }) {
   const at = STATION[status]
   const photo = order.lines[0]?.thumb
@@ -479,18 +483,6 @@ export function OrderPage({ on, status, order, table }: { on: boolean; status: S
           </section>
         </div>
       </Collapse>
-      {table && (
-        <section className="op-counter">
-          <div className="op-counter__top">
-            <b>Pay at the counter</b>
-            <strong>{order.total}</strong>
-          </div>
-          <p className="op-counter__next">
-            <b>Go to the counter and complete your payment.</b>
-            <span>Show your order number at the counter. The shop starts your order once you have paid.</span>
-          </p>
-        </section>
-      )}
       <section className="op-track">
         <div className="op-track__top">
           {photo ? (
@@ -514,11 +506,17 @@ export function OrderPage({ on, status, order, table }: { on: boolean; status: S
               </span>
             </div>
             <p className="op-track__says">
-              {table ? 'Sent. Pay at the counter and the shop will start it.' : <States align="start" value={status} states={STATUS_SAYS} />}
+              {table ? 'Sent. The shop starts it once you have paid.' : <States align="start" value={status} states={STATUS_SAYS} />}
             </p>
             {table && <p className="op-track__table">Eat in · {table}</p>}
           </div>
         </div>
+        {table && (
+          <p className="op-topay">
+            <b>Pay at the counter</b>
+            <strong>{order.total}</strong>
+          </p>
+        )}
         {/* The shop's colour on the way, green once it is ready */}
         <ol className="op-stations" data-ready={at >= 2 || undefined}>
           {(table ? TABLE_STATIONS : STATIONS).map((label, i) => (

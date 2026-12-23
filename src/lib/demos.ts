@@ -12,7 +12,7 @@ import { site } from "../site.ts";
  * a picture by a hash of it, so an id only changes when Dan replaces that
  * photo in the admin app; then copy the new id here.
  *
- * The demo draws the first two items of each. Keep the first PREVIEW_COUNT
+ * The demo draws the first category of each. Keep the first PREVIEW_COUNT
  * Chinese names in formal written Chinese. Later items keep the live menu's
  * own names, including a few colloquial ones, and are not shown.
  */

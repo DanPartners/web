@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { demos } from "./demos.ts";
-import { firstShopType, pickerHrefs, shopTypeById, shopTypes, type FlowShop } from "./shop-picker.ts";
+import { firstShopType, pickerHrefs, shopTypeById, shopTypes } from "./shop-picker.ts";
 import { site } from "../site.ts";
 
 test("the four shop types, and only those, in the order a visitor reads them", () => {
@@ -23,54 +23,84 @@ test("each type links only to the demos Ryan named", () => {
     "https://order.dan.partners/pearl-party",
     "https://pearl-party.dan.partners",
     "https://order.dan.partners/mill-lane",
-    "https://order.dan.partners/the-oak-room",
     "https://order.dan.partners/elm-and-co",
+    "https://order.dan.partners/the-oak-room",
   ]);
   assert.equal(shopTypeById("stall")?.demos[0]?.href, site.orderDemoUrl);
   const pearl = shopTypeById("takeaway")?.demos[0];
   assert.equal(pearl?.alsoHref, "https://pearl-party.dan.partners");
   const restaurant = shopTypeById("restaurant");
   assert.equal(restaurant?.demos.length, 2);
-  assert.equal(restaurant?.demos[1]?.pro, true);
-  assert.equal(restaurant?.demos[0]?.pro, undefined);
+  assert.equal(restaurant?.demos[0]?.pro, true);
+  assert.equal(restaurant?.demos[1]?.pro, undefined);
   const text = JSON.stringify(shopTypes);
   assert.doesNotMatch(text, /golden-dragon|lantern-stall|Golden Dragon|Lantern Stall/i);
 });
 
-test("the miniature uses each demo's own dishes, and Elm & Co is the call from the table", () => {
+test("the miniature uses each demo's own dishes, and the restaurant is Elm & Co, on Dan Pro", () => {
   assert.equal(shopTypeById("stall")?.flow.dishes[0]?.nameEn, "Original Osaka");
   assert.equal(shopTypeById("stall")?.flow.dishes[0]?.price, "£7.00");
   assert.equal(shopTypeById("takeaway")?.flow.dishes[0]?.nameEn, "Classic Pearl Milk Tea");
   assert.equal(shopTypeById("cafe")?.flow.dishes[0]?.nameEn, "Flat white");
   assert.equal(shopTypeById("cafe")?.flow.colour, "#3d6b4f");
-  assert.equal(shopTypeById("restaurant")?.flow.dishes[0]?.nameEn, "Fish and chips");
-  assert.equal(shopTypeById("restaurant")?.flow.whereEn, "Eat in · Table 4");
-  assert.equal(shopTypeById("restaurant")?.flow.pay, "counter");
-  const elm = shopTypeById("restaurant")?.also;
+  const elm = shopTypeById("restaurant")?.flow;
   assert.equal(elm?.pro, true);
+  assert.equal(elm?.pay, "counter");
   assert.equal(elm?.nameEn, "Elm & Co");
   assert.equal(elm?.nameZh, "榆樹小館");
   assert.equal(elm?.tableEn, "Table 2");
-  assert.equal(shopTypeById("stall")?.also, undefined);
+  assert.equal(elm?.dishes[0]?.nameEn, "Burrata, heritage tomato and basil");
 });
 
-test("every shop in the miniature has its own logo, two categories and two dishes", () => {
-  const shops = shopTypes.flatMap((type) => [type.flow, type.also]).filter((shop): shop is FlowShop => Boolean(shop));
-  assert.equal(shops.length, 5);
+test("the restaurant is drawn beside its floor plan, and only the restaurant", () => {
+  const restaurant = shopTypeById("restaurant");
+  const floor = restaurant?.floor;
+  assert.ok(floor);
+  // The phone's own table is on it, with nothing on it yet: the story brings the order and the call.
+  const story = floor.tables.find((table) => table.name === floor.story);
+  assert.equal(restaurant?.flow.tableEn, `Table ${floor.story}`);
+  assert.equal(story?.total, undefined);
+  assert.equal(story?.booked, undefined);
+  // Nothing is drawn outside the room, and no two things stand on each other.
+  const pieces = [...floor.tables, floor.kitchen];
+  for (const [at, one] of pieces.entries()) {
+    assert.ok(one.x >= 0 && one.y >= 0 && one.x + one.width <= floor.width && one.y + one.length <= floor.length, `piece ${at}`);
+    for (const other of pieces.slice(at + 1)) {
+      const apart = one.x + one.width <= other.x || other.x + other.width <= one.x || one.y + one.length <= other.y || other.y + other.length <= one.y;
+      assert.ok(apart, `piece ${at}`);
+    }
+  }
+  assert.ok(floor.count >= floor.tables.length);
+  // Its dashboard opens on the floor plan of the shop that is drawn. The other kinds have no tables, so they open the orders board.
+  assert.equal(restaurant?.dashboard?.href, "https://online.dan.partners/shop/floor?demo=elm-and-co");
+  assert.equal(restaurant?.demos[0]?.id, "elm-and-co");
+  for (const type of shopTypes.filter((entry) => entry.id !== "restaurant")) {
+    assert.equal(type.floor, undefined, type.id);
+    assert.equal(type.dashboard, undefined, type.id);
+    assert.equal(type.flow.tableEn, undefined, type.id);
+  }
+});
+
+test("every shop in the miniature has its own logo, two categories, and enough dishes to fill the phone", () => {
+  const shops = shopTypes.map((type) => type.flow);
+  assert.equal(shops.length, 4);
   for (const shop of shops) {
     assert.ok(shop.logo.startsWith(`${site.cloudOrigin}/`), shop.nameEn);
     assert.ok(shop.nameZh.length > 0, shop.nameEn);
     assert.equal(shop.tabs.length, 2, shop.nameEn);
-    assert.equal(shop.dishes.length, 2, shop.nameEn);
-    assert.ok(shop.count >= shop.dishes.length, shop.nameEn);
-    for (const dish of shop.dishes) {
+    const drawn = [...shop.dishes, ...(shop.next ?? [])];
+    // Two rows of cards, or three dishes one under the other.
+    assert.ok(drawn.length >= 3, shop.nameEn);
+    // The menu's own numbers, each once.
+    assert.equal(new Set(drawn.map((dish) => dish.number)).size, drawn.length, shop.nameEn);
+    for (const dish of drawn) {
       assert.match(dish.price, /^£\d+\.\d\d$/, dish.nameEn);
       assert.ok(dish.nameZh.length > 0, dish.nameEn);
       // A dish shows its photo, or on a menu without photos says what it is.
       assert.ok(dish.thumb ? dish.thumb.startsWith(`${site.cloudOrigin}/`) : dish.descriptionEn, dish.nameEn);
     }
     // A menu is photo cards or rows, never both.
-    assert.equal(new Set(shop.dishes.map((dish) => Boolean(dish.thumb))).size, 1, shop.nameEn);
+    assert.equal(new Set(drawn.map((dish) => Boolean(dish.thumb))).size, 1, shop.nameEn);
     // At a table, the bar names the table the order goes to.
     if (shop.tableEn) assert.ok(shop.whereEn.endsWith(shop.tableEn), shop.nameEn);
   }
@@ -81,7 +111,7 @@ test("the two older demo shops are drawn from src/lib/demos.ts", () => {
     const flow = shopTypeById(id)?.flow;
     assert.equal(flow?.nameZh, demo.nameZh, id);
     assert.equal(flow?.logo, demo.logo, id);
-    assert.deepEqual(flow?.dishes.map((dish) => dish.thumb), demo.items.slice(0, 2).map((item) => item.thumb), id);
+    assert.deepEqual(flow?.dishes.map((dish) => dish.thumb), demo.items.slice(0, demo.firstCount).map((item) => item.thumb), id);
   }
 });
 
