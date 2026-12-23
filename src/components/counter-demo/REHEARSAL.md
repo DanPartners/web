@@ -10,7 +10,7 @@ Until 22 December 2026 this folder also held an older demo, which opened the hom
 
 A stall, a takeaway and a cafe are paid by card. Beats: 0 the menu. 1 a tap on the first item's + adds it; the bill peeking at the foot prints "+ 1 × name" and its total. 2 a tap on the bill opens it over the dimmed menu. 3 a tap on Pay: busy. 4 paid: the bill is stamped PAID in the shop's colour, and on the wide design the order lands in New on the board. 5 the phone shows the order's own page: "Sent. Waiting for the shop to accept it." 6 the shop accepts it: the ticket crosses to Preparing, and the phone says so. 7 it is ready: the ticket crosses to Ready, the phone's four bars turn green, and a banner drops in with the number to show at the counter.
 
-A restaurant is Elm & Co, at table 2, on Dan Pro, and what stands beside the phone is the shop's floor plan (DAN-229, 23 December 2026: until then the orders board, and a second phone for the call). The order is sent from the table and paid for at the counter, so the button says Send order, its stamp says Sent, and the order's page has how much to pay on its one card. Beats 0 to 5 are the same, except that at 4 table 2 turns red on the floor plan with its total and "To pay", and the counts and the live bar follow. 6 a tap on Call staff, on the order's page, opens "What can we bring you?". 7 a tap on Water: the phone says "Water · Sent", a bell sits on table 2, and "Calls from tables" opens above the room. 8 staff press Seen: the bell and the line go, and the phone says "Water · Staff have seen it".
+A restaurant is Elm & Co, at table 2, on Dan Pro, and what stands beside the phone is the shop's floor plan (DAN-229, 23 December 2026: until then the orders board, and a second phone for the call). The order is sent from the table and paid for at the counter before the table leaves (DAN-239), so the button says Send order, its stamp says Sent, and the order's page has how much to pay on its one card. Beats 0 to 5 are the same, except that at 4 table 2 turns red on the floor plan with its total and "To pay", and the counts and the live bar follow. 6 a tap on Call staff, on the order's page, opens "What can we bring you?". 7 a tap on Water: the phone says "Water · Sent", a bell sits on table 2, and "Calls from tables" opens above the room. 8 staff press Seen: the bell and the line go, and the phone says "Water · Staff have seen it".
 
 The end is held for 3.2 seconds, then the story goes back to the menu and starts again.
 
@@ -44,6 +44,8 @@ On 23 December 2026 (DAN-229), after the restaurant got its one phone beside the
 - 24 widths from 320 to 2560 in both languages, the keyboard, and `prefers-reduced-motion: reduce` at 390 and 1440, as above.
 - axe at 390 and 1440 in both languages: nothing new. One finding is left from before, the faint label over the choice of shop (DAN-204).
 - On a slow phone the demo shows after 2.7 to 3.2 seconds, and the page does not jump as it comes in.
+
+On 23 December 2026 (DAN-239), after a table was told that it can pay at the end: the restaurant's bill, order page and call at 390 and 1440, played by their beats. "Pay at the counter before you leave" takes two lines beside the amount at both, and nothing is cut.
 
 ## Not checked
 

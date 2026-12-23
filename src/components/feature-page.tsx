@@ -5,15 +5,11 @@ import { FeatureShot } from "@/components/feature-shot";
 import { IntentLink } from "@/components/intent-link";
 import { L } from "@/components/l";
 import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
-import { demos } from "@/lib/demos";
 import { featureBySlug, groupOf, type Feature, type FeatureDemo } from "@/lib/features";
 import { site } from "@/site";
 
-const pearlParty = demos.find((shop) => shop.id === "pearl-party");
-
 const demoLinks: Record<FeatureDemo, { href: string; en: string; zh: string }> = {
   order: { href: site.orderDemoUrl, en: "Order at the demo shop", zh: "在示範店舖下單" },
-  pearl: { href: pearlParty?.href ?? site.orderDemoUrl, en: "Open the Pearl Party demo", zh: "開啟 Pearl Party 示範" },
   dashboard: { href: site.demoUrl, en: "View the demo", zh: "查看示範" },
 };
 

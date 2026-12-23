@@ -3,8 +3,8 @@
  * it does for the shop (DAN-223), and each feature has its own page at
  * /features/<slug>. One template renders them.
  *
- * Only what is built is listed (RK, 11 Dec 2026). What is decided for Dan Pro
- * but not built is in `comingWithPro`, with no page of its own. Every claim is
+ * Only what a shop can have today is listed (RK, 11 Dec 2026). What is coming
+ * with Dan Pro is in `comingWithPro`, with no page of its own. Every claim is
  * checked against the wiki (Plans-and-Tiers, Customer-Ordering, Shop-Dashboard,
  * Menu-Kitchen-and-Loyalty). Dan Pro's price is undecided: never state one.
  *
@@ -37,8 +37,7 @@ export type FeatureSlug =
   | "kitchen-screens"
   | "menus-by-time-of-day"
   | "menu-languages"
-  | "ai-assistant"
-  | "own-ordering-site";
+  | "ai-assistant";
 
 type Copy = { en: string; zh: string };
 
@@ -57,8 +56,8 @@ export type FeatureShot = {
   altZh: string;
 };
 
-/** Where the page's "try it" button goes. Dan Pro features have none, except a shop's own ordering site: the demos these open are on Dan Basic. */
-export type FeatureDemo = "order" | "pearl" | "dashboard";
+/** Where the page's "try it" button goes. Dan Pro features have none: the demos these open are on Dan Basic. */
+export type FeatureDemo = "order" | "dashboard";
 
 export type Feature = {
   slug: FeatureSlug;
@@ -136,7 +135,7 @@ export const featureGroups: {
     titleEn: "Know your numbers, and grow",
     titleZh: "掌握數據，拓展生意",
     lead: "sales",
-    rest: ["promo-codes", "own-web-address", "own-ordering-site", "menu-languages", "ai-assistant"],
+    rest: ["promo-codes", "own-web-address", "menu-languages", "ai-assistant"],
   },
 ];
 
@@ -270,8 +269,8 @@ export const features: Feature[] = [
         zh: "賬單上每一項都註明由誰加入，同桌任何人都可送出訂單。",
       },
       {
-        en: "The table pays at the counter first, or by card on the phone, as you set.",
-        zh: "餐桌可先到櫃檯付款，或用手機以銀行卡付款，由你設定。",
+        en: "The table pays by card on the phone, or at the counter: at the end, or before you start the order, as you set.",
+        zh: "餐桌可用手機以銀行卡付款，或到櫃檯付款：用餐後付款，或在你開始準備前付款，由你設定。",
       },
       {
         en: "If you like, staff open each table before guests can order.",
@@ -378,8 +377,8 @@ export const features: Feature[] = [
         zh: "你在自己的 Stripe 帳戶內開啟的其他付款方式，例如以銀行應用程式付款（Pay By Bank App），亦會在付款頁面顯示。",
       },
       {
-        en: "An order to pay at the counter waits in New, marked To pay. Once you mark it Paid, the shop starts it.",
-        zh: "到櫃檯付款的訂單會在「新單」等候，並標示為「未付款」；你標示為已付款後，店舖才開始準備。",
+        en: "An order to pay at the counter is marked To pay until you mark it Paid. You can accept it before then, and a table can pay at the end.",
+        zh: "到櫃檯付款的訂單會標示為「未付款」，直至你標示為已付款。你可在付款前先接單，餐桌亦可在用餐後付款。",
       },
       {
         en: "For a bank transfer, the customer sees your account details and a reference. You mark it Paid or Not received.",
@@ -519,8 +518,8 @@ export const features: Feature[] = [
     plan: "basic",
     nameEn: "Orders board",
     nameZh: "訂單板",
-    lineEn: "Paid orders land on one board: New, Preparing, Ready and Completed, on any phone or tablet.",
-    lineZh: "已付款訂單集中於一個訂單板：新單、製作中、可取及已完成，任何手機或平板電腦均可使用。",
+    lineEn: "Every order lands on one board: New, Preparing, Ready and Completed, on any phone or tablet.",
+    lineZh: "所有訂單集中於一個訂單板：新單、製作中、可取及已完成，任何手機或平板電腦均可使用。",
     briefEn: "Every order on one board",
     briefZh: "所有訂單集中於一板",
     headlineEn: "Every order on one board, in the browser.",
@@ -530,8 +529,8 @@ export const features: Feature[] = [
     introZh: "店舖可在任何手機、平板電腦或電腦的瀏覽器中開啟訂單，無需安裝任何軟件。每張訂單都在同樣的四欄之間移動。",
     points: [
       {
-        en: "An order still to pay at the counter is greyed in New until you mark it Paid, so the ones to make stand out.",
-        zh: "尚待到櫃檯付款的訂單會在「新單」以灰色顯示，直至你標示為已付款，讓可以開始製作的訂單更清楚。",
+        en: "An order to collect that is still to pay is greyed in New until you mark it Paid, so the ones to make stand out.",
+        zh: "尚待付款的自取訂單會在「新單」以灰色顯示，直至你標示為已付款，讓可以開始製作的訂單更清楚。",
       },
       {
         en: "A sound plays when a new order arrives. Each device can mute it.",
@@ -671,7 +670,7 @@ export const features: Feature[] = [
     slug: "sales",
     plan: "basic",
     nameEn: "Sales",
-    nameZh: "銷售",
+    nameZh: "營業",
     lineEn: "Today's and this week's takings beside last week's, your busiest hour and your best sellers.",
     lineZh: "今日及本週的營業額，與上週比較，並列出訂單最多的時段及熱賣項目。",
     briefEn: "Today against last week",
@@ -680,7 +679,7 @@ export const features: Feature[] = [
     headlineZh: "隨時掌握今日生意。",
     introEn:
       "The Sales page shows today and this week, with the week starting on Monday. Cancelled orders are left out, and a changed order counts at its bill now.",
-    introZh: "銷售頁面顯示今日及本週數據，每週由星期一開始。已取消的訂單不計算在內，修改過的訂單按最新賬單計算。",
+    introZh: "營業頁面顯示今日及本週數據，每週由星期一開始。已取消的訂單不計算在內，修改過的訂單按最新賬單計算。",
     points: [
       {
         en: "Takings come first, up or down on the same day last week by this time.",
@@ -710,7 +709,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 300, y: 176, width: 600, height: 340 },
       altEn: "The Sales page in the dashboard: today's takings, and how they compare with last Saturday.",
-      altZh: "控制台的銷售頁面：今日營業額，以及與上週六的比較。",
+      altZh: "控制台的營業頁面：今日營業額，以及與上週六的比較。",
     },
     related: ["orders-board", "ai-assistant", "floor-plan"],
   },
@@ -820,7 +819,7 @@ export const features: Feature[] = [
       altEn: "The web address settings in the dashboard, with a shop's own domain and the DNS record to add.",
       altZh: "控制台的網址設定，列出店舖自己的網域及需要加入的 DNS 記錄。",
     },
-    related: ["ordering-page", "own-ordering-site", "order-ahead"],
+    related: ["ordering-page", "order-ahead", "menu-languages"],
   },
   {
     slug: "stock-counts",
@@ -1259,58 +1258,19 @@ export const features: Feature[] = [
     },
     related: ["menu-import", "sales", "stock-counts"],
   },
-  {
-    slug: "own-ordering-site",
-    plan: "pro",
-    nameEn: "Your own ordering site",
-    nameZh: "專屬點餐網站",
-    lineEn: "An ordering site designed for your shop, and changed for you by Dan.",
-    lineZh: "為你的店舖設計的點餐網站，由 Dan 代為修改。",
-    briefEn: "A site designed for your shop",
-    briefZh: "專為你的店舖設計",
-    headlineEn: "An ordering site made for your shop alone.",
-    headlineZh: "專為你的店舖打造的點餐網站。",
-    introEn:
-      "On Dan Pro, your ordering site can be a design of your own. Dan designs it, builds it and makes every change to it for you, and it runs on the same Dan you use every day.",
-    introZh: "使用 Dan Pro 的店舖，點餐網站可以採用專屬設計。由 Dan 設計及建立，並代為作出所有修改；網站使用你每天使用的同一個 Dan。",
-    points: [
-      {
-        en: "The first is for Pearl Party, a bubble tea shop, where each drink is shown as its own 3D cup.",
-        zh: "第一個例子是珍珠奶茶店 Pearl Party，每款飲品都以 3D 杯呈現。",
-      },
-      {
-        en: "Orders, payments, the board and your settings work just as they do with Dan's own ordering page.",
-        zh: "訂單、付款、訂單板及設定，與 Dan 的標準點餐網頁完全相同。",
-      },
-      {
-        en: "There is nothing extra for you to set up or keep up to date: tell Dan what to change.",
-        zh: "你無需額外設定或維護；只要告訴 Dan 需要修改甚麼即可。",
-      },
-    ],
-    notes: [
-      {
-        en: "Try the Pearl Party demo on your phone. No card is charged.",
-        zh: "歡迎用手機試用 Pearl Party 示範網站，不會從銀行卡扣款。",
-      },
-    ],
-    demo: "pearl",
-    shot: {
-      src: "/features/own-ordering-site.webp",
-      kind: "phone",
-      width: 780,
-      height: 1688,
-      altEn: "Pearl Party's own ordering site on a phone, with a drink's live 3D cup above its choices.",
-      altZh: "Pearl Party 自己的點餐網站在手機上的樣子，飲品的即時 3D 杯顯示在選項上方。",
-    },
-    related: ["own-web-address", "ordering-page", "menu-languages"],
-  },
 ];
 
-/** Decided for Dan Pro, not built (Plans-and-Tiers). One line on /features, and no page of its own until it is built. */
+/**
+ * Coming with Dan Pro (Plans-and-Tiers). One line on /features, and no page of
+ * its own until a shop can have it. A shop's own ordering site has been made
+ * once, for the Pearl Party demo, but has no price yet (RK, 23 Dec 2026,
+ * DAN-248): its old page leads to /features (next.config.ts).
+ */
 export const comingWithPro: { key: string; nameEn: string; nameZh: string }[] = [
   { key: "loyalty", nameEn: "loyalty and stamp cards", nameZh: "會員計劃及印花卡" },
   { key: "sales-reports", nameEn: "detailed sales reports", nameZh: "詳細銷售報告" },
   { key: "scheduled-orders", nameEn: "scheduled orders", nameZh: "預約訂單" },
+  { key: "own-ordering-site", nameEn: "your own ordering site", nameZh: "專屬點餐網站" },
 ];
 
 export function featureBySlug(slug: string): Feature | undefined {

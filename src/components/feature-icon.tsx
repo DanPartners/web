@@ -12,7 +12,6 @@ import {
   LayoutDashboard,
   Monitor,
   Package,
-  Palette,
   Printer,
   QrCode,
   ShoppingBag,
@@ -48,7 +47,6 @@ const icons: Record<FeatureSlug, LucideIcon> = {
   "menus-by-time-of-day": Clock,
   "menu-languages": Languages,
   "ai-assistant": Sparkles,
-  "own-ordering-site": Palette,
 };
 
 export function FeatureTile({ slug, small = false }: { slug: FeatureSlug; small?: boolean }) {

@@ -506,14 +506,14 @@ export function OrderPage({ on, status, order, table }: { on: boolean; status: S
               </span>
             </div>
             <p className="op-track__says">
-              {table ? 'Sent. The shop starts it once you have paid.' : <States align="start" value={status} states={STATUS_SAYS} />}
+              <States align="start" value={status} states={STATUS_SAYS} />
             </p>
             {table && <p className="op-track__table">Eat in · {table}</p>}
           </div>
         </div>
         {table && (
           <p className="op-topay">
-            <b>Pay at the counter</b>
+            <b>Pay at the counter before you leave</b>
             <strong>{order.total}</strong>
           </p>
         )}

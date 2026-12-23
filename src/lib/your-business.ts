@@ -61,9 +61,9 @@ export const businesses: BusinessCopy[] = [
       },
     ],
     paymentEn:
-      "The customer orders on the shop's page. A collection order is paid by card through Dan first, unless you also allow paying at the counter or by bank transfer. An order to pay at the counter is paid first, and you start it once it is paid. Delivery is paid online, by card or bank transfer. Card payments use Stripe Connect on the shop's own Stripe account: the shop is the merchant, and Dan does not hold the money. A card payment appears on the orders board once it is confirmed. For a bank transfer, the customer is shown your account details and a reference, and you confirm receipt before the order is treated as paid.",
+      "The customer orders on the shop's page. A collection order is paid by card through Dan first, unless you also allow paying at the counter or by bank transfer. An order to pay at the counter is paid first, unless you accept it sooner. Delivery is paid online, by card or bank transfer. Card payments use Stripe Connect on the shop's own Stripe account: the shop is the merchant, and Dan does not hold the money. A card payment appears on the orders board once it is confirmed. For a bank transfer, the customer is shown your account details and a reference, and you confirm receipt before the order is treated as paid.",
     paymentZh:
-      "顧客在店舖的網頁下單。自取訂單預設先以經 Dan 的銀行卡付款，除非你另行允許到櫃檯付款或銀行轉賬。到櫃檯付款須先付款，你收款後才開始準備訂單。外送須於網上以銀行卡或銀行轉賬付款。銀行卡付款透過 Stripe Connect 記入店舖自己的 Stripe 帳戶：店舖為商戶，Dan 不代管款項。銀行卡付款一經確認，訂單即出現在訂單板上。銀行轉賬時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。",
+      "顧客在店舖的網頁下單。自取訂單預設先以經 Dan 的銀行卡付款，除非你另行允許到櫃檯付款或銀行轉賬。到櫃檯付款的訂單須先付款，除非你提早接單。外送須於網上以銀行卡或銀行轉賬付款。銀行卡付款透過 Stripe Connect 記入店舖自己的 Stripe 帳戶：店舖為商戶，Dan 不代管款項。銀行卡付款一經確認，訂單即出現在訂單板上。銀行轉賬時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。",
     limitEn:
       "Dan is not a marketplace, and it does not list the shop on Uber Eats or Just Eat. Dan does not book a courier. Customers who already know the shop order on the shop's own page.",
     limitZh: "Dan 不是交易平台，亦不會把店舖刊登於 Uber Eats 或 Just Eat。Dan 不代訂速遞。認識店舖的顧客，在店舖自己的網頁下單。",
@@ -77,9 +77,9 @@ export const businesses: BusinessCopy[] = [
     headlineEn: "Guests order at the table. The order reaches the shop.",
     headlineZh: "顧客在餐桌下單，訂單送達店舖。",
     subEn:
-      "A guest scans the QR code on the table and orders from their phone. The table pays by card on the phone, or at the counter first. Delivery by your own driver can be turned on as well. A shop can use table service or collection, or both at once.",
+      "A guest scans the QR code on the table and orders from their phone. The table pays by card on the phone, or at the counter. Delivery by your own driver can be turned on as well. A shop can use table service or collection, or both at once.",
     subZh:
-      "顧客掃描餐桌上的二維碼，以手機下單。餐桌可以手機用銀行卡付款，或先到櫃檯付款。亦可開啟由店舖司機負責的外送。店舖可採用堂食或自取，或同時採用兩者。",
+      "顧客掃描餐桌上的二維碼，以手機下單。餐桌可以手機用銀行卡付款，或到櫃檯付款。亦可開啟由店舖司機負責的外送。店舖可採用堂食或自取，或同時採用兩者。",
     benefits: [
       {
         en: "Table QR ordering. You choose table service, and each table has its own QR code.",
@@ -99,9 +99,9 @@ export const businesses: BusinessCopy[] = [
       },
     ],
     paymentEn:
-      "A table pays by card on the phone, or at the counter first, as you set. An order to pay at the counter waits in New, marked To pay, until you mark it Paid. Card payments through Dan use Stripe Connect on the shop's own account and settle to the shop. Dan does not hold the money. You confirm a bank transfer before that order is treated as paid.",
+      "A table pays by card on the phone, or at the counter: at the end, or before you start the order, as you set. An order to pay at the counter is marked To pay until you mark it Paid. Card payments through Dan use Stripe Connect on the shop's own account and settle to the shop. Dan does not hold the money. You confirm a bank transfer before that order is treated as paid.",
     paymentZh:
-      "餐桌可以手機用銀行卡付款，或先到櫃檯付款，由你設定。到櫃檯付款的訂單會在「新單」等候，並標示為「未付款」，直至你標示為已付款。經 Dan 的銀行卡付款使用 Stripe Connect，記入店舖自己的帳戶，並結算至店舖。Dan 不代管款項。銀行轉賬須由你確認收款後，訂單方視為已付。",
+      "餐桌可以手機用銀行卡付款，或到櫃檯付款：用餐後付款，或在你開始準備前付款，由你設定。到櫃檯付款的訂單會標示為「未付款」，直至你標示為已付款。經 Dan 的銀行卡付款使用 Stripe Connect，記入店舖自己的帳戶，並結算至店舖。Dan 不代管款項。銀行轉賬須由你確認收款後，訂單方視為已付。",
     limitEn: "Dan takes orders. Table bookings are part of Dan Pro, a paid plan that is on the way.",
     limitZh: "Dan 負責接收訂單。訂座屬於即將推出的 Dan Pro 付費計劃。",
   },
@@ -135,9 +135,9 @@ export const businesses: BusinessCopy[] = [
       },
     ],
     paymentEn:
-      "Customers pay by card through Dan, at the counter first, or by bank transfer, as you allow for that way of ordering. Collection is paid by card first unless you say otherwise. Card payments settle to the shop through Stripe Connect. Dan does not hold the money.",
+      "Customers pay by card through Dan, at the counter, or by bank transfer, as you allow for that way of ordering. Collection is paid by card first unless you say otherwise. Card payments settle to the shop through Stripe Connect. Dan does not hold the money.",
     paymentZh:
-      "顧客可經 Dan 以銀行卡付款、先到櫃檯付款，或銀行轉賬，視乎你為該下單方式所開放的選擇。自取預設先以銀行卡付款，除非你另行設定。銀行卡付款經 Stripe Connect 結算至店舖。Dan 不代管款項。",
+      "顧客可經 Dan 以銀行卡付款、到櫃檯付款，或銀行轉賬，視乎你為該下單方式所開放的選擇。自取預設先以銀行卡付款，除非你另行設定。銀行卡付款經 Stripe Connect 結算至店舖。Dan 不代管款項。",
     limitEn: "Table bookings are part of Dan Pro, a paid plan that is on the way. Dan does not run a separate shop for merchandise.",
     limitZh: "訂座屬於即將推出的 Dan Pro 付費計劃。Dan 不以另一個網店銷售精品。",
   },
@@ -171,9 +171,9 @@ export const businesses: BusinessCopy[] = [
       },
     ],
     paymentEn:
-      "Customers can pay by card through Dan when they order, at the counter, or by bank transfer. An order to pay at the counter starts once it is paid. Card payments use Stripe Connect and settle to the shop. Dan does not hold the money. The order appears on the board once a card payment is confirmed.",
+      "Customers can pay by card through Dan when they order, at the counter, or by bank transfer. An order to pay at the counter starts once it is paid, unless you accept it sooner. Card payments use Stripe Connect and settle to the shop. Dan does not hold the money. The order appears on the board once a card payment is confirmed.",
     paymentZh:
-      "顧客下單時可經 Dan 以銀行卡付款、到櫃檯付款，或使用銀行轉賬。到櫃檯付款的訂單，收款後才開始準備。銀行卡付款使用 Stripe Connect，並結算至店舖。Dan 不代管款項。銀行卡付款一經確認，訂單即出現在訂單板上，供你接受。",
+      "顧客下單時可經 Dan 以銀行卡付款、到櫃檯付款，或使用銀行轉賬。到櫃檯付款的訂單，收款後才開始準備，除非你提早接單。銀行卡付款使用 Stripe Connect，並結算至店舖。Dan 不代管款項。銀行卡付款一經確認，訂單即出現在訂單板上，供你接受。",
     limitEn:
       "Dan does not offer timed bake slots, subscription boxes or wholesale ordering. A real shop does not show a ready-by time.",
     limitZh: "Dan 不設按時段預訂烘烤、定期訂購或批發下單。正式營運的店舖不會顯示預計完成時間。",
