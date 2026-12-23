@@ -12,8 +12,8 @@ export const setupPoints: { en: string; zh: string }[] = [
     zh: "根據你提供的餐牌建立網上餐牌。",
   },
   {
-    en: "A professional photograph for every item.",
-    zh: "為每項食品製作專業照片。",
+    en: "A picture for every item, approved by you.",
+    zh: "為每項食品製作圖片，由你確認。",
   },
   {
     en: "QR codes and payments, ready for the shop.",
@@ -33,8 +33,8 @@ export function MenuSetup() {
             >
               <p className="m-0">
                 <L
-                  en="We build the online menu, create a professional photograph for every item, and set up the QR codes and payments. The shop can go live without arranging its own photoshoot."
-                  zh="我們會建立網上餐牌，為每項食品製作專業照片，並設定二維碼及付款。店舖無需自行安排拍攝，便可上線。"
+                  en="We build the online menu, make a picture for every item, and set up the QR codes and payments. You approve each picture before a customer sees it. Set-up is free for now."
+                  zh="我們會建立網上餐牌，為每項食品製作圖片，並設定二維碼及付款。每張圖片均由你確認後才會發布。設定服務現時免費。"
                 />
               </p>
             </SectionHead>
