@@ -226,9 +226,9 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
 
   return {
     // Search results show about 155 characters: keep this under 160.
-    metaDescriptionEn: `Online orders and payments for small UK businesses. Customers order and pay on their phones. ${free} a month on the Free plan.`,
-    metaFreeEn: `${free} a month on the Free plan.`,
-    metaPricingEn: `What a shop pays for Dan: ${free} a month on the Free plan, and a capped fee on card payments through Dan only.`,
+    metaDescriptionEn: `Online orders and payments for small UK businesses. Customers order and pay on their phones. ${free} a month on Dan Basic.`,
+    metaFreeEn: `${free} a month on Dan Basic.`,
+    metaPricingEn: `What a shop pays for Dan: ${free} a month on Dan Basic, and a capped fee on card payments through Dan only.`,
     heroEn: joinParts([
       `The monthly plan is ${free}.`,
       `Dan's fee is ${rate} on each card payment taken through Dan, for online ordering and table QR, capped at ${cap} an order.`,
@@ -239,8 +239,8 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
       `經 Dan 收取的銀行卡付款（網上下單及餐桌二維碼），費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
       promoChinese,
     ], ""),
-    heroNoteEn: `The Free plan is ${free} a month. Dan's fee is ${rate} per card payment through Dan, capped at ${cap} an order.`,
-    heroNoteZh: `免費計劃每月 ${free}。經 Dan 的銀行卡付款，每筆費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
+    heroNoteEn: `Dan Basic is ${free} a month. Dan's fee is ${rate} per card payment through Dan, capped at ${cap} an order.`,
+    heroNoteZh: `Dan Basic 月費為 ${free}。經 Dan 的銀行卡付款，每筆費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
     figureCapEn: `capped at ${cap} an order`,
     figureCapZh: `每張訂單上限 ${capZh}`,
     feeTitleEn: `Dan's fee is ${rate} on card payments through Dan`,
@@ -268,8 +268,8 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
       "Dan starts beside your current till for online and QR orders, so you do not need to rip out hardware on day one. If you are happy paying marketplace commission, or you want a full till replacement today, we will tell you straight.",
     fitNoteZh:
       "Dan 先與你現有的收銀機並行，處理網上及二維碼訂單，第一天無需拆除硬件。如果你願意支付交易平台佣金，或今天便要全面更換收銀機，我們會直接說明。",
-    freeBodyEn: "The ordering page, QR codes and the orders board are included. Dan Basic is the Free plan.",
-    freeBodyZh: "包括下單網頁、二維碼及訂單板。Dan Basic 即免費計劃。",
+    freeBodyEn: "Dan Basic is free. The ordering page, QR codes and the orders board are included.",
+    freeBodyZh: "Dan Basic 免費使用，包括下單網頁、二維碼及訂單板。",
     setupSrEn: `The usual setup fee is ${compare}. The price is ${setup}. No VAT charged.`,
     setupSrZh: `設置費原價為 ${compare}。現價為 ${setup}。不收取增值稅。`,
     maintenanceEn: `Maintenance is ${maintenance} a month. Hardware is charged separately.`,

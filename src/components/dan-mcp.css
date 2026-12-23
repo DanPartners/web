@@ -1,14 +1,5 @@
 /* Dan MCP selling point: Pro badge and chat mock beside the copy. */
 
-.mcp-cannot {
-  flex: none;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-top: 0.45rem;
-  border-radius: 999px;
-  background: var(--color-ink-faint);
-}
-
 .mcp-chat {
   display: flex;
   flex-direction: column;

@@ -127,7 +127,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
           <div className="card reveal mt-10 grid gap-8 p-7 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end lg:gap-14">
             <div>
               <h3 className="m-0 text-lg font-semibold">
-                <L en="Free" zh="免費" />
+                <L en="Dan Basic" zh="Dan Basic" />
               </h3>
               <p className="m-0 mt-4 flex items-baseline gap-2.5">
                 <span className="text-6xl font-semibold leading-none tracking-[-0.04em]">{copy.freePrice}</span>

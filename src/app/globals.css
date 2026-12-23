@@ -388,6 +388,12 @@ p {
     border-radius: 1.75rem;
   }
 
+  .feature-phone img,
+  .feature-screen img {
+    width: 100%;
+    height: auto;
+  }
+
   .feature-screen {
     overflow: hidden;
     border-radius: var(--radius-card);
@@ -408,6 +414,23 @@ p {
     height: 0.5rem;
     border-radius: 999px;
     background: var(--color-edge);
+  }
+
+  /* On a phone a whole screen is too small to read, so only the part the feature is about shows (DAN-223). */
+  @media (width < 40rem) {
+    .feature-screen__view {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: var(--view);
+    }
+
+    .feature-screen__view img {
+      position: absolute;
+      top: var(--view-top);
+      left: var(--view-left);
+      width: var(--view-width);
+      max-width: none;
+    }
   }
 
   .site-head {

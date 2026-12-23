@@ -1,23 +1,41 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { comingWithPro, featureBySlug, featureGroups, features, featuresIn } from "./features.ts";
+import { comingWithPro, featureBySlug, featureGroups, features, groupOf } from "./features.ts";
 
-test("twenty-two built features in three groups, each slug once", () => {
+test("twenty-two built features, each in one of three groups by job (DAN-223)", () => {
   assert.equal(features.length, 22);
   assert.equal(new Set(features.map((feature) => feature.slug)).size, 22);
   assert.deepEqual(
     featureGroups.map((group) => group.key),
-    ["ordering", "shop", "pro"],
+    ["orders", "service", "grow"],
   );
-  assert.equal(featuresIn("ordering").length, 7);
-  assert.equal(featuresIn("shop").length, 5);
-  assert.equal(featuresIn("pro").length, 10);
+  const listed = featureGroups.flatMap((group) => [group.lead, ...group.rest]);
+  assert.deepEqual([...listed].sort(), features.map((feature) => feature.slug).sort());
   for (const feature of features) {
     assert.match(feature.slug, /^[a-z]+(-[a-z]+)*$/, feature.slug);
+    assert.ok(groupOf(feature.slug), feature.slug);
   }
+  assert.equal(groupOf("kitchen-screens")?.key, "service");
+  assert.equal(features.filter((feature) => feature.plan === "pro").length, 10);
   assert.equal(featureBySlug("orders-board")?.nameEn, "Orders board");
   assert.equal(featureBySlug("missing"), undefined);
+});
+
+test("a group opens with a feature every shop has, then the rest in a line each (DAN-223)", () => {
+  for (const group of featureGroups) {
+    assert.ok(group.nameEn && group.nameZh && group.titleEn && group.titleZh, group.key);
+    assert.equal(featureBySlug(group.lead)?.plan, "basic", group.key);
+    for (const slug of group.rest) {
+      const { briefEn, briefZh } = featureBySlug(slug)!;
+      // One line beside its icon on a phone 390px wide.
+      assert.ok(briefEn && briefEn.length <= 32, `${slug}: ${briefEn}`);
+      assert.ok(briefZh && briefZh.length <= 15, `${slug}: ${briefZh}`);
+    }
+    // Dan Basic's first, so that Dan Pro's sit together under one tag.
+    const plans = group.rest.map((slug) => featureBySlug(slug)!.plan);
+    assert.deepEqual(plans, [...plans].sort(), group.key);
+  }
 });
 
 test("each page has both languages, points, notes and related pages that exist", () => {
@@ -50,8 +68,24 @@ test("each page has a real screenshot in public/features, with words in both lan
   }
 });
 
+test("a phone shows the part of a tablet picture that the page is about, large enough to read (DAN-223)", () => {
+  for (const { slug, shot } of features) {
+    assert.ok(shot, slug);
+    if (shot.kind === "phone") {
+      assert.equal(shot.focus, undefined, slug);
+      continue;
+    }
+    assert.ok(shot.focus, `${slug} has no part for a phone`);
+    const { x, y, width, height } = shot.focus;
+    assert.ok(x >= 0 && y >= 0 && x + width <= shot.width && y + height <= shot.height, `${slug}: outside its picture`);
+    // A picture is 1.25 times its screen. Wider than this, its words are under 10px on a phone.
+    assert.ok(width <= 700, `${slug}: ${width} wide`);
+    assert.ok(height <= width * 1.25, `${slug}: taller than it needs to be`);
+  }
+});
+
 test("Dan Pro features have no demo button: the demo shops are on Dan Basic", () => {
-  for (const feature of featuresIn("pro")) {
+  for (const feature of features.filter((item) => item.plan === "pro")) {
     assert.ok(feature.demo === undefined || feature.demo === "pearl", feature.slug);
   }
 });
@@ -90,4 +124,7 @@ test("copy keeps to the website's rules (DAN-106, DAN-148)", () => {
   assert.match(text, /新單、製作中、可取及已完成/);
   assert.doesNotMatch(text, /with New order|「新訂單」|under To pay/);
   assert.doesNotMatch(text, /text or a notification|短訊或通知/);
+  // Checkout is two pages (DAN-218), and Sales stands beside last week (DAN-224).
+  assert.doesNotMatch(text, /one step at a time|逐步核對/);
+  assert.match(featureBySlug("sales")!.lineEn, /last week/);
 });

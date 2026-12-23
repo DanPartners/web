@@ -22,7 +22,7 @@ test("a feature has the same name in the form as on its own page", () => {
   const slugs: FeatureSlug[] = ["order-ahead", "table-ordering", "delivery", "kitchen-printing", "table-bookings"];
   slugs.forEach((slug, i) => {
     const feature = featureBySlug(slug);
-    const pro = feature?.group === "pro";
+    const pro = feature?.plan === "pro";
     assert.equal(services[i].en, pro ? `${feature?.nameEn} (Dan Pro)` : feature?.nameEn);
     assert.equal(services[i].zh, pro ? `${feature?.nameZh}（Dan Pro）` : feature?.nameZh);
   });
