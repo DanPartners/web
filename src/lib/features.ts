@@ -323,7 +323,7 @@ export const features: Feature[] = [
       },
       {
         en: "Delivery is paid online, by card or bank transfer. There is no cash on delivery.",
-        zh: "外送須於網上以銀行卡或銀行轉帳付款，不設貨到付款。",
+        zh: "外送須於網上以銀行卡或銀行轉賬付款，不設貨到付款。",
       },
       {
         en: "A delivery order always has the customer's name and phone number, in case your driver needs to call.",
@@ -356,9 +356,9 @@ export const features: Feature[] = [
     nameEn: "Ways to pay",
     nameZh: "付款方式",
     lineEn: "Card through Dan, with Apple Pay and Google Pay, paying at the counter, and bank transfer.",
-    lineZh: "經 Dan 以銀行卡付款（支援 Apple Pay 及 Google Pay）、到櫃檯付款，以及銀行轉帳。",
+    lineZh: "經 Dan 以銀行卡付款（支援 Apple Pay 及 Google Pay）、到櫃檯付款，以及銀行轉賬。",
     briefEn: "Card, counter or bank transfer",
-    briefZh: "銀行卡、櫃檯或銀行轉帳",
+    briefZh: "銀行卡、櫃檯或銀行轉賬",
     headlineEn: "Take payment the ways you choose.",
     headlineZh: "以你選擇的方式收款。",
     introEn:
@@ -374,12 +374,16 @@ export const features: Feature[] = [
         zh: "支援的手機會顯示 Apple Pay 及 Google Pay。",
       },
       {
+        en: "Other ways to pay that are on in your own Stripe account, such as Pay By Bank App, show on the Pay page too.",
+        zh: "你在自己的 Stripe 帳戶內開啟的其他付款方式，例如以銀行應用程式付款（Pay By Bank App），亦會在付款頁面顯示。",
+      },
+      {
         en: "An order to pay at the counter waits in New, marked To pay. Once you mark it Paid, the shop starts it.",
         zh: "到櫃檯付款的訂單會在「新單」等候，並標示為「未付款」；你標示為已付款後，店舖才開始準備。",
       },
       {
         en: "For a bank transfer, the customer sees your account details and a reference. You mark it Paid or Not received.",
-        zh: "銀行轉帳時，顧客會看到你的帳戶資料及付款參考；你可標示為已付款或未收到。",
+        zh: "銀行轉賬時，顧客會看到你的帳戶資料及付款參考；你可標示為已付款或未收到。",
       },
     ],
     notes: [
@@ -389,7 +393,7 @@ export const features: Feature[] = [
       },
       {
         en: "Dan's fee applies to card payments through Dan only, not to payments at the counter or bank transfers.",
-        zh: "Dan 的費用只適用於經 Dan 的銀行卡付款，到櫃檯付款及銀行轉帳均不收取。",
+        zh: "Dan 的費用只適用於經 Dan 的銀行卡付款，到櫃檯付款及銀行轉賬均不收取。",
       },
     ],
     demo: "order",
@@ -398,8 +402,8 @@ export const features: Feature[] = [
       kind: "phone",
       width: 780,
       height: 1688,
-      altEn: "The payment step on a phone, offering card, paying at the counter and bank transfer.",
-      altZh: "手機上的付款步驟，可選銀行卡付款、到櫃檯付款或銀行轉帳。",
+      altEn: "The payment step on a phone, offering card, Pay By Bank App, paying at the counter and bank transfer.",
+      altZh: "手機上的付款步驟，可選銀行卡付款、以銀行應用程式付款（Pay By Bank App）、到櫃檯付款或銀行轉賬。",
     },
     related: ["order-ahead", "orders-board", "delivery"],
   },
