@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
   // A page that has gone leads somewhere useful. Not for good (307): this one
   // comes back when a shop can ask for its own ordering site (DAN-248).
   redirects() {
-    return [{ source: "/features/own-ordering-site", destination: "/features", permanent: false }];
+    return [{ source: "/features/own-ordering-site", destination: "/features/", permanent: false }];
   },
   poweredByHeader: false,
   devIndicators: false,

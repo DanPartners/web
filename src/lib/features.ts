@@ -269,8 +269,8 @@ export const features: Feature[] = [
         zh: "賬單上每一項都註明由誰加入，同桌任何人都可送出訂單。",
       },
       {
-        en: "The table pays at the counter first, or by card on the phone, as you set.",
-        zh: "餐桌可先到櫃檯付款，或用手機以銀行卡付款，由你設定。",
+        en: "The table pays by card on the phone, or at the counter: at the end, or before you start the order, as you set.",
+        zh: "餐桌可用手機以銀行卡付款，或到櫃檯付款：用餐後付款，或在你開始準備前付款，由你設定。",
       },
       {
         en: "If you like, staff open each table before guests can order.",
@@ -377,8 +377,8 @@ export const features: Feature[] = [
         zh: "你在自己的 Stripe 帳戶內開啟的其他付款方式，例如以銀行應用程式付款（Pay By Bank App），亦會在付款頁面顯示。",
       },
       {
-        en: "An order to pay at the counter waits in New, marked To pay. Once you mark it Paid, the shop starts it.",
-        zh: "到櫃檯付款的訂單會在「新單」等候，並標示為「未付款」；你標示為已付款後，店舖才開始準備。",
+        en: "An order to pay at the counter is marked To pay until you mark it Paid. You can accept it before then, and a table can pay at the end.",
+        zh: "到櫃檯付款的訂單會標示為「未付款」，直至你標示為已付款。你可在付款前先接單，餐桌亦可在用餐後付款。",
       },
       {
         en: "For a bank transfer, the customer sees your account details and a reference. You mark it Paid or Not received.",
@@ -518,8 +518,8 @@ export const features: Feature[] = [
     plan: "basic",
     nameEn: "Orders board",
     nameZh: "訂單板",
-    lineEn: "Paid orders land on one board: New, Preparing, Ready and Completed, on any phone or tablet.",
-    lineZh: "已付款訂單集中於一個訂單板：新單、製作中、可取及已完成，任何手機或平板電腦均可使用。",
+    lineEn: "Every order lands on one board: New, Preparing, Ready and Completed, on any phone or tablet.",
+    lineZh: "所有訂單集中於一個訂單板：新單、製作中、可取及已完成，任何手機或平板電腦均可使用。",
     briefEn: "Every order on one board",
     briefZh: "所有訂單集中於一板",
     headlineEn: "Every order on one board, in the browser.",
@@ -529,8 +529,8 @@ export const features: Feature[] = [
     introZh: "店舖可在任何手機、平板電腦或電腦的瀏覽器中開啟訂單，無需安裝任何軟件。每張訂單都在同樣的四欄之間移動。",
     points: [
       {
-        en: "An order still to pay at the counter is greyed in New until you mark it Paid, so the ones to make stand out.",
-        zh: "尚待到櫃檯付款的訂單會在「新單」以灰色顯示，直至你標示為已付款，讓可以開始製作的訂單更清楚。",
+        en: "An order to collect that is still to pay is greyed in New until you mark it Paid, so the ones to make stand out.",
+        zh: "尚待付款的自取訂單會在「新單」以灰色顯示，直至你標示為已付款，讓可以開始製作的訂單更清楚。",
       },
       {
         en: "A sound plays when a new order arrives. Each device can mute it.",

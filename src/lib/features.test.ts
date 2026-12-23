@@ -134,6 +134,9 @@ test("copy keeps to the website's rules (DAN-106, DAN-148)", () => {
   assert.match(text, /新單、製作中、可取及已完成/);
   assert.doesNotMatch(text, /with New order|「新訂單」|under To pay/);
   assert.doesNotMatch(text, /text or a notification|短訊或通知/);
+  // An order can be accepted before it is paid, and a table pays when the owner says (RK, 23 Dec 2026, DAN-239).
+  assert.doesNotMatch(text, /at the counter first|Once you mark it Paid, the shop starts it|Paid orders land/);
+  assert.match(text, /at the counter: at the end, or before you start the order, as you set/);
   // Checkout is two pages (DAN-218), and Sales stands beside last week (DAN-224).
   assert.doesNotMatch(text, /one step at a time|逐步核對/);
   assert.match(featureBySlug("sales")!.lineEn, /last week/);

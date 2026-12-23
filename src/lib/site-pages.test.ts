@@ -73,7 +73,7 @@ test("a page that has gone leads to one that is there, and may come back (DAN-24
   assert.deepEqual(moved.map((page) => page.source), ["/features/own-ordering-site"]);
   const paths = sitePaths();
   for (const page of moved) {
-    assert.ok(paths.includes(`${page.destination}/`), page.destination);
+    assert.ok(paths.includes(page.destination), page.destination);
     assert.equal(paths.includes(`${page.source}/`), false, page.source);
     assert.equal(page.permanent, false, page.source);
   }

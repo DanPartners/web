@@ -27,13 +27,15 @@ test("type copy does not invent prices or features Dan does not have", () => {
   }
 });
 
-test("type copy matches pay first and Basic's address (DAN-118, DAN-121)", () => {
+test("type copy matches when an order is paid and Basic's address (DAN-118, DAN-121, DAN-239)", () => {
   const text = JSON.stringify(businesses);
   // <shop>.dan.partners is Dan Pro's; Basic orders at order.dan.partners/<shop>.
   assert.doesNotMatch(text, /yourshop\.dan\.partners/);
   assert.match(text, /order\.dan\.partners\/yourshop/);
-  // Paying in person is at the counter, first. No table pays afterwards.
-  assert.doesNotMatch(text, /afterwards|餐後/);
+  // An order to collect is paid at the counter first. When a table pays there is the owner's choice (RK, 23 Dec 2026).
+  assert.doesNotMatch(text, /at the counter first|先到櫃檯/);
+  assert.match(businessBySlug("restaurants")!.paymentEn, /at the counter: at the end, or before you start the order, as you set/);
+  assert.match(businessBySlug("restaurants")!.paymentZh, /用餐後付款，或在你開始準備前付款，由你設定/);
   assert.doesNotMatch(text, /in person when they collect/);
   // Delivery is paid online only: no cash on delivery.
   assert.doesNotMatch(text, /collection or delivery order is paid/i);

@@ -185,7 +185,7 @@ function OrderingPhone({ shop, beat }: { shop: FlowShop; beat: Beat }) {
           <div className="op-slip">
             <Slip order={order} paid={beat >= 4} table={table} />
           </div>
-          <p className="op-hint">{table ? "Pay at the counter after you order. The shop starts your order once you have paid." : "Pay to send your order to the shop."}</p>
+          <p className="op-hint">{table ? "Pay at the counter before you leave." : "Pay to send your order to the shop."}</p>
           <PayButton state={beat >= 4 ? "done" : beat === 3 ? "busy" : "idle"} does={table ? "Send order" : `Pay ${order.total}`} did={table ? "Sent" : "Paid"} />
         </div>
       </div>
