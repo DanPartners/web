@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Faq } from "@/components/faq";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { L } from "@/components/l";
+import { PlanTable } from "@/components/plan-table";
 import { SiteShell, wrap } from "@/components/site-frame";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
@@ -11,7 +12,8 @@ import { shareImage } from "@/lib/share-image";
 import { site } from "@/site";
 
 /*
- * /pricing (DAN-151): the full fee breakdown, which the home page sums up.
+ * /pricing (DAN-151): the full fee breakdown, which the home page sums up,
+ * then Dan Basic beside Dan Pro (DAN-223).
  * Prices come from Stripe, as on the home page. Dan Pro's price is undecided:
  * name features, never a price. DRAFT zh, as elsewhere.
  */
@@ -58,11 +60,26 @@ export default async function PricingPage() {
         <div className={wrap}>
           <FeeBreakdown pricing={pricing} />
 
+          <div id="plans" className="mt-16 lg:mt-20">
+            <h2 id="plans-title" className="title reveal m-0">
+              <L en="Dan Basic and Dan Pro" zh="Dan Basic 與 Dan Pro" />
+            </h2>
+            <p className="lead reveal mb-0 mt-4 max-w-3xl">
+              <L
+                en="Every shop starts on Dan Basic, which is free. Dan Pro is a paid plan that adds more, and it is on the way."
+                zh="每間店舖均由免費的 Dan Basic 開始。Dan Pro 是功能更多的付費計劃，即將推出。"
+              />
+            </p>
+            <div className="mt-8">
+              <PlanTable basicPrice={copy.freePrice} />
+            </div>
+          </div>
+
           {/* Dan Pro's price is undecided: name features, never a price. */}
-          <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
+          <p className="reveal m-0 mt-5 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft" data-testid="pro-note">
             <L
-              en="Dan Pro, a paid plan with more, is on the way. It includes table bookings, menus by time of day, an AI assistant and Dan MCP, stock counts, promo codes, kitchen screens, calls from tables, menu languages, and your own web address, such as yourshop.dan.partners or your own domain. Loyalty and stamp cards are coming with Dan Pro. To find out more, "
-              zh="Dan Pro 付費計劃即將推出，功能更多，包括訂座、時段餐牌、AI 助手及 Dan MCP、存貨數量、優惠碼、廚房畫面、餐桌召喚、餐牌語言，以及店舖專屬網址（例如 yourshop.dan.partners 或你自己的域名）。會員計劃及印花卡亦即將隨 Dan Pro 推出。如欲了解更多，"
+              en="Loyalty and stamp cards are coming with Dan Pro. To find out more, "
+              zh="會員計劃及印花卡即將隨 Dan Pro 推出。如欲了解更多，"
             />
             <Link className="link" href="/contact">
               <L en="talk to us" zh="歡迎與我們聯絡" />

@@ -6,7 +6,7 @@ import { IntentLink } from "@/components/intent-link";
 import { L } from "@/components/l";
 import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
 import { demos } from "@/lib/demos";
-import { featureBySlug, featureGroups, type Feature, type FeatureDemo } from "@/lib/features";
+import { featureBySlug, groupOf, type Feature, type FeatureDemo } from "@/lib/features";
 import { site } from "@/site";
 
 const pearlParty = demos.find((shop) => shop.id === "pearl-party");
@@ -43,7 +43,7 @@ function Actions({ demo }: { demo?: FeatureDemo }) {
 }
 
 /**
- * A linked card for a feature, on /features and under "More features".
+ * A linked card for a feature, under "More features" on each feature's page.
  * `compact` (the home page, DAN-151) puts the icon beside the words.
  */
 export function FeatureCard({
@@ -68,7 +68,7 @@ export function FeatureCard({
             <Heading className="m-0 text-lg font-semibold leading-snug tracking-[-0.01em]">
               <L en={feature.nameEn} zh={feature.nameZh} />
             </Heading>
-            {feature.group === "pro" ? <ProBadge /> : null}
+            {feature.plan === "pro" ? <ProBadge /> : null}
           </div>
           <p className="mb-0 mt-1.5 text-[0.9375rem] leading-relaxed text-ink-soft">
             <L en={feature.lineEn} zh={feature.lineZh} />
@@ -85,7 +85,7 @@ export function FeatureCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <FeatureTile slug={feature.slug} />
-        {feature.group === "pro" ? <ProBadge /> : null}
+        {feature.plan === "pro" ? <ProBadge /> : null}
       </div>
       <Heading className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">
         <L en={feature.nameEn} zh={feature.nameZh} />
@@ -106,10 +106,10 @@ export function FeatureCard({
  * from src/lib/features.ts; this only lays it out.
  */
 export function FeaturePage({ feature }: { feature: Feature }) {
-  const group = featureGroups.find((item) => item.key === feature.group);
+  const group = groupOf(feature.slug);
   const related = feature.related.map((slug) => featureBySlug(slug)).filter((item): item is Feature => Boolean(item));
   const phone = feature.shot?.kind === "phone";
-  const pro = feature.group === "pro";
+  const pro = feature.plan === "pro";
 
   return (
     <SiteShell page="features">
@@ -122,7 +122,11 @@ export function FeaturePage({ feature }: { feature: Feature }) {
             <span aria-hidden className="mx-2">
               /
             </span>
-            {group ? <L en={group.nameEn} zh={group.nameZh} /> : null}
+            {group ? (
+              <Link className="link" href={`/features#${group.key}`}>
+                <L en={group.nameEn} zh={group.nameZh} />
+              </Link>
+            ) : null}
           </nav>
           <div
             className={
@@ -194,11 +198,11 @@ export function FeaturePage({ feature }: { feature: Feature }) {
                     <L en={feature.planEn} zh={feature.planZh} />
                   ) : pro ? (
                     <L
-                      en="Part of Dan Pro, a paid plan with more, which is on the way. Talk to us to find out more."
-                      zh="屬於即將推出的 Dan Pro 付費計劃。如欲了解更多，歡迎與我們聯絡。"
+                      en="Part of Dan Pro, a paid plan that adds more to Dan Basic. It is on the way, and its price will be announced."
+                      zh="屬於 Dan Pro 付費計劃，在 Dan Basic 之上提供更多功能。計劃即將推出，價錢稍後公布。"
                     />
                   ) : (
-                    <L en="On every plan, including Dan Basic, the free plan." zh="所有計劃均有提供，包括免費的 Dan Basic。" />
+                    <L en="On every plan, including Dan Basic, which is free." zh="所有計劃均有提供，包括免費的 Dan Basic。" />
                   )}
                 </p>
                 <p className="mb-0 mt-3 text-[0.9375rem]">

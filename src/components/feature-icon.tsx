@@ -3,14 +3,11 @@ import {
   BarChart3,
   BellRing,
   Bike,
-  CalendarClock,
   CalendarDays,
   Clock,
   CreditCard,
-  FileSpreadsheet,
   FileUp,
   Globe,
-  HeartHandshake,
   Languages,
   LayoutDashboard,
   Monitor,
@@ -28,7 +25,7 @@ import {
 } from "lucide-react";
 import type { FeatureSlug } from "@/lib/features";
 
-/** One Lucide icon for each feature page, and for each feature coming with Dan Pro. */
+/** One Lucide icon for each feature. */
 const icons: Record<FeatureSlug, LucideIcon> = {
   "ordering-page": Store,
   "order-ahead": ShoppingBag,
@@ -54,14 +51,8 @@ const icons: Record<FeatureSlug, LucideIcon> = {
   "own-ordering-site": Palette,
 };
 
-const comingIcons: Record<string, LucideIcon> = {
-  loyalty: HeartHandshake,
-  "sales-reports": FileSpreadsheet,
-  "scheduled-orders": CalendarClock,
-};
-
-export function FeatureTile({ slug, coming, small = false }: { slug?: FeatureSlug; coming?: string; small?: boolean }) {
-  const Glyph = (slug ? icons[slug] : coming ? comingIcons[coming] : undefined) ?? Sparkles;
+export function FeatureTile({ slug, small = false }: { slug: FeatureSlug; small?: boolean }) {
+  const Glyph = icons[slug];
   return (
     <span aria-hidden className={small ? "tile tile--sm" : "tile"}>
       <Glyph strokeWidth={1.75} />

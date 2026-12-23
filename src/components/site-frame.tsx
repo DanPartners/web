@@ -3,6 +3,7 @@ import { L } from "@/components/l";
 import { LangSwitch } from "@/components/lang-switch";
 import { DanMark } from "@/components/mark";
 import { SiteHead } from "@/components/site-head";
+import { SiteMenu } from "@/components/site-menu";
 import { headerNav, type SitePage } from "@/lib/site-pages";
 import { site } from "@/site";
 
@@ -16,21 +17,48 @@ function href(home: boolean, hash: string) {
   return home ? `#${hash}` : `/#${hash}`;
 }
 
+/** `main` is for a page that opens with it: the title is then the page's one main heading. */
 export function SectionHead({
+  main = false,
   eyebrow,
   title,
   children,
 }: {
+  main?: boolean;
   eyebrow: React.ReactNode;
   title: React.ReactNode;
   children?: React.ReactNode;
 }) {
+  const Title = main ? "h1" : "h2";
   return (
     <div className="reveal max-w-3xl">
       <p className="eyebrow m-0">{eyebrow}</p>
-      <h2 className="title m-0 mt-4">{title}</h2>
+      <Title className="title m-0 mt-4">{title}</Title>
       {children ? <div className="lead mt-5 grid gap-3">{children}</div> : null}
     </div>
+  );
+}
+
+/** The five links, in the header on a computer and in its menu on anything smaller. */
+function NavLinks({ home, page }: { home: boolean; page?: SitePage }) {
+  return headerNav.map((item) => (
+    <Link
+      key={item.en}
+      className="nav-link"
+      href={"page" in item ? `/${item.page}` : href(home, item.hash)}
+      aria-current={"page" in item && page === item.page ? "page" : undefined}
+    >
+      <L en={item.en} zh={item.zh} />
+    </Link>
+  ));
+}
+
+/** For people who have Dan already, so it is quiet: Get started is for everyone else (DAN-222). */
+function LogIn({ className = "" }: { className?: string }) {
+  return (
+    <a className={`nav-link ${className}`} href={site.loginUrl} target="_blank" rel="noopener noreferrer">
+      <L en="Log in" zh="登入" />
+    </a>
   );
 }
 
@@ -57,31 +85,22 @@ export function SiteShell({
         <div className={`${wrap} flex h-16 items-center justify-between gap-3`}>
           <Link href={home ? "#top" : "/"} className="flex shrink-0 items-center gap-2.5 no-underline" aria-label="Dan">
             <DanMark size={34} />
-            <span className="wordmark text-[1.625rem] leading-none">Dan</span>
+            {/* The narrowest phones have room for the seal alone. */}
+            <span className="wordmark text-[1.625rem] leading-none max-[22.4rem]:hidden">Dan</span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-            {headerNav.map((item) =>
-              "page" in item ? (
-                <Link
-                  key={item.page}
-                  className="nav-link"
-                  href={`/${item.page}`}
-                  aria-current={page === item.page ? "page" : undefined}
-                >
-                  <L en={item.en} zh={item.zh} />
-                </Link>
-              ) : (
-                <Link key={item.hash} className="nav-link" href={href(home, item.hash)}>
-                  <L en={item.en} zh={item.zh} />
-                </Link>
-              ),
-            )}
+            <NavLinks home={home} page={page} />
           </nav>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <LangSwitch />
-            <a className="btn btn-seal btn-sm" href={site.loginUrl} target="_blank" rel="noopener noreferrer">
-              <L en="Log in" zh="登入" />
-            </a>
+            <LogIn className="max-sm:hidden" />
+            <Link className="btn btn-seal btn-sm max-sm:px-3" href="/join" aria-current={page === "join" ? "page" : undefined} data-testid="get-started">
+              <L en="Get started" zh="開始使用" />
+            </Link>
+            <SiteMenu>
+              <NavLinks home={home} page={page} />
+              <LogIn className="sm:hidden" />
+            </SiteMenu>
           </div>
         </div>
       </SiteHead>
@@ -111,6 +130,9 @@ export function SiteShell({
               <Link className="link" href={href(home, "business")}>
                 <L en="Your business" zh="你的業務" />
               </Link>
+              <Link className="link" href="/join">
+                <L en="Join Dan" zh="加入 Dan" />
+              </Link>
               <Link className="link" href="/contact">
                 <L en="Contact" zh="聯絡" />
               </Link>
@@ -120,6 +142,9 @@ export function SiteShell({
               <a className="link" href={site.loginUrl} target="_blank" rel="noopener noreferrer">
                 <L en="Log in" zh="登入" />
               </a>
+              <Link className="link" href="/privacy">
+                <L en="Privacy" zh="私隱" />
+              </Link>
             </nav>
           </div>
           <div className="mt-8 border-t border-line pt-6 text-[0.9375rem] leading-relaxed text-ink-soft">

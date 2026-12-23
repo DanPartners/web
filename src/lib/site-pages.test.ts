@@ -22,13 +22,21 @@ test("each header page is a real page, and is in the sitemap", () => {
   );
 });
 
-test("the sitemap lists the new pages once each, all ending in a slash", () => {
+test("the sitemap lists every page once, all ending in a slash", () => {
   const paths = sitePaths();
   assert.equal(new Set(paths).size, paths.length);
-  for (const path of ["/", "/how-it-works/", "/pricing/", "/features/", "/features/ordering-page/", "/takeaways/", "/contact/"]) {
+  for (const path of ["/", "/how-it-works/", "/pricing/", "/features/", "/features/ordering-page/", "/takeaways/", "/join/", "/contact/", "/privacy/"]) {
     assert.ok(paths.includes(path), path);
   }
   for (const path of paths) assert.match(path, /\/$/, path);
+});
+
+test("Get started, the footer and the form's own words lead to pages that are there", () => {
+  for (const page of ["join", "privacy"]) assert.ok(existsSync(new URL(`${page}/page.tsx`, app)), page);
+  const frame = readFileSync(new URL("site-frame.tsx", components), "utf8");
+  assert.match(frame, /href="\/join"[^>]*data-testid="get-started"/);
+  assert.match(frame, /href="\/privacy"/);
+  assert.match(readFileSync(new URL("join-form.tsx", components), "utf8"), /href="\/privacy"/);
 });
 
 test("old home page links go to a page in the sitemap that has that part", () => {

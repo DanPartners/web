@@ -48,7 +48,7 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
           </p>
           <p className="fee-break__figure m-0 mt-4">{free}</p>
           <p className="fee-break__note m-0 mt-4">
-            <L en="Dan Basic, the Free plan" zh="Dan Basic 免費計劃" />
+            <L en="Dan Basic is free" zh="Dan Basic 免費使用" />
           </p>
         </li>
         <li className="fee-break__card fee-break__card--seal">

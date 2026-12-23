@@ -123,10 +123,18 @@ test("fallback copy states the new deal and drops the old tiers", () => {
 test("the search description fits in a search result", () => {
   const copy = pricingCopy(FALLBACK_PRICING);
   assert.ok(copy.metaDescriptionEn.length <= 160, `${copy.metaDescriptionEn.length}`);
-  assert.match(copy.metaDescriptionEn, /£0 a month on the Free plan\./);
-  assert.equal(copy.metaFreeEn, "£0 a month on the Free plan.");
+  assert.match(copy.metaDescriptionEn, /£0 a month on Dan Basic\./);
+  assert.equal(copy.metaFreeEn, "£0 a month on Dan Basic.");
   assert.ok(copy.metaPricingEn.length <= 160, `${copy.metaPricingEn.length}`);
   assert.match(copy.metaPricingEn, /£0 a month/);
+});
+
+test("the plan has one name, Dan Basic, and free is how it is described (DAN-223)", () => {
+  const text = Object.values(pricingCopy(FALLBACK_PRICING)).join("\n");
+  assert.doesNotMatch(text, /free plan/i);
+  assert.doesNotMatch(text, /免費計劃/);
+  assert.match(text, /Dan Basic is free/);
+  assert.match(text, /Dan Basic 免費使用/);
 });
 
 test("fee examples match the verified UK card table", () => {

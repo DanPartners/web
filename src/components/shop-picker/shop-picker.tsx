@@ -8,6 +8,9 @@ import { ShopFlow } from "@/components/shop-picker/flow";
 import { firstShopType, shopTypeById, shopTypes, type ShopTypeId } from "@/lib/shop-picker";
 import { site } from "@/site";
 
+/** What staff see, where the kind of shop has no page of its own to open. */
+const ORDERS_BOARD = { href: site.demoUrl, en: "See the shop dashboard", zh: "查看店舖訂單板" };
+
 /**
  * The demo the home page opens with (DAN-203). The visitor picks the kind of
  * shop, that shop's StageShow plays, and the button and the QR code open its
@@ -19,6 +22,7 @@ export function ShopPicker({ qrs, lead, children }: { qrs: Readonly<Record<ShopT
   const [chosen, setChosen] = useState<ShopTypeId>(firstShopType);
   const type = shopTypeById(chosen) ?? shopTypes[0];
   const [demo] = type.demos;
+  const { dashboard = ORDERS_BOARD } = type;
 
   return (
     <div id="shop-type" className="sp">
@@ -89,8 +93,8 @@ export function ShopPicker({ qrs, lead, children }: { qrs: Readonly<Record<ShopT
           {lead}
         </div>
         <div>
-          <a className="btn btn-ink sp-dashboard" href={site.demoUrl} target="_blank" rel="noopener noreferrer" data-testid="hero-dashboard">
-            <L en="See the shop dashboard" zh="查看店舖訂單板" />
+          <a className="btn btn-ink sp-dashboard" href={dashboard.href} target="_blank" rel="noopener noreferrer" data-testid="hero-dashboard">
+            <L en={dashboard.en} zh={dashboard.zh} />
             <ArrowUpRight aria-hidden strokeWidth={2} />
           </a>
           {children}

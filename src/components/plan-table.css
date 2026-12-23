@@ -1,0 +1,93 @@
+/* Dan Basic beside Dan Pro, on Pricing (DAN-223). */
+
+.plan-table {
+  display: grid;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.plan-table thead,
+.plan-table tbody {
+  display: grid;
+}
+
+.plan-table tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.plan-table thead tr {
+  border-bottom-color: var(--color-edge);
+}
+
+.plan-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.plan-table__corner {
+  display: none;
+}
+
+/* On a phone a row is its name, then the two plans under it. */
+.plan-table tbody th,
+.plan-table__both td {
+  grid-column: 1 / -1;
+}
+
+.plan-table th {
+  font-weight: 600;
+}
+
+.plan-table td {
+  color: var(--color-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.plan-table__both td {
+  color: var(--color-ink);
+}
+
+.plan-table__plan {
+  display: block;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.plan-table__price {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+@media (width >= 48rem) {
+  .plan-table {
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+  }
+
+  .plan-table tr {
+    grid-template-columns: minmax(8rem, 0.6fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1rem;
+  }
+
+  .plan-table__corner {
+    display: block;
+  }
+
+  .plan-table tbody th {
+    grid-column: auto;
+  }
+
+  .plan-table__both td {
+    grid-column: 2 / -1;
+  }
+}

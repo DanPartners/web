@@ -2,7 +2,7 @@
 
 The public site for Dan. Dan takes orders and payments online for small UK businesses, starting with takeaways. Customers order and pay on their phones, for collection or at the table, and the order reaches the shop. Dan's work ends there. Dan is not a till, and it does not run in the shop without an internet connection.
 
-The home page, a How it works page, a Pricing page, a Features page with a page for each feature, a contact page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The contact form opens the visitor's own email app; nothing is sent to a server. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
+The home page, a How it works page, a Pricing page, a Features page with a page for each feature, a page to join Dan, a contact page, a privacy page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The form to join Dan is the one thing the site sends anywhere: to the waiting list in the Dan cloud (see [Joining Dan](#joining-dan)). The contact form opens the visitor's own email app. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque) come from `next/font/google` and are self-hosted at build. The Traditional Chinese font is a subset of Noto Sans TC kept in the repo (see [Chinese font](#chinese-font)). Icons are Lucide.
 
@@ -35,37 +35,39 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 | Six feature cards (`homeHighlights` in `src/lib/site-pages.ts`) | `/features/` |
 | Pricing: the three fee cards and the launch offer (`<FeeBreakdown summary />`) | `/pricing/` |
 | Your business: a link for each kind of shop | the business pages |
-| Contact, with Getting started beside it | `/contact/` |
+| Contact and Get started, with what we set up beside them | `/contact/`, `/join/` |
 
 - **`/how-it-works/`** (`src/app/how-it-works/page.tsx`) has the use cases, the four steps in full, Eat-in and counters, Payments and tills, and Getting started.
-- **`/pricing/`** (`src/app/pricing/page.tsx`) has the fee cards, the worked examples with Stripe's fee, the launch offer, card fees, and the Dan Pro note.
-- **`/features/`** also holds the Dan MCP block (`#mcp`), which was on the home page before.
+- **`/pricing/`** (`src/app/pricing/page.tsx`) has the fee cards, the worked examples with Stripe's fee, the launch offer, card fees, and Dan Basic beside Dan Pro (`#plans`).
+- **`/features/`** also holds a short Dan MCP block (`#mcp`), which links to what the AI can and cannot do on `/features/ai-assistant/`.
 - The copy moved as it was. Nothing new is claimed.
 
-**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. On a phone the header shows only the language switch and Log in, as before; the other pages are linked from the home page and the footer. On a phone the header hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on.
+**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. **Get started** is its one filled button, on every page, and opens `/join/`; Log in is a plain link (DAN-222).
+
+**On a phone or a tablet** (under 1024px) the five links are in a menu, `src/components/site-menu.tsx`. It is a `<details>`, so it opens before the page's code has arrived. Escape, a link, a tap anywhere else, or leaving it with the keyboard closes it. Under 640px Log in moves into the menu, and the language switch is one button that says the other language. The header stays one row, 64px tall, from 320px up in both languages: the demo on the first screen depends on it, so measure again after adding anything. On a phone it hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on or its menu is open.
 
 **Old links still work.** A link to a home part that moved, such as `/#eat-in` or `/#mcp`, is sent on to its new place (`/how-it-works/#eat-in`, `/features/#mcp`) by a one-line script in the home page. `/#how`, `/#features`, `/#pricing`, `/#business` and `/#contact` still land on the home summary.
 
 **Feature cards pre-load on intent.** The cards link with `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to a card, not as soon as it scrolls into view, because each feature page carries a large screenshot.
 
-`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that each moved anchor's new page has that id, and that the six home cards are real features.
+`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, and that the six home cards are real features.
 
 ## The demo
 
-The home page opens with one demo, straight under the headline and Dan's line (DAN-203). Dan's line, "One slip, from their phone to your shop." / 一張單，由顧客手機直達店舖。, is used word for word in both languages. The visitor picks stall, takeaway, cafe or restaurant (`src/components/shop-picker`), and that shop's story plays: a customer adds an item on the shop's ordering page, opens the paper bill and pays, the bill is stamped PAID, and the order lands on the shop's orders board, where staff accept it and mark it ready. A restaurant's order is sent from the table and paid for at the counter, with the Dan Pro call from the table beside it. The end is held for a moment, then the story starts again. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. A caption for screen readers tells the same story in words.
+The home page opens with one demo, straight under the headline and Dan's line (DAN-203). Dan's line, "One slip, from their phone to your shop." / 一張單，由顧客手機直達店舖。, is used word for word in both languages. The visitor picks stall, takeaway, cafe or restaurant (`src/components/shop-picker`), and that shop's story plays: a customer adds an item on the shop's ordering page, opens the paper bill and pays, the bill is stamped PAID, and the order lands on the shop's orders board, where staff accept it and mark it ready. A restaurant is Elm & Co, on Dan Pro, beside its floor plan in place of the orders board (DAN-229): the order is sent from the table, to pay at the counter, and the table turns red with its total; then the guest calls staff, and staff tap Seen. The end is held for a moment, then the story starts again. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. A caption for screen readers tells the same story in words.
 
-A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picker.ts`), so there is a demo to see on landing. The button and the QR code open the live demo of the shop that is picked. The codes are drawn on the server (`src/lib/qr.ts`, npm `qrcode`), and only a computer shows them.
+A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picker.ts`), so there is a demo to see on landing. The button and the QR code open the live demo of the shop that is drawn, and the dashboard button opens the orders board, or for a restaurant Elm & Co's floor plan (`site.floorDemoUrl`). The codes are drawn on the server (`src/lib/qr.ts`, npm `qrcode`), and only a computer shows them.
 
 | Kind of shop | Live demo |
 | --- | --- |
 | Stall | Takoyaki Party (`order.dan.partners/demo`) |
 | Takeaway | Pearl Party (`order.dan.partners/pearl-party`, and `pearl-party.dan.partners`, the shop's own address) |
 | Cafe | Mill Lane Café (`order.dan.partners/mill-lane`) |
-| Restaurant | The Oak Room (`order.dan.partners/the-oak-room`) and Elm & Co (`order.dan.partners/elm-and-co`), which is marked as the Dan Pro restaurant |
+| Restaurant | Elm & Co (`order.dan.partners/elm-and-co`), which is drawn and marked as the Dan Pro restaurant, and The Oak Room (`order.dan.partners/the-oak-room`) on Dan Basic |
 
 The copy and the links live in `src/lib/shop-picker.ts`.
 
-It has two designs and picks one from the width of its column: wide from 940px (the phone over the orders board) and compact below (the phone alone, and for a restaurant the call from the table under it), shown centred and no wider than 480px from 560px. `flow.tsx` is the story. What the phone and the board look like is in `src/components/counter-demo` (`parts.tsx` and `counter-demo.css`), so when the apps change, the drawing is changed once. The phone is drawn after the real ordering site (DanPartners/order) and the board after the real dashboard (DanPartners/dashboard), in the look of 22 Dec 2026 (DAN-191). The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.sp-demo` in `shop-picker.css` keeps the wide design from starting before the page's wide padding, at 1020px.
+It has two designs and picks one from the width of its column: wide from 940px (the phone over the orders board, or the floor plan) and compact below (the phone alone, and for a restaurant a small card of its floor plan under it), shown centred and no wider than 480px from 560px. `flow.tsx` is the story, and `floor.tsx` the floor plan. What the phone and the board look like is in `src/components/counter-demo` (`parts.tsx` and `counter-demo.css`), so when the apps change, the drawing is changed once. The phone is drawn after the real ordering site (DanPartners/order), and the board and the floor plan after the real dashboard (DanPartners/dashboard), in the look of 22 Dec 2026 (DAN-191). The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.sp-demo` in `shop-picker.css` keeps the wide design from starting before the page's wide padding, at 1020px.
 
 **The demo is on the first screen.** The headline is kept short for that, and `.sp-demo` draws the demo smaller on a short screen, down to a size that still reads. It is whole at 390 by 844, 768 by 1024, and from 1440 by 790 up. An iPhone with Safari's bars showing sees the first 87% of it. Measure again after changing anything above it.
 
@@ -73,15 +75,27 @@ It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses
 
 The skill itself is not in the repo. `skills-lock.json` records its source and commit; `npx skills add benjitaylor/skills --skill stageshow` installs it into `.agents/` (ignored by git).
 
+## Joining Dan
+
+`/join/` (`src/app/join/page.tsx`, DAN-196) is where a shop asks for an invite. Before it, the form was on `online.dan.partners`. The email is the only answer needed. The kind of shop, its name, the till it uses now, what it would like from Dan, where it heard about Dan, and a message are all optional.
+
+- **It goes straight from the visitor's browser to the Dan cloud** (`joinWaitlist`, DAN-197 and DAN-237), so it works where no email app does, inside Facebook and Instagram too. The answers are read in the admin app, under Waiting list. The visitor is told the same whether the email was on the list already or not.
+- **The choices and what is sent** are in `src/lib/join.ts`, and the form is `src/components/join-form.tsx`. A choice is sent in English whichever language the page is in. The features it offers have the names of their own pages, and a test keeps the two the same.
+- **What was typed stays on the page** when the email has a slip in it, when there have been too many tries (the cloud takes 5 an hour from one internet address), and when nothing arrives. Each of those says so and gives `hello@dan.partners`. Nothing is kept in the browser.
+- **The button waits for the page's code.** Before that, a browser would send the form by itself and nothing would arrive.
+- **A preview build cannot send it.** The live cloud takes the form from `https://www.dan.partners` and nowhere else. To try it, run a cloud of your own that lists this site's address, and build with `NEXT_PUBLIC_DAN_CLOUD_URL=http://localhost:<port>`. Do not send made-up emails to the live list: it is a real one.
+- **The privacy words** are the lines above the button, and `/privacy/` (`src/app/privacy/page.tsx`). They cover this form and this website only. The full notice, for shops and their customers, is a draft with the solicitor.
+
 ## Features pages
 
-`/features/` lists what Dan does today in three groups: for customers, running the shop, and Dan Pro. Each feature has a page of its own at `/features/<slug>/` (DAN-148). Every page is built ahead (`generateStaticParams`), and any other slug is a 404.
+`/features/` lists what Dan does today by the job it does for the shop: take orders (`#orders`), run service (`#service`) and grow (`#grow`) (DAN-223). A group opens with one feature and a real picture of it, then lists the rest in a line each (`src/components/feature-list.tsx`). Dan Pro's features come last in a group, under one Dan Pro tag. On a phone 390px wide the page is about 5,000px tall, half of what it was: keep it there. Each feature has a page of its own at `/features/<slug>/` (DAN-148). Every page is built ahead (`generateStaticParams`), and any other slug is a 404.
 
-- **The words** are all in `src/lib/features.ts`, in English and Chinese: the name, a one-line summary, the page's headline and intro, how it works, good to know, and which plan. The page template is `src/components/feature-page.tsx`, the icons `src/components/feature-icon.tsx`.
-- **Only what Dan does today gets a page.** What is decided but not built is in `comingWithPro` at the foot of `/features/`, with no page and no detail. A Pro feature says it is part of Dan Pro, a paid plan that is on the way. No page quotes a price.
-- **Demo buttons** show only where a demo really shows the feature. The shops they open are on Dan Basic, so Pro features have none, except Pearl Party for a shop's own ordering site. (Elm & Co is the one demo on Dan Pro. No button opens it.)
-- **Pictures** are in `public/features/<slug>.webp`, one for each page, set by `shot` in `src/lib/features.ts` (`src/components/feature-shot.tsx` draws the phone or screen frame). They are real screenshots of Dan running locally, with shops seeded from the demo seeds in the cloud (Pearl Party for the ordering and takeaway pages, the orders board and Sales, The Oak Room for the floor plan, the printers and table ordering, Elm & Co on Dan Pro for the menu import and the Pro features (given seats at its tables, booking hours and a few bookings for the bookings page, and a short breakfast with three menus for the menus by time of day page), and Pearl Party's own site for its page), with made-up customers whose phone numbers are from Ofcom's made-up range (07700 900 and three more digits). They were taken on 22 Dec 2026 in the apps' new look (DAN-191), with the local stack's clock set to a Saturday evening, 18:40, so the times read like a dinner rush. `own-ordering-site` is the exception: Pearl Party's own site is a separate project that has not changed, so its picture is still the one from 17 Dec 2026. Phones are 390 by 844 at twice the size. Screens are 1536 by 960 at 1.25, but the web address one is 1440 by 900 at 4/3, so its card starts at the top. Retake a picture when the screen it shows changes.
-- **`src/lib/features.test.ts`** checks the list: how many features each group has, both languages filled, related pages that exist, demo buttons only where allowed, the floor plan's name in Chinese as the dashboard has it (枱位圖), and no prices, em dashes, unbuilt features or AI model names in the copy.
+- **The words** are all in `src/lib/features.ts`, in English and Chinese: the name, a one-line summary, a shorter line for the list (`briefEn`, `briefZh`: one line beside its icon on a phone), the page's headline and intro, how it works, good to know, and which plan (`plan`). `featureGroups` says which feature opens each group and the order of the rest. The page template is `src/components/feature-page.tsx`, the icons `src/components/feature-icon.tsx`.
+- **Only what Dan does today gets a page.** What is decided but not built is in `comingWithPro` at the foot of `/features/`, with no page and no detail. A Pro feature says it is part of Dan Pro, a paid plan that is on the way. No feature page quotes a price.
+- **Demo buttons** show only where a demo really shows the feature. The shops they open are on Dan Basic, so Pro features have none, except Pearl Party for a shop's own ordering site. (Elm & Co is the one demo on Dan Pro. The home page opens it for a restaurant; no feature page does.)
+- **Pictures** are in `public/features/<slug>.webp`, one for each page, set by `shot` in `src/lib/features.ts` (`src/components/feature-shot.tsx` draws the phone or screen frame). They are real screenshots of Dan running locally, with shops seeded from the demo seeds in the cloud (Pearl Party for the ordering and takeaway pages, the orders board and Sales, The Oak Room for the floor plan, the printers and table ordering, Elm & Co on Dan Pro for the menu import and the Pro features (given seats at its tables, booking hours and a few bookings for the bookings page, and a short breakfast with three menus for the menus by time of day page), and Pearl Party's own site for its page), with made-up customers whose phone numbers are from Ofcom's made-up range (07700 900 and three more digits). They were taken on 22 Dec 2026 in the apps' new look (DAN-191), with the local stack's clock set to a Saturday evening, 18:40, so the times read like a dinner rush. `own-ordering-site` is the exception: Pearl Party's own site is a separate project that has not changed, so its picture is still the one from 17 Dec 2026. Phones are 390 by 844 at twice the size. Screens are 1536 by 960 at 1.25, but the web address one is 1440 by 900 at 4/3, so its card starts at the top. Six were taken again on 23 Dec 2026, on the same evening, after the ordering site's shorter banner and two-page checkout and the new Sales page: `ordering-page`, `delivery`, `ways-to-pay`, `table-ordering`, `menu-languages` and `sales`. Retake a picture when the screen it shows changes.
+- **On a phone a screen shows only the part its page is about** (under 640px): the whole of it would be too small to read. `focus` in `shot` is that part, in the picture's own pixels, at most 700 wide. The words under a picture must be true both of the whole and of that part.
+- **`src/lib/features.test.ts`** checks the list: each feature in one group, Dan Pro's last, both languages filled, lines short enough for a phone, related pages that exist, each screen's part for a phone, demo buttons only where allowed, the floor plan's name in Chinese as the dashboard has it (枱位圖), and no prices, em dashes, unbuilt features or AI model names in the copy.
 
 The six feature cards on the home page and the Eat-in section on `/how-it-works/` link to these pages, and the header and footer link to `/features/`. The header's five links fit on one line from 1024px; below 1200px they sit a little closer.
 
@@ -95,13 +109,15 @@ Amounts, Dan's fee and the launch offer are read from the Dan Partners Stripe ac
 
 | lookup_key | What it is |
 | --- | --- |
-| `dan_free_monthly` | Free plan, monthly. Product metadata holds the fee and the launch offer. |
+| `dan_free_monthly` | Dan Basic, monthly (Stripe still calls the product Dan Free). Product metadata holds the fee and the launch offer. |
 | `dan_duo_setup` | Duo setup, one-off. Price or product metadata `compare_at_amount` is the struck-through usual price, in pence. |
 | `dan_duo_maintenance_monthly` | Duo maintenance, monthly. Still read so an incomplete Stripe catalogue falls back as a whole. Not shown on the site: there is no paid setup. |
 
 Fee and launch-offer metadata on the Dan Free product: `dan_fee_percent`, `dan_fee_fixed_pence`, `dan_fee_cap_pence`, `promo_free_online_orders_per_month`, `promo_duration_months`.
 
-The public pages quote the Free plan and Dan's fee only. They do not quote the duo setup or maintenance prices.
+The public pages quote Dan Basic and Dan's fee only. They do not quote the duo setup or maintenance prices.
+
+**One name for each plan** (DAN-223): the plan every shop starts on is **Dan Basic**, and "free" describes it. `/pricing/#plans` sets Dan Basic beside Dan Pro (`src/components/plan-table.tsx`, the rows in `src/lib/plans.ts`). It names only what is built. Dan Pro's price is undecided, so the table says that it will be announced. `src/lib/plans.test.ts` checks that every Pro feature is in the table and that no row quotes a price.
 
 ### `STRIPE_PRICING_KEY`
 
@@ -121,9 +137,9 @@ All links live in `src/site.ts`:
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the stall in the home page's demo. It is a collection order. Nothing is charged.
 - `orderOrigin`: the ordering site. The demo shops in `src/lib/demos.ts` and `src/lib/shop-picker.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
-- `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
+- `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which takes the form to join Dan (see [Joining Dan](#joining-dan)), and serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
-- `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app.
+- `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app. The form to join Dan and `/privacy` give it too.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
 - `email`: an address. Empty hides the button.
 
@@ -133,7 +149,7 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 
 - **Share image:** `/share-image.png` (`src/app/share-image.png/route.tsx`), made once at build time with `next/og`. WhatsApp, Facebook and the like show it with a shared link. It is English only (the built-in font has no Chinese) and names no price, because apps keep a link's picture for a long time. Its path has a file extension so the site's trailing-slash redirect does not apply. Each page that sets its own `openGraph` must list `shareImage` (`src/lib/share-image.ts`), because a page's `openGraph` replaces the layout's.
 - **Description:** search results show about 155 characters, so `metaDescriptionEn` and `metaPricingEn` in `src/lib/pricing.ts` stay under 160 (a test checks them).
-- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, and `/contact/`, each ending in a slash as the site serves them.
+- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, `/join/`, `/contact/` and `/privacy/`, each ending in a slash as the site serves them.
 - Chinese has no address of its own yet: it is a switch on the same page, so search engines see the English.
 
 ## Language
@@ -142,7 +158,7 @@ The page holds both languages and `<html lang>` picks one. The EN / 中文 switc
 
 ### Chinese font
 
-The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 919 in six files, 278 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 390 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
+The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 962 in six files, 288 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 420 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
 
 `src/lib/zh-font.test.ts` fails when the source has a character the files do not cover. After adding Chinese copy, rebuild them (fonttools and brotli; the font is `ofl/notosanstc` in github.com/google/fonts). A rebuild keeps every character already in the files and only adds:
 

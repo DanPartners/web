@@ -1,0 +1,83 @@
+/* A group on /features (DAN-223): one feature with its picture, then the rest in a line each. */
+
+.feature-lead {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* The picture is cut at the card's foot. It is a look: the feature's own page has the whole of it. */
+.feature-lead__stage {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.125rem;
+  background: var(--color-tint);
+}
+
+.feature-lead__stage--phone {
+  height: 15.5rem;
+}
+
+.feature-lead__stage--phone .feature-phone {
+  position: absolute;
+  top: 1.25rem;
+  left: calc(50% - 7rem);
+  width: 14rem;
+}
+
+.feature-lead__stage--screen {
+  height: 14.75rem;
+  padding: 1.25rem 0 0 1.25rem;
+}
+
+.feature-lead__stage--screen .feature-screen {
+  border-radius: var(--radius-tile) 0 0;
+}
+
+/* From a tablet up, the picture takes the height the list beside it leaves, and runs off the foot. */
+@media (width >= 40rem) {
+  .feature-lead__stage {
+    flex: 1;
+    height: auto;
+    min-height: 16.5rem;
+  }
+
+  .feature-lead__stage--phone {
+    min-height: 21rem;
+  }
+
+  .feature-lead__stage--phone .feature-phone {
+    top: 1.75rem;
+    left: calc(50% - 8.5rem);
+    width: 17rem;
+  }
+
+  .feature-lead__stage--screen .feature-screen {
+    position: absolute;
+    inset: 1.5rem 0 0 1.5rem;
+  }
+}
+
+/* One feature in a line. */
+.feature-row + .feature-row {
+  border-top: 1px solid var(--color-line);
+}
+
+.feature-row__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-control);
+  font-size: 1rem;
+  transition: background-color 0.15s ease;
+}
+
+.feature-row__link:hover {
+  background: var(--color-tint);
+}
+
+.feature-row__link:focus-visible {
+  outline-offset: -2px;
+}
