@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { faqItems } from "./faq.ts";
+import { featureBySlug } from "./features.ts";
 import {
   FALLBACK_PRICING,
   feeExamples,
@@ -108,16 +110,27 @@ test("fallback copy states the new deal and drops the old tiers", () => {
   assert.match(text, /£5/);
   assert.match(text, /0\.5% plus 10p/);
   assert.match(text, /capped at £1 an order/);
-  assert.match(text, /shop's first 6 months, the first 100 card orders through Dan each month carry no Dan fee/);
+  assert.match(text, /shop's first 6 months, the first 100 orders paid online each month carry no Dan fee/);
   assert.match(text, /No VAT charged/);
   assert.match(text, /不收取增值稅/);
-  assert.match(text, /payments in person or by bank transfer/);
+  assert.match(text, /payments in person or on a bank transfer made by hand/);
   assert.match(text, /1\.5% \+ 20p/);
   assert.match(text, /2\.5% \+ 20p/);
   assert.match(text, /What a shop pays, and what that fee covers/);
   assert.match(text, /店舖支付的費用，以及費用包括甚麼/);
   assert.match(text, /beside your current till/);
   assert.match(text, /marketplace commission/);
+});
+
+test("Dan's fee is on every order paid online, not on cards alone (DAN-247)", () => {
+  const text = [...Object.values(pricingCopy(FALLBACK_PRICING)), JSON.stringify(faqItems), JSON.stringify(featureBySlug("ways-to-pay")!.notes)].join("\n");
+  assert.match(text, /Dan's fee is 0\.5% plus 10p on each order paid online/);
+  assert.match(text, /每張網上付款的訂單，Dan 的費用為 0\.5% 加 10 便士/);
+  // The fee is never said to be a card fee, nor that every bank transfer is without it: paying in a bank's app carries it.
+  assert.doesNotMatch(text, /fee (applies to|is [^.]*? (on|per)( each)?|only on) card payments?|card orders through Dan|per card payment/i);
+  assert.doesNotMatch(text, /經 Dan (收取)?的銀行卡付款，(每筆)?(才收取|費用)|以卡付款的訂單/);
+  assert.match(text, /bank transfer made by hand/);
+  assert.match(text, /手動銀行轉賬/);
 });
 
 test("the search description fits in a search result", () => {

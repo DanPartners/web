@@ -23,8 +23,8 @@ export const faqItems: readonly FaqItem[] = [
     id: "cost",
     qEn: "What does a shop pay?",
     qZh: "店舖需要支付甚麼費用？",
-    aEn: "Dan Basic is free: it has no monthly fee. Dan charges a fee only on card payments taken through Dan, capped per order. There is no Dan fee on payments at the counter or by bank transfer. Stripe charges its own card fee. The current figures and worked examples are on the Pricing page.",
-    aZh: "Dan Basic 免費使用，沒有月費。Dan 只就經 Dan 收取的銀行卡付款收費，每張訂單設有上限。到櫃檯付款及銀行轉賬不收 Dan 的費用。Stripe 另行收取銀行卡手續費。現行收費及計算示例見價錢頁。",
+    aEn: "Dan Basic is free: it has no monthly fee. Dan charges a fee only on orders paid online: by card, with Apple Pay or Google Pay, or in a bank's app. It is capped per order. There is no Dan fee on cash, on your own card machine or on a bank transfer made by hand. Stripe or Square charges its own fee. The current figures and worked examples are on the Pricing page.",
+    aZh: "Dan Basic 免費使用，沒有月費。Dan 只就網上付款的訂單收費，即以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款，每張訂單設有上限。現金、店舖自己的刷卡機及手動銀行轉賬，均不收 Dan 的費用。Stripe 或 Square 另行收取手續費。現行收費及計算示例見價錢頁。",
   },
   {
     id: "try",
