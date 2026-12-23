@@ -16,8 +16,8 @@ export const faqItems: readonly FaqItem[] = [
     id: "till",
     qEn: "Do I have to replace my till?",
     qZh: "我是否必須更換收銀機？",
-    aEn: "No. Dan starts beside the till you already use, for online and QR orders. You do not need to rip out hardware on day one. Square and other tills such as SumUp POS are planned, and are not available yet.",
-    aZh: "不用。Dan 先與你現有的收銀機並行，處理網上及二維碼訂單。第一天無需拆除硬件。Square 及其他收銀機（例如 SumUp POS）已在計劃中，目前尚未提供。",
+    aEn: "No. Dan starts beside the till you already use, for online and QR orders. You do not need to rip out hardware on day one. On Square, pick Square as the till: card payments go to the shop's Square account, and the paid order appears on Square. Other tills such as SumUp POS are planned, and are not available yet.",
+    aZh: "不用。Dan 先與你現有的收銀機並行，處理網上及二維碼訂單。第一天無需拆除硬件。使用 Square 時，請把收銀機選為 Square：銀行卡付款記入店舖的 Square 帳戶，已付款的訂單會出現在 Square。其他收銀機（例如 SumUp POS）已在計劃中，目前尚未提供。",
   },
   {
     id: "cost",
