@@ -131,16 +131,16 @@ function promoEn(pricing: PublicPricing): string {
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   if (months <= 0 || orders <= 0) return "";
   const monthLabel = months === 1 ? "first month" : `first ${months} months`;
-  const orderLabel = orders === 1 ? "first card order" : `first ${orders} card orders`;
+  const orderLabel = orders === 1 ? "first order" : `first ${orders} orders`;
   const verb = orders === 1 ? "carries" : "carry";
-  return `For a shop's ${monthLabel}, the ${orderLabel} through Dan each month ${verb} no Dan fee.`;
+  return `For a shop's ${monthLabel}, the ${orderLabel} paid online each month ${verb} no Dan fee.`;
 }
 
 function promoZh(pricing: PublicPricing): string {
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   if (months <= 0 || orders <= 0) return "";
-  return `加入後首 ${months} 個月，每月首 ${orders} 張經 Dan 以卡付款的訂單，Dan 服務費全免。`;
+  return `加入後首 ${months} 個月，每月首 ${orders} 張網上付款的訂單，Dan 服務費全免。`;
 }
 
 /**
@@ -211,6 +211,11 @@ function joinParts(parts: Array<string | undefined>, separator: string): string 
     .join(separator);
 }
 
+/**
+ * Dan's fee is on every order paid online, whichever way and provider: a card,
+ * Apple Pay, Google Pay or a bank's app, through Stripe or Square. Cash, the
+ * shop's own card machine and a bank transfer made by hand carry none (DAN-247).
+ */
 export function pricingCopy(pricing: PublicPricing): PricingCopy {
   const free = formatGbp(pricing.freeMonthlyPence);
   const setup = formatGbp(pricing.duoSetupPence);
@@ -228,42 +233,42 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     // Search results show about 155 characters: keep this under 160.
     metaDescriptionEn: `Online orders and payments for small UK businesses. Customers order and pay on their phones. ${free} a month on Dan Basic.`,
     metaFreeEn: `${free} a month on Dan Basic.`,
-    metaPricingEn: `What a shop pays for Dan: ${free} a month on Dan Basic, and a capped fee on card payments through Dan only.`,
+    metaPricingEn: `What a shop pays for Dan: ${free} a month on Dan Basic, and a capped fee on orders paid online only.`,
     heroEn: joinParts([
       `The monthly plan is ${free}.`,
-      `Dan's fee is ${rate} on each card payment taken through Dan, for online ordering and table QR, capped at ${cap} an order.`,
+      `Dan's fee is ${rate} on each order paid online, from the ordering page or a table's QR code, capped at ${cap} an order.`,
       promo,
     ], " "),
     heroZh: joinParts([
       `月費為 ${free}。`,
-      `經 Dan 收取的銀行卡付款（網上下單及餐桌二維碼），費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
+      `每張網上付款的訂單（網上下單及餐桌二維碼），Dan 的費用為 ${rateZh}，上限 ${capZh}。`,
       promoChinese,
     ], ""),
-    heroNoteEn: `Dan Basic is ${free} a month. Dan's fee is ${rate} per card payment through Dan, capped at ${cap} an order.`,
-    heroNoteZh: `Dan Basic 月費為 ${free}。經 Dan 的銀行卡付款，每筆費用為 ${rateZh}，每張訂單上限 ${capZh}。`,
+    heroNoteEn: `Dan Basic is ${free} a month. Dan's fee is ${rate} on each order paid online, capped at ${cap}.`,
+    heroNoteZh: `Dan Basic 月費為 ${free}。每張網上付款的訂單，Dan 的費用為 ${rateZh}，上限 ${capZh}。`,
     figureCapEn: `capped at ${cap} an order`,
     figureCapZh: `每張訂單上限 ${capZh}`,
-    feeTitleEn: `Dan's fee is ${rate} on card payments through Dan`,
-    feeTitleZh: `經 Dan 的銀行卡付款，費用為 ${rateZh}`,
-    feeBodyEn: `Dan's fee applies to card payments taken through Dan, for online ordering and table QR. The fee is ${rate} on each such payment, capped at ${cap} an order. There is no Dan fee on payments in person or by bank transfer. Stripe's card processing is charged separately by Stripe: ${stripeRateShortEn(STRIPE_CARD_UK)} for standard UK cards, and ${stripeRateShortEn(STRIPE_CARD_EU)} for EU cards.`,
-    feeBodyZh: `Dan 的費用適用於經 Dan 收取的銀行卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現場付款及銀行轉賬不收 Dan 的費用。Stripe 的銀行卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
+    feeTitleEn: `Dan's fee is ${rate} on each order paid online`,
+    feeTitleZh: `每張網上付款的訂單，Dan 的費用為 ${rateZh}`,
+    feeBodyEn: `Dan's fee applies to every order paid online, from the ordering page or a table's QR code: by card, with Apple Pay or Google Pay, or in a bank's app. The fee is ${rate} on each order, capped at ${cap}. There is no Dan fee on payments in person or on a bank transfer made by hand. Stripe's card processing is charged separately by Stripe: ${stripeRateShortEn(STRIPE_CARD_UK)} for standard UK cards, and ${stripeRateShortEn(STRIPE_CARD_EU)} for EU cards.`,
+    feeBodyZh: `Dan 的費用適用於每張網上付款的訂單，包括網上下單及餐桌二維碼，以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款。每張訂單的費用為 ${rateZh}，上限 ${capZh}。現場付款及手動銀行轉賬不收 Dan 的費用。Stripe 的銀行卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
     feePromoEn: promo,
     feePromoZh: promoChinese,
     feeSettlementEn:
-      "Card payments are settled directly to the shop through Stripe. Dan's fee is deducted by Stripe from the card payment, and is returned if the order is refunded in full; Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt.",
+      "Payments made online are settled directly to the shop, through Stripe or Square. Dan's fee is taken from the payment, and is returned if the order is refunded in full; Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt. Neither carries a Dan fee.",
     feeSettlementZh:
-      "銀行卡付款經 Stripe 直接結算至店舖。Dan 的費用由 Stripe 在卡付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可到櫃檯付款，或以銀行轉賬付款（由員工確認收款）。",
+      "網上付款經 Stripe 或 Square 直接結算至店舖。Dan 的費用在該筆付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可到櫃檯付款，或以銀行轉賬付款（由員工確認收款），兩者均不收 Dan 的費用。",
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",
     pricingTitleEn: "What a shop pays, and what that fee covers",
     pricingTitleZh: "店舖支付的費用，以及費用包括甚麼",
-    pricingLeadEn: "No monthly fee. You pay Dan only on each card payment through Dan.",
-    pricingLeadZh: "沒有月費。只有經 Dan 的銀行卡付款，才收取 Dan 的費用。",
+    pricingLeadEn: "No monthly fee. You pay Dan only on orders paid online.",
+    pricingLeadZh: "沒有月費。只有網上付款的訂單，才收取 Dan 的費用。",
     pricingValueEn:
-      "That fee covers your own ordering page, QR codes for collection or the table, and the orders board. Card money settles to the shop. Dan does not hold it.",
+      "That fee covers your own ordering page, QR codes for collection or the table, and the orders board. Money paid online settles to the shop. Dan does not hold it.",
     pricingValueZh:
-      "這項費用包括店舖自己的下單網頁、自取或餐桌二維碼，以及訂單板。銀行卡款項結算至店舖。Dan 不代管款項。",
+      "這項費用包括店舖自己的下單網頁、自取或餐桌二維碼，以及訂單板。網上付款的款項結算至店舖。Dan 不代管款項。",
     fitNoteEn:
       "Dan starts beside your current till for online and QR orders, so you do not need to rip out hardware on day one. If you are happy paying marketplace commission, or you want a full till replacement today, we will tell you straight.",
     fitNoteZh:

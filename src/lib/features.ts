@@ -392,8 +392,8 @@ export const features: Feature[] = [
         zh: "銀行卡訂單付款後才會出現在訂單板。若你拒絕訂單，款項會經 Stripe 全數退還顧客。",
       },
       {
-        en: "Dan's fee applies to card payments through Dan only, not to payments at the counter or bank transfers.",
-        zh: "Dan 的費用只適用於經 Dan 的銀行卡付款，到櫃檯付款及銀行轉賬均不收取。",
+        en: "Dan's fee applies to orders paid online only, by card or in a bank's app, not to payments at the counter or bank transfers made by hand.",
+        zh: "Dan 的費用只適用於網上付款的訂單（以銀行卡或銀行應用程式付款），到櫃檯付款及手動銀行轉賬均不收取。",
       },
     ],
     demo: "order",

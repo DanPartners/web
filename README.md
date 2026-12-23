@@ -118,6 +118,8 @@ Fee and launch-offer metadata on the Dan Free product: `dan_fee_percent`, `dan_f
 
 The public pages quote Dan Basic and Dan's fee only. They do not quote the duo setup or maintenance prices.
 
+**Dan's fee is on every order paid online** (RK, 23 Dec 2026, DAN-247), whichever way and provider: a card, Apple Pay, Google Pay or a bank's app, through Stripe or Square. Cash, the shop's own card machine and a bank transfer made by hand carry none. Say "orders paid online", never "card payments"; and because a bank's app counts, say that the free kind of bank transfer is the one made by hand. A test in `src/lib/pricing.test.ts` checks it.
+
 **One name for each plan** (DAN-223): the plan every shop starts on is **Dan Basic**, and "free" describes it. `/pricing/#plans` sets Dan Basic beside Dan Pro (`src/components/plan-table.tsx`, the rows in `src/lib/plans.ts`). It names only what is built. Dan Pro's price is undecided, so the table says that it will be announced. `src/lib/plans.test.ts` checks that every Pro feature is in the table and that no row quotes a price.
 
 ### `STRIPE_PRICING_KEY`
@@ -159,7 +161,7 @@ The page holds both languages and `<html lang>` picks one. The EN / 中文 switc
 
 ### Chinese font
 
-The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 962 in six files, 288 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 420 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
+The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 963 in six files, 288 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 420 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
 
 `src/lib/zh-font.test.ts` fails when the source has a character the files do not cover. After adding Chinese copy, rebuild them (fonttools and brotli; the font is `ofl/notosanstc` in github.com/google/fonts). A rebuild keeps every character already in the files and only adds:
 

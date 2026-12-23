@@ -19,8 +19,8 @@ function money(pence: number): string {
 }
 
 /**
- * The fee explainer: three summary cards, the launch offer, worked examples
- * for standard UK cards, and the footnote. The Pricing page shows it all;
+ * The fee explainer: three summary cards, the launch offer, what paid online
+ * means (DAN-247), worked examples for standard UK cards, and the footnote. The Pricing page shows it all;
  * `summary` (the home page, DAN-151) shows the cards and the launch offer.
  */
 export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPricing; summary?: boolean }) {
@@ -36,8 +36,8 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   const showPromo = months > 0 && orders > 0;
-  const promoFootEn = showPromo ? `During the launch offer, the first ${orders} card orders each month pay Stripe's fee only. ` : "";
-  const promoFootZh = showPromo ? `推廣期內每月首 ${orders} 張以卡付款的訂單只需支付 Stripe 手續費。` : "";
+  const promoFootEn = showPromo ? `During the launch offer, the first ${orders} orders paid online each month pay Stripe's fee only. ` : "";
+  const promoFootZh = showPromo ? `推廣期內每月首 ${orders} 張網上付款的訂單只需支付 Stripe 手續費。` : "";
 
   return (
     <div id="fee" className="fee-break reveal mt-12">
@@ -60,8 +60,8 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
           </p>
           <p className="fee-break__note m-0 mt-4">
             <L
-              en={`Capped at ${cap} an order; no Dan fee on payments in person or by bank transfer`}
-              zh={`每張訂單上限 ${cap}；現場付款及銀行轉賬免收`}
+              en={`On each order paid online, capped at ${cap}; none on cash, your own card machine or a bank transfer made by hand`}
+              zh={`每張網上付款的訂單上限 ${cap}；現金、店舖自己的刷卡機及手動銀行轉賬免收`}
             />
           </p>
         </li>
@@ -85,16 +85,23 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
           <L
             en={
               months === 1
-                ? `for a shop's first month, the first ${orders} card orders through Dan each month carry no Dan fee.`
-                : `for a shop's first ${months} months, the first ${orders} card orders through Dan each month carry no Dan fee.`
+                ? `for a shop's first month, the first ${orders} orders paid online each month carry no Dan fee.`
+                : `for a shop's first ${months} months, the first ${orders} orders paid online each month carry no Dan fee.`
             }
-            zh={`加入後首 ${months} 個月，每月首 ${orders} 張經 Dan 以卡付款的訂單，Dan 服務費全免。`}
+            zh={`加入後首 ${months} 個月，每月首 ${orders} 張網上付款的訂單，Dan 服務費全免。`}
           />
         </p>
       ) : null}
 
       {summary ? null : (
         <>
+          <p className="fee-break__foot m-0 mt-5">
+            <L
+              en="Paid online means any way Stripe or Square takes the payment: by card, with Apple Pay or Google Pay, or in a bank's app."
+              zh="網上付款指經 Stripe 或 Square 收款的任何方式：以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款。"
+            />
+          </p>
+
           <div className="fee-break__table-wrap mt-8 overflow-x-auto">
             <table className="fee-break__table">
               <caption className="sr-only">
