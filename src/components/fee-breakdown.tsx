@@ -61,7 +61,7 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
           <p className="fee-break__note m-0 mt-4">
             <L
               en={`Capped at ${cap} an order; no Dan fee on payments in person or by bank transfer`}
-              zh={`每張訂單上限 ${cap}；現場付款及銀行轉帳免收`}
+              zh={`每張訂單上限 ${cap}；現場付款及銀行轉賬免收`}
             />
           </p>
         </li>

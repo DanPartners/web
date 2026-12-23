@@ -246,13 +246,13 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     feeTitleEn: `Dan's fee is ${rate} on card payments through Dan`,
     feeTitleZh: `經 Dan 的銀行卡付款，費用為 ${rateZh}`,
     feeBodyEn: `Dan's fee applies to card payments taken through Dan, for online ordering and table QR. The fee is ${rate} on each such payment, capped at ${cap} an order. There is no Dan fee on payments in person or by bank transfer. Stripe's card processing is charged separately by Stripe: ${stripeRateShortEn(STRIPE_CARD_UK)} for standard UK cards, and ${stripeRateShortEn(STRIPE_CARD_EU)} for EU cards.`,
-    feeBodyZh: `Dan 的費用適用於經 Dan 收取的銀行卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現場付款及銀行轉帳不收 Dan 的費用。Stripe 的銀行卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
+    feeBodyZh: `Dan 的費用適用於經 Dan 收取的銀行卡付款，包括網上下單及餐桌二維碼。每筆此類付款的費用為 ${rateZh}，每張訂單上限 ${capZh}。現場付款及銀行轉賬不收 Dan 的費用。Stripe 的銀行卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
     feePromoEn: promo,
     feePromoZh: promoChinese,
     feeSettlementEn:
       "Card payments are settled directly to the shop through Stripe. Dan's fee is deducted by Stripe from the card payment, and is returned if the order is refunded in full; Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt.",
     feeSettlementZh:
-      "銀行卡付款經 Stripe 直接結算至店舖。Dan 的費用由 Stripe 在卡付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可到櫃檯付款，或以銀行轉帳付款（由員工確認收款）。",
+      "銀行卡付款經 Stripe 直接結算至店舖。Dan 的費用由 Stripe 在卡付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可到櫃檯付款，或以銀行轉賬付款（由員工確認收款）。",
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",
