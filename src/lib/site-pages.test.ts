@@ -103,3 +103,22 @@ test("the pages that ask for a menu say where to send it", () => {
     assert.match(readFileSync(file, "utf8"), /<SendMenu\b/, file.pathname);
   }
 });
+
+// A mistyped address showed a black page with no logo, no Chinese and no link (DAN-232).
+test("a wrong address shows Dan's page, with a way on", () => {
+  const page = readFileSync(new URL("not-found.tsx", app), "utf8");
+  assert.match(page, /<SiteShell\b/);
+  for (const words of [
+    "There is no page here.",
+    "If you want to order from a shop, ask the shop for its link.",
+    "這裡沒有頁面。",
+    "如想向店舖點餐，請向店舖索取點餐連結。",
+    "Go to the home page",
+    "返回主頁",
+  ]) {
+    assert.ok(page.includes(words), words);
+  }
+  assert.match(page, /href="\/"/);
+  assert.match(page, /href="\/pricing"/);
+  assert.match(page, /href=\{site\.orderDemoUrl\}/);
+});
