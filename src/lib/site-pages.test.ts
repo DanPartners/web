@@ -84,3 +84,10 @@ test("the home page shows six different features that have pages", () => {
   assert.equal(new Set(homeHighlights).size, 6);
   for (const slug of homeHighlights) assert.ok(featureBySlug(slug), slug);
 });
+
+// The page scrolls softly. Next.js turns that off while it changes page only when <html> says so,
+// and without it a link opened the next page and slid to its foot (DAN-211, text 45).
+test("a link to another page opens it at its top", () => {
+  const layout = readFileSync(new URL("layout.tsx", app), "utf8");
+  assert.match(layout, /<html\s[^>]*data-scroll-behavior="smooth"/);
+});

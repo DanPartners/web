@@ -50,7 +50,7 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 
 **Feature cards pre-load on intent.** The cards link with `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to a card, not as soon as it scrolls into view, because each feature page carries a large screenshot.
 
-`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, and that the six home cards are real features.
+`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, that the six home cards are real features, and that `<html>` says it scrolls softly, so that a link to another page opens it at its top.
 
 ## The demo
 

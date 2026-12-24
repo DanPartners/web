@@ -67,8 +67,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
+    // The page scrolls softly (globals.css). The attribute has Next.js turn that off while it changes
+    // page, so the next page opens at its top (DAN-211, text 45).
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${bodoni.variable} ${bricolage.variable}`}
       suppressHydrationWarning
     >
