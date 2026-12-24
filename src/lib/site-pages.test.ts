@@ -91,3 +91,15 @@ test("a link to another page opens it at its top", () => {
   const layout = readFileSync(new URL("layout.tsx", app), "utf8");
   assert.match(layout, /<html\s[^>]*data-scroll-behavior="smooth"/);
 });
+
+// "Send us your menu" said nowhere how to send it (DAN-211, text 77).
+test("the pages that ask for a menu say where to send it", () => {
+  const line = readFileSync(new URL("send-menu.tsx", components), "utf8");
+  assert.match(line, /Email a photo or PDF of your menu to /);
+  assert.match(line, /請把餐牌的相片或 PDF 電郵至 /);
+  assert.match(line, /href=\{`mailto:\$\{site\.contactEmail\}`\}/);
+  assert.doesNotMatch(line, /@dan\.partners/);
+  for (const file of [new URL("page.tsx", app), new URL("contact/page.tsx", app), new URL("menu-setup.tsx", components)]) {
+    assert.match(readFileSync(file, "utf8"), /<SendMenu\b/, file.pathname);
+  }
+});

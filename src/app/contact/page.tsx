@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { L } from "@/components/l";
+import { SendMenu } from "@/components/send-menu";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function ContactPage() {
                 zh="請告訴我們你的店舖。我們會閱讀每則訊息，並以粵語、普通話或英語回覆。如想先自行查看，示範店舖無需通話。"
               />
             </p>
+            <SendMenu className="m-0" />
           </SectionHead>
           {/* Sent from the page itself, so it works where no email app opens (DAN-196). */}
           <div className="card mt-8 flex max-w-xl flex-wrap items-center justify-between gap-4 p-5 sm:p-7">

@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
 import { L } from "@/components/l";
+import { SendMenu } from "@/components/send-menu";
 import { SectionHead, deepSection, wrap } from "@/components/site-frame";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
@@ -37,6 +38,7 @@ export function MenuSetup() {
                   zh="我們會建立網上餐牌，為每項食品製作圖片，並設定二維碼及付款。每張圖片均由你確認後才會發布。設定服務現時免費。"
                 />
               </p>
+              <SendMenu className="m-0" />
             </SectionHead>
             <div className="mt-7">
               <Link className="btn btn-seal" href="/contact">
