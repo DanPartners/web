@@ -12,6 +12,9 @@
  * - cafeDemoUrl, takeawayDemoUrl: the orders boards of Mill Lane Café and
  *   Pearl Party, where "View the demo" goes on the pages for cafés and
  *   takeaways (DAN-230). A restaurant's page opens floorDemoUrl.
+ *
+ * Every link to the dashboard is a DashboardLink, which adds the language
+ * being read to the address: ?lang=zh or ?lang=en (DAN-231).
  * - orderDemoUrl: the Takoyaki Party demo, the stall in the home page's
  *   demo. It is a collection order, and nothing is charged.
  * - orderOrigin: the ordering site. Demonstration shops and their paths are

@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* Sets the saved language before first paint, so there is no flash. */}
+        {/* Sets the language before first paint, so there is no flash: the saved choice, or the device's (DAN-231). */}
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
       <body>

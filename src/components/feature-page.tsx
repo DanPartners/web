@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { DashboardLink } from "@/components/dashboard-link";
 import { FeatureTile } from "@/components/feature-icon";
 import { FeatureShot } from "@/components/feature-shot";
 import { IntentLink } from "@/components/intent-link";
@@ -26,10 +27,10 @@ function Actions({ demo }: { demo?: FeatureDemo }) {
   return (
     <div className="mt-6 flex flex-wrap gap-3">
       {link ? (
-        <a className="btn btn-seal" href={link.href} target="_blank" rel="noopener noreferrer">
+        <DashboardLink className="btn btn-seal" href={link.href}>
           <L en={link.en} zh={link.zh} />
           <ArrowRight aria-hidden strokeWidth={2} />
-        </a>
+        </DashboardLink>
       ) : null}
       <Link className={link ? "btn btn-ink" : "btn btn-seal"} href="/contact">
         <L en="Get in touch" zh="與我們聯絡" />

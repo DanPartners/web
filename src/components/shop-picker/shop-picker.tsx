@@ -2,6 +2,7 @@
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
+import { DashboardLink } from "@/components/dashboard-link";
 import { DemoQr } from "@/components/demo-qr";
 import { L } from "@/components/l";
 import { ShopFlow } from "@/components/shop-picker/flow";
@@ -93,10 +94,10 @@ export function ShopPicker({ qrs, lead, children }: { qrs: Readonly<Record<ShopT
           {lead}
         </div>
         <div>
-          <a className="btn btn-ink sp-dashboard" href={dashboard.href} target="_blank" rel="noopener noreferrer" data-testid="hero-dashboard">
+          <DashboardLink className="btn btn-ink sp-dashboard" href={dashboard.href} data-testid="hero-dashboard">
             <L en={dashboard.en} zh={dashboard.zh} />
             <ArrowUpRight aria-hidden strokeWidth={2} />
-          </a>
+          </DashboardLink>
           {children}
         </div>
       </div>

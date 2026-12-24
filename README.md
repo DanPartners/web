@@ -160,7 +160,7 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 
 ## Language
 
-The page holds both languages and `<html lang>` picks one. The EN / 中文 switch is remembered in `localStorage` (failures are ignored). The Chinese copy is a draft and still needs checking by a Cantonese speaker.
+The page holds both languages and `<html lang>` picks one (`src/lib/lang.ts`). The EN / 中文 switch is remembered in `localStorage` (failures are ignored), and a choice made by hand always wins. With none saved, a device whose first language is any kind of Chinese starts in Traditional Chinese, and anything else in English (DAN-231). A script in `<head>` sets it before the first paint; the page as built, which search engines and link previews read, is English. Every link to the dashboard is a `<DashboardLink>`, which adds `?lang=zh` or `?lang=en`, the language being read, to the address; `src/lib/lang.test.ts` fails on a plain `<a>` to it. The Chinese copy is a draft and still needs checking by a Cantonese speaker.
 
 ### Chinese font
 

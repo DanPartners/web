@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DashboardLink } from "@/components/dashboard-link";
 import { L } from "@/components/l";
 import { LangSwitch } from "@/components/lang-switch";
 import { DanMark } from "@/components/mark";
@@ -56,9 +57,9 @@ function NavLinks({ home, page }: { home: boolean; page?: SitePage }) {
 /** For people who have Dan already, so it is quiet: Get started is for everyone else (DAN-222). */
 function LogIn({ className = "" }: { className?: string }) {
   return (
-    <a className={`nav-link ${className}`} href={site.loginUrl} target="_blank" rel="noopener noreferrer">
+    <DashboardLink className={`nav-link ${className}`} href={site.loginUrl}>
       <L en="Log in" zh="登入" />
-    </a>
+    </DashboardLink>
   );
 }
 
@@ -136,12 +137,12 @@ export function SiteShell({
               <Link className="link" href="/contact">
                 <L en="Contact" zh="聯絡" />
               </Link>
-              <a className="link" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
+              <DashboardLink className="link" href={site.demoUrl}>
                 <L en="Demo" zh="示範" />
-              </a>
-              <a className="link" href={site.loginUrl} target="_blank" rel="noopener noreferrer">
+              </DashboardLink>
+              <DashboardLink className="link" href={site.loginUrl}>
                 <L en="Log in" zh="登入" />
-              </a>
+              </DashboardLink>
               <Link className="link" href="/privacy">
                 <L en="Privacy" zh="私隱" />
               </Link>
