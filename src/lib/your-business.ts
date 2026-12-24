@@ -8,6 +8,8 @@
  * Figures are not stored here. Pages render prices from the pricing helper.
  */
 
+import { site } from "../site.ts";
+
 export type BusinessSlug = "takeaways" | "restaurants" | "cafes" | "bakeries" | "food-shops";
 
 export type BusinessCopy = {
@@ -27,6 +29,8 @@ export type BusinessCopy = {
   paymentZh: string;
   limitEn: string;
   limitZh: string;
+  /** Where "View the demo" goes: a demo shop of this kind, where Dan has one (DAN-230). */
+  demoUrl: string;
 };
 
 export const businesses: BusinessCopy[] = [
@@ -67,6 +71,7 @@ export const businesses: BusinessCopy[] = [
     limitEn:
       "Dan is not a marketplace, and it does not list the shop on Uber Eats or Just Eat. Dan does not book a courier. Customers who already know the shop order on the shop's own page.",
     limitZh: "Dan 不是交易平台，亦不會把店舖刊登於 Uber Eats 或 Just Eat。Dan 不代訂速遞。認識店舖的顧客，在店舖自己的網頁下單。",
+    demoUrl: site.takeawayDemoUrl,
   },
   {
     slug: "restaurants",
@@ -104,6 +109,7 @@ export const businesses: BusinessCopy[] = [
       "餐桌可以手機用銀行卡付款，或到櫃檯付款：用餐後付款，或在你開始準備前付款，由你設定。到櫃檯付款的訂單會標示為「未付款」，直至你標示為已付款。經 Dan 的銀行卡付款使用 Stripe Connect，記入店舖自己的帳戶，並結算至店舖。Dan 不代管款項。銀行轉賬須由你確認收款後，訂單方視為已付。",
     limitEn: "Dan takes orders. Table bookings are part of Dan Pro, a paid plan that is on the way.",
     limitZh: "Dan 負責接收訂單。訂座屬於即將推出的 Dan Pro 付費計劃。",
+    demoUrl: site.floorDemoUrl,
   },
   {
     slug: "cafes",
@@ -140,6 +146,7 @@ export const businesses: BusinessCopy[] = [
       "顧客可經 Dan 以銀行卡付款、到櫃檯付款，或銀行轉賬，視乎你為該下單方式所開放的選擇。自取預設先以銀行卡付款，除非你另行設定。銀行卡付款經 Stripe Connect 結算至店舖。Dan 不代管款項。",
     limitEn: "Table bookings are part of Dan Pro, a paid plan that is on the way. Dan does not run a separate shop for merchandise.",
     limitZh: "訂座屬於即將推出的 Dan Pro 付費計劃。Dan 不以另一個網店銷售精品。",
+    demoUrl: site.cafeDemoUrl,
   },
   {
     slug: "bakeries",
@@ -177,6 +184,7 @@ export const businesses: BusinessCopy[] = [
     limitEn:
       "Dan does not offer timed bake slots, subscription boxes or wholesale ordering. A real shop does not show a ready-by time.",
     limitZh: "Dan 不設按時段預訂烘烤、定期訂購或批發下單。正式營運的店舖不會顯示預計完成時間。",
+    demoUrl: site.demoUrl,
   },
   {
     slug: "food-shops",
@@ -213,6 +221,7 @@ export const businesses: BusinessCopy[] = [
     limitEn:
       "This is the shop's own ordering page, not a supermarket system. Dan does not offer warehouse stock control, subscriptions, or delivery by a marketplace.",
     limitZh: "這是店舖自己的下單網頁，而非超級市場系統。Dan 不提供倉庫存貨管理、定期訂購，或由平台代為外送。",
+    demoUrl: site.demoUrl,
   },
 ];
 

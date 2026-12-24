@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { businessBySlug, businesses } from "./your-business.ts";
 
@@ -54,4 +55,19 @@ test("no type is told to choose between collection and table service (DAN-143)",
   const restaurants = JSON.stringify(businessBySlug("restaurants"));
   assert.match(restaurants, /or both at once/);
   assert.match(restaurants, /同時採用兩者/);
+});
+
+test("each kind of shop opens a demo of its own kind (DAN-230)", () => {
+  const demo = (slug: string) => businessBySlug(slug)!.demoUrl;
+  // A restaurant has tables, so it opens on Elm & Co's floor plan.
+  assert.equal(demo("restaurants"), "https://online.dan.partners/shop/floor?demo=elm-and-co");
+  assert.equal(demo("cafes"), "https://online.dan.partners/shop/orders?demo=mill-lane");
+  assert.equal(demo("takeaways"), "https://online.dan.partners/shop/orders?demo=pearl-party");
+  // No demo shop is a bakery or a food shop: they keep the stall.
+  assert.equal(demo("bakeries"), "https://online.dan.partners/shop/orders?demo=1");
+  assert.equal(demo("food-shops"), "https://online.dan.partners/shop/orders?demo=1");
+
+  const page = readFileSync(new URL("../components/business-page.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(page, /site\.demoUrl/);
+  assert.equal(page.match(/demo=\{business\.demoUrl\}/g)?.length, 2, "both sets of buttons on the page");
 });

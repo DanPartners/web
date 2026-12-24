@@ -5,12 +5,11 @@ import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
 import { businesses, type BusinessCopy } from "@/lib/your-business";
-import { site } from "@/site";
 
-function Actions() {
+function Actions({ demo }: { demo: string }) {
   return (
     <div className="mt-6 flex flex-wrap gap-3">
-      <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
+      <a className="btn btn-seal" href={demo} target="_blank" rel="noopener noreferrer">
         <L en="View the demo" zh="查看示範" />
         <ArrowRight aria-hidden strokeWidth={2} />
       </a>
@@ -42,7 +41,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
             <p className="lead mb-0 mt-5">
               <L en={business.subEn} zh={business.subZh} />
             </p>
-            <Actions />
+            <Actions demo={business.demoUrl} />
           </div>
         </div>
       </section>
@@ -192,7 +191,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
             ))}
           </ul>
           <div className="reveal mt-12">
-            <Actions />
+            <Actions demo={business.demoUrl} />
             <p className="mb-0 mt-4 text-[0.9375rem]">
               <Link className="link" href="/#business">
                 <L en="Back to Your business" zh="返回「你的業務」" />

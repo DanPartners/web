@@ -140,6 +140,7 @@ All links live in `src/site.ts`:
 - `siteUrl`: this site's own address (`https://www.dan.partners`). The share image, `robots.txt` and `sitemap.xml` use it.
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
+- `floorDemoUrl`, `cafeDemoUrl`, `takeawayDemoUrl`: where "View the demo" goes on the pages for restaurants (Elm & Co's floor plan), cafés (Mill Lane Café's orders board) and takeaways (Pearl Party's). Bakeries and food shops have no demo shop of their own and open `demoUrl` (DAN-230).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the stall in the home page's demo. It is a collection order. Nothing is charged.
 - `orderOrigin`: the ordering site. The demo shops in `src/lib/demos.ts` and `src/lib/shop-picker.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
 - `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which takes the form to join Dan (see [Joining Dan](#joining-dan)), and serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.

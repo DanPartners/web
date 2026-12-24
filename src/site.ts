@@ -9,6 +9,9 @@
  *   demo at online.dan.partners). Opens without a sign-in when ?demo=1.
  * - floorDemoUrl: the floor plan of Elm & Co, the restaurant in the home
  *   page's demo. It opens without a sign-in too.
+ * - cafeDemoUrl, takeawayDemoUrl: the orders boards of Mill Lane Café and
+ *   Pearl Party, where "View the demo" goes on the pages for cafés and
+ *   takeaways (DAN-230). A restaurant's page opens floorDemoUrl.
  * - orderDemoUrl: the Takoyaki Party demo, the stall in the home page's
  *   demo. It is a collection order, and nothing is charged.
  * - orderOrigin: the ordering site. Demonstration shops and their paths are
@@ -24,6 +27,8 @@ export const site = {
   loginUrl: "https://online.dan.partners",
   demoUrl: "https://online.dan.partners/shop/orders?demo=1",
   floorDemoUrl: "https://online.dan.partners/shop/floor?demo=elm-and-co",
+  cafeDemoUrl: "https://online.dan.partners/shop/orders?demo=mill-lane",
+  takeawayDemoUrl: "https://online.dan.partners/shop/orders?demo=pearl-party",
   orderDemoUrl: "https://order.dan.partners/demo",
   orderOrigin: "https://order.dan.partners",
   cloudOrigin: "https://cloud.dan.partners",
