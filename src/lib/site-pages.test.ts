@@ -84,3 +84,41 @@ test("the home page shows six different features that have pages", () => {
   assert.equal(new Set(homeHighlights).size, 6);
   for (const slug of homeHighlights) assert.ok(featureBySlug(slug), slug);
 });
+
+// The page scrolls softly. Next.js turns that off while it changes page only when <html> says so,
+// and without it a link opened the next page and slid to its foot (DAN-211, text 45).
+test("a link to another page opens it at its top", () => {
+  const layout = readFileSync(new URL("layout.tsx", app), "utf8");
+  assert.match(layout, /<html\s[^>]*data-scroll-behavior="smooth"/);
+});
+
+// "Send us your menu" said nowhere how to send it (DAN-211, text 77).
+test("the pages that ask for a menu say where to send it", () => {
+  const line = readFileSync(new URL("send-menu.tsx", components), "utf8");
+  assert.match(line, /Email a photo or PDF of your menu to /);
+  assert.match(line, /請把餐牌的相片或 PDF 電郵至 /);
+  assert.match(line, /href=\{`mailto:\$\{site\.contactEmail\}`\}/);
+  assert.doesNotMatch(line, /@dan\.partners/);
+  for (const file of [new URL("page.tsx", app), new URL("contact/page.tsx", app), new URL("menu-setup.tsx", components)]) {
+    assert.match(readFileSync(file, "utf8"), /<SendMenu\b/, file.pathname);
+  }
+});
+
+// A mistyped address showed a black page with no logo, no Chinese and no link (DAN-232).
+test("a wrong address shows Dan's page, with a way on", () => {
+  const page = readFileSync(new URL("not-found.tsx", app), "utf8");
+  assert.match(page, /<SiteShell\b/);
+  for (const words of [
+    "There is no page here.",
+    "If you want to order from a shop, ask the shop for its link.",
+    "這裡沒有頁面。",
+    "如想向店舖點餐，請向店舖索取點餐連結。",
+    "Go to the home page",
+    "返回主頁",
+  ]) {
+    assert.ok(page.includes(words), words);
+  }
+  assert.match(page, /href="\/"/);
+  assert.match(page, /href="\/pricing"/);
+  assert.match(page, /href=\{site\.orderDemoUrl\}/);
+});

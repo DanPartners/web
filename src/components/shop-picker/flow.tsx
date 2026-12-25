@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { AddButton, AllergenMark, BillHead, BoardHead, Column, DishCard, MenuHead, OrderCard, OrderPage, PayButton, QuietCard, SectionHead, ShopBar, ShopHero, Sidebar, Slip, Ticker, type DrawnOrder, type Tone } from "@/components/counter-demo/parts";
+import { useContext, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
+import { AddButton, AllergenMark, BillHead, BoardHead, Column, DishCard, MenuHead, OrderCard, OrderPage, PayButton, QuietCard, SectionHead, ShopBar, ShopHero, Sidebar, Slip, Ticker, useNames, Words, type DrawnOrder, type Tone } from "@/components/counter-demo/parts";
 import "@/components/counter-demo/counter-demo.css";
 import type { Act } from "@/stageshow/kit/act";
 import { Badge } from "@/stageshow/kit/controls/Badge";
@@ -13,6 +13,8 @@ import { Phone } from "@/stageshow/kit/phone";
 import { Stage } from "@/stageshow/kit/stage";
 import { Window } from "@/stageshow/kit/window";
 import { L } from "@/components/l";
+import { readLang, subscribeLang, type Lang } from "@/lib/lang";
+import { PHONE_WORDS } from "@/lib/phone-words";
 import type { FlowDish, FlowShop, ShopType } from "@/lib/shop-picker";
 import { Bell, Floor, FloorCard } from "./floor";
 import "./shop-picker.css";
@@ -111,12 +113,13 @@ const colourOf = (shop: FlowShop) => ({ ["--shop" as string]: shop.colour }) as 
 
 /** A dish on a menu without photos: a row on one card. Without options, the + becomes how many. */
 function DishRow({ dish, added, target }: { dish: FlowDish; added: boolean; target?: string }) {
+  const [name, other] = useNames()(dish.nameEn, dish.nameZh);
   return (
     <li>
       <span className="sp-row__no">{dish.number}</span>
       <span className="sp-row__text">
-        <b>{dish.nameEn}</b>
-        <span>{dish.nameZh}</span>
+        <b>{name}</b>
+        <span>{other}</span>
         <span className="sp-row__says">{dish.descriptionEn}</span>
         <AllergenMark />
       </span>
@@ -168,25 +171,27 @@ function Menu({ shop, added = false }: { shop: FlowShop; added?: boolean }) {
 
 /** The customer's phone: the menu, the paper bill, and the order's own page once it is sent. On Dan Pro a table can call staff too. */
 function OrderingPhone({ shop, beat }: { shop: FlowShop; beat: Beat }) {
+  const words = useContext(Words);
+  const names = useNames();
   const order = orderFor(shop);
   const table = shop.pay === "counter" ? shop.tableEn : undefined;
   const sheet = beat >= 5 ? "sent" : beat >= 2 ? "open" : beat >= 1 ? "peek" : "none";
   return (
-    <div className="op" style={colourOf(shop)}>
-      <ShopBar shop={shop} says={shop.whereEn} end={shop.pro ? <DanPro /> : undefined} />
+    <div className="op" style={colourOf(shop)} lang={words === PHONE_WORDS.en ? "en" : "zh-Hant"}>
+      <ShopBar shop={shop} says={table ? words.eatIn(table) : words.collection} end={shop.pro ? <DanPro /> : undefined} />
       <Menu shop={shop} added={beat >= 1} />
       <div className="op-dim" data-on={sheet === "open" || sheet === "sent" || undefined} data-state={sheet} />
       <div className="op-sheet" data-state={sheet}>
         <div className="op-sheet__paper">
           <span className="op-sheet__handle" />
           <div className="op-sheet__head" data-target="bill">
-            <BillHead open={beat >= 2} count={1} total={order.total} says={beat >= 1 ? <Ticker>+ 1 × {order.lines[0]?.name}</Ticker> : null} shop={shop.nameEn} />
+            <BillHead open={beat >= 2} count={1} total={order.total} says={beat >= 1 ? <Ticker>+ 1 × {names(order.lines[0].name, order.lines[0].nameZh)[0]}</Ticker> : null} shop={names(shop.nameEn, shop.nameZh)[0]} />
           </div>
           <div className="op-slip">
             <Slip order={order} paid={beat >= 4} table={table} />
           </div>
-          <p className="op-hint">{table ? "Pay at the counter before you leave." : "Pay to send your order to the shop."}</p>
-          <PayButton state={beat >= 4 ? "done" : beat === 3 ? "busy" : "idle"} does={table ? "Send order" : `Pay ${order.total}`} did={table ? "Sent" : "Paid"} />
+          <p className="op-hint">{table ? words.payBeforeLeavingHint : words.payToSend}</p>
+          <PayButton state={beat >= 4 ? "done" : beat === 3 ? "busy" : "idle"} does={table ? words.send : words.pay(order.total)} did={table ? words.sent : words.paid} />
         </div>
       </div>
       <OrderPage on={beat >= 5} status={table || beat < 6 ? "new" : beat === 6 ? "preparing" : "ready"} order={order} table={table} />
@@ -208,6 +213,8 @@ const DanPro = () => (
  */
 function CallStaff({ beat }: { beat: Beat }) {
   const open = beat === 6;
+  const words = useContext(Words);
+  const [water] = words.calls;
   return (
     <>
       <div className="sp-dock" data-at={beat === 0 || beat >= 5 ? "foot" : beat === 1 ? "bill" : "away"}>
@@ -220,40 +227,40 @@ function CallStaff({ beat }: { beat: Beat }) {
             sent: (
               <span className="sp-said">
                 <i />
-                Water · Sent
+                {water} · {words.callSent}
               </span>
             ),
             seen: (
               <span className="sp-said" data-seen>
                 <Icon name="check" size={16} stroke={2.4} />
-                Water · Staff have seen it
+                {water} · {words.callSeen}
               </span>
             ),
           }}
         />
         <span className="sp-callbtn" data-target="call">
           <Bell />
-          Call staff
+          {words.callStaff}
         </span>
       </div>
       <div className="op-dim" data-on={open || undefined} />
       <div className="sp-call" data-open={open || undefined}>
         <div className="sp-call__top">
-          <b className="sp-call__title">What can we bring you?</b>
+          <b className="sp-call__title">{words.callTitle}</b>
           <span className="op-close">
             <Icon name="close" size={18} stroke={2.2} />
           </span>
         </div>
-        <p>Staff see it on their screen. You can keep ordering.</p>
+        <p>{words.callHint}</p>
         <ul>
-          {["Water", "Cutlery", "Napkins", "Someone to come over"].map((label) => (
-            <li key={label} data-target={label === "Water" ? "water" : undefined} data-on={(label === "Water" && beat >= 7) || undefined}>
+          {words.calls.map((label) => (
+            <li key={label} data-target={label === water ? "water" : undefined} data-on={(label === water && beat >= 7) || undefined}>
               {label}
             </li>
           ))}
         </ul>
-        <span className="sp-call__bill">Ask for the bill</span>
-        <p>Staff bring the bill to your table. You can still order until then.</p>
+        <span className="sp-call__bill">{words.askForBill}</span>
+        <p>{words.askForBillHint}</p>
       </div>
     </>
   );
@@ -392,6 +399,8 @@ const CAPTION = {
 export function ShopFlow({ type }: { type: ShopType }) {
   const host = useRef<HTMLDivElement>(null);
   const ready = useFaces(host);
+  // The stage is drawn only in the browser, so its words can follow the page's language (DAN-231).
+  const lang = useSyncExternalStore(subscribeLang, readLang, () => "en" as Lang);
   const counter = type.flow.pay === "counter";
   const caption = CAPTION[type.flow.pay];
   return (
@@ -408,7 +417,8 @@ export function ShopFlow({ type }: { type: ShopType }) {
         </span>
         {ready ? (
           <Stage<S>
-            key={type.id}
+            // In another language the story starts again, measured afresh.
+            key={`${type.id}-${lang}`}
             width={WIDE.width}
             height={WIDE.height}
             compact={{ below: 940, width: COMPACT.width, height: type.floor ? COMPACT.heightWithFloor : COMPACT.height }}
@@ -419,7 +429,11 @@ export function ShopFlow({ type }: { type: ShopType }) {
             cursor={{ at: { wide: "rest", compact: "rest" }, idle: 500 }}
             className="dc"
           >
-            {(s, _rect, layout) => <Scene type={type} s={s} layout={layout} />}
+            {(s, _rect, layout) => (
+              <Words.Provider value={PHONE_WORDS[lang]}>
+                <Scene type={type} s={s} layout={layout} />
+              </Words.Provider>
+            )}
           </Stage>
         ) : (
           <div className="dc-hold" />

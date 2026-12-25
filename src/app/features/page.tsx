@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DashboardLink } from "@/components/dashboard-link";
 import { DanMcp } from "@/components/dan-mcp";
 import { FeatureGroupList } from "@/components/feature-list";
 import { L } from "@/components/l";
@@ -93,10 +94,10 @@ export default function FeaturesPage() {
             </span>
           </p>
           <div className="reveal mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
+            <DashboardLink className="btn btn-seal" href={site.demoUrl}>
               <L en="View the demo" zh="查看示範" />
               <ArrowRight aria-hidden strokeWidth={2} />
-            </a>
+            </DashboardLink>
             <Link className="link font-medium" href="/pricing#plans">
               <L en="Compare the plans" zh="比較各計劃" />
             </Link>

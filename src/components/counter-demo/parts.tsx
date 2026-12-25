@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { Badge } from '@/stageshow/kit/controls/Badge'
 import { Button } from '@/stageshow/kit/controls/Button'
 import { Segmented } from '@/stageshow/kit/controls/Segmented'
@@ -8,6 +8,7 @@ import { States } from '@/stageshow/kit/motion/States'
 import { Icon } from '@/stageshow/kit/parts/Icon'
 import { Spinner } from '@/stageshow/kit/parts/Spinner'
 import { Bar } from '@/stageshow/kit/window'
+import { PHONE_WORDS } from '@/lib/phone-words'
 
 // Dan's two apps as the home page draws them: the customer's phone, after the
 // ordering site (DanPartners/order: menu-screen.tsx, bill-sheet.tsx,
@@ -26,7 +27,7 @@ export type Status = 'new' | 'preparing' | 'ready'
 export type DrawnOrder = {
   /** It is part of the illustration, not a count of orders. */
   no: string
-  shop: { nameEn: string; colour: string }
+  shop: { nameEn: string; nameZh: string; colour: string }
   lines: readonly { qty: number; number: number; name: string; nameZh: string; price: string; thumb?: string }[]
   total: string
 }
@@ -184,6 +185,15 @@ export const Sidebar = () => (
 
 /* ---- The customer's phone ---- */
 
+/** The words the phone is drawn with: the page's language (DAN-231). The board stays as it is. */
+export const Words = createContext(PHONE_WORDS.en)
+
+/** A name in the language being read, then in the other, as the ordering site shows the two. */
+export function useNames() {
+  const chinese = useContext(Words) === PHONE_WORDS['zh-Hant']
+  return (en: string, zh: string): [string, string] => (chinese ? [zh, en] : [en, zh])
+}
+
 /** The arrow on the ordering site's main button */
 export function Arrow() {
   return (
@@ -223,13 +233,15 @@ function Plus() {
 /** The shop's own bar: its logo, its name in both languages, and what the
  * order is for. `end` takes the place of the language switch. */
 export function ShopBar({ shop, says, end }: { shop: { nameEn: string; nameZh: string; logo: string }; says: string; end?: ReactNode }) {
+  const [name, other] = useNames()(shop.nameEn, shop.nameZh)
+  const Now = useContext(Words) === PHONE_WORDS.en ? { en: 'b', zh: 'span' } as const : { en: 'span', zh: 'b' } as const
   return (
     <header className="op-bar">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={shop.logo} alt="" width={44} height={44} />
       <span className="op-bar__who">
         <span className="op-bar__name">
-          {shop.nameEn} <i>{shop.nameZh}</i>
+          {name} <i>{other}</i>
         </span>
         <span className="op-bar__for">
           <i className="op-dot" />
@@ -238,8 +250,8 @@ export function ShopBar({ shop, says, end }: { shop: { nameEn: string; nameZh: s
       </span>
       {end ?? (
         <span className="op-lang">
-          <b>EN</b>
-          <span>中文</span>
+          <Now.en>EN</Now.en>
+          <Now.zh>中文</Now.zh>
         </span>
       )}
     </header>
@@ -249,17 +261,19 @@ export function ShopBar({ shop, says, end }: { shop: { nameEn: string; nameZh: s
 /** The shop's banner, as short as the ordering site's: its names on its own colour, that it is open, and where it is.
  * A guest at a table also reads that the order is brought to them. */
 export function ShopHero({ shop }: { shop: { nameEn: string; nameZh: string; tableLineEn?: string; address?: string; phone?: string } }) {
+  const words = useContext(Words)
+  const [name, other] = useNames()(shop.nameEn, shop.nameZh)
   return (
     <section className="op-hero">
       <div className="op-hero__names">
-        <strong>{shop.nameEn}</strong>
-        <span className="op-hero__zh">{shop.nameZh}</span>
+        <strong>{name}</strong>
+        <span className="op-hero__zh">{other}</span>
       </div>
-      {shop.tableLineEn && <p>{shop.tableLineEn}</p>}
+      {shop.tableLineEn && <p>{words.tableLine}</p>}
       <div className="op-hero__facts">
         <span className="op-open">
           <i />
-          Open now
+          {words.openNow}
         </span>
         {shop.address && <span>{shop.address}</span>}
         {shop.phone && <span className="op-hero__phone">{shop.phone}</span>}
@@ -272,6 +286,7 @@ type Name = { en: string; zh: string }
 
 /** The menu's categories, with the one in view raised, and that one's title over its dishes */
 export function MenuHead({ tabs, on = 0, count }: { tabs: readonly [Name, Name]; on?: 0 | 1; count: number }) {
+  const names = useNames()
   return (
     <>
       <nav className="op-tabs">
@@ -279,11 +294,11 @@ export function MenuHead({ tabs, on = 0, count }: { tabs: readonly [Name, Name];
           {tabs.map((tab, i) =>
             i === on ? (
               <b key={tab.en}>
-                {tab.en} <i>{tab.zh}</i>
+                {names(tab.en, tab.zh)[0]} <i>{names(tab.en, tab.zh)[1]}</i>
               </b>
             ) : (
               <span key={tab.en}>
-                {tab.en} <i>{tab.zh}</i>
+                {names(tab.en, tab.zh)[0]} <i>{names(tab.en, tab.zh)[1]}</i>
               </span>
             ),
           )}
@@ -299,23 +314,28 @@ export function MenuHead({ tabs, on = 0, count }: { tabs: readonly [Name, Name];
 
 /** A category's name over its dishes, with how many it holds */
 export function SectionHead({ name, count }: { name: Name; count: number }) {
+  const words = useContext(Words)
+  const [first, other] = useNames()(name.en, name.zh)
   return (
     <div className="op-sec">
       <b>
-        {name.en} <i>{name.zh}</i>
+        {first} <i>{other}</i>
       </b>
-      <span>{count} on the menu</span>
+      <span>{words.onMenu(count)}</span>
     </div>
   )
 }
 
 /** "Allergens", on a dish that lists them */
-export const AllergenMark = () => (
-  <span className="op-dish__mark">
-    <InfoGlyph />
-    Allergens
-  </span>
-)
+export function AllergenMark() {
+  const words = useContext(Words)
+  return (
+    <span className="op-dish__mark">
+      <InfoGlyph />
+      {words.allergens}
+    </span>
+  )
+}
 
 /** The round + that adds a dish */
 export const AddButton = ({ target }: { target?: string }) => (
@@ -326,23 +346,22 @@ export const AddButton = ({ target }: { target?: string }) => (
 
 /** A dish as a card with its photo, on a menu that has photos. One with choices is priced from its cheapest. */
 export function DishCard({ dish, added, target }: { dish: { number: number; name: string; nameZh: string; price: string; thumb: string; plain?: boolean }; added: boolean; target?: string }) {
+  const words = useContext(Words)
+  const [name, other] = useNames()(dish.name, dish.nameZh)
   return (
     <li>
       <div className="op-dish__photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={dish.thumb} alt="" width={163} height={163} />
         <span className="op-dish__no">{dish.number}</span>
-        {added && <span className="op-dish__in">1 in your order</span>}
+        {added && <span className="op-dish__in">{words.inOrder(1)}</span>}
       </div>
       <div className="op-dish__text">
-        <span className="op-dish__name">{dish.name}</span>
-        <span className="op-dish__zh">{dish.nameZh}</span>
+        <span className="op-dish__name">{name}</span>
+        <span className="op-dish__zh">{other}</span>
         <AllergenMark />
         <span className="op-dish__foot">
-          <span>
-            {dish.plain ? '' : 'from '}
-            {dish.price}
-          </span>
+          <span>{dish.plain ? dish.price : words.from(dish.price)}</span>
           <AddButton target={target} />
         </span>
       </div>
@@ -352,6 +371,7 @@ export function DishCard({ dish, added, target }: { dish: { number: number; name
 
 /** The top of the bill: at the foot of the menu how many and how much, and once it is open what it is */
 export function BillHead({ open, count, total, says, shop }: { open: boolean; count: number; total: string; says: ReactNode; shop: string }) {
+  const words = useContext(Words)
   return (
     <States
       value={open ? 'open' : 'peek'}
@@ -360,7 +380,7 @@ export function BillHead({ open, count, total, says, shop }: { open: boolean; co
           <span className="op-peek">
             <span>
               <b>
-                Your bill · <Roll>{count === 1 ? '1 item' : `${count} items`}</Roll>
+                {words.yourBill} · <Roll>{words.items(count)}</Roll>
               </b>
               <span className="op-peek__hint">{says}</span>
             </span>
@@ -372,8 +392,10 @@ export function BillHead({ open, count, total, says, shop }: { open: boolean; co
         open: (
           <span className="op-peek">
             <span>
-              <b>Your bill</b>
-              <span className="op-peek__hint">{shop} · Not sent yet</span>
+              <b>{words.yourBill}</b>
+              <span className="op-peek__hint">
+                {shop} · {words.notSent}
+              </span>
             </span>
             <span className="op-close">
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
@@ -425,38 +447,34 @@ export function PayButton({ state, does, did }: { state: Pay; does: string; did:
  * names its table, and is stamped Sent: it is paid for at the counter.
  */
 export function Slip({ order, paid, table }: { order: DrawnOrder; paid: boolean; table?: string }) {
+  const words = useContext(Words)
+  const names = useNames()
+  const at = table && words.table(table)
   return (
     <div className="dc-bill" style={{ ['--shop' as string]: order.shop.colour }}>
-      <p className="dc-bill__shop">{order.shop.nameEn}</p>
+      <p className="dc-bill__shop">{names(order.shop.nameEn, order.shop.nameZh)[0]}</p>
       <p className="dc-bill__what">
-        <States value={paid ? 'paid' : 'bill'} states={{ bill: table ?? 'Number given once paid', paid: `Order ${order.no} · ${table ?? 'Collection'}` }} />
+        <States value={paid ? 'paid' : 'bill'} states={{ bill: at ?? words.awaitingNumber, paid: words.orderLine(order.no, at ?? words.collectionWay) }} />
       </p>
       <ul className="dc-bill__lines">
         {order.lines.map((l) => (
           <li key={l.name}>
             <span>
-              <b>{l.qty} ×</b> {l.name}
+              <b>{l.qty} ×</b> {names(l.name, l.nameZh)[0]}
             </span>
             <span>{l.price}</span>
           </li>
         ))}
       </ul>
       <p className="dc-bill__total">
-        <span>Total</span>
+        <span>{words.total}</span>
         <strong>{order.total}</strong>
       </p>
-      {paid && <span className="dc-stamp">{table ? 'Sent' : 'Paid'}</span>}
+      {paid && <span className="dc-stamp">{table ? words.sent : words.paid}</span>}
     </div>
   )
 }
 
-const STATUS_SAYS: Record<Status, string> = {
-  new: 'Sent. Waiting for the shop to accept it.',
-  preparing: 'Your order: being prepared.',
-  ready: 'Ready to collect.',
-}
-const STATIONS = ['Received', 'Being prepared', 'Ready to collect', 'Collected']
-const TABLE_STATIONS = ['Received', 'Being prepared', 'On its way', 'Served']
 const STATION: Record<Status, number> = { new: 0, preparing: 1, ready: 2 }
 
 /** How full a stage's bar is once it is reached: being prepared goes on for a while, so its bar is part of the way */
@@ -468,16 +486,19 @@ const REACHED = [1, 0.6, 1, 1]
  * the shop's colour over the top. To pay at the counter, the card says how
  * much, under the number. */
 export function OrderPage({ on, status, order, table }: { on: boolean; status: Status; order: DrawnOrder; table?: string }) {
+  const words = useContext(Words)
+  const names = useNames()
   const at = STATION[status]
   const photo = order.lines[0]?.thumb
+  const where = table && words.table(table)
   return (
     <div className="op-status" data-on={on || undefined}>
       <Collapse open={status === 'ready'} reveal="drop">
         <div className="op-ready-gap">
           <section className="op-ready">
             <span className="op-ready__text">
-              <strong>Ready</strong>
-              <span>Show {order.no} at the counter to collect it.</span>
+              <strong>{words.ready}</strong>
+              <span>{words.showAtCounter(order.no)}</span>
             </span>
             <span className="op-ready__no">{order.no}</span>
           </section>
@@ -502,24 +523,24 @@ export function OrderPage({ on, status, order, table }: { on: boolean; status: S
               <strong className="op-track__no">{order.no}</strong>
               <span className="op-live">
                 <i />
-                Live
+                {words.live}
               </span>
             </div>
             <p className="op-track__says">
-              <States align="start" value={status} states={STATUS_SAYS} />
+              <States align="start" value={status} states={words.says} />
             </p>
-            {table && <p className="op-track__table">Eat in · {table}</p>}
+            {table && <p className="op-track__table">{words.eatIn(table)}</p>}
           </div>
         </div>
         {table && (
           <p className="op-topay">
-            <b>Pay at the counter before you leave</b>
+            <b>{words.payBeforeLeaving}</b>
             <strong>{order.total}</strong>
           </p>
         )}
         {/* The shop's colour on the way, green once it is ready */}
         <ol className="op-stations" data-ready={at >= 2 || undefined}>
-          {(table ? TABLE_STATIONS : STATIONS).map((label, i) => (
+          {(table ? words.tableStations : words.stations).map((label, i) => (
             <li key={label} data-state={i < at ? 'done' : i === at ? 'now' : undefined}>
               <span className="op-stations__bar">
                 <span style={{ transform: `translateX(${((i < at ? 1 : i === at ? REACHED[i] : 0) - 1) * 100}%)` }} />
@@ -531,22 +552,20 @@ export function OrderPage({ on, status, order, table }: { on: boolean; status: S
       </section>
       <section className="op-bill">
         <div className="op-bill__paper">
-          <p className="op-bill__title">Bill</p>
-          <p className="op-bill__how">
-            Order {order.no} · {table ?? 'Collection'}
-          </p>
+          <p className="op-bill__title">{words.bill}</p>
+          <p className="op-bill__how">{words.orderLine(order.no, where ?? words.collectionWay)}</p>
           <ul>
             {order.lines.map((l) => (
               <li key={l.name}>
                 <span>
-                  {l.qty} × {l.name}
+                  {l.qty} × {names(l.name, l.nameZh)[0]}
                 </span>
                 <b>{l.price}</b>
               </li>
             ))}
           </ul>
           <p className="op-bill__total">
-            <span>Total</span>
+            <span>{words.total}</span>
             <strong>{order.total}</strong>
           </p>
         </div>

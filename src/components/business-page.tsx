@@ -1,19 +1,19 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { DashboardLink } from "@/components/dashboard-link";
 import { L } from "@/components/l";
 import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
 import { businesses, type BusinessCopy } from "@/lib/your-business";
-import { site } from "@/site";
 
-function Actions() {
+function Actions({ demo }: { demo: string }) {
   return (
     <div className="mt-6 flex flex-wrap gap-3">
-      <a className="btn btn-seal" href={site.demoUrl} target="_blank" rel="noopener noreferrer">
+      <DashboardLink className="btn btn-seal" href={demo}>
         <L en="View the demo" zh="查看示範" />
         <ArrowRight aria-hidden strokeWidth={2} />
-      </a>
+      </DashboardLink>
       <Link className="btn btn-ink" href="/contact">
         <L en="Get in touch" zh="與我們聯絡" />
       </Link>
@@ -42,7 +42,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
             <p className="lead mb-0 mt-5">
               <L en={business.subEn} zh={business.subZh} />
             </p>
-            <Actions />
+            <Actions demo={business.demoUrl} />
           </div>
         </div>
       </section>
@@ -192,7 +192,7 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
             ))}
           </ul>
           <div className="reveal mt-12">
-            <Actions />
+            <Actions demo={business.demoUrl} />
             <p className="mb-0 mt-4 text-[0.9375rem]">
               <Link className="link" href="/#business">
                 <L en="Back to Your business" zh="返回「你的業務」" />

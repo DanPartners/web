@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/pricing.test.ts src/lib/plans.test.ts src/lib/your-business.test.ts src/lib/demos.test.ts src/lib/works-with.test.ts src/lib/features.test.ts src/lib/shop-picker.test.ts src/lib/zh-font.test.ts src/lib/site-pages.test.ts src/lib/faq.test.ts src/lib/join.test.ts"
+    "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/pricing.test.ts src/lib/plans.test.ts src/lib/your-business.test.ts src/lib/demos.test.ts src/lib/works-with.test.ts src/lib/features.test.ts src/lib/shop-picker.test.ts src/lib/zh-font.test.ts src/lib/site-pages.test.ts src/lib/faq.test.ts src/lib/join.test.ts src/lib/lang.test.ts src/lib/phone-words.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

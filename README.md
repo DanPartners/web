@@ -46,11 +46,13 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 
 **On a phone or a tablet** (under 1024px) the five links are in a menu, `src/components/site-menu.tsx`. It is a `<details>`, so it opens before the page's code has arrived. Escape, a link, a tap anywhere else, or leaving it with the keyboard closes it. Under 640px Log in moves into the menu, and the language switch is one button that says the other language. The header stays one row, 64px tall, from 320px up in both languages: the demo on the first screen depends on it, so measure again after adding anything. On a phone it hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on or its menu is open.
 
+**A wrong address** shows `src/app/not-found.tsx`: the site's own frame, in both languages, with a 404. It links to the home page, Pricing and the demo shop, and tells a customer to ask the shop for its link.
+
 **Old links still work.** A link to a home part that moved, such as `/#eat-in` or `/#mcp`, is sent on to its new place (`/how-it-works/#eat-in`, `/features/#mcp`) by a one-line script in the home page. `/#how`, `/#features`, `/#pricing`, `/#business` and `/#contact` still land on the home summary.
 
 **Feature cards pre-load on intent.** The cards link with `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to a card, not as soon as it scrolls into view, because each feature page carries a large screenshot.
 
-`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, and that the six home cards are real features.
+`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, that the six home cards are real features, that the pages which ask for a menu say where to send it, that a wrong address has its page, and that `<html>` says it scrolls softly, so that a link to another page opens it at its top.
 
 ## The demo
 
@@ -66,6 +68,8 @@ A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picke
 | Restaurant | Elm & Co (`order.dan.partners/elm-and-co`), which is drawn and marked as the Dan Pro restaurant, and The Oak Room (`order.dan.partners/the-oak-room`) on Dan Basic |
 
 The copy and the links live in `src/lib/shop-picker.ts`.
+
+The phone speaks the page's language (DAN-231). Dan's own words on it are in `src/lib/phone-words.ts`, each the ordering site's word for the same thing, and a shop's names are shown with the page's language first, as the ordering site shows them. A dish's description and a shop's address are the shop's own words and are shown as the demo shop has them. Switching the language starts the story again. The orders board and the floor plan beside the phone are drawn as before.
 
 It has two designs and picks one from the width of its column: wide from 940px (the phone over the orders board, or the floor plan) and compact below (the phone alone, and for a restaurant a small card of its floor plan under it), shown centred and no wider than 480px from 560px. `flow.tsx` is the story, and `floor.tsx` the floor plan. What the phone and the board look like is in `src/components/counter-demo` (`parts.tsx` and `counter-demo.css`), so when the apps change, the drawing is changed once. The phone is drawn after the real ordering site (DanPartners/order), and the board and the floor plan after the real dashboard (DanPartners/dashboard), in the look of 22 Dec 2026 (DAN-191). The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.sp-demo` in `shop-picker.css` keeps the wide design from starting before the page's wide padding, at 1020px.
 
@@ -138,11 +142,12 @@ All links live in `src/site.ts`:
 - `siteUrl`: this site's own address (`https://www.dan.partners`). The share image, `robots.txt` and `sitemap.xml` use it.
 - `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
+- `floorDemoUrl`, `cafeDemoUrl`, `takeawayDemoUrl`: where "View the demo" goes on the pages for restaurants (Elm & Co's floor plan), cafés (Mill Lane Café's orders board) and takeaways (Pearl Party's). Bakeries and food shops have no demo shop of their own and open `demoUrl` (DAN-230).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the stall in the home page's demo. It is a collection order. Nothing is charged.
 - `orderOrigin`: the ordering site. The demo shops in `src/lib/demos.ts` and `src/lib/shop-picker.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
 - `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which takes the form to join Dan (see [Joining Dan](#joining-dan)), and serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
-- `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app. The form to join Dan and `/privacy` give it too.
+- `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app. The form to join Dan and `/privacy` give it too. It is also where a shop emails its menu: `src/components/send-menu.tsx` says so under "Send us your menu" (the home page and `/how-it-works/`) and at the top of `/contact`.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
 - `email`: an address. Empty hides the button.
 
@@ -157,11 +162,11 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 
 ## Language
 
-The page holds both languages and `<html lang>` picks one. The EN / 中文 switch is remembered in `localStorage` (failures are ignored). The Chinese copy is a draft and still needs checking by a Cantonese speaker.
+The page holds both languages and `<html lang>` picks one (`src/lib/lang.ts`). The EN / 中文 switch is remembered in `localStorage` (failures are ignored), and a choice made by hand always wins. With none saved, a device whose first language is any kind of Chinese starts in Traditional Chinese, and anything else in English (DAN-231). A script in `<head>` sets it before the first paint; the page as built, which search engines and link previews read, is English. Every link to the dashboard is a `<DashboardLink>`, which adds `?lang=zh` or `?lang=en`, the language being read, to the address; `src/lib/lang.test.ts` fails on a plain `<a>` to it. The Chinese copy is a draft and still needs checking by a Cantonese speaker.
 
 ### Chinese font
 
-The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 964 in six files, 288 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 420 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
+The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 968 in six files, 289 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 420 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
 
 `src/lib/zh-font.test.ts` fails when the source has a character the files do not cover. After adding Chinese copy, rebuild them (fonttools and brotli; the font is `ofl/notosanstc` in github.com/google/fonts). A rebuild keeps every character already in the files and only adds:
 

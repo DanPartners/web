@@ -5,6 +5,7 @@ import { FeatureCard } from "@/components/feature-page";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { L } from "@/components/l";
 import { setupPoints } from "@/components/menu-setup";
+import { SendMenu } from "@/components/send-menu";
 import { OrderFlow } from "@/components/order-flow";
 import { ShopPicker } from "@/components/shop-picker/shop-picker";
 import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
@@ -259,6 +260,8 @@ export default async function Home() {
             <h3 className="m-0 mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em]">
               <L en="Send us your menu. We'll do the rest." zh="請把餐牌交給我們。其餘由我們完成。" />
             </h3>
+            {/* On the dark band, where the usual underline, in ink, would not show. */}
+            <SendMenu className="mb-0 mt-4 leading-relaxed text-paper/75 [&_a]:decoration-paper/50" />
             <ul className="m-0 mt-6 grid list-none gap-3 p-0">
               {setupPoints.map((point) => (
                 <li key={point.en} className="flex items-start gap-3">

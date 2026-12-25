@@ -445,6 +445,13 @@
     font-style: normal;
   }
 
+  /* In Chinese the site's own Chinese font comes after the Latin ones (DAN-231) */
+  .op[lang='zh-Hant'] {
+    --dc-font: var(--font-dm-sans, 'DM Sans'), var(--font-zh);
+    --dc-display: var(--font-bricolage, 'Bricolage Grotesque'), var(--font-dm-sans, 'DM Sans'), var(--font-zh);
+    letter-spacing: 0;
+  }
+
   .op-bar {
     display: flex;
     align-items: center;
