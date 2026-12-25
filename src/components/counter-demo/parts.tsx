@@ -414,16 +414,16 @@ export const Ticker = ({ children }: { children: ReactNode }) => <span className
 
 export type Pay = 'idle' | 'busy' | 'done'
 
-/** The bill's one next step: what it does, then a spinner, then what it did, in green */
-export function PayButton({ state, does, did }: { state: Pay; does: string; did: string }) {
+/** The bill's one next step: what it does, then a spinner, then what it did, in green. `long`: its words take two lines, smaller, as on the ordering page */
+export function PayButton({ state, does, did, long = false }: { state: Pay; does: string; did: string; long?: boolean }) {
   return (
-    <div className="op-pay" data-target="pay" data-state={state}>
+    <div className="op-pay" data-target="pay" data-state={state} data-long={long || undefined}>
       <States
         value={state}
         states={{
           idle: (
             <span className="op-pay__label">
-              {does}
+              <span>{does}</span>
               <Arrow />
             </span>
           ),

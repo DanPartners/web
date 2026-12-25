@@ -191,7 +191,7 @@ function OrderingPhone({ shop, beat }: { shop: FlowShop; beat: Beat }) {
             <Slip order={order} paid={beat >= 4} table={table} />
           </div>
           <p className="op-hint">{table ? words.payBeforeLeavingHint : words.payToSend}</p>
-          <PayButton state={beat >= 4 ? "done" : beat === 3 ? "busy" : "idle"} does={table ? words.send : words.pay(order.total)} did={table ? words.sent : words.paid} />
+          <PayButton state={beat >= 4 ? "done" : beat === 3 ? "busy" : "idle"} does={table ? words.send(order.total) : words.pay(order.total)} long={Boolean(table)} did={table ? words.sent : words.paid} />
         </div>
       </div>
       <OrderPage on={beat >= 5} status={table || beat < 6 ? "new" : beat === 6 ? "preparing" : "ready"} order={order} table={table} />

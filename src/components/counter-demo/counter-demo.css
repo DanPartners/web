@@ -1217,6 +1217,19 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .op-pay[data-long] .op-pay__label {
+    padding: 0 16px;
+    font-size: 16px;
+    text-align: center;
+    text-wrap: balance;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .op-pay[data-long] .op-pay__label svg {
+    flex: none;
+  }
+
   /* ---- The paper bill. Every size is in em: its font size sets how large it
      is drawn ---- */
 

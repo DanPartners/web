@@ -30,7 +30,8 @@ test("the Chinese words are the ordering site's own (DAN-231)", () => {
   assert.equal(zh.awaitingNumber, "付款後會有號碼");
   assert.equal(zh.total, "總數");
   assert.equal(zh.payToSend, "付款後，訂單便會送到店舖。");
-  assert.equal(zh.pay("£4.50"), "付款 £4.50");
+  assert.equal(zh.pay("£4.50"), "立即支付 £4.50");
+  assert.equal(zh.send("£4.50"), "落單，並於離開前到櫃檯支付 £4.50");
   assert.equal(zh.openNow, "營業中");
   assert.equal(zh.onMenu(3), "餐牌上有 3 款");
   assert.equal(zh.from("£4.50"), "£4.50 起");
@@ -44,7 +45,8 @@ test("the English phone says what it said (DAN-231)", () => {
   const en = PHONE_WORDS.en;
   assert.equal(en.collection, "Order for collection");
   assert.equal(en.items(2), "2 items");
-  assert.equal(en.pay("£4.50"), "Pay £4.50");
+  assert.equal(en.pay("£4.50"), "Pay £4.50 now");
+  assert.equal(en.send("£4.50"), "Place order and pay £4.50 at the counter before you leave");
   assert.equal(en.payToSend, "Pay to send your order to the shop.");
   assert.equal(en.orderLine("#1857", en.collectionWay), "Order #1857 · Collection");
   // The table's name comes from the shop drawn, in its own English.

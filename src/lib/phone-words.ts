@@ -29,7 +29,7 @@ export type PhoneWords = {
   payBeforeLeaving: string;
   payBeforeLeavingHint: string;
   pay: (total: string) => string;
-  send: string;
+  send: (total: string) => string;
   ready: string;
   showAtCounter: (number: string) => string;
   live: string;
@@ -71,8 +71,8 @@ export const PHONE_WORDS: Record<Lang, PhoneWords> = {
     payToSend: "Pay to send your order to the shop.",
     payBeforeLeaving: "Pay at the counter before you leave",
     payBeforeLeavingHint: "Pay at the counter before you leave.",
-    pay: (total) => `Pay ${total}`,
-    send: "Send order",
+    pay: (total) => `Pay ${total} now`,
+    send: (total) => `Place order and pay ${total} at the counter before you leave`,
     ready: "Ready",
     showAtCounter: (number) => `Show ${number} at the counter to collect it.`,
     live: "Live",
@@ -111,8 +111,8 @@ export const PHONE_WORDS: Record<Lang, PhoneWords> = {
     payToSend: "付款後，訂單便會送到店舖。",
     payBeforeLeaving: "用餐後到櫃檯付款",
     payBeforeLeavingHint: "用餐後到櫃檯付款。",
-    pay: (total) => `付款 ${total}`,
-    send: "送出訂單",
+    pay: (total) => `立即支付 ${total}`,
+    send: (total) => `落單，並於離開前到櫃檯支付 ${total}`,
     ready: "已做好",
     showAtCounter: (number) => `請在櫃枱出示 ${number} 取餐。`,
     live: "即時",

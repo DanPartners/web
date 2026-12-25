@@ -277,8 +277,8 @@ export const privacyParts: readonly LegalPart[] = [
             zh: "下單網頁會在你的瀏覽器儲存：你的購物籃及語言、文字大小、店舖的顏色、最近一張訂單的連結、防止重複提交同一訂單的隨機代碼，以及（如你要求提示）提示所屬的訂單。在你關閉分頁前，亦會儲存你的餐桌、你在該桌提交的內容、你選擇自取或外送，以及你剛提交或付款的訂單。",
           },
           {
-            en: "At a shop that takes payment through Stripe, the page connects to Stripe before you pay, even if you then pay another way. Stripe gets your internet address, and may set its own cookies, to prevent fraud and, for Link, to recognise you.",
-            zh: "如店舖經 Stripe 收款，網頁會在你付款前連接 Stripe，即使你其後以其他方式付款。Stripe 會取得你的網絡地址，並可能設置其自己的 cookies，以防止欺詐，以及為 Link 識別你。",
+            en: "At a shop that takes payment through Stripe, the page connects to Stripe when you come to pay online, and not before. Stripe gets your internet address, and may set its own cookies, to prevent fraud and, for Link, to recognise you.",
+            zh: "如店舖經 Stripe 收款，網頁只會在你進行網上付款時才連接 Stripe。Stripe 會取得你的網絡地址，並可能設置其自己的 cookies，以防止欺詐，以及為 Link 識別你。",
           },
           {
             en: "The dashboard keeps your sign-in, your language and your choices for that device.",
