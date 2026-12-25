@@ -7,19 +7,18 @@ import { Roll } from '@/stageshow/kit/motion/Roll'
 import { States } from '@/stageshow/kit/motion/States'
 import { Icon } from '@/stageshow/kit/parts/Icon'
 import { Spinner } from '@/stageshow/kit/parts/Spinner'
-import { Bar } from '@/stageshow/kit/window'
 import { PHONE_WORDS } from '@/lib/phone-words'
+import type { BoardOrder, BoardTab } from '@/lib/shop-picker'
 
 // Dan's two apps as the home page draws them: the customer's phone, after the
 // ordering site (DanPartners/order: menu-screen.tsx, bill-sheet.tsx,
-// order-status.tsx), and the shop's orders board, after the dashboard
-// (DanPartners/dashboard: orders-board.tsx). The demo the page opens with
-// (shop-picker/flow.tsx) is made of these parts for every kind of shop, so a
-// change to how the apps look is made here once. Their styles are in
-// counter-demo.css, under the class `dc`.
+// order-status.tsx), and the shop's orders board as a small tablet shows it,
+// after the dashboard (DanPartners/dashboard: orders-board.tsx, under 768px).
+// Both are drawn in their app's own points and scaled by the device they are
+// on. The demo the page opens with (shop-picker/flow.tsx) is made of these
+// parts for every kind of shop, so a change to how the apps look is made here
+// once. Their styles are in counter-demo.css, under the class `dc`.
 
-/** Where an order is on the shop's board */
-export type Tone = 'new' | 'prep' | 'ready'
 /** Where an order is, as the customer's phone tells it */
 export type Status = 'new' | 'preparing' | 'ready'
 
@@ -32,50 +31,54 @@ export type DrawnOrder = {
   total: string
 }
 
-/* ---- The shop's board ---- */
+/* ---- The shop's orders board ---- */
 
-/** Paid, in green, beside an order's number: the board's own tag */
-export const Paid = () => (
-  <Badge tone="success" className="dc-paid">
-    Paid
-  </Badge>
-)
+/** The story's order as the board has it */
+export const onBoard = (order: DrawnOrder): BoardOrder => ({
+  no: order.no,
+  at: '12:41 (now)',
+  lines: order.lines.map(({ number, name, nameZh, qty }) => ({ number, nameEn: name, nameZh, qty })),
+  total: order.total,
+})
 
-/** The order the story is about, as it is drawn in a column and between two,
- * after the dashboard's ticket: the number with Paid beside it, its stage as a
- * dot, each item by its number with both names, and one row at the foot: the
- * total, and the one step it waits for. That reads as the column asks: Accept
- * in New, Ready once it is being prepared, Collected once it is ready. */
-export function OrderCard({ tone, ready = false, names, order }: { tone: Tone; ready?: boolean; names?: { action?: string }; order: DrawnOrder }) {
-  const action = tone === 'ready' ? 'collect' : tone === 'prep' && ready ? 'ready' : 'accept'
+/** The one step an order waits for, as its tab asks: Accept in New, Ready once it is being prepared, Collected once it is ready */
+const STEP: Record<BoardTab, string> = { new: 'Accept', prep: 'Ready', ready: 'Collected' }
+
+/** An order on the board, after the dashboard's ticket: the number with Paid
+ * beside it, when it came in, its stage as a dot, each item by its number with
+ * both names, and one row at the foot: the total, and the step it waits for.
+ * `target` names that button for the story to press. */
+export function Ticket({ order, tab, target }: { order: BoardOrder; tab: BoardTab; target?: string }) {
   return (
-    <div className="dc-slip">
-      <div className="dc-card" data-tone={tone}>
-        <div className="dc-card__top">
-          <span className="dc-card__no">{order.no}</span>
-          <Paid />
-          <span className="dc-card__age">12:41 (now)</span>
+    <div className="bd-slip" data-tab={tab}>
+      <div className="bd-ticket">
+        <div className="bd-ticket__top">
+          <span className="bd-ticket__no">{order.no}</span>
+          <Badge tone="success" className="bd-paid">
+            Paid
+          </Badge>
+          <span className="bd-ticket__at">{order.at}</span>
         </div>
-        <div className="dc-card__meta">
-          <i className="dc-dot" />
+        <div className="bd-ticket__kind">
+          <i className="bd-dot" />
           Online · Collection
         </div>
-        <div className="dc-card__lines">
-          {order.lines.map((l) => (
-            <div key={l.name} className="dc-card__line">
-              <span className="dc-card__item">{l.number}</span>
-              <span className="dc-card__dish">
-                {l.name} <i>{l.nameZh}</i>
+        <ul>
+          {order.lines.map((line) => (
+            <li key={line.number}>
+              <b>{line.number}</b>
+              <span>
+                {line.nameEn} <i>{line.nameZh}</i>
               </span>
-              <span className="dc-card__qty">×{l.qty}</span>
-            </div>
+              <span>×{line.qty}</span>
+            </li>
           ))}
-        </div>
-        <div className="dc-card__foot">
-          <span className="dc-amount">{order.total}</span>
-          {/* One button whose words change on it, in a box that holds the longer */}
-          <Button variant="primary" className="dc-step" data-target={names?.action}>
-            <States value={action} states={{ accept: 'Accept', ready: 'Ready', collect: 'Collected' }} />
+        </ul>
+        <div className="bd-ticket__foot">
+          <span>{order.total}</span>
+          {/* One button whose words change on it, in a box that holds the longest */}
+          <Button variant="primary" className="bd-step" data-target={target}>
+            <States value={tab} states={STEP} />
           </Button>
         </div>
       </div>
@@ -83,105 +86,39 @@ export function OrderCard({ tone, ready = false, names, order }: { tone: Tone; r
   )
 }
 
-/** An order that was there before the story. Its number, its time and how it
- * leaves are real and the rest is filler. */
-export function QuietCard({ tone, no, at, lines, bare }: { tone: Tone; no?: string; at?: string; lines: number[]; bare?: boolean }) {
+const TABS: readonly { id: BoardTab | 'done'; name: string }[] = [
+  { id: 'new', name: 'New' },
+  { id: 'prep', name: 'Preparing' },
+  { id: 'ready', name: 'Ready' },
+  { id: 'done', name: 'Completed' },
+]
+
+/** The page's title in both languages, and the board's stages as a bar of tabs, each with how many are in it */
+export function BoardHead({ tab, counts }: { tab: BoardTab; counts: Record<BoardTab, number> }) {
   return (
-    <div className="dc-slip">
-      <div className="dc-card" data-tone={tone}>
-        {bare ? (
-          <>
-            <div className="dc-card__top">
-              <Bar w={52} h={12} r={3} tone={4} />
-              <Bar w={34} h={6} tone={2} />
-            </div>
-            <div className="dc-card__meta">
-              <i className="dc-dot" />
-              <Bar w={84} h={6} tone={2} />
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="dc-card__top">
-              <span className="dc-card__no">{no}</span>
-              <Paid />
-              <span className="dc-card__age">{at}</span>
-            </div>
-            <div className="dc-card__meta">
-              <i className="dc-dot" />
-              Online · Collection
-            </div>
-          </>
-        )}
-        <div className="dc-card__lines">
-          {lines.map((w, i) => (
-            <div key={i} className="dc-card__line" data-filler>
-              <Bar w={7} h={6} tone={4} />
-              <Bar w={w} h={6} tone={3} />
-              <Bar w={10} h={6} tone={2} />
-            </div>
-          ))}
-        </div>
-        <div className="dc-card__foot">
-          <Bar w={44} h={9} r={3} tone={4} />
-          <span className="dc-step dc-step--quiet" />
-        </div>
-      </div>
-    </div>
+    <>
+      <header className="bd-head">
+        <b>
+          Orders <i>訂單</i>
+        </b>
+        <Segmented className="bd-view" items={['Board', 'List']} value={0} />
+      </header>
+      <Segmented
+        className="bd-tabs"
+        value={TABS.findIndex((entry) => entry.id === tab)}
+        items={TABS.map((entry) => (
+          <span key={entry.id} className="bd-tab" data-tab={entry.id}>
+            {entry.name}
+            <span>
+              <i className="bd-dot" />
+              <Roll>{String(entry.id === 'done' ? 0 : counts[entry.id])}</Roll>
+            </span>
+          </span>
+        ))}
+      />
+    </>
   )
 }
-
-/** The board's columns, named as the dashboard names them, in both languages */
-const COLUMN: Record<Tone, { en: string; zh: string }> = {
-  new: { en: 'New', zh: '新單' },
-  prep: { en: 'Preparing', zh: '製作中' },
-  ready: { en: 'Ready', zh: '可取' },
-}
-
-/** A column's title: its dot, its name in both languages, and how many are in it */
-export function ColumnHead({ tone, count }: { tone: Tone; count: number }) {
-  return (
-    <header className="dc-col__head">
-      <i className="dc-dot" />
-      <span className="dc-col__label">
-        {COLUMN[tone].en} <i>{COLUMN[tone].zh}</i>
-      </span>
-      <span className="dc-col__count">
-        <Roll>{String(count)}</Roll>
-      </span>
-    </header>
-  )
-}
-
-export function Column({ tone, count, children }: { tone: Tone; count: number; children: ReactNode }) {
-  return (
-    <section className="dc-col" data-tone={tone}>
-      <ColumnHead tone={tone} count={count} />
-      <div className="dc-col__list">{children}</div>
-    </section>
-  )
-}
-
-/** The page's title, in both languages, and the board's own switch */
-export const BoardHead = () => (
-  <div className="dc-head">
-    <span className="dc-title">
-      Orders <i>訂單</i>
-    </span>
-    <Segmented className="dc-view" items={['Board', 'List']} value={0} />
-  </div>
-)
-
-/** The dashboard's sidebar. The phone covers it, so its words are filler. */
-export const Sidebar = () => (
-  <aside className="dc-side">
-    {[64, 78, 52, 70, 58, 84, 62].map((w, i) => (
-      <div key={i} className="dc-nav" data-on={i === 0 || undefined}>
-        <Bar w={w} h={6} tone={i === 0 ? 4 : 2} />
-      </div>
-    ))}
-  </aside>
-)
 
 /* ---- The customer's phone ---- */
 
@@ -445,13 +382,14 @@ export function PayButton({ state, does, did, long = false }: { state: Pay; does
  * the lines and the total. Every size is in em, so its font size sets how large
  * it is drawn. Paid, it is stamped and carries its order number. A table's bill
  * names its table, and is stamped Sent: it is paid for at the counter.
+ * `target` names it for the story, which carries it to the shop.
  */
-export function Slip({ order, paid, table }: { order: DrawnOrder; paid: boolean; table?: string }) {
+export function Slip({ order, paid, table, target }: { order: DrawnOrder; paid: boolean; table?: string; target?: string }) {
   const words = useContext(Words)
   const names = useNames()
   const at = table && words.table(table)
   return (
-    <div className="dc-bill" style={{ ['--shop' as string]: order.shop.colour }}>
+    <div className="dc-bill" data-target={target} style={{ ['--shop' as string]: order.shop.colour }}>
       <p className="dc-bill__shop">{names(order.shop.nameEn, order.shop.nameZh)[0]}</p>
       <p className="dc-bill__what">
         <States value={paid ? 'paid' : 'bill'} states={{ bill: at ?? words.awaitingNumber, paid: words.orderLine(order.no, at ?? words.collectionWay) }} />

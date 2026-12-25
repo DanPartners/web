@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalPage
-      eyebrow={{ en: "Website terms", zh: "網站條款" }}
       title={{ en: "Website terms and cookies", zh: "網站條款及 cookies" }}
       lead={{
         en: "For anyone who reads this website. If you own a shop on Dan, the terms for shops are in your dashboard.",

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { FeaturePage } from "@/components/feature-page";
 import { featureBySlug, features } from "@/lib/features";
 import { shareImage } from "@/lib/share-image";
+import { typeset } from "@/lib/typeset";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const feature = featureBySlug(slug);
   if (!feature) return {};
   // Search results show about 155 characters.
-  const description = feature.plan === "pro" ? `${feature.lineEn} Part of Dan Pro.` : feature.lineEn;
+  const description = typeset(feature.plan === "pro" ? `${feature.lineEn} Part of Dan Pro.` : feature.lineEn);
   const title = `${feature.nameEn} | Dan`;
   return {
     title,

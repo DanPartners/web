@@ -4,6 +4,7 @@ import { faqItems } from "./faq.ts";
 import { featureBySlug } from "./features.ts";
 import {
   FALLBACK_PRICING,
+  feeExample,
   feeExamples,
   loadPricing,
   parseStripePriceList,
@@ -100,7 +101,8 @@ test("fallback matches the 26 Nov 2026 deal", () => {
 
 test("fallback copy states the new deal and drops the old tiers", () => {
   const copy = pricingCopy(FALLBACK_PRICING);
-  const text = Object.values(copy).join("\n");
+  // Without the marks that say where a Chinese title may break.
+  const text = Object.values(copy).join("\n").replaceAll("\u200b", "");
   for (const pattern of banned) {
     assert.equal(pattern.test(text), false, pattern.toString());
   }
@@ -122,10 +124,8 @@ test("fallback copy states the new deal and drops the old tiers", () => {
   assert.match(text, /payments in person or on a bank transfer made by hand/);
   assert.match(text, /1\.5% \+ 20p/);
   assert.match(text, /2\.5% \+ 20p/);
-  assert.match(text, /What a shop pays, and what that fee covers/);
-  assert.match(text, /店舖支付的費用，以及費用包括甚麼/);
-  assert.match(text, /beside your current till/);
-  assert.match(text, /marketplace commission/);
+  assert.match(text, /What you pay, and what you get/);
+  assert.match(text, /你支付的費用，以及你得到甚麼/);
 });
 
 test("Dan's fee is on every order paid online, not on cards alone (DAN-247)", () => {
@@ -168,6 +168,28 @@ test("fee examples match the verified UK card table", () => {
       [20000, 100, 320, 420, 2.1, true],
     ],
   );
+});
+
+test("one order's bill on the home page adds up, and stops at the cap (DAN-287)", () => {
+  const reaches = (pence: number) => pence - feeExample(pence, FALLBACK_PRICING).totalPence;
+  assert.equal(reaches(500), 500 - 13 - 28);
+  assert.equal(reaches(2000), 1930);
+  assert.equal(reaches(10000), 10000 - 60 - 170);
+  assert.equal(feeExample(18000, FALLBACK_PRICING).danPence, 100);
+  assert.equal(feeExample(18000, FALLBACK_PRICING).danCapped, false);
+  assert.equal(feeExample(18100, FALLBACK_PRICING).danPence, 100);
+  assert.equal(feeExample(18100, FALLBACK_PRICING).danCapped, true);
+});
+
+test("the launch offer reads the same whole or in its two parts, and both go with it", () => {
+  const copy = pricingCopy(FALLBACK_PRICING);
+  assert.equal(copy.feePromoEn, `${copy.feePromoLineEn} ${copy.feePromoTermsEn}`);
+  assert.equal(copy.feePromoZh, `${copy.feePromoLineZh}${copy.feePromoTermsZh}`);
+  assert.match(copy.feePromoLineEn, /no Dan fee\.$/);
+  const over = pricingCopy({ ...FALLBACK_PRICING, promoDurationMonths: 0 });
+  for (const part of [over.feePromoEn, over.feePromoZh, over.feePromoLineEn, over.feePromoLineZh, over.feePromoTermsEn, over.feePromoTermsZh]) {
+    assert.equal(part, "");
+  }
 });
 
 test("parseStripePriceList reads lookup keys, product metadata and compare-at", () => {

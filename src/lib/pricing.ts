@@ -56,6 +56,9 @@ export type PricingCopy = {
   heroZh: string;
   heroNoteEn: string;
   heroNoteZh: string;
+  /** One short line under the home page's button. The fee is further down the page, with an example. */
+  heroPriceEn: string;
+  heroPriceZh: string;
   figureCapEn: string;
   figureCapZh: string;
   feeTitleEn: string;
@@ -64,6 +67,11 @@ export type PricingCopy = {
   feeBodyZh: string;
   feePromoEn: string;
   feePromoZh: string;
+  /** The same offer in two parts, for the home page: what it is, then its terms. Always show both. */
+  feePromoLineEn: string;
+  feePromoLineZh: string;
+  feePromoTermsEn: string;
+  feePromoTermsZh: string;
   feeSettlementEn: string;
   feeSettlementZh: string;
   figurePrimary: string;
@@ -75,8 +83,6 @@ export type PricingCopy = {
   pricingLeadZh: string;
   pricingValueEn: string;
   pricingValueZh: string;
-  fitNoteEn: string;
-  fitNoteZh: string;
   freeBodyEn: string;
   freeBodyZh: string;
   setupSrEn: string;
@@ -126,25 +132,33 @@ function feeRateZh(pricing: PublicPricing): string {
   return `${percent} 加 ${fixed}`;
 }
 
+type Offer = { line: string; terms: string };
+
 /**
  * The launch offer, always with when it runs from and what counts: the six
  * months start on the day the shop joins, not at its first order (DAN-285).
  */
-function promoEn(pricing: PublicPricing): string {
+function promoEn(pricing: PublicPricing): Offer | null {
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
-  if (months <= 0 || orders <= 0) return "";
+  if (months <= 0 || orders <= 0) return null;
   const time = months === 1 ? "1 month" : `${months} months`;
   const orderLabel = orders === 1 ? "first order" : `first ${orders} orders`;
   const verb = orders === 1 ? "carries" : "carry";
-  return `For ${time} from the day your shop joins Dan, the ${orderLabel} paid online each month ${verb} no Dan fee. Each month runs from the date you joined, for example from the 14th to the 13th. An order you later refund still counts.`;
+  return {
+    line: `For ${time} from the day your shop joins Dan, the ${orderLabel} paid online each month ${verb} no Dan fee.`,
+    terms: "Each month runs from the date you joined, for example from the 14th to the 13th. An order you later refund still counts.",
+  };
 }
 
-function promoZh(pricing: PublicPricing): string {
+function promoZh(pricing: PublicPricing): Offer | null {
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
-  if (months <= 0 || orders <= 0) return "";
-  return `由店舖加入 Dan 當日起計 ${months} 個月內，每月首 ${orders} 張網上付款的訂單免收 Dan 費用。每月由加入日期起計，例如由 14 日至下月 13 日。其後退款的訂單仍計算在內。`;
+  if (months <= 0 || orders <= 0) return null;
+  return {
+    line: `由店舖加入 Dan 當日起計 ${months} 個月內，每月首 ${orders} 張網上付款的訂單免收 Dan 費用。`,
+    terms: "每月由加入日期起計，例如由 14 日至下月 13 日。其後退款的訂單仍計算在內。",
+  };
 }
 
 /**
@@ -174,21 +188,24 @@ function cardFeePence(orderPence: number, percent: number, fixedPence: number, c
   return { pence: capPence, capped: true };
 }
 
-/** Worked examples for standard UK cards, using Dan's fee and Stripe's UK rate. */
+/** What one order paid online costs, on a standard UK card, using Dan's fee and Stripe's UK rate. */
+export function feeExample(orderPence: number, pricing: PublicPricing): FeeExampleRow {
+  const dan = cardFeePence(orderPence, pricing.feePercent, pricing.feeFixedPence, pricing.feeCapPence);
+  const stripe = cardFeePence(orderPence, STRIPE_CARD_UK.percent, STRIPE_CARD_UK.fixedPence);
+  const totalPence = dan.pence + stripe.pence;
+  return {
+    orderPence,
+    danPence: dan.pence,
+    stripePence: stripe.pence,
+    totalPence,
+    percentOfOrder: Math.round((totalPence / orderPence) * 1000) / 10,
+    danCapped: dan.capped,
+  };
+}
+
+/** The Pricing page's worked examples. */
 export function feeExamples(pricing: PublicPricing): FeeExampleRow[] {
-  return FEE_EXAMPLE_ORDERS_PENCE.map((orderPence) => {
-    const dan = cardFeePence(orderPence, pricing.feePercent, pricing.feeFixedPence, pricing.feeCapPence);
-    const stripe = cardFeePence(orderPence, STRIPE_CARD_UK.percent, STRIPE_CARD_UK.fixedPence);
-    const totalPence = dan.pence + stripe.pence;
-    return {
-      orderPence,
-      danPence: dan.pence,
-      stripePence: stripe.pence,
-      totalPence,
-      percentOfOrder: Math.round((totalPence / orderPence) * 1000) / 10,
-      danCapped: dan.capped,
-    };
-  });
+  return FEE_EXAMPLE_ORDERS_PENCE.map((orderPence) => feeExample(orderPence, pricing));
 }
 
 /** Compact rate for the fee cards, e.g. "0.5% + 10p". */
@@ -230,8 +247,10 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
   const capZh = formatPenceZh(pricing.feeCapPence);
   const rate = feeRateEn(pricing);
   const rateZh = feeRateZh(pricing);
-  const promo = promoEn(pricing);
-  const promoChinese = promoZh(pricing);
+  const offer = promoEn(pricing);
+  const offerZh = promoZh(pricing);
+  const promo = offer ? `${offer.line} ${offer.terms}` : "";
+  const promoChinese = offerZh ? `${offerZh.line}${offerZh.terms}` : "";
   const showFixed = pricing.feePercent > 0 && pricing.feeFixedPence > 0;
 
   return {
@@ -251,6 +270,8 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     ], ""),
     heroNoteEn: `Dan Basic is ${free} a month. Dan's fee is ${rate} on each order paid online, capped at ${cap}.`,
     heroNoteZh: `Dan Basic 月費為 ${free}。每張網上付款的訂單，Dan 的費用為 ${rateZh}，上限 ${capZh}。`,
+    heroPriceEn: `Dan Basic is ${free} a month.`,
+    heroPriceZh: `Dan Basic 月費為 ${free}。`,
     figureCapEn: `capped at ${cap} an order`,
     figureCapZh: `每張訂單上限 ${capZh}`,
     feeTitleEn: `Dan's fee is ${rate} on each order paid online`,
@@ -259,29 +280,29 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     feeBodyZh: `Dan 的費用適用於每張網上付款的訂單，包括網上下單及餐桌二維碼，以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款。每張訂單的費用為 ${rateZh}，上限 ${capZh}。現場付款及手動銀行轉賬不收 Dan 的費用。Stripe 的銀行卡處理費由 Stripe 另行收取：英國標準卡為 ${stripeRateShortEn(STRIPE_CARD_UK)}，歐盟卡為 ${stripeRateShortEn(STRIPE_CARD_EU)}。`,
     feePromoEn: promo,
     feePromoZh: promoChinese,
+    feePromoLineEn: offer?.line ?? "",
+    feePromoLineZh: offerZh?.line ?? "",
+    feePromoTermsEn: offer?.terms ?? "",
+    feePromoTermsZh: offerZh?.terms ?? "",
     feeSettlementEn:
       "Payments made online are settled directly to the shop, through Stripe. Dan's fee is taken from the payment. Cancel in Dan an order that was paid online, and Dan asks Stripe to refund it in full. When the refund goes through, Dan's fee is returned. Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt. Neither carries a Dan fee.",
     feeSettlementZh:
-      "網上付款經 Stripe 直接結算至店舖。Dan 的費用在該筆付款中扣除。在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。顧客亦可到櫃檯付款，或以銀行轉賬付款（由員工確認收款），兩者均不收 Dan 的費用。",
+      "網上付款經 Stripe 直接結算至店舖。Dan 的費用在該筆付款中扣除。在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。顧客亦可到櫃檯付款，或以銀行轉賬付款（由職員確認收款），兩者均不收 Dan 的費用。",
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",
-    pricingTitleEn: "What a shop pays, and what that fee covers",
-    pricingTitleZh: "店舖支付的費用，以及費用包括甚麼",
+    pricingTitleEn: "What you pay, and what you get",
+    pricingTitleZh: "你支付的\u200b費用，\u200b以及\u200b你得到甚麼",
     pricingLeadEn: "No monthly fee. You pay Dan only on orders paid online.",
     pricingLeadZh: "沒有月費。只有網上付款的訂單，才收取 Dan 的費用。",
     pricingValueEn:
-      "That fee covers your own ordering page, QR codes for collection or the table, and the orders board. Money paid online settles to the shop. Dan does not hold it.",
+      "You get your own ordering page, QR codes for collection and for tables, and the orders board. Money paid online goes to your own Stripe account. Dan does not hold it.",
     pricingValueZh:
-      "這項費用包括店舖自己的下單網頁、自取或餐桌二維碼，以及訂單板。網上付款的款項結算至店舖。Dan 不代管款項。",
-    fitNoteEn:
-      "Dan starts beside your current till for online and QR orders, so you do not need to rip out hardware on day one. If you are happy paying marketplace commission, or you want a full till replacement today, we will tell you straight.",
-    fitNoteZh:
-      "Dan 先與你現有的收銀機並行，處理網上及二維碼訂單，第一天無需拆除硬件。如果你願意支付交易平台佣金，或今天便要全面更換收銀機，我們會直接說明。",
+      "你會得到自己的點餐網頁、自取及餐桌二維碼，以及訂單板。網上付款的款項直接存入你自己的 Stripe 帳戶，Dan 不代管款項。",
     freeBodyEn: "Dan Basic is free. The ordering page, QR codes and the orders board are included.",
-    freeBodyZh: "Dan Basic 免費使用，包括下單網頁、二維碼及訂單板。",
-    setupSrEn: `The usual setup fee is ${compare}. The price is ${setup}. No VAT charged.`,
-    setupSrZh: `設置費原價為 ${compare}。現價為 ${setup}。不收取增值稅。`,
+    freeBodyZh: "Dan Basic 免費使用，包括點餐網頁、二維碼及訂單板。",
+    setupSrEn: `The usual set-up fee is ${compare}. The price is ${setup}. No VAT charged.`,
+    setupSrZh: `設定費原價為 ${compare}。現價為 ${setup}。不收取增值稅。`,
     maintenanceEn: `Maintenance is ${maintenance} a month. Hardware is charged separately.`,
     maintenanceZh: `維護費為每月 ${maintenance}。硬件另行收費。`,
     freePrice: free,

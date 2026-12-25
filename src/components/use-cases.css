@@ -1,0 +1,38 @@
+/* ---- Two uses of Dan: the words, and beside them the thing that goes out ---- */
+.use {
+  display: grid;
+  align-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 1.75rem 1.75rem 2rem;
+}
+
+.use .shop-item {
+  justify-self: end;
+  height: 8rem;
+}
+
+.use [data-item="cloche"] {
+  height: 6.5rem;
+}
+
+@media (min-width: 64rem) {
+  .use {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem;
+    padding: 2.25rem 2.25rem 2.5rem;
+  }
+
+  .use > :first-child {
+    align-self: start;
+  }
+
+  .use .shop-item {
+    height: 11rem;
+  }
+
+  .use [data-item="cloche"] {
+    height: 8.5rem;
+  }
+}

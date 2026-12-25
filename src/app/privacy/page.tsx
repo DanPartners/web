@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <LegalPage
-      eyebrow={{ en: "Privacy", zh: "私隱" }}
       title={{ en: "How we use your information", zh: "我們如何使用你的資料" }}
       lead={{
         en: "For everyone who orders from a shop on Dan, tries a demo, owns a shop, asks to join or writes to us.",

@@ -15,7 +15,7 @@ import "./feature-list.css";
 
 type Group = (typeof featureGroups)[number];
 
-const arrow = "size-4 shrink-0 text-seal transition-transform group-hover:translate-x-0.5";
+const arrow = "size-4 shrink-0 text-seal transition-transform group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5";
 
 /** The group's first feature, with its picture cut at the card's foot. */
 function Lead({ feature }: { feature: Feature }) {

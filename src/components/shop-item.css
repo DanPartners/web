@@ -1,0 +1,73 @@
+/* ---- A drawn shop item ----
+   Its height is set where it stands; its width follows the picture. The sun is
+   on the right on this site, so the shadow falls to the left, and a dark patch
+   under it puts it on the counter. In a layer: the place it stands in always has
+   the last word, whichever page's styles arrive first. */
+@layer components {
+  .shop-item {
+    --shade: 74 52 28;
+    position: relative;
+    flex: none;
+    height: 100%;
+  }
+
+  .shop-item::before {
+    content: "";
+    position: absolute;
+    right: 4%;
+    bottom: -4%;
+    left: -6%;
+    height: 16%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(var(--shade) / 0.5), rgb(var(--shade) / 0.2) 55%, transparent);
+  }
+
+  .shop-item > img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(-0.6rem 0.5rem 0.5rem rgb(var(--shade) / 0.3));
+  }
+
+  /* ---- The QR card in its wooden stand ----
+     The picture's card is blank. These words and the code lie on it, turned as the
+     card is turned: the matrix is the card's own two edges. */
+  .qr-card {
+    position: absolute;
+    top: 11.2%;
+    left: 13.4%;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 4%;
+    width: 72.6%;
+    height: 60%;
+    color: #1b1916;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    transform: matrix(1, -0.169, 0.009, 1, 0, 0);
+    transform-origin: 0 0;
+  }
+
+  .qr-card b {
+    font-size: 1.15em;
+    font-weight: 600;
+  }
+}
+
+/* Not in the layer: the code's own component comes with a white tile round it. */
+.qr-card__code {
+  width: 58%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+}

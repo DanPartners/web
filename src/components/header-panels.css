@@ -1,0 +1,274 @@
+/* ---- What opens under the header's words (DAN-287) ----
+   It grows from the middle of its word, a little and quickly, and goes back
+   into it quicker still. */
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-item:has(.nav-more) .nav-link {
+  padding-right: 0.25rem;
+}
+
+.nav-more {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 2.25rem;
+  margin-left: -0.125rem;
+  border-radius: var(--radius-small);
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.nav-more svg {
+  width: 1rem;
+  height: 1rem;
+  transition: rotate 0.2s var(--ease-arrive);
+}
+
+.nav-item[data-open] .nav-more svg {
+  rotate: 180deg;
+}
+
+.nav-item[data-open] .nav-link {
+  color: var(--color-ink);
+}
+
+/* The word and its arrow are one thing to point at. */
+.nav-item:has(.nav-more) {
+  border-radius: var(--radius-small);
+  transition: background-color 0.15s ease;
+}
+
+.nav-item:has(.nav-more) .nav-link,
+.nav-item:has(.nav-more) .nav-link:hover {
+  background: none;
+}
+
+.nav-item:has(.nav-more)[data-open] {
+  background: var(--color-tint);
+}
+
+@media (hover: hover) {
+  .nav-item:has(.nav-more):hover {
+    background: var(--color-tint);
+  }
+}
+
+.nav-panel {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 50%;
+  z-index: 20;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) scale(0.96);
+  transform-origin: 50% 0;
+  transition:
+    opacity 0.14s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.14s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s 0.14s;
+}
+
+/* The room between the word and its panel belongs to both. */
+.nav-panel::before {
+  content: "";
+  position: absolute;
+  inset: -0.875rem 0 100%;
+}
+
+.nav-item[data-open] .nav-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%);
+  transition:
+    opacity 0.12s linear,
+    transform 0.2s var(--ease-arrive),
+    visibility 0s;
+}
+
+.nav-panel [data-reveal] {
+  opacity: 0;
+  translate: 0 0.3em;
+  transition: opacity 0.05s linear;
+}
+
+.nav-item[data-open] [data-reveal] {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 0.12s linear,
+    translate 0.2s var(--ease-arrive);
+  transition-delay: calc(50ms + 25ms * var(--row, 0));
+}
+
+.nav-panel [data-reveal]:nth-child(2) {
+  --row: 1;
+}
+
+.nav-panel [data-reveal]:nth-child(3) {
+  --row: 2;
+}
+
+.nav-panel [data-reveal]:nth-child(4) {
+  --row: 3;
+}
+
+.nav-panel [data-reveal]:nth-child(5) {
+  --row: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel,
+  .nav-item[data-open] .nav-panel {
+    transform: translateX(-50%);
+    transition: opacity 0.1s linear, visibility 0.1s;
+  }
+
+  .nav-panel [data-reveal],
+  .nav-item[data-open] [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .nav-more svg {
+    transition: none;
+  }
+}
+
+/* ---- Features ---- */
+.panel-features {
+  display: grid;
+  grid-template-columns: repeat(3, 13.5rem);
+  gap: 0 0.75rem;
+  padding: 1rem 1rem 0.75rem;
+}
+
+.panel-features__group {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-ink);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.panel-features__group:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.panel-features ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel-features li a {
+  display: block;
+  padding: 0.5625rem 0.75rem;
+  border-radius: var(--radius-tile);
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .panel-features li a:hover {
+    background: var(--color-tint);
+    color: var(--color-ink);
+  }
+}
+
+.panel-features__all {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.75rem 0.75rem 0;
+  padding: 0.875rem 0 0.5rem;
+  border-top: 2px dashed var(--color-line-strong);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.panel-features__all:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.panel-features__all svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---- Your business ---- */
+.panel-trades {
+  display: grid;
+  grid-template-columns: repeat(5, 8.25rem);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+}
+
+.panel-trades a {
+  display: block;
+  padding-bottom: 0.375rem;
+  border-radius: var(--radius-tile);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.panel-trades__bay {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 7.5rem;
+  margin-bottom: 0.625rem;
+  padding-bottom: 1.125rem;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--bay);
+}
+
+.panel-trades .bay-card {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.panel-trades .shop-item {
+  height: 5.25rem;
+  transition: translate 0.2s var(--ease-arrive);
+}
+
+@media (hover: hover) {
+  .panel-trades a:hover .shop-item {
+    translate: 0 -0.25rem;
+  }
+}
+
+.panel-trades b {
+  display: block;
+  font-weight: 600;
+}
+
+.panel-trades [data-o] {
+  color: var(--color-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-trades .shop-item {
+    transition: none;
+  }
+}

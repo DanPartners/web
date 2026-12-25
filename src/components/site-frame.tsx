@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { VisitChoice } from "@/components/count-visits";
 import { DashboardLink } from "@/components/dashboard-link";
+import { HeaderNav, type HeaderEntry } from "@/components/header-nav";
+import { BusinessPanel, FeaturesPanel } from "@/components/header-panels";
 import { L } from "@/components/l";
 import { LangSwitch } from "@/components/lang-switch";
 import { DanMark } from "@/components/mark";
+import { PageStage } from "@/components/page-motion";
 import { SiteHead } from "@/components/site-head";
 import { SiteMenu } from "@/components/site-menu";
 import { headerNav, type SitePage } from "@/lib/site-pages";
@@ -21,28 +24,32 @@ function href(home: boolean, hash: string) {
 }
 
 /** `main` is for a page that opens with it: the title is then the page's one main heading. */
-export function SectionHead({
-  main = false,
-  eyebrow,
-  title,
-  children,
-}: {
-  main?: boolean;
-  eyebrow: React.ReactNode;
-  title: React.ReactNode;
-  children?: React.ReactNode;
-}) {
+export function SectionHead({ main = false, title, children }: { main?: boolean; title: React.ReactNode; children?: React.ReactNode }) {
   const Title = main ? "h1" : "h2";
   return (
     <div className="reveal max-w-3xl">
-      <p className="eyebrow m-0">{eyebrow}</p>
-      <Title className="title m-0 mt-4">{title}</Title>
+      <Title className="title m-0">{title}</Title>
       {children ? <div className="lead mt-5 grid gap-3">{children}</div> : null}
     </div>
   );
 }
 
-/** The five links, in the header on a computer and in its menu on anything smaller. */
+/** The same five links for the header on a computer. Two of them open a panel. */
+function headerEntries(home: boolean, page?: SitePage): HeaderEntry[] {
+  return headerNav.map((item) => {
+    const key = "page" in item ? item.page : item.hash;
+    return {
+      key,
+      en: item.en,
+      zh: item.zh,
+      href: "page" in item ? `/${item.page}` : href(home, item.hash),
+      current: key === page,
+      panel: key === "features" ? <FeaturesPanel /> : key === "business" ? <BusinessPanel /> : undefined,
+    };
+  });
+}
+
+/** The five links, in the header's menu on a phone or a tablet. */
 function NavLinks({ home, page }: { home: boolean; page?: SitePage }) {
   return headerNav.map((item) => (
     <Link
@@ -50,6 +57,7 @@ function NavLinks({ home, page }: { home: boolean; page?: SitePage }) {
       className="nav-link"
       href={"page" in item ? `/${item.page}` : href(home, item.hash)}
       aria-current={"page" in item && page === item.page ? "page" : undefined}
+      transitionTypes={home ? ["deeper"] : undefined}
     >
       <L en={item.en} zh={item.zh} />
     </Link>
@@ -60,7 +68,7 @@ function NavLinks({ home, page }: { home: boolean; page?: SitePage }) {
 function LogIn({ className = "" }: { className?: string }) {
   return (
     <DashboardLink className={`nav-link ${className}`} href={site.loginUrl}>
-      <L en="Log in" zh="登入" />
+      <L en="Sign in" zh="登入" />
     </DashboardLink>
   );
 }
@@ -103,18 +111,16 @@ export function SiteShell({
 
       <SiteHead>
         <div className={`${wrap} flex h-16 items-center justify-between gap-3`}>
-          <Link href={home ? "#top" : "/"} className="flex shrink-0 items-center gap-2.5 no-underline" aria-label="Dan">
+          <Link href={home ? "#top" : "/"} className="flex shrink-0 items-center gap-2.5 no-underline" aria-label="Dan" transitionTypes={["up"]}>
             <DanMark size={34} />
             {/* The narrowest phones have room for the seal alone. */}
             <span className="wordmark text-[1.625rem] leading-none max-[22.4rem]:hidden">Dan</span>
           </Link>
-          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-            <NavLinks home={home} page={page} />
-          </nav>
+          <HeaderNav entries={headerEntries(home, page)} deeper={home} />
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <LangSwitch />
             <LogIn className="max-sm:hidden" />
-            <Link className="btn btn-seal btn-sm max-sm:px-3" href="/join" aria-current={page === "join" ? "page" : undefined} data-testid="get-started">
+            <Link className="btn btn-seal btn-sm max-sm:px-3" href="/join" aria-current={page === "join" ? "page" : undefined} data-testid="get-started" transitionTypes={home ? ["deeper"] : undefined}>
               <L en="Get started" zh="開始使用" />
             </Link>
             <SiteMenu>
@@ -125,19 +131,21 @@ export function SiteShell({
         </div>
       </SiteHead>
 
-      <main id="main">
-        {home ? null : (
-          <div className="border-b border-line bg-paper-deep">
-            <TrialLine className={`${wrap} py-2.5 text-[0.9375rem] leading-snug`} />
-          </div>
-        )}
-        {children}
-      </main>
+      <PageStage>
+        <main id="main">
+          {home ? null : (
+            <div className="border-b border-line bg-paper-deep">
+              <TrialLine className={`${wrap} py-2.5 text-[0.9375rem] leading-snug`} />
+            </div>
+          )}
+          {children}
+        </main>
+      </PageStage>
 
       <footer className="bg-paper">
         <div className={`${wrap} py-12`}>
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-            <Link href={home ? "#top" : "/"} className="flex items-center gap-2.5 no-underline" aria-label="Dan">
+            <Link href={home ? "#top" : "/"} className="flex items-center gap-2.5 no-underline" aria-label="Dan" transitionTypes={["up"]}>
               <DanMark size={30} />
               <span className="wordmark text-2xl leading-none">Dan</span>
             </Link>
@@ -158,16 +166,16 @@ export function SiteShell({
                 <L en="Your business" zh="你的業務" />
               </Link>
               <Link className="link" href="/join">
-                <L en="Join Dan" zh="加入 Dan" />
+                <L en="Get started" zh="開始使用" />
               </Link>
               <Link className="link" href="/contact">
                 <L en="Contact" zh="聯絡" />
               </Link>
               <DashboardLink className="link" href={site.demoUrl}>
-                <L en="Demo" zh="示範" />
+                <L en="Demo dashboard" zh="示範管理介面" />
               </DashboardLink>
               <DashboardLink className="link" href={site.loginUrl}>
-                <L en="Log in" zh="登入" />
+                <L en="Sign in" zh="登入" />
               </DashboardLink>
               <Link className="link" href="/privacy">
                 <L en="Privacy" zh="私隱" />

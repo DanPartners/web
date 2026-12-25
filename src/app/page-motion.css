@@ -1,0 +1,143 @@
+/* ---- Page changes (DAN-287) ----
+   From batuhankarasakal/Skills, page-transitions, on React's own <ViewTransition>.
+   Only the page moves, in the direction the visitor goes, on one axis and in
+   under 300ms: deeper comes from the right, up comes from the left, and pages
+   beside each other fade in place. The header stays and stays alive. The one
+   thing that was opened travels along (components/kinds.tsx). */
+
+/* What has no name of its own does not move: the live page is under it all. */
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Clicks reach the page while it moves. */
+::view-transition {
+  pointer-events: none;
+}
+
+.site-head {
+  view-transition-name: site-head;
+}
+
+::view-transition-group(site-head) {
+  z-index: 10;
+  animation: none;
+}
+
+::view-transition-old(site-head) {
+  display: none;
+}
+
+::view-transition-new(site-head) {
+  animation: none;
+}
+
+::view-transition-group(.page),
+::view-transition-group(.page-deeper),
+::view-transition-group(.page-up) {
+  animation: none;
+}
+
+/* The old page is gone in the first third, and only then does the new one show. */
+::view-transition-old(.page) {
+  animation: page-out 0.1s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 0.18s cubic-bezier(0, 0, 0.2, 1) 0.1s both;
+}
+
+::view-transition-old(.page-deeper),
+::view-transition-old(.page-up) {
+  animation:
+    page-out 0.1s cubic-bezier(0.4, 0, 1, 1) both,
+    page-away 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+::view-transition-new(.page-deeper),
+::view-transition-new(.page-up) {
+  animation:
+    page-in 0.18s cubic-bezier(0, 0, 0.2, 1) 0.1s both,
+    page-here 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+::view-transition-old(.page-deeper),
+::view-transition-new(.page-deeper) {
+  --way: 40px;
+}
+
+::view-transition-old(.page-up),
+::view-transition-new(.page-up) {
+  --way: -40px;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-away {
+  to {
+    translate: calc(-1 * var(--way)) 0;
+  }
+}
+
+@keyframes page-here {
+  from {
+    translate: var(--way) 0;
+  }
+}
+
+/* The thing of a trade, on its way from its bay to its page: one object, one trip */
+::view-transition-group(.travel) {
+  z-index: 5;
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+}
+
+::view-transition-old(.travel),
+::view-transition-new(.travel) {
+  width: 100%;
+  height: 100%;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The same picture twice. The old one goes once the new one is surely there. */
+::view-transition-old(.travel) {
+  animation: page-out 0.08s linear 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.travel) {
+    animation: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(.page),
+  ::view-transition-new(.page-deeper),
+  ::view-transition-new(.page-up) {
+    animation: page-in 0.15s linear both;
+  }
+
+  ::view-transition-old(*) {
+    animation: page-out 0.15s linear both;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-old(site-head),
+  ::view-transition-old(.travel) {
+    display: none;
+  }
+}

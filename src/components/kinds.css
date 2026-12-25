@@ -1,0 +1,164 @@
+/* ---- The kinds of shop, from side to side ----
+   One bay for each, in Dan's own colours, with the thing of that trade standing
+   in it and its name on a tag. The item is the one that stands on that shop's
+   own page, and it travels there with the visitor (page-motion.css). */
+.kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kinds li {
+  height: 15rem;
+}
+
+.kinds li[data-lead] {
+  grid-column: 1 / -1;
+  height: 18.5rem;
+}
+
+.kinds li a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: 5.25rem;
+  overflow: hidden;
+  background: var(--bay);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.kinds .shop-item {
+  height: 8.25rem;
+  transition: translate 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.kinds li[data-lead] .shop-item {
+  height: 11.25rem;
+}
+
+.kinds li[data-lead] a {
+  padding-bottom: 6.75rem;
+}
+
+.kinds li[data-lead] .trade-items {
+  gap: 1rem;
+}
+
+/* The widest of them: it keeps clear of the sides. */
+.kinds [data-item="cloche"] {
+  height: 7.25rem;
+}
+
+.kinds li a:focus-visible {
+  z-index: 1;
+  outline-offset: -4px;
+}
+
+/* A price tag, on the edge of the shelf */
+.kinds__tag {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: grid;
+  padding: 0.5rem 0.875rem 0.5625rem;
+  background: var(--color-card);
+  box-shadow: -3px 5px 6px rgb(27 25 22 / 0.2), -14px 20px 24px -6px rgb(27 25 22 / 0.34);
+  line-height: 1.25;
+}
+
+.bay-card .kinds__tag {
+  background: var(--color-paper);
+}
+
+.kinds__tag b {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.kinds__tag [data-o] {
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.kinds__lead {
+  margin-top: 0.25rem;
+  color: var(--color-seal-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .kinds li a:hover .shop-item {
+    translate: 0 -0.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .kinds {
+    display: flex;
+    height: 33rem;
+    margin-top: 3.25rem;
+  }
+
+  .kinds li,
+  .kinds li[data-lead] {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    transition: flex-grow 0.5s cubic-bezier(0.45, 0, 0.1, 1);
+  }
+
+  .kinds li[data-lead] {
+    flex-grow: 1.9;
+  }
+
+  .kinds li:hover,
+  .kinds li:focus-within {
+    flex-grow: 1.35;
+  }
+
+  .kinds li[data-lead]:hover,
+  .kinds li[data-lead]:focus-within {
+    flex-grow: 2.1;
+  }
+
+  .kinds li a,
+  .kinds li[data-lead] a {
+    padding-bottom: 9.5rem;
+  }
+
+  .kinds .shop-item {
+    height: min(15vw, 15.5rem);
+  }
+
+  .kinds [data-item="cloche"] {
+    height: min(12vw, 12.5rem);
+  }
+
+  .kinds li[data-lead] .shop-item {
+    height: min(15.5vw, 17rem);
+  }
+
+  .kinds__tag {
+    bottom: 1.75rem;
+    left: clamp(0.75rem, 1.7vw, 1.5rem);
+    padding: 0.75rem clamp(0.75rem, 1.25vw, 1.125rem) 0.8125rem;
+  }
+
+  .kinds__tag b {
+    font-size: clamp(1.1875rem, 1.8vw, 1.625rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinds li,
+  .kinds .shop-item {
+    transition: none;
+  }
+}

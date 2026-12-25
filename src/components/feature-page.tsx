@@ -11,7 +11,7 @@ import { site } from "@/site";
 
 const demoLinks: Record<FeatureDemo, { href: string; en: string; zh: string }> = {
   order: { href: site.orderDemoUrl, en: "Order at the demo shop", zh: "在示範店舖下單" },
-  dashboard: { href: site.demoUrl, en: "View the demo", zh: "查看示範" },
+  dashboard: { href: site.demoUrl, en: "Open the demo dashboard", zh: "開啟示範管理介面" },
 };
 
 export function ProBadge() {
@@ -33,48 +33,21 @@ function Actions({ demo }: { demo?: FeatureDemo }) {
         </DashboardLink>
       ) : null}
       <Link className={link ? "btn btn-ink" : "btn btn-seal"} href="/contact">
-        <L en="Get in touch" zh="與我們聯絡" />
+        <L en="Contact us" zh="聯絡我們" />
       </Link>
     </div>
   );
 }
 
-/**
- * A linked card for a feature, under "More features" on each feature's page.
- * `compact` (the home page, DAN-151) puts the icon beside the words.
- */
+/** A linked card for a feature, under "More features" on each feature's page. */
 export function FeatureCard({
   feature,
   headingLevel = 3,
-  compact = false,
 }: {
   feature: Feature;
   headingLevel?: 2 | 3;
-  compact?: boolean;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  if (compact) {
-    return (
-      <IntentLink
-        href={`/features/${feature.slug}`}
-        className="card group flex h-full items-start gap-4 p-5 no-underline"
-      >
-        <FeatureTile slug={feature.slug} small />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <Heading className="m-0 text-lg font-semibold leading-snug tracking-[-0.01em]">
-              <L en={feature.nameEn} zh={feature.nameZh} />
-            </Heading>
-            {feature.plan === "pro" ? <ProBadge /> : null}
-          </div>
-          <p className="mb-0 mt-1.5 text-[0.9375rem] leading-relaxed text-ink-soft">
-            <L en={feature.lineEn} zh={feature.lineZh} />
-          </p>
-        </div>
-        <ArrowRight aria-hidden strokeWidth={2} className="mt-1 size-4 shrink-0 text-seal transition-transform group-hover:translate-x-0.5" />
-      </IntentLink>
-    );
-  }
   return (
     <IntentLink
       href={`/features/${feature.slug}`}
@@ -92,7 +65,7 @@ export function FeatureCard({
       </p>
       <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.9375rem] font-semibold text-seal">
         <L en="Read more" zh="了解更多" />
-        <ArrowRight aria-hidden strokeWidth={2} className="size-4 transition-transform group-hover:translate-x-0.5" />
+        <ArrowRight aria-hidden strokeWidth={2} className="size-4 transition-transform group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
       </span>
     </IntentLink>
   );
@@ -113,14 +86,14 @@ export function FeaturePage({ feature }: { feature: Feature }) {
       <section id="top" className="overflow-x-clip">
         <div className={`${wrap} py-16 lg:py-24`}>
           <nav aria-label="Breadcrumb" className="mb-8 text-[0.9375rem] font-medium text-ink-soft">
-            <Link className="link" href="/features">
+            <Link className="link" href="/features" transitionTypes={["up"]}>
               <L en="Features" zh="功能" />
             </Link>
             <span aria-hidden className="mx-2">
               /
             </span>
             {group ? (
-              <Link className="link" href={`/features#${group.key}`}>
+              <Link className="link" href={`/features#${group.key}`} transitionTypes={["up"]}>
                 <L en={group.nameEn} zh={group.nameZh} />
               </Link>
             ) : null}
@@ -155,7 +128,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
         <div className={wrap}>
           <div className="grid gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div className="reveal">
-              <SectionHead eyebrow={<L en="How it works" zh="運作方式" />} title={<L en="What it does" zh="功能內容" />} />
+              <SectionHead title={<L en="What it does" zh="功能內容" />} />
               <ol className="m-0 mt-10 grid list-none gap-4 p-0">
                 {feature.points.map((point, i) => (
                   <li key={point.en} className="m-0 flex gap-4 border-t border-line pt-4 text-base leading-relaxed">
@@ -175,7 +148,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
             <div className="reveal grid content-start gap-10">
               <div>
                 <h2 className="m-0 text-xl font-semibold tracking-[-0.015em]">
-                  <L en="Good to know" zh="注意事項" />
+                  <L en="Good to know" zh="使用前須知" />
                 </h2>
                 <ul className="m-0 mt-5 grid list-none gap-4 p-0 text-base leading-relaxed text-ink-soft">
                   {feature.notes.map((note) => (
@@ -215,7 +188,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
 
       <section className={section}>
         <div className={wrap}>
-          <SectionHead eyebrow={<L en="Features" zh="功能" />} title={<L en="More features" zh="更多功能" />} />
+          <SectionHead title={<L en="More features" zh="更多功能" />} />
           <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3">
             {related.map((item) => (
               <li key={item.slug} className="m-0">
@@ -226,9 +199,9 @@ export function FeaturePage({ feature }: { feature: Feature }) {
           <div className="reveal mt-12">
             <Actions demo={feature.demo} />
             <p className="mb-0 mt-5 text-[0.9375rem]">
-              <Link className="link inline-flex items-center gap-1.5" href="/features">
+              <Link className="link inline-flex items-center gap-1.5" href="/features" transitionTypes={["up"]}>
                 <ArrowLeft aria-hidden strokeWidth={2} className="size-4" />
-                <L en="All features" zh="所有功能" />
+                <L en="See all features" zh="查看所有功能" />
               </Link>
             </p>
           </div>

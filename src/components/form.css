@@ -1,0 +1,254 @@
+/* ---- The button of a form, in every moment ---- */
+.action {
+  position: relative;
+}
+
+.action__label {
+  transition: opacity 0.12s linear;
+}
+
+.action__mark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.12s linear,
+    scale 0.24s var(--ease-arrive);
+}
+
+.btn.action .action__mark {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.action__mark circle {
+  stroke-dasharray: 28 72;
+  transform-origin: 50% 50%;
+}
+
+.action__mark path {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+}
+
+.action:is([data-state="spinning"], [data-state="done"]) .action__label {
+  opacity: 0;
+}
+
+.action:is([data-state="spinning"], [data-state="done"]) .action__mark {
+  opacity: 1;
+  scale: 1;
+}
+
+/* It works: not greyed out, and no hand that promises a click */
+.btn.action:is([data-state="busy"], [data-state="spinning"], [data-state="done"]) {
+  opacity: 1;
+  cursor: progress;
+}
+
+.btn.action[data-state="done"] {
+  cursor: default;
+}
+
+/* A spinner says that something happens. It turns for everybody. */
+.action[data-state="spinning"] .action__mark circle {
+  animation: action-turn 0.9s linear infinite;
+}
+
+.action[data-state="done"] .action__mark circle {
+  stroke-dasharray: 0 100;
+  opacity: 0;
+  transition:
+    stroke-dasharray 0.2s linear,
+    opacity 0.1s linear 0.1s;
+}
+
+.action[data-state="done"] .action__mark path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.36s cubic-bezier(0.3, 0.3, 0.2, 1) 0.06s;
+}
+
+@keyframes action-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---- A field ---- */
+.contact-field {
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.contact-field:focus-visible {
+  border-color: var(--color-ink);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px var(--color-ink);
+}
+
+.contact-field[aria-invalid="true"]:focus-visible {
+  border-color: var(--color-seal);
+  box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px var(--color-seal);
+}
+
+@media (hover: hover) {
+  .contact-field:hover:not(:focus-visible):not([aria-invalid="true"]) {
+    border-color: var(--color-line-strong);
+  }
+}
+
+.problem {
+  margin: 0;
+  color: var(--color-seal-deep);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ---- Answers to tap ---- */
+.choice__face {
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.22s var(--ease-arrive);
+}
+
+.choice input:active + .choice__face {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.choice__box svg path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.choice input:checked + .choice__face .choice__box svg path {
+  stroke-dashoffset: 0;
+}
+
+/* ---- Copy the address ---- */
+.copy {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.5rem -0.25rem -0.5rem 0.125rem;
+  border-radius: var(--radius-small);
+  color: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    transform 0.22s var(--ease-arrive);
+}
+
+/* A finger needs more room than the icon takes. */
+.copy::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem;
+}
+
+.copy:active {
+  transform: scale(0.92);
+  transition-duration: 0.1s;
+}
+
+.copy svg {
+  grid-area: 1 / 1;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.copy__done path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.copy[data-done] .copy__sheets {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.copy[data-done] .copy__done path {
+  stroke-dashoffset: 0;
+}
+
+.copy__word {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-small);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 0.25rem;
+}
+
+.on-ink .copy__word {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.copy[data-done] .copy__word {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .problem {
+    animation: problem-in 0.2s var(--ease-arrive);
+  }
+
+  @keyframes problem-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.3em);
+    }
+  }
+
+  .choice__box svg path {
+    transition: stroke-dashoffset 0.24s cubic-bezier(0.3, 0.3, 0.2, 1);
+  }
+
+  .copy__sheets {
+    transition:
+      opacity 0.12s linear,
+      scale 0.2s var(--ease-arrive);
+  }
+
+  .copy[data-done] .copy__done path {
+    transition: stroke-dashoffset 0.36s cubic-bezier(0.3, 0.3, 0.2, 1) 0.08s;
+  }
+
+  .copy__word {
+    transition:
+      opacity 0.12s linear,
+      translate 0.2s var(--ease-arrive);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice input:active + .choice__face,
+  .copy:active {
+    transform: none;
+  }
+}

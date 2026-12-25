@@ -1,60 +1,83 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
-import { AddButton, AllergenMark, BillHead, BoardHead, Column, DishCard, MenuHead, OrderCard, OrderPage, PayButton, QuietCard, SectionHead, ShopBar, ShopHero, Sidebar, Slip, Ticker, useNames, Words, type DrawnOrder, type Tone } from "@/components/counter-demo/parts";
+import { AddButton, AllergenMark, BillHead, DishCard, MenuHead, onBoard, OrderPage, PayButton, SectionHead, ShopBar, ShopHero, Slip, Ticker, Ticket, useNames, Words, type DrawnOrder } from "@/components/counter-demo/parts";
 import "@/components/counter-demo/counter-demo.css";
 import type { Act } from "@/stageshow/kit/act";
 import { Badge } from "@/stageshow/kit/controls/Badge";
 import type { Rect } from "@/stageshow/kit/measure";
-import { Collapse } from "@/stageshow/kit/motion/Collapse";
+import { Fly } from "@/stageshow/kit/motion/Fly";
 import { States } from "@/stageshow/kit/motion/States";
 import { Icon } from "@/stageshow/kit/parts/Icon";
 import { Phone } from "@/stageshow/kit/phone";
 import { Stage } from "@/stageshow/kit/stage";
-import { Window } from "@/stageshow/kit/window";
 import { L } from "@/components/l";
+import { ShopItem } from "@/components/shop-item";
 import { readLang, subscribeLang, type Lang } from "@/lib/lang";
 import { PHONE_WORDS } from "@/lib/phone-words";
-import type { FlowDish, FlowShop, ShopType } from "@/lib/shop-picker";
-import { Bell, Floor, FloorCard } from "./floor";
-import "./shop-picker.css";
+import type { BoardTab, FlowDish, FlowShop, ShopType } from "@/lib/shop-picker";
+import { Bell, FloorScreen } from "./floor";
+import { OrdersBoard, Tablet } from "./tablet";
+import "./flow.css";
 
 /**
- * One StageShow for the shop type the visitor picked, and the first thing the
- * home page shows. What the phone and the board look like is in
- * counter-demo/parts.tsx, and the floor plan in floor.tsx; this file is the
- * story. A stall, takeaway or cafe pays by card: the order lands in New once it
- * is paid, staff accept it and mark it ready, and the phone says so. A
- * restaurant's guest orders at the table, to pay at the counter, and the table
- * turns red on the floor plan with its total. Then the guest calls staff, which
- * is Dan Pro: a bell on the table, until staff tap Seen and the phone says so.
- * The end is held for a moment, then the story starts again.
+ * One StageShow for the shop type the visitor picked: Dan's line, played out.
+ * One slip, from their phone to your shop (DAN-287). What the phone and the
+ * board look like is in counter-demo/parts.tsx, the shop's tablet in
+ * tablet.tsx and the floor plan in floor.tsx; this file is the story.
+ *
+ * The customer pays and the bill is stamped. Then the same slip leaves the
+ * phone, turns over on the way, and comes down on the shop's screen as its
+ * ticket. Staff accept it and mark it ready, and the phone says so. A
+ * restaurant's guest orders at the table, to pay at the counter: the slip goes
+ * to the table on the floor plan, which turns red with its total. Then the
+ * guest calls staff, which is Dan Pro: a bell on the table, until staff tap
+ * Seen and the phone says so. The end is held for a moment, then the story
+ * starts again.
  */
 
 /**
- * 0 the menu, 1 a dish added, 2 the bill open, 3 sending it, 4 paid (or sent):
- * it is with the shop, 5 the order's own page. Then for a card shop 6 being
- * prepared, 7 ready; for a restaurant 6 the choices under Call staff, 7 water
- * asked for, 8 staff have seen it.
+ * 0 the menu, 1 a dish added, 2 the bill open, 3 sending it, 4 paid (or sent)
+ * and stamped, 5 the order's own page. Then for a card shop 6 being prepared,
+ * 7 ready; for a restaurant 6 the choices under Call staff, 7 water asked for,
+ * 8 staff have seen it.
  */
 type Beat = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 type Tap = { at: Rect; id: number };
-type S = { beat: Beat; tap: Tap | null };
+/** Where the slip is: on the phone, lifted off it, on its way, or with the shop. */
+type SlipAt = "phone" | "lifted" | "flying" | "shop";
+type S = { beat: Beat; tap: Tap | null; slip: SlipAt; from: Rect; to: Rect };
 
-const START: S = { beat: 0, tap: null };
+const NOWHERE: Rect = { x: 0, y: 0, width: 0, height: 0 };
+const START: S = { beat: 0, tap: null, slip: "phone", from: NOWHERE, to: NOWHERE };
 
-/** How long the end is held before the story starts again. */
+/** How long the end is held before the story starts again, and how long the slip is on its way. */
 const HOLD = 3200;
+const FLIGHT = 820;
 
-/** The first design is for a column 940 wide and up. The second is a phone's width. */
-const WIDE = { width: 1240, height: 620, phone: 280 };
-const COMPACT = { width: 390, phone: 262, height: 592, heightWithFloor: 716 };
+/**
+ * The first design is for a column 560 wide and up: the customer's phone in
+ * front of the shop's tablet. The second is a phone's width: the customer's
+ * phone, and the tablet comes up over its lower half once the order is paid.
+ */
+const WIDE = { width: 640, height: 668, phone: { x: 0, y: 36, width: 296 }, tablet: { x: 280, y: 96, width: 360, height: 508 } };
+const COMPACT = { width: 390, height: 644, phone: { x: 47, y: 8, width: 296 }, tablet: { x: 10, y: 322, width: 370, height: 400 } };
+
+/** The phone's screen is 402 points in a body of 428, so this is what one of its points takes. */
+const PHONE_BODY = 428;
+/** The bill's type on the phone, in its points: counter-demo.css, `.op-slip`. */
+const BILL_TYPE = 20.885;
+/** The ticket's width on the board, in the dashboard's points. */
+const TICKET = 366;
+
+/** Which of the four steps under the demo is playing. */
+const stepOf = (beat: Beat, slip: SlipAt, counter: boolean) => (beat < 2 ? 0 : slip === "phone" || slip === "lifted" ? 1 : counter ? (beat < 6 ? 2 : 3) : beat < 7 ? 2 : 3);
 
 const scriptFor = (counter: boolean) =>
   async function script(a: Act<S>) {
     const tap = (name: string) => a.set((s) => ({ tap: { at: a.rect(name), id: (s.tap?.id ?? 0) + 1 } }));
     const wide = a.layout === "wide";
-    await a.wait(700);
+    await a.wait(800);
     await tap("add");
     await a.wait(140);
     await a.set({ beat: 1 });
@@ -62,43 +85,47 @@ const scriptFor = (counter: boolean) =>
     await tap("bill");
     await a.wait(140);
     await a.set({ beat: 2 });
-    await a.wait(1050);
+    await a.wait(1100);
     await tap("pay");
     await a.set({ beat: 3 });
-    await a.wait(750);
+    await a.wait(700);
     await a.set({ beat: 4 });
-    await a.wait(1150);
-    await a.set({ beat: 5 });
+    await a.wait(1050);
+    // The slip is lifted off the phone where it lies, and the phone goes on to the order's page.
+    // On a phone's width the shop's tablet comes up under it first.
+    a.mark("lift");
+    await a.set({ slip: "lifted", from: a.rect("slip"), beat: 5 });
+    await a.wait(wide ? 180 : 640);
+    await a.set({ slip: "flying", to: a.rect(counter ? "table" : "ticket") });
+    // A moment more than the flight, so that it has stopped when the ticket takes its place.
+    await a.wait(FLIGHT + 60);
+    await a.set({ slip: "shop" });
+    a.mark("landed");
     if (counter) {
-      await a.wait(1200);
+      await a.wait(1500);
       await tap("call");
       await a.wait(140);
       await a.set({ beat: 6 });
-      await a.wait(1100);
+      await a.wait(1150);
       await tap("water");
       await a.wait(260);
       await a.set({ beat: 7 });
       await a.wait(1500);
-      if (wide) await a.click("seen");
-      else {
-        await tap("seen");
-        await a.wait(140);
-      }
+      await tap("seen");
+      await a.wait(140);
       await a.set({ beat: 8 });
-      if (wide) await a.move("rest");
-      await a.wait(HOLD);
-      await a.set({ beat: 0, tap: null });
-      return;
+    } else {
+      await a.wait(1250);
+      await tap("step");
+      await a.wait(140);
+      await a.set({ beat: 6 });
+      await a.wait(1500);
+      await tap("step");
+      await a.wait(140);
+      await a.set({ beat: 7 });
     }
-    await a.wait(wide ? 700 : 1300);
-    if (wide) await a.click("step");
-    await a.set({ beat: 6 });
-    await a.wait(1200);
-    if (wide) await a.click("step");
-    await a.set({ beat: 7 });
-    if (wide) await a.move("rest");
     await a.wait(HOLD);
-    await a.set({ beat: 0, tap: null });
+    await a.set(START);
   };
 
 /** The order this shop's customer sends: one of the first dish. */
@@ -169,8 +196,8 @@ function Menu({ shop, added = false }: { shop: FlowShop; added?: boolean }) {
   );
 }
 
-/** The customer's phone: the menu, the paper bill, and the order's own page once it is sent. On Dan Pro a table can call staff too. */
-function OrderingPhone({ shop, beat }: { shop: FlowShop; beat: Beat }) {
+/** The customer's phone: the menu, the paper bill, and the order's own page once it is sent. The slip leaves it when it is `away`. On Dan Pro a table can call staff too. */
+function OrderingPhone({ shop, beat, away }: { shop: FlowShop; beat: Beat; away: boolean }) {
   const words = useContext(Words);
   const names = useNames();
   const order = orderFor(shop);
@@ -187,8 +214,8 @@ function OrderingPhone({ shop, beat }: { shop: FlowShop; beat: Beat }) {
           <div className="op-sheet__head" data-target="bill">
             <BillHead open={beat >= 2} count={1} total={order.total} says={beat >= 1 ? <Ticker>+ 1 × {names(order.lines[0].name, order.lines[0].nameZh)[0]}</Ticker> : null} shop={names(shop.nameEn, shop.nameZh)[0]} />
           </div>
-          <div className="op-slip">
-            <Slip order={order} paid={beat >= 4} table={table} />
+          <div className="op-slip" data-away={away || undefined}>
+            <Slip order={order} paid={beat >= 4} table={table} target="slip" />
           </div>
           <p className="op-hint">{table ? words.payBeforeLeavingHint : words.payToSend}</p>
           <PayButton state={beat >= 4 ? "done" : beat === 3 ? "busy" : "idle"} does={table ? words.send(order.total) : words.pay(order.total)} long={Boolean(table)} did={table ? words.sent : words.paid} />
@@ -266,73 +293,70 @@ function CallStaff({ beat }: { beat: Beat }) {
   );
 }
 
-const TONES: readonly Tone[] = ["new", "prep", "ready"];
-
-/** What was on the board before: two orders in each column, then filler. */
-const BEFORE: Record<Tone, readonly { no: string; at: string; lines: number[] }[]> = {
-  new: [
-    { no: "#1856", at: "12:39 (2m)", lines: [92, 70] },
-    { no: "#1855", at: "12:37 (4m)", lines: [84, 92, 66] },
-  ],
-  prep: [
-    { no: "#1854", at: "12:32 (9m)", lines: [92, 76, 88] },
-    { no: "#1853", at: "12:29 (12m)", lines: [72, 96] },
-  ],
-  ready: [
-    { no: "#1852", at: "12:23 (18m)", lines: [92, 64, 82] },
-    { no: "#1851", at: "12:20 (21m)", lines: [80, 92] },
-  ],
-};
-
 /**
- * The shop's board. Each column has a space for the order, as tall as its
- * ticket, that opens and closes; the ticket itself is one card that crosses
- * from one space to the next.
+ * The slip on its way. It leaves the phone as the customer's bill, turns over,
+ * and comes down as the shop's ticket, each side drawn at the size it has at
+ * its own end. A table's slip goes to the table on the floor plan instead.
  */
-function Board({ shop, beat }: { shop: FlowShop; beat: Beat }) {
+function SlipOnItsWay({ shop, s, phone }: { shop: FlowShop; s: S; phone: number }) {
   const order = orderFor(shop);
-  const at = beat < 4 ? -1 : beat < 6 ? 0 : beat === 6 ? 1 : 2;
+  const counter = shop.pay === "counter";
   return (
-    <Window url="online.dan.partners" className="sp-window">
-      <Sidebar />
-      <main className="dc-main">
-        <BoardHead />
-        <div className="sp-board">
-          {TONES.map((tone, index) => (
-            <Column key={tone} tone={tone} count={2 + (at === index ? 1 : 0)}>
-              <Collapse open={at === index} reveal="drop">
-                <div className="dc-gap" data-hidden>
-                  <OrderCard tone={tone} order={order} />
-                </div>
-              </Collapse>
-              {BEFORE[tone].map(({ no, at: time, lines }) => (
-                <QuietCard key={no} tone={tone} no={no} at={time} lines={lines} />
-              ))}
-              <QuietCard tone={tone} lines={[76, 90, 64]} bare />
-            </Column>
-          ))}
-          <div className="sp-order" data-on={at >= 0 || undefined} style={{ ["--at" as string]: Math.max(0, at) } as CSSProperties}>
-            <OrderCard tone={TONES[Math.max(0, at)]} ready={at === 1} order={order} names={{ action: "step" }} />
-          </div>
+    <Fly from={s.from} to={s.to} go={s.slip === "flying"} held={s.slip === "lifted"} duration={FLIGHT} className="fly">
+      <div className="fly__slip" data-to={counter ? "table" : "board"} style={{ width: s.from.width, height: s.from.height, ["--flight" as string]: `${FLIGHT}ms` } as CSSProperties}>
+        <div className="fly__side fly__bill" style={{ fontSize: (BILL_TYPE * phone) / PHONE_BODY }}>
+          <Slip order={order} paid table={counter ? shop.tableEn : undefined} />
         </div>
-      </main>
-    </Window>
+        {counter ? null : (
+          <div className="fly__side fly__ticket">
+            <div style={{ width: TICKET, transform: `scale(${s.from.width / TICKET})` }}>
+              <Ticket order={onBoard(order)} tab="new" />
+            </div>
+          </div>
+        )}
+      </div>
+    </Fly>
   );
 }
 
-function Scene({ type, s, layout }: { type: ShopType; s: S; layout: "wide" | "compact" }) {
-  const wide = layout === "wide";
-  const now = { ordered: s.beat >= 4, calling: s.beat === 7, total: orderFor(type.flow).total };
-  const shop = wide ? (type.floor ? <Floor floor={type.floor} now={now} /> : <Board shop={type.flow} beat={s.beat} />) : null;
+function Scene({ type, s, layout, onStep }: { type: ShopType; s: S; layout: "wide" | "compact"; onStep?: (step: number) => void }) {
+  const { phone, tablet } = layout === "wide" ? WIDE : COMPACT;
+  const shop = type.flow;
+  const counter = shop.pay === "counter";
+  const landed = s.slip === "shop";
+  const tab: BoardTab = s.beat < 6 ? "new" : s.beat === 6 ? "prep" : "ready";
+  const step = stepOf(s.beat, s.slip, counter);
+  useEffect(() => onStep?.(step), [onStep, step]);
   return (
-    <div className="sp-scene" data-beat={s.beat} data-layout={layout}>
-      {shop}
-      <Phone width={wide ? WIDE.phone : COMPACT.phone} frame="pro" time="12:41" wallpaper="#f4efe4" className="sp-phone">
-        <OrderingPhone shop={type.flow} beat={s.beat} />
-      </Phone>
-      {type.floor && !wide ? <FloorCard floor={type.floor} now={now} /> : null}
+    <div className="sc" data-beat={s.beat} data-layout={layout} data-slip={s.slip}>
+      <span className="sc-name" style={{ left: phone.x, width: phone.width }}>
+        <L en="Their phone" zh="顧客的手機" />
+      </span>
+      <span className="sc-name" style={{ left: tablet.x, width: tablet.width, top: tablet.y - 36 }}>
+        <L en="Your shop" zh="你的店舖" />
+      </span>
+      <div className="sc-tablet" style={{ left: tablet.x, top: tablet.y }}>
+        <Tablet width={tablet.width} height={tablet.height}>
+          {type.floor ? (
+            <FloorScreen floor={type.floor} now={{ ordered: landed, calling: s.beat === 7, total: orderFor(shop).total }} />
+          ) : type.board ? (
+            <OrdersBoard board={type.board} order={orderFor(shop)} tab={tab} space={landed || s.slip === "flying"} landed={landed} />
+          ) : null}
+        </Tablet>
+      </div>
+      <div className="sc-phone" style={{ left: phone.x, top: phone.y }}>
+        <Phone width={phone.width} frame="pro" time="12:41" wallpaper="#f4efe4">
+          <OrderingPhone shop={shop} beat={s.beat} away={s.slip !== "phone"} />
+        </Phone>
+      </div>
+      {layout === "wide" ? (
+        // The end of the story: the bell on the counter. The order is ready, or a table calls.
+        <span className="sc-bell" data-on={s.beat === 7 || undefined}>
+          <ShopItem name="bell" sizes="11rem" />
+        </span>
+      ) : null}
+      {s.slip === "lifted" || s.slip === "flying" ? <SlipOnItsWay shop={shop} s={s} phone={phone.width} /> : null}
       {s.tap ? <span key={s.tap.id} className="dc-tap" style={{ left: s.tap.at.x + s.tap.at.width / 2, top: s.tap.at.y + s.tap.at.height / 2 }} /> : null}
-      <span data-target="rest" className="sp-rest" />
     </div>
   );
 }
@@ -387,8 +411,8 @@ function useFaces(host: RefObject<HTMLDivElement | null>) {
 /** The story in words, for a visitor who cannot see it: one for a shop paid by card, one for the restaurant. */
 const CAPTION = {
   card: {
-    en: "An animated illustration of Dan in use. A customer adds an item on the shop's ordering page, opens the bill and pays by card. The order appears on the shop's orders board. Staff accept it and mark it ready, and the customer's phone shows that the order is ready to collect.",
-    zh: "Dan 使用情況的動畫示意。顧客在店舖的下單網頁加入食品、打開賬單並以銀行卡付款。訂單隨即出現在店舖的訂單板上。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。",
+    en: "An animated illustration of Dan in use. A customer adds an item on the shop's ordering page, opens the bill and pays by card. The paid slip leaves the phone and lands on the shop's orders board as a ticket. Staff accept it and mark it ready, and the customer's phone shows that the order is ready to collect.",
+    zh: "Dan 使用情況的動畫示意。顧客在店舖的點餐網頁加入食品、打開賬單並以銀行卡付款。已付款的單據隨即離開手機，成為店舖訂單板上的單據。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。",
   },
   counter: {
     en: "An animated illustration of Dan in use. At Elm & Co, a guest at table 2 adds an item, opens the bill and sends the order, to pay at the counter. On the staff's floor plan, table 2 turns red and shows what is still to pay. The guest then asks for water. A bell shows on the table, a member of staff taps Seen, and the guest's phone shows that staff have seen it.",
@@ -396,7 +420,7 @@ const CAPTION = {
   },
 };
 
-export function ShopFlow({ type }: { type: ShopType }) {
+export function ShopFlow({ type, onStep }: { type: ShopType; onStep?: (step: number) => void }) {
   const host = useRef<HTMLDivElement>(null);
   const ready = useFaces(host);
   // The stage is drawn only in the browser, so its words can follow the page's language (DAN-231).
@@ -404,7 +428,7 @@ export function ShopFlow({ type }: { type: ShopType }) {
   const counter = type.flow.pay === "counter";
   const caption = CAPTION[type.flow.pay];
   return (
-    <figure className="dc-frame sp-stage" data-testid={`shop-flow-${type.id}`}>
+    <figure className="dc-frame" data-testid={`shop-flow-${type.id}`}>
       <figcaption className="sr-only">
         <L en={caption.en} zh={caption.zh} />
       </figcaption>
@@ -421,17 +445,18 @@ export function ShopFlow({ type }: { type: ShopType }) {
             key={`${type.id}-${lang}`}
             width={WIDE.width}
             height={WIDE.height}
-            compact={{ below: 940, width: COMPACT.width, height: type.floor ? COMPACT.heightWithFloor : COMPACT.height }}
+            compact={{ below: 560, width: COMPACT.width, height: COMPACT.height }}
             fill
+            // It stands whole on the page's own ground.
+            unframed
             initial={START}
-            poster={{ beat: 7, tap: null }}
+            poster={{ ...START, beat: 7, slip: "shop" }}
             script={counter ? counterScript : cardScript}
-            cursor={{ at: { wide: "rest", compact: "rest" }, idle: 500 }}
             className="dc"
           >
             {(s, _rect, layout) => (
               <Words.Provider value={PHONE_WORDS[lang]}>
-                <Scene type={type} s={s} layout={layout} />
+                <Scene type={type} s={s} layout={layout} onStep={onStep} />
               </Words.Provider>
             )}
           </Stage>

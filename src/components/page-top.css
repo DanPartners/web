@@ -1,0 +1,90 @@
+/* ---- The first screen of a page inside the site: the slip, and a bay with the page's own thing on the counter ---- */
+.page-top {
+  position: relative;
+  overflow: clip;
+  background: var(--bay);
+}
+
+.page-top__in {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding: 0 1rem 2.5rem;
+}
+
+/* It hangs from the line above it. */
+.page-top__slip {
+  z-index: 1;
+  margin-top: -0.75rem;
+}
+
+.page-top__sheet {
+  padding: 3rem 1.5rem 3.5rem;
+}
+
+.page-top__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dashed var(--color-line-strong);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.page-top__name [data-o] {
+  color: var(--color-ink-soft);
+  font-weight: 500;
+}
+
+/* Chinese breaks where the title says it may (\200b), and inside a phrase only when it must. */
+html[lang="zh-Hant"] .page-top h1 {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.page-top__items {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.page-top__items .trade-items {
+  gap: 1rem;
+  height: min(52vw, 15rem);
+}
+
+.page-top__items .shop-item + .shop-item {
+  height: 92%;
+}
+
+@media (min-width: 64rem) {
+  .page-top__in {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+    align-items: end;
+    gap: 2.5rem;
+    padding: 0 2.5rem 4rem;
+  }
+
+  .page-top__sheet {
+    padding: 4rem 3rem 4.5rem;
+  }
+
+  .page-top__items {
+    margin: 0;
+  }
+
+  .page-top__items .trade-items {
+    height: 22rem;
+  }
+
+  .page-top__items .trade-items:has(.shop-item + .shop-item) {
+    gap: 0.25rem;
+    height: 16.5rem;
+  }
+}

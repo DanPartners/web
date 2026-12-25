@@ -1,3 +1,4 @@
+import { FeeChart } from "@/components/fee-chart";
 import { L } from "@/components/l";
 import {
   feeExamples,
@@ -20,11 +21,11 @@ function money(pence: number): string {
 }
 
 /**
- * The fee explainer: three summary cards, the launch offer, what paid online
- * means (DAN-247), worked examples for standard UK cards, and the footnote. The Pricing page shows it all;
- * `summary` (the home page, DAN-151) shows the cards and the launch offer.
+ * The Pricing page's fee explainer: three summary cards, the launch offer, what
+ * paid online means (DAN-247), a chart of the two fees by the amount of the
+ * order, the same in a table, and the footnote. The home page has one order's bill in its place (home/your-slip.tsx).
  */
-export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPricing; summary?: boolean }) {
+export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
   const examples = feeExamples(pricing);
   const danRateEn = feeRateShortEn(pricing);
   const danRateZh = feeRateShortZh(pricing);
@@ -41,7 +42,7 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
   const promoFootZh = showPromo ? `推廣期內每月首 ${orders} 張網上付款的訂單只需支付 Stripe 手續費。` : "";
 
   return (
-    <div id="fee" className="fee-break reveal mt-12">
+    <div id="fee" className="fee-break mt-10">
       <ul className="fee-break__cards m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
         <li className="fee-break__card">
           <p className="fee-break__label m-0">
@@ -54,7 +55,7 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
         </li>
         <li className="fee-break__card fee-break__card--seal">
           <p className="fee-break__label m-0">
-            <L en="Dan's fee" zh="Dan 服務費" />
+            <L en="Dan's fee" zh="Dan 的費用" />
           </p>
           <p className="fee-break__figure m-0 mt-4">
             <L en={danRateEn} zh={danRateZh} />
@@ -87,72 +88,71 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
         </p>
       ) : null}
 
-      {summary ? null : (
-        <>
-          <p className="fee-break__foot m-0 mt-5">
-            <L
-              en="Paid online means any way Stripe takes the payment: by card, with Apple Pay or Google Pay, or in a bank's app."
-              zh="網上付款指經 Stripe 收款的任何方式：以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款。"
-            />
-          </p>
+      <p className="fee-break__foot m-0 mt-5">
+        <L
+          en="Paid online means any way Stripe takes the payment: by card, with Apple Pay or Google Pay, or in a bank's app."
+          zh="網上付款指經 Stripe 收款的任何方式：以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款。"
+        />
+      </p>
 
-          <div className="fee-break__table-wrap mt-8 overflow-x-auto">
-            <table className="fee-break__table">
-              <caption className="sr-only">
-                <L
-                  en="Example fees on standard UK cards for a range of order amounts"
-                  zh="以英國標準卡計算的訂單費用示例"
-                />
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <L en="Order" zh="訂單金額" />
-                  </th>
-                  <th scope="col">
-                    <L en="Dan's fee" zh="Dan 服務費" />
-                  </th>
-                  <th scope="col">
-                    <L en="Stripe's fee" zh="Stripe 手續費" />
-                  </th>
-                  <th scope="col">
-                    <L en="Total" zh="合共" />
-                  </th>
-                  <th scope="col">
-                    <L en="Of the order" zh="佔訂單" />
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {examples.map((row) => (
-                  <tr key={row.orderPence}>
-                    <th scope="row">{money(row.orderPence)}</th>
-                    <td>
-                      {money(row.danPence)}
-                      {row.danCapped ? (
-                        <>
-                          {" "}
-                          <L en="cap" zh="上限" />
-                        </>
-                      ) : null}
-                    </td>
-                    <td>{money(row.stripePence)}</td>
-                    <td className="fee-break__total">{money(row.totalPence)}</td>
-                    <td className="fee-break__share">{row.percentOfOrder.toFixed(1)}%</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      <div className="mt-8">
+        <FeeChart pricing={pricing} />
+      </div>
 
-          <p className="fee-break__foot m-0 mt-6">
+      <div className="fee-break__table-wrap mt-5 overflow-x-auto">
+        <table className="fee-break__table">
+          <caption className="sr-only">
             <L
-              en={`Based on standard UK cards. Stripe charges more for premium UK cards (${stripePremium}) and cards from outside the UK and EU (${stripeIntl}). ${promoFootEn}Cancel in Dan an order that was paid online, and Dan asks Stripe to refund it in full. When the refund goes through, Dan's fee is returned. Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged.`}
-              zh={`以英國標準卡計算。英國高級卡（${stripePremium}）及英國與歐盟以外發出的卡（${stripeIntl}），Stripe 收費較高。${promoFootZh}在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。Stripe 收費以其官網公佈為準。不收取增值稅。`}
+              en="Example fees on standard UK cards for a range of order amounts"
+              zh="以英國標準卡計算的訂單費用示例"
             />
-          </p>
-        </>
-      )}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                <L en="Order" zh="訂單金額" />
+              </th>
+              <th scope="col">
+                <L en="Dan's fee" zh="Dan 的費用" />
+              </th>
+              <th scope="col">
+                <L en="Stripe's fee" zh="Stripe 手續費" />
+              </th>
+              <th scope="col">
+                <L en="Total" zh="合共" />
+              </th>
+              <th scope="col">
+                <L en="Of the order" zh="佔訂單" />
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {examples.map((row) => (
+              <tr key={row.orderPence}>
+                <th scope="row">{money(row.orderPence)}</th>
+                <td>
+                  {row.danCapped ? (
+                    <span className="fee-break__cap">
+                      <L en="cap" zh="上限" />
+                    </span>
+                  ) : null}
+                  {money(row.danPence)}
+                </td>
+                <td>{money(row.stripePence)}</td>
+                <td className="fee-break__total">{money(row.totalPence)}</td>
+                <td className="fee-break__share">{row.percentOfOrder.toFixed(1)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="fee-break__foot m-0 mt-6">
+        <L
+          en={`Based on standard UK cards. Stripe charges more for premium UK cards (${stripePremium}) and cards from outside the UK and EU (${stripeIntl}). ${promoFootEn}Cancel in Dan an order that was paid online, and Dan asks Stripe to refund it in full. When the refund goes through, Dan's fee is returned. Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged.`}
+          zh={`以英國標準卡計算。英國高級卡（${stripePremium}）及英國與歐盟以外發出的卡（${stripeIntl}），Stripe 收費較高。${promoFootZh}在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。Stripe 收費以其官網公佈為準。不收取增值稅。`}
+        />
+      </p>
     </div>
   );
 }

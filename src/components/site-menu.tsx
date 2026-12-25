@@ -1,6 +1,5 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { L } from "@/components/l";
 
@@ -8,7 +7,8 @@ import { L } from "@/components/l";
  * The header's menu on a phone or a tablet (DAN-222). It is the browser's own
  * <details>, so it opens before the page's code has arrived. The code adds the
  * ways out: Escape, which gives the focus back to the button, a link, a tap
- * anywhere else, and leaving it with the keyboard.
+ * anywhere else, and leaving it with the keyboard. The panel grows from the
+ * button and goes back into it (globals.css).
  */
 export function SiteMenu({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -51,8 +51,12 @@ export function SiteMenu({ children }: { children: React.ReactNode }) {
         <span className="sr-only">
           <L en="Menu" zh="選單" />
         </span>
-        <Menu aria-hidden strokeWidth={2} />
-        <X aria-hidden strokeWidth={2} />
+        {/* Three lines that turn into a cross, and back. */}
+        <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h16" />
+        </svg>
       </summary>
       <nav aria-label="Main" className="site-menu__panel">
         {children}

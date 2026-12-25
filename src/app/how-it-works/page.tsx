@@ -3,10 +3,15 @@ import { EatIn } from "@/components/eat-in";
 import { L } from "@/components/l";
 import { MenuSetup } from "@/components/menu-setup";
 import { OrderFlow } from "@/components/order-flow";
-import { SiteShell, wrap } from "@/components/site-frame";
+import { PageTop } from "@/components/page-top";
+import { QrStand } from "@/components/qr-stand";
+import { ShopItem } from "@/components/shop-item";
+import { SiteShell } from "@/components/site-frame";
 import { UseCases } from "@/components/use-cases";
 import { WorksWith } from "@/components/works-with";
+import { qrSvg } from "@/lib/qr";
 import { shareImage } from "@/lib/share-image";
+import { firstShopType, shopTypeById } from "@/lib/shop-picker";
 
 /*
  * /how-it-works (DAN-151): the detail the home page sums up. The use cases,
@@ -17,7 +22,7 @@ import { shareImage } from "@/lib/share-image";
 
 const title = "How it works | Dan";
 const description =
-  "How Dan works for small UK food businesses: customers order and pay on their phones, the order reaches the shop's tablet or phone, and the till stays.";
+  "How Dan works for small UK businesses: customers order and pay on their phones, and the order reaches the shop’s tablet or phone.";
 
 export const metadata: Metadata = {
   title,
@@ -34,34 +39,40 @@ const parts = [
   { hash: "setup", en: "Getting started", zh: "開始使用" },
 ];
 
-export default function HowItWorksPage() {
+/** How wide a thing beside the slip is shown. */
+const side = "(min-width: 64rem) 15rem, 48vw";
+
+export default async function HowItWorksPage() {
+  const shop = shopTypeById(firstShopType)!;
+  const qr = await qrSvg(shop.demos[0].href);
   return (
     <SiteShell page="how-it-works">
-      <section id="top" className="overflow-x-clip">
-        <div className={`${wrap} py-16 lg:py-24`}>
-          <div className="max-w-3xl">
-            <p className="eyebrow m-0">
-              <L en="How it works" zh="運作方式" />
-            </p>
-            <h1 className="display m-0 mt-4">
-              <L en="Paid orders reach the shop. Your till can stay." zh="已付款的訂單送到店舖。收銀機可以保留。" />
-            </h1>
-            <p className="lead mb-0 mt-5">
-              <L
-                en="Customers order and pay on their phones, for collection or at the table. Dan brings the order to the shop. Making it, handing it over and looking after the customer are the shop's own work. Try a live demo shop first if you want to see it before you talk to us."
-                zh="顧客以手機下單及付款，可自取或於餐桌點餐。Dan 將訂單送達店舖。準備、交付及照顧顧客，均由店舖負責。如想先了解，可先試用示範店舖，無需先與我們通話。"
-              />
-            </p>
-            <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">
-              {parts.map((part) => (
-                <a key={part.hash} className="btn btn-line btn-sm" href={`#${part.hash}`}>
-                  <L en={part.en} zh={part.zh} />
-                </a>
-              ))}
-            </nav>
+      <PageTop
+        bay="ink"
+        nameEn="How it works"
+        nameZh="運作方式"
+        title={<L en="From their phone to your shop" zh={"由顧客手機\u200b送到你的店舖"} />}
+        items={
+          <div className="trade-items">
+            <QrStand shop={shop.flow.nameEn} qr={qr} label={`QR code to open the demo ordering page of ${shop.demos[0].nameEn}`} sizes={side} />
+            <ShopItem name="printer" sizes={side} />
           </div>
-        </div>
-      </section>
+        }
+      >
+        <p className="lead mb-0 mt-5">
+          <L
+            en="Customers order and pay on their phones, for collection or at the table. Dan brings the order to your shop, and your team takes it from there. You can try a demo shop first, without speaking to us."
+            zh="顧客以手機下單及付款，可自取或在餐桌點餐。Dan 把訂單送到店舖，其後由你的團隊接手。你可先試用示範店舖，無需先與我們通話。"
+          />
+        </p>
+        <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">
+          {parts.map((part) => (
+            <a key={part.hash} className="btn btn-line btn-sm" href={`#${part.hash}`}>
+              <L en={part.en} zh={part.zh} />
+            </a>
+          ))}
+        </nav>
+      </PageTop>
 
       <UseCases />
       <OrderFlow />

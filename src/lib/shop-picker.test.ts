@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { demos } from "./demos.ts";
+import { demos, gbp } from "./demos.ts";
+import { itemPicture, items, type ItemName } from "./items.ts";
 import { firstShopType, pickerHrefs, shopTypeById, shopTypes } from "./shop-picker.ts";
 import { site } from "../site.ts";
 
@@ -107,6 +108,44 @@ test("every shop in the miniature has its own logo, two categories, and enough d
     // At a table, the bar names the table the order goes to.
     if (shop.tableEn) assert.ok(shop.whereEn.endsWith(shop.tableEn), shop.nameEn);
   }
+});
+
+test("what stands on each shop's counter is drawn, in both sizes, and no two shops have the same", () => {
+  for (const type of shopTypes) {
+    assert.equal(type.steps.length, 4, type.id);
+    assert.ok(type.counter.length >= 1, type.id);
+  }
+  const shown = shopTypes.flatMap((type) => type.counter);
+  assert.equal(new Set(shown).size, shown.length);
+  for (const name of Object.keys(items) as ItemName[]) {
+    for (const small of [false, true]) {
+      const path = itemPicture(name, small);
+      assert.ok(existsSync(new URL(`../../public${path}`, import.meta.url)), path);
+    }
+    assert.ok(items[name].width > 0 && items[name].height > 0, name);
+  }
+});
+
+test("the orders on the board are from the shop's own menu, add up, and leave the story its number", () => {
+  for (const type of shopTypes) {
+    if (!type.board) {
+      assert.equal(type.id, "restaurant");
+      continue;
+    }
+    const orders = Object.values(type.board).flat();
+    assert.equal(orders.length, 6, type.id);
+    assert.equal(new Set(orders.map((order) => order.no)).size, 6, type.id);
+    assert.ok(!orders.some((order) => order.no.includes("1857")), type.id);
+    for (const order of orders) {
+      assert.match(order.total, /^£\d+\.\d\d$/, order.no);
+      assert.ok(order.lines.length >= 1 && order.lines.every((line) => line.nameEn && line.nameZh && line.qty >= 1), order.no);
+    }
+  }
+  // One of them by hand: a Matcha Red Bean Latte and a Mango Passion Green Tea.
+  const [first] = shopTypeById("takeaway")!.board!.new;
+  assert.deepEqual(first.lines.map((line) => line.number), [9, 5]);
+  const price = (number: number) => demos[1].items.find((item) => item.number === number)!.pricePence;
+  assert.equal(first.total, gbp(price(9) + price(5)));
 });
 
 test("the two older demo shops are drawn from src/lib/demos.ts", () => {

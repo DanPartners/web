@@ -1,0 +1,260 @@
+/* ---- A paper menu becomes an ordering page (menu-show.tsx) ----
+   The phone's own look is in counter-demo.css. */
+
+.ms-host {
+  --dc-font: var(--font-dm-sans, "DM Sans"), system-ui, -apple-system, sans-serif;
+  --dc-display: var(--font-bricolage, "Bricolage Grotesque"), var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  container: ms / inline-size;
+}
+
+.ms-hold {
+  aspect-ratio: 390 / 652;
+}
+
+@container ms (min-width: 520px) {
+  .ms-hold {
+    aspect-ratio: 620 / 640;
+  }
+}
+
+.ms {
+  position: absolute;
+  inset: 0;
+}
+
+/* The phone runs off the foot of the demo on a phone's width. */
+.ms[data-layout="compact"] {
+  clip-path: inset(-60px -60px 0);
+}
+
+.ms__menu,
+.ms__phone,
+.ms__card {
+  position: absolute;
+}
+
+.ms__phone {
+  z-index: 2;
+}
+
+.ms__phone .ss-phone {
+  box-shadow:
+    -14px 20px 26px -10px rgba(45, 6, 2, 0.5),
+    -40px 56px 60px -30px rgba(45, 6, 2, 0.55);
+}
+
+.ms__next {
+  margin-top: 28px;
+}
+
+/* ---- The paper menu ---- */
+.mn {
+  filter: drop-shadow(-5px 8px 5px rgba(45, 6, 2, 0.26)) drop-shadow(-22px 30px 20px rgba(45, 6, 2, 0.3));
+  transform: rotate(-2deg);
+}
+
+.mn__sheet {
+  padding: 30px 26px 34px 14px;
+  background: #fffdf8;
+  color: #1b1916;
+  font: 14.5px/1.3 var(--dc-font);
+}
+
+.mn i {
+  font-style: normal;
+}
+
+.mn p {
+  margin: 0;
+  padding-left: 34px;
+}
+
+.mn__shop {
+  color: #b5400f;
+  font: 650 27px/1.15 var(--dc-display);
+  letter-spacing: -0.025em;
+}
+
+.mn__shop i {
+  display: inline-block;
+  font: 500 17px/1 var(--dc-font);
+  letter-spacing: 0;
+}
+
+.mn__part {
+  margin-top: 20px !important;
+  color: #1b1916;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mn__part i {
+  margin-left: 3px;
+  color: #645f56;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.mn ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mn li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 9px 0 9px 34px;
+  border-bottom: 1.5px dashed rgba(27, 25, 22, 0.2);
+}
+
+.mn li > b {
+  color: #b83a2e;
+  font-weight: 600;
+}
+
+.mn li > span {
+  font-weight: 500;
+}
+
+.mn li > span i {
+  display: block;
+  margin-top: 1px;
+  color: #645f56;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.mn li > :last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ticked with the red pencil */
+.mn svg {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 26px;
+  height: 23px;
+  overflow: visible;
+}
+
+.mn path {
+  fill: none;
+  stroke: #b83a2e;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mn li[data-on] path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.3s cubic-bezier(0.4, 0, 0.3, 1),
+    opacity 0.05s ease;
+}
+
+/* ---- The page fills: an item's words with its tick, then its picture ---- */
+.dc .ms .op-dish__text,
+.dc .ms .op-dish__photo img,
+.dc .ms .op-dish__no {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.dc .ms .op-dish__photo img {
+  transform: scale(1.08);
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dc .ms:is([data-ticked="1"], [data-ticked="2"], [data-ticked="3"], [data-ticked="4"], [data-ticked="5"]) .op-dishes > li:nth-child(1) :is(.op-dish__text, .op-dish__no),
+.dc .ms:is([data-ticked="2"], [data-ticked="3"], [data-ticked="4"], [data-ticked="5"]) .op-dishes > li:nth-child(2) :is(.op-dish__text, .op-dish__no),
+.dc .ms:is([data-ticked="3"], [data-ticked="4"], [data-ticked="5"]) .op-dishes > li:nth-child(3) :is(.op-dish__text, .op-dish__no) {
+  opacity: 1;
+}
+
+.dc .ms:is([data-pictures="1"], [data-pictures="2"], [data-pictures="3"], [data-pictures="4"], [data-pictures="5"]) .op-dishes > li:nth-child(1) img,
+.dc .ms:is([data-pictures="2"], [data-pictures="3"], [data-pictures="4"], [data-pictures="5"]) .op-dishes > li:nth-child(2) img,
+.dc .ms:is([data-pictures="3"], [data-pictures="4"], [data-pictures="5"]) .op-dishes > li:nth-child(3) img {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- The shop's QR card, put down last ---- */
+.ms__card {
+  z-index: 3;
+  bottom: 18px;
+  left: 172px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 176px;
+  padding: 18px 18px 16px;
+  background: #fff;
+  box-shadow:
+    -5px 7px 8px rgba(45, 6, 2, 0.26),
+    -24px 32px 36px -10px rgba(45, 6, 2, 0.48);
+  color: #000;
+  font: 15px/1.2 var(--dc-font);
+  opacity: 0;
+  transform: translateY(26px) rotate(-1deg);
+  transition:
+    transform 0.25s ease-in,
+    opacity 0.2s ease-in;
+}
+
+.ms[data-open] .ms__card {
+  opacity: 1;
+  transform: rotate(2deg);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.2s ease;
+}
+
+.ms[data-layout="compact"] .ms__card {
+  bottom: 26px;
+  left: 4px;
+  width: 150px;
+  padding: 16px 16px 14px;
+}
+
+.ms__card b {
+  font-weight: 600;
+}
+
+.ms__card i {
+  display: block;
+  font-style: normal;
+  text-align: center;
+}
+
+.ms__qr {
+  display: block;
+  width: 100%;
+}
+
+.ms__qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The shop is open once its code is out. */
+.dc .ms .op-open {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dc .ms[data-open] .op-open {
+  opacity: 1;
+}

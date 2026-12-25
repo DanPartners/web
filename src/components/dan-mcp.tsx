@@ -24,7 +24,7 @@ export function DanMcp({ className = deepSection }: { className?: string }) {
               </span>
             </div>
             <h2 id="mcp-title" className="title m-0 mt-4">
-              <L en="Bring your AI to manage your sales." zh="用你的 AI 管理生意。" />
+              <L en="Ask your own AI about your menu and sales." zh="用你自己的 AI 查詢餐牌及銷售。" />
             </h2>
             <p className="lead mb-0 mt-4">
               <L
@@ -41,7 +41,7 @@ export function DanMcp({ className = deepSection }: { className?: string }) {
             <figcaption id="mcp-chat-cap" className="sr-only">
               <L
                 en='An example chat. The shop owner asks to mark Salt and pepper chicken wings as sold out tonight, and the AI confirms it is done and that the ordering page is updated.'
-                zh="對話示例。店主要求今晚將椒鹽雞翼標示為售罄，AI 確認已完成，並表示下單網頁已更新。"
+                zh="對話示例。店主要求今晚將椒鹽雞翼標示為售罄，AI 確認已完成，並表示點餐網頁已更新。"
               />
             </figcaption>
             <div className="mcp-chat__bar">
@@ -60,7 +60,7 @@ export function DanMcp({ className = deepSection }: { className?: string }) {
               <p className="mcp-chat__bubble mcp-chat__bubble--ai m-0">
                 <L
                   en="Done. Salt and pepper chicken wings is marked sold out, and the ordering page is updated."
-                  zh="已完成。椒鹽雞翼已標示為售罄，下單網頁亦已更新。"
+                  zh="已完成。椒鹽雞翼已標示為售罄，點餐網頁亦已更新。"
                 />
               </p>
             </div>

@@ -5,6 +5,8 @@ import { DashboardLink } from "@/components/dashboard-link";
 import { DanMcp } from "@/components/dan-mcp";
 import { FeatureGroupList } from "@/components/feature-list";
 import { L } from "@/components/l";
+import { PageTop } from "@/components/page-top";
+import { ShopItem } from "@/components/shop-item";
 import { SiteShell, wrap } from "@/components/site-frame";
 import { comingWithPro, featureGroups } from "@/lib/features";
 import { shareImage } from "@/lib/share-image";
@@ -38,40 +40,37 @@ const comingZh = `${comingWithPro.slice(0, -1).map((item) => item.nameZh).join("
 export default function FeaturesPage() {
   return (
     <SiteShell page="features">
-      <section id="top" className="overflow-x-clip">
-        <div className={`${wrap} pb-10 pt-12 lg:pb-14 lg:pt-20`}>
-          <div className="max-w-3xl">
-            <p className="eyebrow m-0">
-              <L en="Features" zh="功能" />
-            </p>
-            <h1 className="display m-0 mt-4">
-              <L en="What the shop gets on a normal service" zh="店舖在日常營業中得到甚麼" />
-            </h1>
-            <p className="lead mb-0 mt-4">
-              <L
-                en="Everything here is built, and you can try much of it in a demo shop. Dan opens by invitation. What is marked Dan Pro is part of a paid plan that is not on sale yet."
-                zh="以下功能均已完成開發，其中不少可在示範店舖試用。Dan 現時以邀請方式開放。標示 Dan Pro 的功能屬於付費計劃，暫未發售。"
-              />
-            </p>
-            <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
-              {featureGroups.map((group) => (
-                <a key={group.key} className="btn btn-line btn-sm" href={`#${group.key}`}>
-                  <L en={group.nameEn} zh={group.nameZh} />
-                </a>
-              ))}
-            </nav>
+      <PageTop
+        bay="paper"
+        nameEn="Features"
+        nameZh="功能"
+        title={<L en="What your shop gets with Dan" zh={"Dan 為店舖\u200b提供的功能"} />}
+        items={
+          <div className="trade-items">
+            <ShopItem name="order-pad" sizes="(min-width: 64rem) 21rem, 56vw" />
           </div>
-        </div>
-      </section>
+        }
+      >
+        <p className="lead mb-0 mt-5">
+          <L
+            en="Everything here is built, and you can try much of it in a demo shop. Dan opens by invitation. What is marked Dan Pro is part of a paid plan that is not on sale yet."
+            zh="以下功能均已完成開發，其中不少可在示範店舖試用。Dan 現時以邀請方式開放。標示 Dan Pro 的功能屬於付費計劃，暫未發售。"
+          />
+        </p>
+        <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">
+          {featureGroups.map((group) => (
+            <a key={group.key} className="btn btn-line btn-sm" href={`#${group.key}`}>
+              <L en={group.nameEn} zh={group.nameZh} />
+            </a>
+          ))}
+        </nav>
+      </PageTop>
 
       {featureGroups.map((group, i) => (
-        <section key={group.key} id={group.key} className={i % 2 ? part : deepPart} aria-labelledby={`${group.key}-title`}>
+        <section key={group.key} id={group.key} className={i % 2 ? deepPart : part} aria-labelledby={`${group.key}-title`}>
           <div className={wrap}>
             <div className="reveal">
-              <p className="eyebrow m-0">
-                <L en={group.nameEn} zh={group.nameZh} />
-              </p>
-              <h2 id={`${group.key}-title`} className="title m-0 mt-3">
+              <h2 id={`${group.key}-title`} className="title m-0">
                 <L en={group.titleEn} zh={group.titleZh} />
               </h2>
             </div>
@@ -95,7 +94,7 @@ export default function FeaturesPage() {
           </p>
           <div className="reveal mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <DashboardLink className="btn btn-seal" href={site.demoUrl}>
-              <L en="View the demo" zh="查看示範" />
+              <L en="Open the demo dashboard" zh="開啟示範管理介面" />
               <ArrowRight aria-hidden strokeWidth={2} />
             </DashboardLink>
             <Link className="link font-medium" href="/pricing#plans">

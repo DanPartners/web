@@ -30,65 +30,65 @@ const cards: {
     key: "tickets",
     slug: "kitchen-printing",
     icon: Printer,
-    titleEn: "Bilingual kitchen tickets",
-    titleZh: "中英雙語廚房單",
+    titleEn: "Kitchen printing",
+    titleZh: "廚房列印",
     bodyEn:
-      "Kitchen tickets can print in English, Chinese or both. Tickets print automatically and can be routed by station, such as kitchen or drinks.",
-    bodyZh: "廚房單據可列印英文、中文或兩者。單據可自動列印，並可按工作站分發，例如廚房或飲品區。",
+      "Tickets print by themselves, in English, Chinese or both. Each printer can take the whole order, or only the categories you choose, such as drinks.",
+    bodyZh: "單據自動列印，可選英文、中文或兩者。每部打印機可列印整張訂單，或只列印你選擇的類別，例如飲品。",
   },
   {
     key: "kds",
     slug: "kitchen-screens",
     icon: Monitor,
-    titleEn: "Kitchen screen by station",
-    titleZh: "按工作站顯示的廚房畫面",
+    titleEn: "Kitchen screens",
+    titleZh: "廚房螢幕",
     bodyEn:
-      "Each station's screen shows its own items from every accepted order. A ticket turns red once it has waited longer than you set, and the order is ready when every station is done.",
-    bodyZh: "每個工作站的畫面只顯示該站負責的項目。單據等候超過你設定的時間便會轉為紅色；各工作站完成後，訂單即標示為可取。",
+      "Each station's screen shows its own items from every order you accept. A ticket turns red once it has waited longer than you set. The order is ready when every station is done.",
+    bodyZh: "每個工作站的螢幕只顯示該站負責的項目。單據等候超過你設定的時間，便會轉為紅色。各工作站完成後，訂單即標示為可取。",
     pro: true,
   },
   {
     key: "table-qr",
     slug: "table-ordering",
     icon: QrCode,
-    titleEn: "Table QR with secure sessions",
-    titleZh: "餐桌二維碼及安全時段",
+    titleEn: "Order at the table",
+    titleZh: "餐桌點餐",
     bodyEn:
-      "Each table's QR opens a session for that seating. Guests order together on their phones, with one shared basket and bill. A new key stops old links and screenshots, and phones at the table must scan the card again. The printed card, and a photo of it, keep working. Closing the table ends its shared basket.",
+      "Guests scan the card on their table and order together, on one shared bill. Closing the table ends that bill. A new key stops old links and screenshots, and phones at the table must scan the card again. The printed card, and a photo of it, keep working.",
     bodyZh:
-      "每張餐桌的二維碼會為該次入座開啟時段。客人可各自以手機一同下單，共用一個購物籃及賬單。更換密鑰後，舊連結及截圖即告失效，桌上的手機須重新掃描餐桌卡。印好的卡及其照片仍可使用。結束該桌後，共用購物籃亦會關閉。",
+      "客人掃描餐桌上的卡，在同一張賬單上一起點餐。結束該桌後，賬單亦會關閉。更換密鑰後，舊連結及截圖即告失效，桌上的手機須重新掃描餐桌卡。印好的卡及其照片仍可使用。",
   },
   {
     key: "new-orders",
     slug: "ways-to-pay",
     icon: ShieldCheck,
-    titleEn: "New orders",
-    titleZh: "新單",
+    titleEn: "Orders you cannot take",
+    titleZh: "無法接受的訂單",
     bodyEn:
-      "A card order is paid when the customer orders, and arrives on the board in New, marked Paid. If the shop cannot take it, Reject asks Stripe to refund the customer in full. The refund can take a few days to reach the card. If it fails, the shop must make it in Stripe.",
+      "An order paid by card arrives in New, marked Paid. If you cannot take it, choose Reject, and Dan asks Stripe to refund the customer in full. A refund can take a few days to reach the card. If it fails, you make it in Stripe.",
     bodyZh:
-      "以銀行卡付款的訂單在顧客下單時已經付款，並會出現在訂單板的「新單」，標示為「已付款」。若店舖無法接單，可按「拒絕」，Dan 會要求 Stripe 向顧客全數退款。退款或需數天才會退回銀行卡。如退款失敗，店舖須自行在 Stripe 退款。",
+      "以銀行卡付款的訂單會出現在「新單」，並標示為「已付款」。如無法接單，可按「拒絕」，Dan 會要求 Stripe 向顧客全數退款。退款或需數天才會退回銀行卡。如退款失敗，你須自行在 Stripe 退款。",
   },
   {
     key: "call",
     slug: "table-calls",
     icon: Bell,
-    titleEn: "Call staff from the phone",
-    titleZh: "以手機召喚職員",
+    titleEn: "Calls from tables",
+    titleZh: "客人呼叫",
     bodyEn:
       "Guests at a table can call staff from their phone for water, cutlery, napkins, someone to come over or the bill. Staff see the call on the floor plan, with a sound.",
-    bodyZh: "餐桌上的客人可用手機召喚職員，要求清水、餐具、餐巾、職員到場或結賬。職員會在枱位圖上看到召喚，並聽到提示聲。",
+    bodyZh: "餐桌上的客人可用手機呼叫職員，要求清水、餐具、餐巾、職員到場或結賬。職員會在枱位圖上看到呼叫，並聽到提示聲。",
     pro: true,
   },
   {
     key: "translate",
     slug: "menu-languages",
     icon: Languages,
-    titleEn: "Menu in the customer's language",
-    titleZh: "以顧客的語言顯示餐牌",
+    titleEn: "Menu languages",
+    titleZh: "餐牌語言",
     bodyEn:
-      "Guests can read the menu's names in up to ten more languages, such as Simplified Chinese, Japanese and Spanish. Dan translates them when you send us your menu, and you check and publish them. Your English and Chinese names stay as they are.",
-    bodyZh: "客人可以另外最多十種語言閱讀餐牌名稱，例如簡體中文、日文及西班牙文。你把餐牌交給我們時，Dan 會代為翻譯，由你核對後發布。店舖原有的英文及中文名稱維持不變。",
+      "Guests can read the menu's names in up to 10 more languages, such as Simplified Chinese, Japanese and Spanish. We translate them when you send us your menu, and you check and publish them. Your English and Chinese names stay as they are.",
+    bodyZh: "客人可以另外最多 10 種語言閱讀餐牌名稱，例如簡體中文、日文及西班牙文。你把餐牌交給我們時，我們會代為翻譯，由你核對後發布。原有的英文及中文名稱維持不變。",
     pro: true,
   },
 ];
@@ -101,7 +101,6 @@ export function EatIn() {
     <section id="eat-in" className={deepSection} aria-labelledby="eat-in-title">
       <div className={wrap}>
         <SectionHead
-          eyebrow={<L en="Eat-in and counters" zh="堂食及櫃檯" />}
           title={
             <span id="eat-in-title">
               <L en="For eat-in and busy counters" zh="為堂食及繁忙櫃檯而設" />
@@ -110,8 +109,8 @@ export function EatIn() {
         >
           <p className="m-0">
             <L
-              en="Tools for the room and the pass: tickets, screens, table QR and the bill, without replacing the till you already use."
-              zh="為廳面及出餐口而設：廚房單、畫面、餐桌二維碼及結賬，並不會取代你現有的收銀機。"
+              en="For the room and the kitchen: QR cards, one shared bill, tickets and screens."
+              zh="為廳面及廚房而設：二維碼卡、共用賬單、廚房單據及螢幕。"
             />
           </p>
         </SectionHead>
@@ -134,7 +133,7 @@ export function EatIn() {
                 ) : null}
               </div>
               <h3 className="m-0 mt-3 text-base font-semibold leading-snug tracking-[-0.01em]">
-                <Link className="feature-title-link" href={`/features/${card.slug}`}>
+                <Link className="feature-title-link" href={`/features/${card.slug}`} transitionTypes={["deeper"]}>
                   <L en={card.titleEn} zh={card.titleZh} />
                 </Link>
               </h3>
