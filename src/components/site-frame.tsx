@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VisitChoice } from "@/components/count-visits";
 import { DashboardLink } from "@/components/dashboard-link";
 import { L } from "@/components/l";
 import { LangSwitch } from "@/components/lang-switch";
@@ -6,6 +7,7 @@ import { DanMark } from "@/components/mark";
 import { SiteHead } from "@/components/site-head";
 import { SiteMenu } from "@/components/site-menu";
 import { headerNav, type SitePage } from "@/lib/site-pages";
+import { visitWords } from "@/lib/visits";
 import { site } from "@/site";
 
 /** 1160px of content. From 1020px the side padding matches the hero demo's gutter. */
@@ -63,6 +65,23 @@ function LogIn({ className = "" }: { className?: string }) {
   );
 }
 
+/**
+ * Where Dan is today, on every page (DAN-285): nobody should think that shops
+ * use Dan already. It opens every page. The home page, whose demo fills the
+ * first screen, has it beside its headline on a computer and under the demo on
+ * anything smaller. Take it off on the day the first shop opens.
+ */
+export function TrialLine({ className = "" }: { className?: string }) {
+  return (
+    <p className={`m-0 ${className}`} data-testid="trial-line">
+      <L en="Dan is opening by invitation. No shop uses it yet. " zh="Dan 現時以邀請方式開放，暫未有店舖使用。" />
+      <a className="link" href={site.orderDemoUrl} target="_blank" rel="noopener noreferrer">
+        <L en="You can try a demo shop now." zh="你可先試用示範店舖。" />
+      </a>
+    </p>
+  );
+}
+
 /** `page` marks the header's link to the page being shown. */
 export function SiteShell({
   home = false,
@@ -106,7 +125,14 @@ export function SiteShell({
         </div>
       </SiteHead>
 
-      <main id="main">{children}</main>
+      <main id="main">
+        {home ? null : (
+          <div className="border-b border-line bg-paper-deep">
+            <TrialLine className={`${wrap} py-2.5 text-[0.9375rem] leading-snug`} />
+          </div>
+        )}
+        {children}
+      </main>
 
       <footer className="bg-paper">
         <div className={`${wrap} py-12`}>
@@ -146,6 +172,9 @@ export function SiteShell({
               <Link className="link" href="/privacy">
                 <L en="Privacy" zh="私隱" />
               </Link>
+              <Link className="link" href="/terms">
+                <L en="Website terms and cookies" zh="網站條款及 cookies" />
+              </Link>
             </nav>
           </div>
           <div className="mt-8 border-t border-line pt-6 text-[0.9375rem] leading-relaxed text-ink-soft">
@@ -166,11 +195,8 @@ export function SiteShell({
                 開發。Dan Partners 是 Slashie Ltd 的商號，於英格蘭及威爾斯註冊，公司編號 17276315。註冊辦事處：66 Paul Street, London, EC2A 4NA。
               </span>
             </p>
-            <p className="mb-0 mt-2">
-              <L
-                en="This site uses no cookies. Visits are counted anonymously with Vercel Web Analytics."
-                zh="本網站不使用 cookies。瀏覽次數以 Vercel Web Analytics 匿名統計。"
-              />
+            <p className="mb-0 mt-2 max-w-3xl">
+              <L en={visitWords.en} zh={visitWords.zh} /> <VisitChoice />
             </p>
           </div>
         </div>

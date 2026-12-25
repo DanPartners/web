@@ -4,6 +4,7 @@ import {
   feeRateShortEn,
   feeRateShortZh,
   formatGbp,
+  pricingCopy,
   stripeRateShortEn,
   STRIPE_CARD_EU,
   STRIPE_CARD_INTERNATIONAL,
@@ -33,9 +34,9 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
   const stripeIntl = stripeRateShortEn(STRIPE_CARD_INTERNATIONAL);
   const cap = formatGbp(pricing.feeCapPence);
   const free = formatGbp(pricing.freeMonthlyPence);
-  const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
-  const showPromo = months > 0 && orders > 0;
+  const copy = pricingCopy(pricing);
+  const showPromo = copy.feePromoEn !== "";
   const promoFootEn = showPromo ? `During the launch offer, the first ${orders} orders paid online each month pay Stripe's fee only. ` : "";
   const promoFootZh = showPromo ? `推廣期內每月首 ${orders} 張網上付款的訂單只需支付 Stripe 手續費。` : "";
 
@@ -81,15 +82,8 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
 
       {showPromo ? (
         <p className="fee-break__promo m-0 mt-5">
-          <L en="Launch offer: " zh="推廣優惠：" />
-          <L
-            en={
-              months === 1
-                ? `for a shop's first month, the first ${orders} orders paid online each month carry no Dan fee.`
-                : `for a shop's first ${months} months, the first ${orders} orders paid online each month carry no Dan fee.`
-            }
-            zh={`加入後首 ${months} 個月，每月首 ${orders} 張網上付款的訂單，Dan 服務費全免。`}
-          />
+          <L en="Launch offer. " zh="推廣優惠：" />
+          <L en={copy.feePromoEn} zh={copy.feePromoZh} />
         </p>
       ) : null}
 
@@ -97,8 +91,8 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
         <>
           <p className="fee-break__foot m-0 mt-5">
             <L
-              en="Paid online means any way Stripe or Square takes the payment: by card, with Apple Pay or Google Pay, or in a bank's app."
-              zh="網上付款指經 Stripe 或 Square 收款的任何方式：以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款。"
+              en="Paid online means any way Stripe takes the payment: by card, with Apple Pay or Google Pay, or in a bank's app."
+              zh="網上付款指經 Stripe 收款的任何方式：以銀行卡、Apple Pay、Google Pay 或銀行應用程式付款。"
             />
           </p>
 
@@ -153,8 +147,8 @@ export function FeeBreakdown({ pricing, summary = false }: { pricing: PublicPric
 
           <p className="fee-break__foot m-0 mt-6">
             <L
-              en={`Based on standard UK cards. Stripe charges more for premium UK cards (${stripePremium}) and cards from outside the UK and EU (${stripeIntl}). ${promoFootEn}On a full refund the Dan fee is returned, but Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged.`}
-              zh={`以英國標準卡計算。英國高級卡（${stripePremium}）及英國與歐盟以外發出的卡（${stripeIntl}），Stripe 收費較高。${promoFootZh}全額退款時退還 Dan 服務費，Stripe 手續費不予退還。Stripe 收費以其官網公佈為準。不收取增值稅。`}
+              en={`Based on standard UK cards. Stripe charges more for premium UK cards (${stripePremium}) and cards from outside the UK and EU (${stripeIntl}). ${promoFootEn}Cancel in Dan an order that was paid online, and Dan asks Stripe to refund it in full. When the refund goes through, Dan's fee is returned. Stripe's fee is not. Stripe's fees are as published by Stripe. No VAT charged.`}
+              zh={`以英國標準卡計算。英國高級卡（${stripePremium}）及英國與歐盟以外發出的卡（${stripeIntl}），Stripe 收費較高。${promoFootZh}在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。Stripe 收費以其官網公佈為準。不收取增值稅。`}
             />
           </p>
         </>

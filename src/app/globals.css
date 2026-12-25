@@ -731,8 +731,11 @@ p {
   line-height: 1.12;
 }
 
-.hero-head .display + .lead {
+.hero-line {
   margin-top: 0.35rem;
+}
+
+.hero-line .lead {
   font-size: clamp(0.94rem, 4.35vw, 1.0625rem);
   line-height: 1.45;
 }
@@ -745,6 +748,14 @@ p {
 
   .hero-head .display {
     font-size: min(3.7vw, 2.875rem);
+  }
+
+  /* Dan's line, and where Dan is today at the far end of the same row, so the demo is not pushed down. */
+  .hero-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
   }
 }
 

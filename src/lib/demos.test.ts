@@ -1,18 +1,19 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { PREVIEW_COUNT, cloudPicture, demos, gbp } from "./demos.ts";
+import { PREVIEW_COUNT, demoPicture, demos, gbp } from "./demos.ts";
 import { site } from "../site.ts";
 
 const colloquial = /唔|喺|嘅|咗|啲|冇|佢|嚟|睇|嗰|咁|超正|啖啖|超爆/;
 
-test("demonstration shops are one list on the ordering origin, with their pictures from the cloud", () => {
+test("demonstration shops are one list on the ordering origin, with their pictures on this site", () => {
   assert.equal(demos.length >= 2, true);
   const ids = demos.map((shop) => shop.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const shop of demos) {
     assert.equal(shop.href.startsWith(site.orderOrigin), true, shop.href);
-    // A picture of the shop's own in the cloud (DAN-115), never the ordering site's old /_demo/ files.
-    const picture = new RegExp(`^${site.cloudOrigin}/shops/${new URL(shop.href).pathname.slice(1)}/images/[0-9a-f]{64}/thumb\\.jpg$`);
+    // The shop's own picture by the cloud's id for it (DAN-115), kept here so that no cookie is set (DAN-285).
+    const picture = new RegExp(`^/shops/${new URL(shop.href).pathname.slice(1)}/[0-9a-f]{64}\\.jpg$`);
     assert.match(shop.logo, picture);
     assert.match(shop.colour, /^#[0-9a-f]{6}$/);
     assert.equal(shop.items.length > PREVIEW_COUNT, true, shop.id);
@@ -44,8 +45,9 @@ test("Takoyaki Party is the /demo shop and Pearl Party is /pearl-party", () => {
   assert.equal(gbp(pearl.items[0].pricePence), "£4.50");
 });
 
-test("every picture is a different one, and a cloud address is built from the shop and the id", () => {
+test("every picture is a different one, and is in public/shops", () => {
   const all = demos.flatMap((shop) => [shop.logo, ...shop.items.map((item) => item.thumb)]);
   assert.equal(new Set(all).size, all.length);
-  assert.equal(cloudPicture("demo", "a".repeat(64)), `https://cloud.dan.partners/shops/demo/images/${"a".repeat(64)}/thumb.jpg`);
+  for (const picture of all) assert.ok(existsSync(new URL(`../../public${picture}`, import.meta.url)), `${picture} is missing`);
+  assert.equal(demoPicture("demo", "a".repeat(64)), `/shops/demo/${"a".repeat(64)}.jpg`);
 });

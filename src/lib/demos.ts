@@ -6,11 +6,13 @@ import { site } from "../site.ts";
  *
  * Names, prices and colours are copied from the live demo shops, which are
  * shops in the Dan cloud (order.dan.partners/demo and /pearl-party). Their
- * photos and logos are the cloud's own (DAN-115): each row ends with the
- * picture's id, as the cloud's public shop query gives it (`photo` on each
- * item, `brand { logo }` on the shop, without the `images/`). The cloud names
- * a picture by a hash of it, so an id only changes when Dan replaces that
- * photo in the admin app; then copy the new id here.
+ * pictures are copies of the cloud's own (DAN-115), kept in public/shops: the
+ * cloud's address sets a cookie, and this site sets none (DAN-285). Each row
+ * ends with the picture's id, as the cloud's public shop query gives it
+ * (`photo` on each item, `brand { logo }` on the shop, without the `images/`).
+ * The cloud names a picture by a hash of it, so an id only changes when Dan
+ * replaces that photo in the admin app; then copy the new id here, and the
+ * picture into public/shops (the README has the command).
  *
  * The demo draws the first category of each. Keep the first PREVIEW_COUNT
  * Chinese names in formal written Chinese. Later items keep the live menu's
@@ -45,8 +47,8 @@ export type DemoShop = {
   items: DemoItem[];
 };
 
-/** A demo shop's picture in the Dan cloud: its 480 pixel JPEG. `address` is the shop's address name. */
-export const cloudPicture = (address: string, id: string) => `${site.cloudOrigin}/shops/${address}/images/${id}/thumb.jpg`;
+/** A demo shop's picture, 480 pixels wide, on this site. `address` is the shop's address name. */
+export const demoPicture = (address: string, id: string) => `/shops/${address}/${id}.jpg`;
 
 function items(address: string, rows: readonly (readonly [number, string, string, number, string])[]): DemoItem[] {
   return rows.map(([number, nameEn, nameZh, pricePence, photo]) => ({
@@ -54,7 +56,7 @@ function items(address: string, rows: readonly (readonly [number, string, string
     nameEn,
     nameZh,
     pricePence,
-    thumb: cloudPicture(address, photo),
+    thumb: demoPicture(address, photo),
   }));
 }
 
@@ -70,7 +72,7 @@ export const demos: readonly DemoShop[] = [
     kindEn: "Takoyaki",
     kindZh: "章魚燒",
     colour: "#d9480f",
-    logo: cloudPicture("demo", "e34ac6eac369d1bc730a8ebfb1192752a2f6961fe8c3ae0d1a93f4331ff2ba0f"),
+    logo: demoPicture("demo", "e34ac6eac369d1bc730a8ebfb1192752a2f6961fe8c3ae0d1a93f4331ff2ba0f"),
     href: site.orderDemoUrl,
     tabs: [
       { en: "Classics", zh: "經典口味" },
@@ -96,7 +98,7 @@ export const demos: readonly DemoShop[] = [
     kindEn: "Bubble tea",
     kindZh: "珍珠奶茶",
     colour: "#7b4fa6",
-    logo: cloudPicture("pearl-party", "ad8690d54d423cc7cafea6ed171ac23158693e7bb19990c02fef2548c5212764"),
+    logo: demoPicture("pearl-party", "ad8690d54d423cc7cafea6ed171ac23158693e7bb19990c02fef2548c5212764"),
     href: `${site.orderOrigin}/pearl-party`,
     tabs: [
       { en: "Milk tea", zh: "奶茶" },
@@ -111,7 +113,7 @@ export const demos: readonly DemoShop[] = [
       [5, "Mango Passion Green Tea", "芒果百香綠茶", 490, "3bf13fad1f5d14a86dd5af3c2e6b57c7ffedecd82863b47d9657d5e2333b1da5"],
       [6, "Lychee Rose Oolong", "荔枝玫瑰烏龍", 490, "2ab41b1526f7dc79a90825e0ba18a6a6044011c8d3d36c2e3bd08d932e40faa6"],
       [7, "Fresh Lemon Black Tea", "鮮檸檬紅茶", 420, "155d26426410e00980102cd516e7da84171b47c53ce76427f5927a8921e664bf"],
-      [8, "Strawberry Yakult", "士多啤梨乳酸", 480, "112d379c4376c94d12ab872beb18c29fbe165cfb3c767f4f7208aaf2b244f0b7"],
+      [8, "Strawberry Yogurt Drink", "士多啤梨乳酸", 480, "112d379c4376c94d12ab872beb18c29fbe165cfb3c767f4f7208aaf2b244f0b7"],
       [9, "Matcha Red Bean Latte", "抹茶紅豆鮮奶", 540, "643d19411412be9f6243c0585d1addbbc5e7044ec34293835ba5fcfcaa179fdd"],
       [10, "Cheese Foam Jasmine", "芝士奶蓋茉莉綠茶", 520, "db7efa9c9eff3d8cf68402317c23fac8b6de60129bc1b90855830a54b4150f4f"],
       [11, "Mango Pomelo Sago", "楊枝甘露", 580, "f9fc5731b6eb64aaa4ccd7cd5b1150ba7ffe1f293718dbbc937c0ab6d82c6861"],

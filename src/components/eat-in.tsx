@@ -33,8 +33,8 @@ const cards: {
     titleEn: "Bilingual kitchen tickets",
     titleZh: "中英雙語廚房單",
     bodyEn:
-      "Every kitchen ticket shows English and Chinese. Tickets print automatically and can be routed by station, such as kitchen or drinks.",
-    bodyZh: "每張廚房單同時顯示英文及中文。單據可自動列印，並可按工作站分發，例如廚房或飲品區。",
+      "Kitchen tickets can print in English, Chinese or both. Tickets print automatically and can be routed by station, such as kitchen or drinks.",
+    bodyZh: "廚房單據可列印英文、中文或兩者。單據可自動列印，並可按工作站分發，例如廚房或飲品區。",
   },
   {
     key: "kds",
@@ -54,9 +54,9 @@ const cards: {
     titleEn: "Table QR with secure sessions",
     titleZh: "餐桌二維碼及安全時段",
     bodyEn:
-      "Each table's QR opens a session for that seating. Guests order together on their phones, with one shared basket and bill. When the shop resets the QR, old photos of it stop working.",
+      "Each table's QR opens a session for that seating. Guests order together on their phones, with one shared basket and bill. A new key stops old links and screenshots, and phones at the table must scan the card again. The printed card, and a photo of it, keep working. Closing the table ends its shared basket.",
     bodyZh:
-      "每張餐桌的二維碼會為該次入座開啟時段。客人可各自以手機一同下單，共用一個購物籃及賬單。店舖重設二維碼後，舊有照片即失效。",
+      "每張餐桌的二維碼會為該次入座開啟時段。客人可各自以手機一同下單，共用一個購物籃及賬單。更換密鑰後，舊連結及截圖即告失效，桌上的手機須重新掃描餐桌卡。印好的卡及其照片仍可使用。結束該桌後，共用購物籃亦會關閉。",
   },
   {
     key: "new-orders",
@@ -65,9 +65,9 @@ const cards: {
     titleEn: "New orders",
     titleZh: "新單",
     bodyEn:
-      "A card order is paid when the customer orders, and arrives on the board in New, marked Paid. If the shop cannot take it, Reject refunds the customer in full through Stripe. The refund can take a few days to reach the card.",
+      "A card order is paid when the customer orders, and arrives on the board in New, marked Paid. If the shop cannot take it, Reject asks Stripe to refund the customer in full. The refund can take a few days to reach the card. If it fails, the shop must make it in Stripe.",
     bodyZh:
-      "以銀行卡付款的訂單在顧客下單時已經付款，並會出現在訂單板的「新單」，標示為「已付款」。若店舖無法接單，可按「拒絕」，經 Stripe 向顧客全數退款。退款或需數天才會退回銀行卡。",
+      "以銀行卡付款的訂單在顧客下單時已經付款，並會出現在訂單板的「新單」，標示為「已付款」。若店舖無法接單，可按「拒絕」，Dan 會要求 Stripe 向顧客全數退款。退款或需數天才會退回銀行卡。如退款失敗，店舖須自行在 Stripe 退款。",
   },
   {
     key: "call",

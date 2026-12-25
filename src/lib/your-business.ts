@@ -65,9 +65,9 @@ export const businesses: BusinessCopy[] = [
       },
     ],
     paymentEn:
-      "The customer orders on the shop's page. A collection order is paid by card through Dan first, unless you also allow paying at the counter or by bank transfer. An order to pay at the counter is paid first, unless you accept it sooner. Delivery is paid online, by card or bank transfer. Card payments use Stripe Connect on the shop's own Stripe account: the shop is the merchant, and Dan does not hold the money. A card payment appears on the orders board once it is confirmed. For a bank transfer, the customer is shown your account details and a reference, and you confirm receipt before the order is treated as paid.",
+      "The customer orders on the shop's page. A collection order is paid by card through Dan first, unless you also allow paying at the counter or by bank transfer. An order to pay at the counter is paid first, unless you accept it sooner. Delivery is paid before it goes out, online or by bank transfer. Card payments use Stripe Connect on the shop's own Stripe account: the shop is the merchant, and Dan does not hold the money. A card payment appears on the orders board once it is confirmed. For a bank transfer, the customer is shown your account details and a reference, and you confirm receipt before the order is treated as paid.",
     paymentZh:
-      "顧客在店舖的網頁下單。自取訂單預設先以經 Dan 的銀行卡付款，除非你另行允許到櫃檯付款或銀行轉賬。到櫃檯付款的訂單須先付款，除非你提早接單。外送須於網上以銀行卡或銀行轉賬付款。銀行卡付款透過 Stripe Connect 記入店舖自己的 Stripe 帳戶：店舖為商戶，Dan 不代管款項。銀行卡付款一經確認，訂單即出現在訂單板上。銀行轉賬時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。",
+      "顧客在店舖的網頁下單。自取訂單預設先以經 Dan 的銀行卡付款，除非你另行允許到櫃檯付款或銀行轉賬。到櫃檯付款的訂單須先付款，除非你提早接單。外送須先付款，可網上付款或以銀行轉賬付款。銀行卡付款透過 Stripe Connect 記入店舖自己的 Stripe 帳戶：店舖為商戶，Dan 不代管款項。銀行卡付款一經確認，訂單即出現在訂單板上。銀行轉賬時，顧客會看到店舖的帳戶資料及付款參考；你確認收款後，訂單方視為已付。",
     limitEn:
       "Dan is not a marketplace, and it does not list the shop on Uber Eats or Just Eat. Dan does not book a courier. Customers who already know the shop order on the shop's own page.",
     limitZh: "Dan 不是交易平台，亦不會把店舖刊登於 Uber Eats 或 Just Eat。Dan 不代訂速遞。認識店舖的顧客，在店舖自己的網頁下單。",
@@ -95,8 +95,8 @@ export const businesses: BusinessCopy[] = [
         zh: "全店共用一個訂單板。可另行開啟由店舖司機負責的外送。",
       },
       {
-        en: "The menu records the UK's 14 allergens, and a dish can be marked sold out.",
-        zh: "餐牌記錄英國法定的 14 種致敏原，菜式可標示為售罄。",
+        en: "Each item has a place for the UK's 14 allergens. The shop fills it in. An item can be marked sold out.",
+        zh: "每個項目均可填寫英國法定的 14 種致敏原，由店舖填寫。項目可標示為售罄。",
       },
       {
         en: "The shop opens its orders in the browser on any phone or tablet. There is no software or app to install.",
@@ -136,8 +136,8 @@ export const businesses: BusinessCopy[] = [
         zh: "項目可標示為售罄，包裝食品亦然。",
       },
       {
-        en: "Customers do not create an account. They give a name and a phone number.",
-        zh: "顧客無需開立帳戶，只須留下姓名及電話號碼。",
+        en: "Customers do not create an account. They give a name and phone number only when the order needs them.",
+        zh: "顧客無需開立帳戶。只有訂單需要時，顧客才須提供姓名及電話。",
       },
     ],
     paymentEn:
@@ -182,8 +182,8 @@ export const businesses: BusinessCopy[] = [
     paymentZh:
       "顧客下單時可經 Dan 以銀行卡付款、到櫃檯付款，或使用銀行轉賬。到櫃檯付款的訂單，收款後才開始準備，除非你提早接單。銀行卡付款使用 Stripe Connect，並結算至店舖。Dan 不代管款項。銀行卡付款一經確認，訂單即出現在訂單板上，供你接受。",
     limitEn:
-      "Dan does not offer timed bake slots, subscription boxes or wholesale ordering. A real shop does not show a ready-by time.",
-    limitZh: "Dan 不設按時段預訂烘烤、定期訂購或批發下單。正式營運的店舖不會顯示預計完成時間。",
+      "Dan does not offer timed bake slots, subscription boxes or wholesale ordering. A shop can choose to show an estimated ready time. It is off at the start.",
+    limitZh: "Dan 不設按時段預訂烘烤、定期訂購或批發下單。店舖可選擇顯示預計完成時間，預設為關閉。",
     demoUrl: site.demoUrl,
   },
   {

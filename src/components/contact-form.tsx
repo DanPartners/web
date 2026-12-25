@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { L } from "@/components/l";
 import { site } from "@/site";
@@ -33,6 +34,15 @@ export function ContactForm() {
         <L en="Message" zh="訊息" />
         <textarea required name="message" rows={6} className="contact-field min-h-36 resize-y" />
       </label>
+      <p className="m-0 text-sm leading-relaxed text-ink-soft" data-testid="contact-privacy">
+        <L
+          en="Slashie Ltd, trading as Dan Partners, uses what you write to answer you. "
+          zh="Slashie Ltd（以 Dan Partners 名義營業）會使用你所寫的內容回覆你。"
+        />
+        <Link className="link" href="/privacy#write">
+          <L en="How we use your information" zh="我們如何使用你的資料" />
+        </Link>
+      </p>
       <div className="flex flex-wrap items-center gap-4">
         <button className="btn btn-seal" type="submit">
           <L en="Send email" zh="以電郵發送" />

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { demos } from "./demos.ts";
 import { firstShopType, pickerHrefs, shopTypeById, shopTypes } from "./shop-picker.ts";
@@ -84,8 +85,10 @@ test("the restaurant is drawn beside its floor plan, and only the restaurant", (
 test("every shop in the miniature has its own logo, two categories, and enough dishes to fill the phone", () => {
   const shops = shopTypes.map((type) => type.flow);
   assert.equal(shops.length, 4);
+  /** A picture kept on this site (DAN-285). */
+  const here = (picture: string) => picture.startsWith("/shops/") && existsSync(new URL(`../../public${picture}`, import.meta.url));
   for (const shop of shops) {
-    assert.ok(shop.logo.startsWith(`${site.cloudOrigin}/`), shop.nameEn);
+    assert.ok(here(shop.logo), shop.nameEn);
     assert.ok(shop.nameZh.length > 0, shop.nameEn);
     assert.equal(shop.tabs.length, 2, shop.nameEn);
     const drawn = [...shop.dishes, ...(shop.next ?? [])];
@@ -97,7 +100,7 @@ test("every shop in the miniature has its own logo, two categories, and enough d
       assert.match(dish.price, /^£\d+\.\d\d$/, dish.nameEn);
       assert.ok(dish.nameZh.length > 0, dish.nameEn);
       // A dish shows its photo, or on a menu without photos says what it is.
-      assert.ok(dish.thumb ? dish.thumb.startsWith(`${site.cloudOrigin}/`) : dish.descriptionEn, dish.nameEn);
+      assert.ok(dish.thumb ? here(dish.thumb) : dish.descriptionEn, dish.nameEn);
     }
     // A menu is photo cards or rows, never both.
     assert.equal(new Set(drawn.map((dish) => Boolean(dish.thumb))).size, 1, shop.nameEn);

@@ -126,21 +126,25 @@ function feeRateZh(pricing: PublicPricing): string {
   return `${percent} 加 ${fixed}`;
 }
 
+/**
+ * The launch offer, always with when it runs from and what counts: the six
+ * months start on the day the shop joins, not at its first order (DAN-285).
+ */
 function promoEn(pricing: PublicPricing): string {
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   if (months <= 0 || orders <= 0) return "";
-  const monthLabel = months === 1 ? "first month" : `first ${months} months`;
+  const time = months === 1 ? "1 month" : `${months} months`;
   const orderLabel = orders === 1 ? "first order" : `first ${orders} orders`;
   const verb = orders === 1 ? "carries" : "carry";
-  return `For a shop's ${monthLabel}, the ${orderLabel} paid online each month ${verb} no Dan fee.`;
+  return `For ${time} from the day your shop joins Dan, the ${orderLabel} paid online each month ${verb} no Dan fee. Each month runs from the date you joined, for example from the 14th to the 13th. An order you later refund still counts.`;
 }
 
 function promoZh(pricing: PublicPricing): string {
   const months = pricing.promoDurationMonths;
   const orders = pricing.promoFreeOnlineOrdersPerMonth;
   if (months <= 0 || orders <= 0) return "";
-  return `加入後首 ${months} 個月，每月首 ${orders} 張網上付款的訂單，Dan 服務費全免。`;
+  return `由店舖加入 Dan 當日起計 ${months} 個月內，每月首 ${orders} 張網上付款的訂單免收 Dan 費用。每月由加入日期起計，例如由 14 日至下月 13 日。其後退款的訂單仍計算在內。`;
 }
 
 /**
@@ -213,8 +217,9 @@ function joinParts(parts: Array<string | undefined>, separator: string): string 
 
 /**
  * Dan's fee is on every order paid online, whichever way and provider: a card,
- * Apple Pay, Google Pay or a bank's app, through Stripe or Square. Cash, the
- * shop's own card machine and a bank transfer made by hand carry none (DAN-247).
+ * Apple Pay, Google Pay or a bank's app. Cash, the shop's own card machine and
+ * a bank transfer made by hand carry none (DAN-247). The words name Stripe only
+ * until a shop can connect Square (DAN-251, DAN-285).
  */
 export function pricingCopy(pricing: PublicPricing): PricingCopy {
   const free = formatGbp(pricing.freeMonthlyPence);
@@ -255,9 +260,9 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     feePromoEn: promo,
     feePromoZh: promoChinese,
     feeSettlementEn:
-      "Payments made online are settled directly to the shop, through Stripe or Square. Dan's fee is taken from the payment, and is returned if the order is refunded in full; Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt. Neither carries a Dan fee.",
+      "Payments made online are settled directly to the shop, through Stripe. Dan's fee is taken from the payment. Cancel in Dan an order that was paid online, and Dan asks Stripe to refund it in full. When the refund goes through, Dan's fee is returned. Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt. Neither carries a Dan fee.",
     feeSettlementZh:
-      "網上付款經 Stripe 或 Square 直接結算至店舖。Dan 的費用在該筆付款中扣除，如訂單全數退款，Dan 的費用會一併退回，但 Stripe 的手續費不予退還。顧客亦可到櫃檯付款，或以銀行轉賬付款（由員工確認收款），兩者均不收 Dan 的費用。",
+      "網上付款經 Stripe 直接結算至店舖。Dan 的費用在該筆付款中扣除。在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。顧客亦可到櫃檯付款，或以銀行轉賬付款（由員工確認收款），兩者均不收 Dan 的費用。",
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",

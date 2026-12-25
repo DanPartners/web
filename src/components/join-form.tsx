@@ -126,8 +126,8 @@ export function JoinForm() {
         {/* DRAFT words, both languages: for RK's yes (DAN-196). */}
         <p className="m-0 border-t border-line pt-6 text-sm leading-relaxed text-ink-soft" data-testid="join-privacy">
           <L
-            en="We use what you tell us only to invite you to Dan and to help set up your shop. We keep it for up to 12 months, and remove it sooner if you ask. Slashie Ltd, trading as Dan Partners, looks after it. "
-            zh="你提供的資料，我們只會用於邀請你加入 Dan，以及協助你設立店舖。我們最長保留 12 個月；如你要求，我們會提早刪除。資料由 Slashie Ltd（以 Dan Partners 名義營業）保管。"
+            en="We use what you tell us only to invite you to Dan, to help set up your shop, and to see which ways of telling shops about Dan work. We keep it for up to 12 months, and remove it sooner if you ask. Slashie Ltd, trading as Dan Partners, looks after it. "
+            zh="你提供的資料，我們只會用於邀請你加入 Dan、協助你設立店舖，以及了解哪些宣傳方法有效。我們最長保留 12 個月；如你要求，我們會提早刪除。資料由 Slashie Ltd（以 Dan Partners 名義營業）保管。"
           />
           <Link className="link" href="/privacy">
             <L en="How we use your information" zh="我們如何使用你的資料" />

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Bodoni_Moda, Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { CountVisits } from "@/components/count-visits";
 import { Motion } from "@/components/motion";
 import { getPricing } from "@/lib/get-pricing";
 import { LANG_BOOT_SCRIPT } from "@/lib/lang";
@@ -82,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Motion />
         {children}
-        <Analytics />
+        <CountVisits />
       </body>
     </html>
   );

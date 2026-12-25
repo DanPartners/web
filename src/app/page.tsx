@@ -8,7 +8,7 @@ import { setupPoints } from "@/components/menu-setup";
 import { SendMenu } from "@/components/send-menu";
 import { OrderFlow } from "@/components/order-flow";
 import { ShopPicker } from "@/components/shop-picker/shop-picker";
-import { SectionHead, SiteShell, deepSection, section, wrap } from "@/components/site-frame";
+import { SectionHead, SiteShell, TrialLine, deepSection, section, wrap } from "@/components/site-frame";
 import { featureBySlug, type Feature } from "@/lib/features";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
@@ -73,9 +73,12 @@ export default async function Home() {
             </span>
           </h1>
           {/* Dan's line (DAN-192): word for word in both languages, never reworded. */}
-          <p className="lead hero-in m-0" style={{ ["--d" as string]: 1 }}>
-            <L en="One slip, from their phone to your shop." zh="一張單，由顧客手機直達店舖。" />
-          </p>
+          <div className="hero-line hero-in" style={{ ["--d" as string]: 1 }}>
+            <p className="lead m-0">
+              <L en="One slip, from their phone to your shop." zh="一張單，由顧客手機直達店舖。" />
+            </p>
+            <TrialLine className="hidden text-[0.9375rem] leading-snug min-[63.75rem]:block" />
+          </div>
           <ShopPicker
             qrs={qrs}
             lead={
@@ -91,6 +94,7 @@ export default async function Home() {
               </p>
             }
           >
+            <TrialLine className="mt-4 font-medium leading-relaxed min-[63.75rem]:hidden" />
             <ul className="hero-trust m-0 mt-4">
               <li>
                 <L en="No call or sales pitch required. Nothing is charged." zh="無需通話，亦無需聽取銷售介紹。不會從銀行卡扣款。" />

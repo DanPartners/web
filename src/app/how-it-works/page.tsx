@@ -48,8 +48,8 @@ export default function HowItWorksPage() {
             </h1>
             <p className="lead mb-0 mt-5">
               <L
-                en="Customers order and pay on their phones, for collection or at the table. The paid order reaches the shop, and that is where Dan's job ends. Try a live demo shop first if you want to see it before you talk to us."
-                zh="顧客以手機下單及付款，可自取或於餐桌點餐。已付款的訂單送到店舖，Dan 的工作即告完成。如想先了解，可先試用示範店舖，無需先與我們通話。"
+                en="Customers order and pay on their phones, for collection or at the table. Dan brings the order to the shop. Making it, handing it over and looking after the customer are the shop's own work. Try a live demo shop first if you want to see it before you talk to us."
+                zh="顧客以手機下單及付款，可自取或於餐桌點餐。Dan 將訂單送達店舖。準備、交付及照顧顧客，均由店舖負責。如想先了解，可先試用示範店舖，無需先與我們通話。"
               />
             </p>
             <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">

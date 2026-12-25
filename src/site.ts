@@ -19,8 +19,8 @@
  *   demo. It is a collection order, and nothing is charged.
  * - orderOrigin: the ordering site. Demonstration shops and their paths are
  *   listed in src/lib/demos.ts and use this origin.
- * - cloudOrigin: the Dan cloud, which serves every shop's photos and logo,
- *   the demonstration shops' too (DAN-115). See src/lib/demos.ts.
+ * - cloudOrigin: the Dan cloud, which takes the form to join Dan. No page
+ *   loads anything from it: its address sets a cookie (DAN-285).
  * - slashieUrl: Slashie Ltd's site, linked from the footer.
  * - whatsapp: a full link, for example "https://wa.me/44XXXXXXXXXX". Empty hides the button.
  * - email: an address, for example "hello@example.com". Empty hides the button.

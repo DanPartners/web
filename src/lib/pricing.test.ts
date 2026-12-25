@@ -110,7 +110,13 @@ test("fallback copy states the new deal and drops the old tiers", () => {
   assert.match(text, /£5/);
   assert.match(text, /0\.5% plus 10p/);
   assert.match(text, /capped at £1 an order/);
-  assert.match(text, /shop's first 6 months, the first 100 orders paid online each month carry no Dan fee/);
+  // The offer says when it runs from and what counts (DAN-285).
+  assert.match(text, /For 6 months from the day your shop joins Dan, the first 100 orders paid online each month carry no Dan fee/);
+  assert.match(text, /An order you later refund still counts/);
+  assert.match(text, /由店舖加入 Dan 當日起計 6 個月內，每月首 100 張網上付款的訂單免收 Dan 費用/);
+  // No shop can connect Square yet (DAN-251), and a refund can fail.
+  assert.doesNotMatch(text, /Square/);
+  assert.match(text, /When the refund goes through, Dan's fee is returned\. Stripe's fee is not\./);
   assert.match(text, /No VAT charged/);
   assert.match(text, /不收取增值稅/);
   assert.match(text, /payments in person or on a bank transfer made by hand/);

@@ -78,8 +78,8 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
                 </p>
                 <p className="m-0">
                   <L
-                    en="Dan's job ends when the order reaches the shop. Preparing it is the shop's own work."
-                    zh="訂單送達店舖，Dan 的工作即告完成。其後的製作由店舖自行處理。"
+                    en="Dan brings the order to the shop. Making it, handing it over and looking after the customer are the shop's own work."
+                    zh="Dan 將訂單送達店舖。準備、交付及照顧顧客，均由店舖負責。"
                   />
                 </p>
               </SectionHead>
@@ -91,8 +91,8 @@ export async function BusinessPage({ business }: { business: BusinessCopy }) {
               <ul className="m-0 mt-5 grid list-none gap-4 p-0 text-base leading-relaxed text-ink-soft">
                 <li className="m-0 border-t border-line pt-4">
                   <L
-                    en="Customers do not create an account. They give a name and a phone number."
-                    zh="顧客無需開立帳戶，只須留下姓名及電話號碼。"
+                    en="Customers do not create an account. They give a name and phone number only when the order needs them."
+                    zh="顧客無需開立帳戶。只有訂單需要時，顧客才須提供姓名及電話。"
                   />
                 </li>
                 <li className="m-0 border-t border-line pt-4">

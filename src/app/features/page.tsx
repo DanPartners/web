@@ -49,8 +49,8 @@ export default function FeaturesPage() {
             </h1>
             <p className="lead mb-0 mt-4">
               <L
-                en="Everything here is built and working now. What is marked Dan Pro is part of a paid plan that is on the way."
-                zh="以下功能均已推出，現可使用。標示 Dan Pro 的功能，屬於即將推出的付費計劃。"
+                en="Everything here is built, and you can try much of it in a demo shop. Dan opens by invitation. What is marked Dan Pro is part of a paid plan that is not on sale yet."
+                zh="以下功能均已完成開發，其中不少可在示範店舖試用。Dan 現時以邀請方式開放。標示 Dan Pro 的功能屬於付費計劃，暫未發售。"
               />
             </p>
             <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">

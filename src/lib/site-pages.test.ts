@@ -26,18 +26,31 @@ test("each header page is a real page, and is in the sitemap", () => {
 test("the sitemap lists every page once, all ending in a slash", () => {
   const paths = sitePaths();
   assert.equal(new Set(paths).size, paths.length);
-  for (const path of ["/", "/how-it-works/", "/pricing/", "/features/", "/features/ordering-page/", "/takeaways/", "/join/", "/contact/", "/privacy/"]) {
+  for (const path of ["/", "/how-it-works/", "/pricing/", "/features/", "/features/ordering-page/", "/takeaways/", "/join/", "/contact/", "/privacy/", "/terms/"]) {
     assert.ok(paths.includes(path), path);
   }
   for (const path of paths) assert.match(path, /\/$/, path);
 });
 
 test("Get started, the footer and the form's own words lead to pages that are there", () => {
-  for (const page of ["join", "privacy"]) assert.ok(existsSync(new URL(`${page}/page.tsx`, app)), page);
+  for (const page of ["join", "privacy", "terms"]) assert.ok(existsSync(new URL(`${page}/page.tsx`, app)), page);
   const frame = readFileSync(new URL("site-frame.tsx", components), "utf8");
   assert.match(frame, /href="\/join"[^>]*data-testid="get-started"/);
   assert.match(frame, /href="\/privacy"/);
-  assert.match(readFileSync(new URL("join-form.tsx", components), "utf8"), /href="\/privacy"/);
+  assert.match(frame, /href="\/terms"/);
+  for (const form of ["join-form.tsx", "contact-form.tsx"]) {
+    assert.match(readFileSync(new URL(form, components), "utf8"), /href="\/privacy(#write)?"/, form);
+  }
+});
+
+// Nothing said that Dan is in a trial, so a reader would think that shops use it (DAN-285).
+test("every page says that no shop uses Dan yet, near its top", () => {
+  const frame = readFileSync(new URL("site-frame.tsx", components), "utf8");
+  assert.match(frame, /Dan is opening by invitation\. No shop uses it yet\./);
+  assert.match(frame, /Dan 現時以邀請方式開放，暫未有店舖使用。/);
+  // Ahead of the page's own words. The home page has it in its head on a computer, and under its demo on a phone.
+  assert.match(frame, /<main id="main">\s*\{home \? null : \([\s\S]{0,200}<TrialLine\b[\s\S]{0,200}\{children\}/);
+  assert.equal(readFileSync(new URL("page.tsx", app), "utf8").match(/<TrialLine\b/g)?.length, 2);
 });
 
 test("old home page links go to a page in the sitemap that has that part", () => {

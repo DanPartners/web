@@ -35,8 +35,8 @@ export function UseCases() {
         >
           <p className="m-0">
             <L
-              en="Dan takes the order and the payment, so the shop can spend its time on the food and the customers in front of it."
-              zh="Dan 負責接單及收款，讓店舖把時間留給食物和眼前的顧客。"
+              en="Dan takes the order, so the shop can spend its time on the food and the customers in front of it. Payments online go through Stripe, straight to the shop's own Stripe account."
+              zh="Dan 處理點餐，讓店舖把時間留給食物和眼前的顧客。網上付款則經 Stripe 直接存入店舖自己的 Stripe 帳戶。"
             />
           </p>
         </SectionHead>

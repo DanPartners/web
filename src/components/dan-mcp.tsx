@@ -28,8 +28,8 @@ export function DanMcp({ className = deepSection }: { className?: string }) {
             </h2>
             <p className="lead mb-0 mt-4">
               <L
-                en="Connect Claude or ChatGPT to your shop, or chat in the dashboard with your own AI key. "
-                zh="將 Claude 或 ChatGPT 連接到你的店舖，或在管理介面使用你自己的 AI 金鑰對話。"
+                en="Connect Claude or ChatGPT to your shop, or chat in the dashboard with your own AI key. An AI app you connect can change your menu at once, so connect only one you trust. "
+                zh="將 Claude 或 ChatGPT 連接到你的店舖，或在管理介面使用你自己的 AI 金鑰對話。你連接的 AI 應用程式可即時更改餐牌，因此請只連接你信任的程式。"
               />
               <IntentLink className="link" href="/features/ai-assistant">
                 <L en="See what the AI can and cannot do." zh="查看 AI 可以及不能做的事。" />

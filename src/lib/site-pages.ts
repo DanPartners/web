@@ -57,5 +57,6 @@ export function sitePaths(): string[] {
     "/join/",
     "/contact/",
     "/privacy/",
+    "/terms/",
   ];
 }

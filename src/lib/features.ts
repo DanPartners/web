@@ -158,16 +158,16 @@ export const features: Feature[] = [
       "每間店舖都有自己的點餐網頁，網址例如 order.dan.partners/yourshop。網頁以店舖的顏色及標誌為主，顧客用手機即可下單，無需下載應用程式，亦無需開立帳戶。",
     points: [
       {
-        en: "Customers give a name and a phone number. They do not sign up or sign in.",
-        zh: "顧客只須留下姓名及電話號碼，無需註冊或登入。",
+        en: "Customers give a name and phone number only when the order needs them. They do not sign up or sign in.",
+        zh: "只有訂單需要時，顧客才須提供姓名及電話。顧客無需註冊或登入。",
       },
       {
         en: "The menu shows English, Chinese or both, with a photo for each item where you have one.",
         zh: "餐牌可顯示英文、中文或兩者並列，並可為項目附上相片。",
       },
       {
-        en: "The bill sits at the foot of the menu. Customers check the order on one page, then pay on the next.",
-        zh: "賬單置於餐牌底部。顧客先在一頁核對訂單，再於下一頁付款。",
+        en: "The bill sits at the foot of the menu. Customers check the order, choose a way to pay, then pay, in three short steps.",
+        zh: "賬單置於餐牌底部。顧客依次核對訂單、選擇付款方式，然後付款，共三個簡短步驟。",
       },
       {
         en: "A QR code card for the counter or the window comes from the dashboard.",
@@ -277,8 +277,8 @@ export const features: Feature[] = [
         zh: "你亦可設定由職員先開啟餐桌，客人才可點餐。",
       },
       {
-        en: "A new key for a card stops old links and photos of it working, and the printed card keeps working.",
-        zh: "為餐桌卡更換新密鑰後，舊連結及相片即告失效，印好的卡則可繼續使用。",
+        en: "A new key for a card stops old links and screenshots, and phones at the table must scan the card again. The printed card, and a photo of it, keep working.",
+        zh: "為餐桌卡更換新密鑰後，舊連結及截圖即告失效，桌上的手機須重新掃描餐桌卡。印好的卡及其照片仍可使用。",
       },
     ],
     notes: [
@@ -321,8 +321,8 @@ export const features: Feature[] = [
         zh: "最低消費按賬單計算，運費另加。",
       },
       {
-        en: "Delivery is paid online, by card or bank transfer. There is no cash on delivery.",
-        zh: "外送須於網上以銀行卡或銀行轉賬付款，不設貨到付款。",
+        en: "Delivery is paid before it goes out, online or by bank transfer. There is no cash on delivery.",
+        zh: "外送須先付款，可網上付款或以銀行轉賬付款，不設貨到付款。",
       },
       {
         en: "A delivery order always has the customer's name and phone number, in case your driver needs to call.",
@@ -387,8 +387,8 @@ export const features: Feature[] = [
     ],
     notes: [
       {
-        en: "A card order reaches the board once it is paid. If you reject it, the customer is refunded in full through Stripe.",
-        zh: "銀行卡訂單付款後才會出現在訂單板。若你拒絕訂單，款項會經 Stripe 全數退還顧客。",
+        en: "A card order reaches the board once it is paid. If you reject it, Dan asks Stripe to refund the customer in full. If the refund fails, you must make it in Stripe.",
+        zh: "銀行卡訂單付款後才會出現在訂單板。若你拒絕訂單，Dan 會要求 Stripe 向顧客全數退款。如退款失敗，你須自行在 Stripe 退款。",
       },
       {
         en: "Dan's fee applies to orders paid online only, by card or in a bank's app, not to payments at the counter or bank transfers made by hand.",
@@ -418,8 +418,8 @@ export const features: Feature[] = [
     headlineEn: "A menu that says what is in it.",
     headlineZh: "清楚列明內容的餐牌。",
     introEn:
-      "You keep the menu in the dashboard: items with your menu numbers, English and Chinese names, prices, photos and categories. Customers see a change once you publish it.",
-    introZh: "你在管理介面管理餐牌：項目編號、中英文名稱、價錢、相片及類別。發布後，顧客即可看到更新。",
+      "You keep the menu in the dashboard: items with your menu numbers, English and Chinese names, prices, photos and categories. An imported menu stays a draft until you publish it. An item you add or change yourself shows to customers at once.",
+    introZh: "你在管理介面管理餐牌：項目編號、中英文名稱、價錢、相片及類別。匯入的餐牌在發布前只是草稿。你自行新增或更改的項目，顧客即時可見。",
     points: [
       {
         en: "An item can have choices, such as a size or a filling, and extras the customer can add.",
@@ -430,8 +430,8 @@ export const features: Feature[] = [
         zh: "整張賬單可設附加費或折扣。",
       },
       {
-        en: "Each item records which of the UK's 14 allergens it has. A choice that brings one says so before it is chosen, and the customer confirms the allergens before ordering.",
-        zh: "每個項目記錄含有英國法定 14 種致敏原中的哪幾種。若某個選項帶有致敏原，顧客選擇前會看到提示，並須在下單前確認致敏原。",
+        en: "Each item has a place for the UK's 14 allergens. The shop fills it in. A choice that brings one says so before it is chosen. In a food shop, the customer confirms the allergens before ordering, unless the shop switches that off.",
+        zh: "每個項目均可填寫英國法定的 14 種致敏原，由店舖填寫。若某個選項帶有致敏原，顧客選擇前會看到提示。在食品店舖，顧客須在下單前確認致敏原，除非店舖關閉此功能。",
       },
       {
         en: "Sold out is one tap. The item stays on the menu but cannot be ordered.",
@@ -541,8 +541,8 @@ export const features: Feature[] = [
         zh: "櫃檯或電話訂單可用「開單」輸入，直接進入「製作中」。",
       },
       {
-        en: "Change, cancel or reject an order from its own page. A paid card order that is cancelled is refunded in full.",
-        zh: "可在訂單頁面修改、取消或拒絕訂單。已用銀行卡付款的訂單如被取消，款項會全數退還。",
+        en: "Change, cancel or reject an order from its own page. When you cancel an order paid by card, Dan asks Stripe to refund it in full. If the refund fails, you must make it in Stripe.",
+        zh: "可在訂單頁面修改、取消或拒絕訂單。取消已用銀行卡付款的訂單時，Dan 會要求 Stripe 全數退款。如退款失敗，你須自行在 Stripe 退款。",
       },
     ],
     notes: [
@@ -575,9 +575,9 @@ export const features: Feature[] = [
     headlineEn: "Tickets print in the kitchen as you accept orders.",
     headlineZh: "接單後，單據即在廚房列印。",
     introEn:
-      "Add a Star printer that supports CloudPRNT and it collects tickets from Dan by itself, so no phone or tablet has to stay open. A ticket prints when the shop accepts an order, or takes one itself.",
+      "Add a Star printer that supports CloudPRNT and it collects tickets from Dan by itself, so the kitchen needs no phone or tablet beside the printer. Keep the dashboard open on one device, or Dan closes the shop after 5 minutes. A ticket prints when the shop accepts an order, or takes one itself.",
     introZh:
-      "加入支援 CloudPRNT 的 Star 打印機後，打印機會自行從 Dan 取得單據，無需一直開著手機或平板電腦。店舖接單或自行輸入訂單時，單據即會列印。",
+      "加入支援 CloudPRNT 的 Star 打印機後，打印機會自行從 Dan 取得單據，廚房的打印機旁無需放置手機或平板電腦。請在一部裝置上保持開啟管理介面，否則 5 分鐘後 Dan 會暫停店舖接單。店舖接單或自行輸入訂單時，單據即會列印。",
     points: [
       {
         en: "Each printer prints the whole order, or only the categories you choose, such as drinks.",
@@ -800,8 +800,8 @@ export const features: Feature[] = [
         zh: "Apple Pay 及 Google Pay 在你的網址同樣適用。",
       },
       {
-        en: "order.dan.partners/yourshop always keeps working.",
-        zh: "order.dan.partners/yourshop 會一直可用。",
+        en: "Your order.dan.partners/yourshop address stays yours when you add another.",
+        zh: "即使加設其他網址，order.dan.partners/yourshop 仍會保留。",
       },
     ],
     notes: [
@@ -830,8 +830,8 @@ export const features: Feature[] = [
     lineZh: "設定剩餘數量。每售出一份即扣減一份，數量為零時自動售罄。",
     briefEn: "Sold out by itself at zero",
     briefZh: "數量為零時自動售罄",
-    headlineEn: "Sell the last one once, and only once.",
-    headlineZh: "最後一份，只會賣出一次。",
+    headlineEn: "Know how many are left.",
+    headlineZh: "掌握剩餘數量。",
     introEn:
       "Type how many of an item you have. Every order takes off what it sold, at the counter, at a table or online, and at zero the item is sold out everywhere at once.",
     introZh: "輸入某個項目的數量。每張訂單（櫃檯、餐桌或網上）都會扣減售出的份數，數量為零時，該項目會即時在各處顯示售罄。",
@@ -841,8 +841,8 @@ export const features: Feature[] = [
         zh: "餐牌及「開單」會顯示剩餘數量，例如「剩 5」。顧客不會看到數量。",
       },
       {
-        en: "Two customers can never both get the last one.",
-        zh: "兩位顧客不可能同時買到最後一份。",
+        en: "Dan takes one off as each order is placed. Now and then a payment that arrives late can take one more than you have.",
+        zh: "顧客每次下單，Dan 會即時扣減存貨。偶爾有較遲到達的付款，令售出數量比存貨多一件。",
       },
       {
         en: "A cancelled or rejected order gives its items back, as does a card order not paid in time.",
@@ -1205,8 +1205,8 @@ export const features: Feature[] = [
     plan: "pro",
     nameEn: "AI assistant and Dan MCP",
     nameZh: "AI 助手及 Dan MCP",
-    lineEn: "Ask your own AI about the menu and sales, and have it make changes you confirm.",
-    lineZh: "向你自己的 AI 查詢餐牌及銷售，並讓它在你確認後作出更改。",
+    lineEn: "Ask your own AI about the menu and sales, and have it make changes.",
+    lineZh: "向你自己的 AI 查詢餐牌及銷售，並讓它作出更改。",
     briefEn: "Ask about sales, change the menu",
     briefZh: "查詢銷售，更改餐牌",
     headlineEn: "Run the menu by asking your AI.",
@@ -1225,8 +1225,8 @@ export const features: Feature[] = [
         zh: "新增或修改項目，以及標示售罄或恢復供應。",
       },
       {
-        en: "In the dashboard, every change waits for you to tap Confirm.",
-        zh: "在管理介面中，每項更改都要你按「確認」才會生效。",
+        en: "In the dashboard, every change waits for you to tap Confirm. An AI app you connect can change your menu at once, so connect only one you trust.",
+        zh: "在管理介面中，每項更改都要你按「確認」才會生效。你連接的 AI 應用程式可即時更改餐牌，因此請只連接你信任的程式。",
       },
       {
         en: "Send it a menu, and it saves a draft for you to check and publish.",

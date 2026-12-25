@@ -2,7 +2,7 @@
 
 The public site for Dan. Dan takes orders and payments online for small UK businesses, starting with takeaways. Customers order and pay on their phones, for collection or at the table, and the order reaches the shop. Dan's work ends there. Dan is not a till, and it does not run in the shop without an internet connection.
 
-The home page, a How it works page, a Pricing page, a Features page with a page for each feature, a page to join Dan, a contact page, a privacy page, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The form to join Dan is the one thing the site sends anywhere: to the waiting list in the Dan cloud (see [Joining Dan](#joining-dan)). The contact form opens the visitor's own email app. No cookies. Visits are counted anonymously with Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`), and the footer says so. Prices are rendered on the server from Stripe.
+The home page, a How it works page, a Pricing page, a Features page with a page for each feature, a page to join Dan, a contact page, a privacy notice, the website's terms, and one page each for takeaways, restaurants, cafes, bakeries and food shops, in English and Traditional Chinese. The form to join Dan is the one thing the site sends anywhere: to the waiting list in the Dan cloud (see [Joining Dan](#joining-dan)). The contact form opens the visitor's own email app. No cookies. Visits are counted with Vercel Web Analytics unless the visitor says no (see [Privacy, terms and counting visits](#privacy-terms-and-counting-visits)). Prices are rendered on the server from Stripe.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Fonts (DM Sans, Bodoni Moda, Bricolage Grotesque) come from `next/font/google` and are self-hosted at build. The Traditional Chinese font is a subset of Noto Sans TC kept in the repo (see [Chinese font](#chinese-font)). Icons are Lucide.
 
@@ -52,7 +52,7 @@ The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN
 
 **Feature cards pre-load on intent.** The cards link with `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to a card, not as soon as it scrolls into view, because each feature page carries a large screenshot.
 
-`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, that the six home cards are real features, that the pages which ask for a menu say where to send it, that a wrong address has its page, and that `<html>` says it scrolls softly, so that a link to another page opens it at its top.
+`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, that the six home cards are real features, that every page says no shop uses Dan yet, that the pages which ask for a menu say where to send it, that a wrong address has its page, and that `<html>` says it scrolls softly, so that a link to another page opens it at its top.
 
 ## The demo
 
@@ -88,7 +88,16 @@ The skill itself is not in the repo. `skills-lock.json` records its source and c
 - **What was typed stays on the page** when the email has a slip in it, when there have been too many tries (the cloud takes 5 an hour from one internet address), and when nothing arrives. Each of those says so and gives `hello@dan.partners`. Nothing is kept in the browser.
 - **The button waits for the page's code.** Before that, a browser would send the form by itself and nothing would arrive.
 - **A preview build cannot send it.** The live cloud takes the form from `https://www.dan.partners` and nowhere else. To try it, run a cloud of your own that lists this site's address, and build with `NEXT_PUBLIC_DAN_CLOUD_URL=http://localhost:<port>`. Do not send made-up emails to the live list: it is a real one.
-- **The privacy words** are the lines above the button, and `/privacy/` (`src/app/privacy/page.tsx`). They cover this form and this website only. The full notice, for shops and their customers, is a draft with the solicitor.
+- **The privacy words** are the lines above the button, and the part of the privacy notice called "If you ask to join Dan" (`/privacy/#join`). The two must say the same: what the answers are used for, and for how long they are kept.
+
+## Privacy, terms and counting visits
+
+- **The words are data**, in English and Chinese side by side: the privacy notice in `src/lib/privacy-notice.ts` and the website's terms in `src/lib/website-terms.ts` (DAN-285). `src/components/legal-page.tsx` draws both, and `src/lib/legal.ts` says how a part is written. Change the date at the top of the file (`privacyChanged`, `termsChanged`) with the words.
+- **The notice covers everyone Dan has information about**, not this website alone. The ordering site and the dashboard link to its parts, so do not rename these addresses: `/privacy/#order`, `#demo`, `#join`, `#owner` and `#write`.
+- **It says only what Dan does today.** A period under "These are deleted by themselves" needs code that deletes. Without it, the period belongs under "These we delete ourselves".
+- **Counting visits:** `src/components/count-visits.tsx` draws Vercel Web Analytics, and the button "Do not count my visits", in the footer and in the terms, takes it away. The choice is kept in the visitor's browser, under `dan-do-not-count` (`src/lib/visits.ts`). A visitor who said no is not asked again and nothing is sent.
+- **Nothing on this site sets a cookie.** The pages load nothing from another address: the demo shops' pictures are copies in `public/shops/`, because the cloud's own address sets one. The form to join Dan goes to the cloud with `credentials: "omit"`, so that answer leaves none either. Check again, in a browser, when a page starts to load something new.
+- **"No shop uses it yet"** opens every page (`TrialLine` in `src/components/site-frame.tsx`), because the pages say what a shop can do with Dan. Take it off on the day the first shop opens.
 
 ## Features pages
 
@@ -122,7 +131,7 @@ Fee and launch-offer metadata on the Dan Free product: `dan_fee_percent`, `dan_f
 
 The public pages quote Dan Basic and Dan's fee only. They do not quote the duo setup or maintenance prices.
 
-**Dan's fee is on every order paid online** (RK, 23 Dec 2026, DAN-247), whichever way and provider: a card, Apple Pay, Google Pay or a bank's app, through Stripe or Square. Cash, the shop's own card machine and a bank transfer made by hand carry none. Say "orders paid online", never "card payments"; and because a bank's app counts, say that the free kind of bank transfer is the one made by hand. A test in `src/lib/pricing.test.ts` checks it.
+**Dan's fee is on every order paid online** (RK, 23 Dec 2026, DAN-247), whichever way and provider: a card, Apple Pay, Google Pay or a bank's app, through Stripe or Square. (No shop can connect Square yet, so the pages say that it is being tested and quote Stripe alone, DAN-285.) Cash, the shop's own card machine and a bank transfer made by hand carry none. Say "orders paid online", never "card payments"; and because a bank's app counts, say that the free kind of bank transfer is the one made by hand. A test in `src/lib/pricing.test.ts` checks it.
 
 **One name for each plan** (DAN-223): the plan every shop starts on is **Dan Basic**, and "free" describes it. `/pricing/#plans` sets Dan Basic beside Dan Pro (`src/components/plan-table.tsx`, the rows in `src/lib/plans.ts`). It names only what is built. Dan Pro's price is undecided, so the table says that it will be announced. `src/lib/plans.test.ts` checks that every Pro feature is in the table and that no row quotes a price.
 
@@ -145,7 +154,7 @@ All links live in `src/site.ts`:
 - `floorDemoUrl`, `cafeDemoUrl`, `takeawayDemoUrl`: where "View the demo" goes on the pages for restaurants (Elm & Co's floor plan), cafés (Mill Lane Café's orders board) and takeaways (Pearl Party's). Bakeries and food shops have no demo shop of their own and open `demoUrl` (DAN-230).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the stall in the home page's demo. It is a collection order. Nothing is charged.
 - `orderOrigin`: the ordering site. The demo shops in `src/lib/demos.ts` and `src/lib/shop-picker.ts` build each shop link from this origin. Takoyaki Party uses `orderDemoUrl`. Pearl Party is `{orderOrigin}/pearl-party`.
-- `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which takes the form to join Dan (see [Joining Dan](#joining-dan)), and serves the demo shops' photos and logos like any shop's (DAN-115). Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query. An id changes only when Dan replaces that photo in the admin app; then copy the new id in.
+- `cloudOrigin`: the Dan cloud (`https://cloud.dan.partners`), which takes the form to join Dan (see [Joining Dan](#joining-dan)). Nothing else on the site asks it for anything. Each row in `src/lib/demos.ts` ends with its picture's id from the cloud's public shop query, and the picture itself is a copy in this repo, `public/shops/<address>/<id>.jpg`. An id changes only when Dan replaces that photo in the admin app. Then put the new id in the row and save its picture: `curl -fo public/shops/<address>/<id>.jpg https://cloud.dan.partners/shops/<address>/images/<id>/thumb.jpg`.
 - `slashieUrl`: Slashie Ltd, named in the footer small print.
 - `contactEmail`: where `/contact` sends a shop's message (`hello@dan.partners`), by opening the visitor's email app. The form to join Dan and `/privacy` give it too. It is also where a shop emails its menu: `src/components/send-menu.tsx` says so under "Send us your menu" (the home page and `/how-it-works/`) and at the top of `/contact`.
 - `whatsapp`: a full link such as `https://wa.me/44...`. Empty hides the button.
@@ -157,7 +166,7 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 
 - **Share image:** `/share-image.png` (`src/app/share-image.png/route.tsx`), made once at build time with `next/og`. WhatsApp, Facebook and the like show it with a shared link. It is English only (the built-in font has no Chinese) and names no price, because apps keep a link's picture for a long time. Its path has a file extension so the site's trailing-slash redirect does not apply. Each page that sets its own `openGraph` must list `shareImage` (`src/lib/share-image.ts`), because a page's `openGraph` replaces the layout's.
 - **Description:** search results show about 155 characters, so `metaDescriptionEn` and `metaPricingEn` in `src/lib/pricing.ts` stay under 160 (a test checks them).
-- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, `/join/`, `/contact/` and `/privacy/`, each ending in a slash as the site serves them.
+- **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, `/join/`, `/contact/`, `/privacy/` and `/terms/`, each ending in a slash as the site serves them.
 - Chinese has no address of its own yet: it is a switch on the same page, so search engines see the English.
 
 ## Language
@@ -166,7 +175,7 @@ The page holds both languages and `<html lang>` picks one (`src/lib/lang.ts`). T
 
 ### Chinese font
 
-The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 968 in six files, 289 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 420 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
+The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 1,035 in six files, 309 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 440 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
 
 `src/lib/zh-font.test.ts` fails when the source has a character the files do not cover. After adding Chinese copy, rebuild them (fonttools and brotli; the font is `ofl/notosanstc` in github.com/google/fonts). A rebuild keeps every character already in the files and only adds:
 

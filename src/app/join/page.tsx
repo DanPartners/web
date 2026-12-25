@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 const next = [
   { en: "We email you an invite.", zh: "我們以電郵送上邀請。" },
   {
-    en: "You send us your menu. We build it online and make a picture for every item.",
-    zh: "你把餐牌交給我們。我們會建立網上餐牌，並為每項食品製作圖片。",
+    en: "You send us your menu. We build it online and make pictures of your items with AI.",
+    zh: "你把餐牌交給我們。我們會建立網上餐牌，並以 AI 為你的項目製作圖片。",
   },
   { en: "You check it all, then start taking orders.", zh: "你確認一切後，即可開始接單。" },
 ];

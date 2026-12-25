@@ -1,5 +1,5 @@
 import { site } from "../site.ts";
-import { cloudPicture, demos, gbp, type DemoShop, type DemoTab } from "./demos.ts";
+import { demoPicture, demos, gbp, type DemoShop, type DemoTab } from "./demos.ts";
 
 /**
  * The home page opens with a demo, and the visitor picks the kind of shop.
@@ -218,7 +218,7 @@ export const shopTypes: readonly ShopType[] = [
       nameEn: "Mill Lane Café",
       nameZh: "磨坊巷咖啡店",
       colour: "#3d6b4f",
-      logo: cloudPicture("mill-lane", "746a2bacb90a7510b706aa56d075bc2f7e9029f4824da8f4066f12dd6b9663fd"),
+      logo: demoPicture("mill-lane", "746a2bacb90a7510b706aa56d075bc2f7e9029f4824da8f4066f12dd6b9663fd"),
       whereEn: "Order for collection",
       address: "14 Mill Lane, Bristol",
       phone: "0117 496 0142",
@@ -227,12 +227,12 @@ export const shopTypes: readonly ShopType[] = [
         { en: "Tea and cold drinks", zh: "茶與冷飲" },
       ],
       dishes: [
-        { number: 1, nameEn: "Flat white", nameZh: "馥芮白", price: "£3.40", thumb: cloudPicture("mill-lane", "e7e2141049309d5a4647966a4723f673746650dc7b84e1b10f477fd54d9fe74d") },
-        { number: 2, nameEn: "Cappuccino", nameZh: "卡布奇諾", price: "£3.50", thumb: cloudPicture("mill-lane", "7f8d37f26a839a3988e36bd6c38ef37da9bf480294e609775892b6fcbe9490a0") },
+        { number: 1, nameEn: "Flat white", nameZh: "馥芮白", price: "£3.40", thumb: demoPicture("mill-lane", "e7e2141049309d5a4647966a4723f673746650dc7b84e1b10f477fd54d9fe74d") },
+        { number: 2, nameEn: "Cappuccino", nameZh: "卡布奇諾", price: "£3.50", thumb: demoPicture("mill-lane", "7f8d37f26a839a3988e36bd6c38ef37da9bf480294e609775892b6fcbe9490a0") },
       ],
       next: [
-        { number: 3, nameEn: "English breakfast tea", nameZh: "英式早餐茶", price: "£2.80", plain: true, thumb: cloudPicture("mill-lane", "e03827d4b6458a1faef560a1625b1e0935a0f3e878935061f694ecb01f0a4a09") },
-        { number: 4, nameEn: "Fresh orange juice", nameZh: "鮮榨橙汁", price: "£3.60", plain: true, thumb: cloudPicture("mill-lane", "84ea7b7cf1986de89dbd75150d2568ff7aa5fad934cf69336d4023f9de83fd2d") },
+        { number: 3, nameEn: "English breakfast tea", nameZh: "英式早餐茶", price: "£2.80", plain: true, thumb: demoPicture("mill-lane", "e03827d4b6458a1faef560a1625b1e0935a0f3e878935061f694ecb01f0a4a09") },
+        { number: 4, nameEn: "Fresh orange juice", nameZh: "鮮榨橙汁", price: "£3.60", plain: true, thumb: demoPicture("mill-lane", "84ea7b7cf1986de89dbd75150d2568ff7aa5fad934cf69336d4023f9de83fd2d") },
       ],
       pay: "card",
     },
@@ -266,7 +266,7 @@ export const shopTypes: readonly ShopType[] = [
       nameEn: "Elm & Co",
       nameZh: "榆樹小館",
       colour: "#1e4d7b",
-      logo: cloudPicture("elm-and-co", "6deb9282660d1d9889332b1df2497864d4fbbf7df4cd2a8ed9797620cb62f673"),
+      logo: demoPicture("elm-and-co", "6deb9282660d1d9889332b1df2497864d4fbbf7df4cd2a8ed9797620cb62f673"),
       whereEn: "Eat in · Table 2",
       tableEn: "Table 2",
       tableLineEn: "Order from your table. We bring it to you.",

@@ -26,19 +26,19 @@ const steps: { key: string; icon: LucideIcon; title: ReactNode; body: ReactNode 
     title: <L en="Order from the menu" zh="從餐牌下單" />,
     body: (
       <L
-        en="They choose from the shop's menu, with a photograph of each item, its options and its allergens."
-        zh="顧客從店舖的餐牌選擇食品，每項均附照片、選項及致敏原資料。"
+        en="They choose from the shop's menu, with a picture of each item where the shop has added one, its options, and the allergens the shop has listed."
+        zh="顧客從店舖的餐牌選擇項目。餐牌列出選項及店舖所列的致敏原；店舖已加入圖片的項目，會附上圖片。"
       />
     ),
   },
   {
     key: "pay",
     icon: CreditCard,
-    title: <L en="Pay on the same page" zh="在同一頁面付款" />,
+    title: <L en="Pay in three short steps" zh="分三個簡短步驟付款" />,
     body: (
       <L
-        en="On a collection order, they pay on the same page, in a way the shop offers. Card payments go through Stripe Connect to the shop's own Stripe account, and Dan does not hold the money."
-        zh="自取訂單以店舖提供的方式，在同一頁面付款。銀行卡付款經 Stripe Connect 記入店舖自己的 Stripe 帳戶，Dan 不代管款項。"
+        en="They check the order, choose a way to pay that the shop offers, then pay. Card payments go through Stripe Connect to the shop's own Stripe account, and Dan does not hold the money."
+        zh="顧客依次核對訂單、選擇店舖提供的付款方式，然後付款。銀行卡付款經 Stripe Connect 記入店舖自己的 Stripe 帳戶，Dan 不代管款項。"
       />
     ),
   },
@@ -48,8 +48,8 @@ const steps: { key: string; icon: LucideIcon; title: ReactNode; body: ReactNode 
     title: <L en="Sent to the shop's tablet or phone" zh="送到店舖的平板電腦或手機" />,
     body: (
       <L
-        en="The customer's order is sent to the shop's tablet or phone, and that is where Dan's job ends."
-        zh="客人的訂單送到店舖的平板電腦或手機，Dan 的工作即告完成。"
+        en="The customer's order is sent to the shop's tablet or phone. Making it, handing it over and looking after the customer are the shop's own work."
+        zh="客人的訂單送到店舖的平板電腦或手機。準備、交付及照顧顧客，均由店舖負責。"
       />
     ),
   },
@@ -101,8 +101,8 @@ export function OrderFlow({ summary = false }: { summary?: boolean }) {
         ) : (
           <p className="reveal mb-0 mt-12 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
             <L
-              en={`You open the orders board at ${dashboardName}. The shop needs its internet connection. Dan does not keep taking orders when that connection, or the Dan cloud, is unavailable.`}
-              zh={`訂單板網址為 ${dashboardName}。店舖需要自己的網絡連接。網絡或 Dan 雲端未能使用時，Dan 不能繼續接收新訂單。`}
+              en={`You open the orders board at ${dashboardName}. The shop needs its internet connection. If no dashboard is connected for 5 minutes, Dan closes the shop to new orders. Orders can still arrive in those 5 minutes.`}
+              zh={`訂單板網址為 ${dashboardName}。店舖需要自己的網絡連接。如連續 5 分鐘沒有管理介面連線，Dan 會暫停店舖接收新訂單。在這 5 分鐘內仍可能收到訂單。`}
             />
           </p>
         )}

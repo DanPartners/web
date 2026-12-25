@@ -19,8 +19,11 @@ test("payments copy has no dash and does not call other tills supported", () => 
   assert.match(stripe.detailEn, /Stripe Connect/);
   assert.match(stripe.detailEn, /does not hold the money/);
 
-  assert.equal(square.status, "supported");
-  assert.match(square.detailEn, /Square account/);
+  // Built, but no shop can connect Square yet (DAN-251, DAN-285): change these words the day one can.
+  assert.equal(square.status, "planned");
+  assert.equal(square.statusEn, "Coming soon");
+  assert.match(square.detailEn, /Not open to shops yet/);
+  assert.match(square.detailZh, /尚未向店舖開放/);
   // Other tills are not built (DAN-99): planned, no date.
   assert.equal(other.status, "planned");
   assert.equal(other.statusEn, "Planned");
@@ -28,7 +31,8 @@ test("payments copy has no dash and does not call other tills supported", () => 
   assert.equal(other.contactEn, "Talk to us about your setup");
   assert.doesNotMatch(`${other.statusEn} ${other.detailEn}`, /\b(live|supported|launching|soon)\b/i);
   assert.match(other.noteEn ?? "", /SumUp POS/);
-  assert.doesNotMatch(worksWithStrings().join(" "), /launching soon|即將推出/);
+  assert.doesNotMatch(worksWithStrings().join(" "), /launching soon/);
+  assert.doesNotMatch(`${other.statusZh} ${other.detailZh} ${other.noteZh ?? ""}`, /即將推出/);
 
   assert.equal(none.status, "supported");
   assert.match(none.detailEn, /own account/);
