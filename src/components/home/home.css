@@ -784,7 +784,10 @@ html[lang="zh-Hant"] .leaflet__name [data-o="zh"] {
       #fbf6ea 70%,
       #fffefb
     );
-    filter: drop-shadow(-6px 10px 8px rgb(74 52 28 / 0.18)) drop-shadow(-26px 38px 30px rgb(74 52 28 / 0.24));
+    /* Not drop-shadow() on the whole menu: every line pointed at would have the whole shadow drawn again. */
+    box-shadow:
+      -6px 10px 16px rgb(74 52 28 / 0.18),
+      -26px 38px 60px rgb(74 52 28 / 0.24);
   }
 
   .leaflet__panels {
@@ -836,6 +839,10 @@ html[lang="zh-Hant"] .leaflet__name [data-o="zh"] {
     bottom: -6rem;
     width: 21rem;
     margin: 0;
+  }
+
+  .leaflet__pad > img {
+    filter: drop-shadow(-0.6rem 0.5rem 0.5rem rgb(var(--shade) / 0.3)) drop-shadow(-1.6rem 2.4rem 1.9rem rgb(var(--shade) / 0.24));
   }
 }
 
