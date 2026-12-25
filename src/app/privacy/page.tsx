@@ -68,8 +68,8 @@ const parts: { en: string; zh: string; body: React.ReactNode }[] = [
     zh: "還有誰會處理",
     body: (
       <L
-        en="The companies that host Dan and send its emails handle it for us, to do that work. Some of them are based in the United States."
-        zh="為我們託管 Dan 系統及發送電郵的公司，會為完成這些工作而代我們處理資料。其中部分公司設於美國。"
+        en="The companies that host Dan, send its emails and provide the AI tools we use to read and answer requests handle it for us, to do that work. Some of them are based in the United States."
+        zh="為我們託管 Dan 系統、發送電郵，以及提供人工智能工具協助我們閱讀和回覆申請的公司，會為完成這些工作而代我們處理資料。其中部分公司設於美國。"
       />
     ),
   },
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
             ))}
           </div>
           <p className="mb-0 mt-5 text-sm text-ink-soft">
-            <L en="Last changed on 23 December 2026." zh="最後更新：2026 年 12 月 23 日。" />
+            <L en="Last changed on 25 December 2026." zh="最後更新：2026 年 12 月 25 日。" />
           </p>
         </div>
       </section>
