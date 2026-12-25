@@ -10,14 +10,12 @@
 export type WorksStatus = "supported" | "planned";
 
 export const worksWithSection = {
-  eyebrowEn: "Works with",
-  eyebrowZh: "配合使用",
   titleEn: "Keep the till. Add online and QR orders beside it.",
   titleZh: "保留收銀機，在旁邊加上網上及二維碼訂單。",
   introEn:
-    "Dan does not replace your till. Keep your existing till system, and run Dan beside it for online and QR orders. You do not need to rip out hardware on day one. Already on Stripe? You can sign in with your Stripe login when you connect: Stripe opens a new account for the shop under it, and Dan's card payments go there. On Square? A connection to Square is being tested and is not open to shops yet. No payment provider yet? We will set you up with Stripe, on the shop's own account. Other tills, such as SumUp POS, are planned but not available yet. If you want a full till replacement today, we will tell you straight.",
+    "Dan runs beside your till, and takes your online and QR orders. Payments online go through Stripe. If you use Stripe already, sign in with the same details when you connect. Stripe opens a new account for the shop under it, and Dan's card payments go there.",
   introZh:
-    "Dan 不會取代你的收銀機。店舖可保留現有的收銀系統，並讓 Dan 在旁邊處理網上及二維碼訂單。第一天無需拆除硬件。已在使用 Stripe？連接時可用你的 Stripe 登入資料登入，Stripe 會在其下為店舖開設新帳戶，經 Dan 的銀行卡付款會存入該帳戶。使用 Square？與 Square 的連接正在測試，尚未向店舖開放。尚未有付款服務？我們會協助你以店舖自己的帳戶設定 Stripe。其他收銀機（例如 SumUp POS）已在計劃中，但目前尚未提供。如果你今天便要全面更換收銀機，我們會直接說明。",
+    "Dan 與你的收銀機並行使用，處理網上及二維碼訂單。網上付款經 Stripe 處理。如已在使用 Stripe，連接時可用相同的登入資料登入，Stripe 會在其下為店舖開設新帳戶，經 Dan 的銀行卡付款會存入該帳戶。",
 };
 
 export type WorksRow = {
@@ -43,8 +41,8 @@ export const worksWithRows: readonly WorksRow[] = [
     status: "supported",
     statusEn: "Supported",
     statusZh: "現已支援",
-    detailEn: "Payments go straight to the shop's own Stripe account, through Stripe Connect. Dan does not hold the money.",
-    detailZh: "款項經 Stripe Connect 直接記入店舖自己的 Stripe 帳戶。Dan 不代管款項。",
+    detailEn: "Payments go straight to your own Stripe account, through Stripe Connect. Dan does not hold the money.",
+    detailZh: "款項經 Stripe Connect 直接存入你自己的 Stripe 帳戶，Dan 不代管款項。",
   },
   {
     id: "square",
@@ -65,10 +63,10 @@ export const worksWithRows: readonly WorksRow[] = [
     status: "planned",
     statusEn: "Planned",
     statusZh: "計劃中",
-    detailEn: "Not available yet.",
-    detailZh: "目前尚未提供。",
-    contactEn: "Talk to us about your setup",
-    contactZh: "歡迎與我們聯絡，說明你的設置",
+    detailEn: "Keep using it as you do today, with Dan beside it. A direct connection is planned, and is not available yet.",
+    detailZh: "照常使用即可，Dan 可在旁並行。直接連接已在計劃中，目前尚未提供。",
+    contactEn: "Tell us which till you use",
+    contactZh: "告訴我們你使用哪款收銀機",
   },
   {
     id: "none",
@@ -78,8 +76,8 @@ export const worksWithRows: readonly WorksRow[] = [
     statusEn: "Supported",
     statusZh: "現已支援",
     detailEn:
-      "We will set you up with Stripe, on the shop's own account. Dan runs alongside how you take orders today, including an existing till or paper tickets. Dan does not hold the money.",
-    detailZh: "我們會協助你以店舖自己的帳戶設定 Stripe。Dan 可與你現有的接單方式並行使用，包括現有收銀機或紙本單據。Dan 不代管款項。",
+      "We will help you set up Stripe, on your own account. Dan runs beside the way you take orders today, whether that is a till or paper tickets.",
+    detailZh: "我們會協助你以自己的帳戶設定 Stripe。Dan 可與你現有的接單方式並行使用，不論是收銀機或紙本單據。",
   },
 ];
 

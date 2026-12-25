@@ -12,6 +12,7 @@ import { Icon } from "@/stageshow/kit/parts/Icon";
 import { Phone } from "@/stageshow/kit/phone";
 import { Stage } from "@/stageshow/kit/stage";
 import { L } from "@/components/l";
+import { ShopItem } from "@/components/shop-item";
 import { readLang, subscribeLang, type Lang } from "@/lib/lang";
 import { PHONE_WORDS } from "@/lib/phone-words";
 import type { BoardTab, FlowDish, FlowShop, ShopType } from "@/lib/shop-picker";
@@ -348,10 +349,11 @@ function Scene({ type, s, layout, onStep }: { type: ShopType; s: S; layout: "wid
           <OrderingPhone shop={shop} beat={s.beat} away={s.slip !== "phone"} />
         </Phone>
       </div>
-      {type.dish && layout === "wide" ? (
-        // The end of the story: what was ordered.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="sc-dish" data-on={(!counter && s.beat === 7) || undefined} src={type.dish.src} alt="" width={type.dish.width} height={type.dish.height} style={{ aspectRatio: type.dish.width / type.dish.height }} />
+      {layout === "wide" ? (
+        // The end of the story: the bell on the counter. The order is ready, or a table calls.
+        <span className="sc-bell" data-on={s.beat === 7 || undefined}>
+          <ShopItem name="bell" sizes="11rem" />
+        </span>
       ) : null}
       {s.slip === "lifted" || s.slip === "flying" ? <SlipOnItsWay shop={shop} s={s} phone={phone.width} /> : null}
       {s.tap ? <span key={s.tap.id} className="dc-tap" style={{ left: s.tap.at.x + s.tap.at.width / 2, top: s.tap.at.y + s.tap.at.height / 2 }} /> : null}
@@ -410,7 +412,7 @@ function useFaces(host: RefObject<HTMLDivElement | null>) {
 const CAPTION = {
   card: {
     en: "An animated illustration of Dan in use. A customer adds an item on the shop's ordering page, opens the bill and pays by card. The paid slip leaves the phone and lands on the shop's orders board as a ticket. Staff accept it and mark it ready, and the customer's phone shows that the order is ready to collect.",
-    zh: "Dan 使用情況的動畫示意。顧客在店舖的下單網頁加入食品、打開賬單並以銀行卡付款。已付款的單據隨即離開手機，成為店舖訂單板上的單據。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。",
+    zh: "Dan 使用情況的動畫示意。顧客在店舖的點餐網頁加入食品、打開賬單並以銀行卡付款。已付款的單據隨即離開手機，成為店舖訂單板上的單據。職員接單並標示為可取，顧客的手機隨即顯示訂單可以領取。",
   },
   counter: {
     en: "An animated illustration of Dan in use. At Elm & Co, a guest at table 2 adds an item, opens the bill and sends the order, to pay at the counter. On the staff's floor plan, table 2 turns red and shows what is still to pay. The guest then asks for water. A bell shows on the table, a member of staff taps Seen, and the guest's phone shows that staff have seen it.",

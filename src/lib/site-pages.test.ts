@@ -96,11 +96,14 @@ test("each part that stays on the home page is on it, once", () => {
 });
 
 test("the home page's pictures are in the repo, and it says how they are made", () => {
-  const pictures = [...home.matchAll(/\/(?:food|paper)\/[a-z-]+\.webp/g)].map(([path]) => path);
-  assert.ok(pictures.length >= 7);
+  const pictures = [...home.matchAll(/\/paper\/[a-z-]+\.webp/g)].map(([path]) => path);
+  assert.ok(pictures.length >= 1);
   for (const path of pictures) assert.ok(existsSync(new URL(`../../public${path}`, import.meta.url)), path);
-  assert.match(home, /The pictures are made with AI\./);
-  assert.match(home, /圖片以 AI 製作。/);
+  assert.match(home, /The pictures on this page are made with AI\./);
+  assert.match(home, /本頁的圖片以 AI 製作/);
+  // What a shop has in its hands is drawn, not photographed food (RK, 25 Dec 2026).
+  assert.doesNotMatch(home, /\/food\//);
+  assert.match(home, /<ShopItem\b/);
 });
 
 test("the launch offer is never on the home page without its terms (DAN-285)", () => {
@@ -139,12 +142,13 @@ test("the pages that ask for a menu say where to send it", () => {
 
 // A mistyped address showed a black page with no logo, no Chinese and no link (DAN-232).
 test("a wrong address shows Dan's page, with a way on", () => {
-  const page = readFileSync(new URL("not-found.tsx", app), "utf8");
+  // Without the marks that say where a Chinese title may break.
+  const page = readFileSync(new URL("not-found.tsx", app), "utf8").replaceAll("\\u200b", "");
   assert.match(page, /<SiteShell\b/);
   for (const words of [
     "There is no page here.",
     "If you want to order from a shop, ask the shop for its link.",
-    "這裡沒有頁面。",
+    "這裏沒有頁面。",
     "如想向店舖點餐，請向店舖索取點餐連結。",
     "Go to the home page",
     "返回主頁",

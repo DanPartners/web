@@ -2,12 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { CountVisits } from "@/components/count-visits";
 import { Motion } from "@/components/motion";
+import { PageMotion } from "@/components/page-motion";
 import { getPricing } from "@/lib/get-pricing";
 import { LANG_BOOT_SCRIPT } from "@/lib/lang";
 import { pricingCopy } from "@/lib/pricing";
 import { shareImage } from "@/lib/share-image";
 import { site } from "@/site";
 import "./globals.css";
+import "./page-motion.css";
 // Traditional Chinese: only the characters the site uses (DAN-151), from scripts/subset-zh-font.py.
 import "./zh-font.css";
 
@@ -81,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Motion />
+        <PageMotion />
         {children}
         <CountVisits />
       </body>

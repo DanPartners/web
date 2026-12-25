@@ -99,13 +99,13 @@ export function Kitchen() {
         <div className="kitchen__say">
           <p>
             <L
-              en="Menus and kitchen tickets can be in English, Chinese, or both. Each printer can have its own."
+              en="Menus and kitchen tickets can be in English, Chinese or both. You choose for each printer."
               zh="餐牌及廚房單據可用英文、中文或兩者。每部打印機可各自設定。"
             />
           </p>
           <p>
             <L
-              en="Tickets print by themselves on Star kitchen printers as you accept orders."
+              en="Accept an order, and its ticket prints by itself on a Star kitchen printer."
               zh="接單後，單據即在 Star 廚房打印機上自動列印。"
             />
           </p>
@@ -115,8 +115,8 @@ export function Kitchen() {
               zh="所有訂單集中於一個訂單板，在任何手機或平板電腦的瀏覽器中即可開啟，無需安裝任何軟件。"
             />
           </p>
-          <Link className="btn btn-paper" href="/how-it-works">
-            <L en="How it works in full" zh="了解完整運作方式" />
+          <Link className="btn btn-paper" href="/how-it-works" transitionTypes={["deeper"]}>
+            <L en="See how it works" zh="查看運作方式" />
             <ArrowRight aria-hidden strokeWidth={2} />
           </Link>
         </div>

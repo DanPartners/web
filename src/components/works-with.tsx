@@ -10,7 +10,6 @@ export function WorksWith() {
     <section id="works-with" className={section} aria-labelledby="works-with-title">
       <div className={wrap}>
         <SectionHead
-          eyebrow={<L en={worksWithSection.eyebrowEn} zh={worksWithSection.eyebrowZh} />}
           title={
             <span id="works-with-title">
               <L en={worksWithSection.titleEn} zh={worksWithSection.titleZh} />
@@ -25,12 +24,12 @@ export function WorksWith() {
         <div className="works-card">
           <table className="works">
             <caption className="sr-only">
-              <L en="Which payment and till setups Dan supports" zh="Dan 支援的付款及收銀機設置" />
+              <L en="Which payment services and tills Dan works with" zh="Dan 可配合使用的付款服務及收銀機" />
             </caption>
             <thead>
               <tr>
                 <th scope="col">
-                  <L en="Setup" zh="情況" />
+                  <L en="You use" zh="你使用" />
                 </th>
                 <th scope="col">
                   <L en="Status" zh="狀況" />

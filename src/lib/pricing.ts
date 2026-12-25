@@ -83,8 +83,6 @@ export type PricingCopy = {
   pricingLeadZh: string;
   pricingValueEn: string;
   pricingValueZh: string;
-  fitNoteEn: string;
-  fitNoteZh: string;
   freeBodyEn: string;
   freeBodyZh: string;
   setupSrEn: string;
@@ -289,26 +287,22 @@ export function pricingCopy(pricing: PublicPricing): PricingCopy {
     feeSettlementEn:
       "Payments made online are settled directly to the shop, through Stripe. Dan's fee is taken from the payment. Cancel in Dan an order that was paid online, and Dan asks Stripe to refund it in full. When the refund goes through, Dan's fee is returned. Stripe's fee is not. Customers may also pay at the counter, or by bank transfer once staff have confirmed receipt. Neither carries a Dan fee.",
     feeSettlementZh:
-      "網上付款經 Stripe 直接結算至店舖。Dan 的費用在該筆付款中扣除。在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。顧客亦可到櫃檯付款，或以銀行轉賬付款（由員工確認收款），兩者均不收 Dan 的費用。",
+      "網上付款經 Stripe 直接結算至店舖。Dan 的費用在該筆付款中扣除。在 Dan 取消已在網上付款的訂單，Dan 會要求 Stripe 全數退款。退款完成後，Dan 的費用會退還，Stripe 的費用則不會。顧客亦可到櫃檯付款，或以銀行轉賬付款（由職員確認收款），兩者均不收 Dan 的費用。",
     figurePrimary: pricing.feePercent > 0 ? formatPercent(pricing.feePercent) : formatPenceEn(pricing.feeFixedPence),
     figureSecondaryEn: showFixed ? `plus ${formatPenceEn(pricing.feeFixedPence)}` : "",
     figureSecondaryZh: showFixed ? `加 ${formatPenceZh(pricing.feeFixedPence)}` : "",
-    pricingTitleEn: "What a shop pays, and what that fee covers",
-    pricingTitleZh: "店舖支付的費用，以及費用包括甚麼",
+    pricingTitleEn: "What you pay, and what you get",
+    pricingTitleZh: "你支付的\u200b費用，\u200b以及\u200b你得到甚麼",
     pricingLeadEn: "No monthly fee. You pay Dan only on orders paid online.",
     pricingLeadZh: "沒有月費。只有網上付款的訂單，才收取 Dan 的費用。",
     pricingValueEn:
-      "That fee covers your own ordering page, QR codes for collection or the table, and the orders board. Money paid online settles to the shop. Dan does not hold it.",
+      "You get your own ordering page, QR codes for collection and for tables, and the orders board. Money paid online goes to your own Stripe account. Dan does not hold it.",
     pricingValueZh:
-      "這項費用包括店舖自己的下單網頁、自取或餐桌二維碼，以及訂單板。網上付款的款項結算至店舖。Dan 不代管款項。",
-    fitNoteEn:
-      "Dan starts beside your current till for online and QR orders, so you do not need to rip out hardware on day one. If you are happy paying marketplace commission, or you want a full till replacement today, we will tell you straight.",
-    fitNoteZh:
-      "Dan 先與你現有的收銀機並行，處理網上及二維碼訂單，第一天無需拆除硬件。如果你願意支付交易平台佣金，或今天便要全面更換收銀機，我們會直接說明。",
+      "你會得到自己的點餐網頁、自取及餐桌二維碼，以及訂單板。網上付款的款項直接存入你自己的 Stripe 帳戶，Dan 不代管款項。",
     freeBodyEn: "Dan Basic is free. The ordering page, QR codes and the orders board are included.",
-    freeBodyZh: "Dan Basic 免費使用，包括下單網頁、二維碼及訂單板。",
-    setupSrEn: `The usual setup fee is ${compare}. The price is ${setup}. No VAT charged.`,
-    setupSrZh: `設置費原價為 ${compare}。現價為 ${setup}。不收取增值稅。`,
+    freeBodyZh: "Dan Basic 免費使用，包括點餐網頁、二維碼及訂單板。",
+    setupSrEn: `The usual set-up fee is ${compare}. The price is ${setup}. No VAT charged.`,
+    setupSrZh: `設定費原價為 ${compare}。現價為 ${setup}。不收取增值稅。`,
     maintenanceEn: `Maintenance is ${maintenance} a month. Hardware is charged separately.`,
     maintenanceZh: `維護費為每月 ${maintenance}。硬件另行收費。`,
     freePrice: free,

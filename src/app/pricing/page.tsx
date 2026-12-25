@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Faq } from "@/components/faq";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { L } from "@/components/l";
+import { PageTop } from "@/components/page-top";
 import { PlanTable } from "@/components/plan-table";
+import { ShopItem } from "@/components/shop-item";
 import { SiteShell, wrap } from "@/components/site-frame";
 import { getPricing } from "@/lib/get-pricing";
 import { pricingCopy } from "@/lib/pricing";
@@ -37,26 +39,26 @@ export default async function PricingPage() {
   const copy = pricingCopy(pricing);
   return (
     <SiteShell page="pricing">
-      <section id="top" className="overflow-x-clip">
-        <div className={`${wrap} pt-16 lg:pt-24`}>
-          <div className="max-w-3xl">
-            <p className="eyebrow m-0">
-              <L en="Pricing" zh="價錢" />
-            </p>
-            <h1 id="top-title" className="display m-0 mt-4">
-              <L en={copy.pricingTitleEn} zh={copy.pricingTitleZh} />
-            </h1>
-            <p className="lead mb-0 mt-5">
-              <L en={copy.pricingLeadEn} zh={copy.pricingLeadZh} />
-            </p>
-            <p className="lead mb-0 mt-3">
-              <L en={copy.pricingValueEn} zh={copy.pricingValueZh} />
-            </p>
+      <PageTop
+        bay="deep"
+        nameEn="Pricing"
+        nameZh="價錢"
+        title={<L en={copy.pricingTitleEn} zh={copy.pricingTitleZh} />}
+        items={
+          <div className="trade-items">
+            <ShopItem name="printer" sizes="(min-width: 64rem) 20rem, 52vw" />
           </div>
-        </div>
-      </section>
+        }
+      >
+        <p className="lead mb-0 mt-5">
+          <L en={copy.pricingLeadEn} zh={copy.pricingLeadZh} />
+        </p>
+        <p className="lead mb-0 mt-3">
+          <L en={copy.pricingValueEn} zh={copy.pricingValueZh} />
+        </p>
+      </PageTop>
 
-      <section id="pricing" className="pb-20 lg:pb-28" aria-labelledby="top-title">
+      <section id="pricing" className="pb-20 lg:pb-28 lg:pt-2">
         <div className={wrap}>
           <FeeBreakdown pricing={pricing} />
 
@@ -68,6 +70,12 @@ export default async function PricingPage() {
               <L
                 en="Every shop starts on Dan Basic, which is free. Dan Pro is a paid plan that adds more, and it is on the way."
                 zh="每間店舖均由免費的 Dan Basic 開始。Dan Pro 是功能更多的付費計劃，即將推出。"
+              />
+            </p>
+            <p className="lead reveal mb-0 mt-3 max-w-3xl">
+              <L
+                en="Set-up is free for now. It covers your online menu, the pictures of your items, your QR codes and payments."
+                zh="設定服務現時免費，包括網上餐牌、項目圖片、二維碼及付款設定。"
               />
             </p>
             <div className="mt-8">
@@ -82,13 +90,9 @@ export default async function PricingPage() {
               zh="會員計劃及印花卡即將隨 Dan Pro 推出。如欲了解更多，"
             />
             <Link className="link" href="/contact">
-              <L en="talk to us" zh="歡迎與我們聯絡" />
+              <L en="contact us" zh="歡迎與我們聯絡" />
             </Link>
             <L en="." zh="。" />
-          </p>
-
-          <p className="reveal m-0 mt-8 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
-            <L en={copy.fitNoteEn} zh={copy.fitNoteZh} />
           </p>
 
           <div className="reveal mt-10 flex flex-wrap gap-3">
@@ -97,13 +101,13 @@ export default async function PricingPage() {
               <ArrowRight aria-hidden strokeWidth={2} />
             </a>
             <Link className="btn btn-ink" href="/contact">
-              <L en="Get in touch" zh="與我們聯絡" />
+              <L en="Contact us" zh="聯絡我們" />
             </Link>
           </div>
           <p className="mb-0 mt-4 text-sm leading-relaxed text-ink-soft">
             <L
-              en={`${copy.heroNoteEn} No call or sales pitch required to try a demo shop.`}
-              zh={`${copy.heroNoteZh}試用示範店舖無需通話，亦無需聽取銷售介紹。`}
+              en={`${copy.heroNoteEn} You can try a demo shop without speaking to us first.`}
+              zh={`${copy.heroNoteZh}試用示範店舖，無需先與我們通話。`}
             />
           </p>
           <p className="mb-0 mt-5 text-[0.9375rem]">

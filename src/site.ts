@@ -3,14 +3,14 @@
  *
  * - siteUrl: this website's own address, for the share image, robots.txt
  *   and the sitemap. dan.partners redirects here.
- * - loginUrl: where "Log in" in the header goes. The dashboard is
+ * - loginUrl: where "Sign in" in the header goes. The dashboard is
  *   online.dan.partners | 網上單拍檔.
- * - demoUrl: where "See the shop dashboard" goes (the orders board
+ * - demoUrl: where "Demo dashboard" goes (the orders board
  *   demo at online.dan.partners). Opens without a sign-in when ?demo=1.
  * - floorDemoUrl: the floor plan of Elm & Co, the restaurant in the home
  *   page's demo. It opens without a sign-in too.
  * - cafeDemoUrl, takeawayDemoUrl: the orders boards of Mill Lane Café and
- *   Pearl Party, where "View the demo" goes on the pages for cafés and
+ *   Pearl Party, where "Open the demo dashboard" goes on the pages for cafés and
  *   takeaways (DAN-230). A restaurant's page opens floorDemoUrl.
  *
  * Every link to the dashboard is a DashboardLink, which adds the language

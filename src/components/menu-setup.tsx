@@ -15,7 +15,6 @@ export function MenuSetup() {
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
             <SectionHead
-              eyebrow={<L en="Getting started" zh="開始使用" />}
               title={<L en="Send us your menu. We'll do the rest." zh="請把餐牌交給我們。其餘由我們完成。" />}
             >
               <p className="m-0">

@@ -74,8 +74,10 @@
   transition: background-color 0.15s ease;
 }
 
-.feature-row__link:hover {
-  background: var(--color-tint);
+@media (hover: hover) {
+  .feature-row__link:hover {
+    background: var(--color-tint);
+  }
 }
 
 .feature-row__link:focus-visible {

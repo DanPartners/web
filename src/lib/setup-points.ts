@@ -4,7 +4,7 @@
  */
 export const setupPoints: readonly { en: string; zh: string }[] = [
   {
-    en: "The online menu, built from the one you send.",
+    en: "Your online menu, built from the one you send.",
     zh: "根據你提供的餐牌建立網上餐牌。",
   },
   {
@@ -12,7 +12,7 @@ export const setupPoints: readonly { en: string; zh: string }[] = [
     zh: "以 AI 為你的項目製作圖片。",
   },
   {
-    en: "QR codes and payments, ready for the shop.",
-    zh: "二維碼及付款，為店舖準備就緒。",
+    en: "QR codes and payments, set up and ready to use.",
+    zh: "設定好二維碼及付款，隨時可用。",
   },
 ];

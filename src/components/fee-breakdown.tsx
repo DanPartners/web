@@ -1,3 +1,4 @@
+import { FeeChart } from "@/components/fee-chart";
 import { L } from "@/components/l";
 import {
   feeExamples,
@@ -21,8 +22,8 @@ function money(pence: number): string {
 
 /**
  * The Pricing page's fee explainer: three summary cards, the launch offer, what
- * paid online means (DAN-247), worked examples for standard UK cards, and the
- * footnote. The home page has one order's bill in its place (home/your-slip.tsx).
+ * paid online means (DAN-247), a chart of the two fees by the amount of the
+ * order, the same in a table, and the footnote. The home page has one order's bill in its place (home/your-slip.tsx).
  */
 export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
   const examples = feeExamples(pricing);
@@ -41,7 +42,7 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
   const promoFootZh = showPromo ? `推廣期內每月首 ${orders} 張網上付款的訂單只需支付 Stripe 手續費。` : "";
 
   return (
-    <div id="fee" className="fee-break reveal mt-12">
+    <div id="fee" className="fee-break mt-10">
       <ul className="fee-break__cards m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
         <li className="fee-break__card">
           <p className="fee-break__label m-0">
@@ -54,7 +55,7 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
         </li>
         <li className="fee-break__card fee-break__card--seal">
           <p className="fee-break__label m-0">
-            <L en="Dan's fee" zh="Dan 服務費" />
+            <L en="Dan's fee" zh="Dan 的費用" />
           </p>
           <p className="fee-break__figure m-0 mt-4">
             <L en={danRateEn} zh={danRateZh} />
@@ -94,7 +95,11 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
         />
       </p>
 
-      <div className="fee-break__table-wrap mt-8 overflow-x-auto">
+      <div className="mt-8">
+        <FeeChart pricing={pricing} />
+      </div>
+
+      <div className="fee-break__table-wrap mt-5 overflow-x-auto">
         <table className="fee-break__table">
           <caption className="sr-only">
             <L
@@ -108,7 +113,7 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
                 <L en="Order" zh="訂單金額" />
               </th>
               <th scope="col">
-                <L en="Dan's fee" zh="Dan 服務費" />
+                <L en="Dan's fee" zh="Dan 的費用" />
               </th>
               <th scope="col">
                 <L en="Stripe's fee" zh="Stripe 手續費" />
@@ -126,13 +131,12 @@ export function FeeBreakdown({ pricing }: { pricing: PublicPricing }) {
               <tr key={row.orderPence}>
                 <th scope="row">{money(row.orderPence)}</th>
                 <td>
-                  {money(row.danPence)}
                   {row.danCapped ? (
-                    <>
-                      {" "}
+                    <span className="fee-break__cap">
                       <L en="cap" zh="上限" />
-                    </>
+                    </span>
                   ) : null}
+                  {money(row.danPence)}
                 </td>
                 <td>{money(row.stripePence)}</td>
                 <td className="fee-break__total">{money(row.totalPence)}</td>

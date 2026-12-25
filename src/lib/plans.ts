@@ -50,8 +50,8 @@ export const planRows: PlanRow[] = [
     nameZh: "餐牌",
     basicEn: "English and Chinese, served all day",
     basicZh: "中英文，全日供應",
-    proEn: "Also ten more languages, and menus by time of day",
-    proZh: "另有十種語言，並可設定時段餐牌",
+    proEn: "Also 10 more languages, and menus by time of day",
+    proZh: "另有 10 種語言，並可設定時段餐牌",
     pro: ["menu-languages", "menus-by-time-of-day"],
   },
   {
@@ -69,9 +69,9 @@ export const planRows: PlanRow[] = [
     nameEn: "Tables",
     nameZh: "堂食",
     basicEn: "A QR card for each table, one shared bill and the floor plan",
-    basicZh: "每枱一張 QR 碼卡、共用賬單及枱位圖",
+    basicZh: "每枱一張二維碼卡、共用賬單及枱位圖",
     proEn: "Also table bookings, and calls from tables",
-    proZh: "另設訂座及餐桌召喚",
+    proZh: "另設訂座及客人呼叫",
     pro: ["table-bookings", "table-calls"],
   },
   {
@@ -81,7 +81,7 @@ export const planRows: PlanRow[] = [
     basicEn: "Tickets on Star kitchen printers",
     basicZh: "以 Star 廚房打印機列印單據",
     proEn: "Also a screen for each kitchen station",
-    proZh: "另可為每個廚房工作站設置畫面",
+    proZh: "另可為每個廚房工作站設定螢幕",
     pro: ["kitchen-screens"],
   },
   {

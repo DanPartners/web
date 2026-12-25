@@ -1,9 +1,10 @@
 import { site } from "../site.ts";
 import { demoPicture, demos, gbp, type DemoShop, type DemoTab } from "./demos.ts";
+import type { ItemName } from "./items.ts";
 
 /**
  * The home page opens with a demo, and the visitor picks the kind of shop. Its
- * food stands beside it (DAN-287), cut out of the demo shops' own pictures.
+ * counter stands beside it (DAN-287): the QR card, and the things of that trade.
  *
  * The five demos are the ones Ryan named on 16 Dec 2026. Stall is Takoyaki
  * Party. Takeaway is Pearl Party. Cafe is Mill Lane Café. Restaurant is Elm &
@@ -91,9 +92,6 @@ export type BoardOrder = {
 /** What is on the shop's screen before the story's order comes in: real items, in both languages. */
 export type Board = Record<BoardTab, readonly BoardOrder[]>;
 
-/** Food from the demo shop, cut out, in public/food. The sizes are the picture's own. */
-export type Food = { src: string; width: number; height: number };
-
 /** One table on the drawn floor plan, where it stands in the room, and what is said about it before the story starts. */
 export type DrawnTable = {
   name: string;
@@ -130,10 +128,8 @@ export type ShopType = {
   demos: readonly PickerDemo[];
   /** The shop the flow follows. */
   flow: FlowShop;
-  /** What stands beside the demo. A restaurant has none: its table's own QR card stands there, because its demo menu has no pictures. */
-  food: readonly Food[];
-  /** What the story's customer orders, and gets at its end. */
-  dish?: Food;
+  /** What stands on this shop's counter, beside the QR card that every shop has. */
+  counter: readonly ItemName[];
   /** The orders on the shop's screen. A restaurant shows its floor plan instead. */
   board?: Board;
   /** Present only for a restaurant: its floor plan is on the shop's screen, in place of the orders board. */
@@ -212,7 +208,7 @@ const paidSteps = [
   { en: "They scan and choose", zh: "掃碼，選擇項目" },
   { en: "They pay on their phone", zh: "用手機付款" },
   { en: "The slip reaches your shop", zh: "單據送到店舖" },
-  { en: "Ready? Their phone says so", zh: "做好了，手機會顯示" },
+  { en: "Their phone says it is ready", zh: "手機顯示可以取餐" },
 ] as const;
 
 /** The four steps at a table, paid at the counter. */
@@ -220,7 +216,7 @@ const tableSteps = [
   { en: "Guests scan at the table", zh: "客人在餐桌掃碼" },
   { en: "They send the order", zh: "送出訂單" },
   { en: "It shows on your floor plan", zh: "訂單顯示在枱位圖上" },
-  { en: "They can call staff too", zh: "亦可召喚職員" },
+  { en: "They can call staff too", zh: "亦可呼叫職員" },
 ] as const;
 
 /**
@@ -270,8 +266,7 @@ export const shopTypes: readonly ShopType[] = [
       whereEn: "Order for collection",
       pay: "card",
     },
-    food: [{ src: "/food/takoyaki.webp", width: 1031, height: 536 }],
-    dish: { src: "/food/takoyaki.webp", width: 1031, height: 536 },
+    counter: ["stall"],
     board: boardOf(takoyakiParty.items, {
       new: [
         [[3, 1], [5, 1]],
@@ -292,8 +287,8 @@ export const shopTypes: readonly ShopType[] = [
     id: "takeaway",
     nameEn: "Takeaway",
     nameZh: "外賣店",
-    resultEn: "Pearl Party is the takeaway demo. Customers order a drink for collection on the shop's own ordering site.",
-    resultZh: "珍珠派對是外賣店示範。顧客在店舖自己的點餐網站下單自取。",
+    resultEn: "Pearl Party is the takeaway demo. Customers order a drink for collection on the shop's own ordering page.",
+    resultZh: "珍珠派對是外賣店示範。顧客在店舖自己的點餐網頁下單自取。",
     demos: [
       {
         id: "pearl-party",
@@ -310,13 +305,7 @@ export const shopTypes: readonly ShopType[] = [
       whereEn: "Order for collection",
       pay: "card",
     },
-    food: [
-      { src: "/food/matcha-red-bean.webp", width: 310, height: 640 },
-      { src: "/food/pearl-milk-tea.webp", width: 323, height: 640 },
-      { src: "/food/mango-passion-tea.webp", width: 287, height: 640 },
-      { src: "/food/strawberry-yogurt.webp", width: 292, height: 640 },
-    ],
-    dish: { src: "/food/pearl-milk-tea.webp", width: 323, height: 640 },
+    counter: ["printer", "bag"],
     board: boardOf(pearlParty.items, {
       new: [
         [[9, 1], [5, 1]],
@@ -371,11 +360,7 @@ export const shopTypes: readonly ShopType[] = [
       ],
       pay: "card",
     },
-    food: [
-      { src: "/food/toastie.webp", width: 760, height: 583 },
-      { src: "/food/flat-white.webp", width: 440, height: 396 },
-    ],
-    dish: { src: "/food/flat-white.webp", width: 440, height: 396 },
+    counter: ["coffee-machine"],
     board: boardOf(millLane, {
       new: [
         [[7, 1], [4, 1]],
@@ -397,7 +382,7 @@ export const shopTypes: readonly ShopType[] = [
     nameEn: "Restaurant",
     nameZh: "餐廳",
     resultEn: "Elm & Co is the restaurant demo, on Dan Pro. A guest orders and calls staff from the table, and staff see both on the floor plan. The Oak Room is table ordering on Dan Basic.",
-    resultZh: "Elm & Co 是餐廳示範，使用 Dan Pro。客人在餐桌點餐及召喚職員，職員在枱位圖上都能看到。橡木廳餐廳則示範 Dan Basic 的餐桌點餐。",
+    resultZh: "Elm & Co 是餐廳示範，使用 Dan Pro。客人在餐桌點餐及呼叫職員，職員在枱位圖上都能看到。橡木廳餐廳則示範 Dan Basic 的餐桌點餐。",
     demos: [
       {
         id: "elm-and-co",
@@ -439,7 +424,7 @@ export const shopTypes: readonly ShopType[] = [
       pay: "counter",
       pro: true,
     },
-    food: [],
+    counter: ["cloche"],
     floor: elmFloor,
     steps: tableSteps,
     dashboard: { href: site.floorDemoUrl, en: "See the floor plan", zh: "查看枱位圖" },

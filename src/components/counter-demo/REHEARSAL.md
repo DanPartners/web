@@ -21,7 +21,7 @@ Designs: two, chosen by the width of the demo's column.
 - wide, 640 × 668, from a 560px column: the phone in front of the tablet.
 - compact, 390 × 644, below that: the phone, and the tablet comes up over its lower half once the order is paid. It stands behind the line of the first two steps.
 
-There is no frame: phone, tablet, slip and food lie on the page's own red.
+There is no frame: phone, tablet, slip and the shop's things lie on the page's own red.
 
 ## The menu story
 

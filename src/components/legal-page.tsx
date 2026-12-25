@@ -4,23 +4,24 @@ import { VisitChoice } from "@/components/count-visits";
 import { L } from "@/components/l";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 import { cutAtLinks, type LegalBlock, type LegalPart, type Words } from "@/lib/legal";
+import { typeset } from "@/lib/typeset";
 
 /** Words with their links drawn. One on this site opens here, any other in a new tab. */
-function Linked({ text }: { text: string }) {
+function Linked({ text, set = (words) => words }: { text: string; set?: (words: string) => string }) {
   return cutAtLinks(text).map((piece, i) => {
-    if (typeof piece === "string") return <Fragment key={i}>{piece}</Fragment>;
+    if (typeof piece === "string") return <Fragment key={i}>{set(piece)}</Fragment>;
     const { words, href } = piece;
     if (href.startsWith("/")) {
       return (
         <Link key={i} className="link" href={href}>
-          {words}
+          {set(words)}
         </Link>
       );
     }
     const away = href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {};
     return (
       <a key={i} className="link" href={href} {...away}>
-        {words}
+        {set(words)}
       </a>
     );
   });
@@ -30,7 +31,7 @@ function Copy({ words }: { words: Words }) {
   return (
     <>
       <span data-l="en" lang="en">
-        <Linked text={words.en} />
+        <Linked text={words.en} set={typeset} />
       </span>
       <span data-l="zh" lang="zh-Hant">
         <Linked text={words.zh} />
@@ -67,13 +68,11 @@ function Block({ block }: { block: LegalBlock }) {
 
 /** A page of plain words in parts: the privacy notice and the website terms (DAN-285). */
 export function LegalPage({
-  eyebrow,
   title,
   lead,
   parts,
   changed,
 }: {
-  eyebrow: Words;
   title: Words;
   lead: Words;
   parts: readonly LegalPart[];
@@ -83,7 +82,7 @@ export function LegalPage({
     <SiteShell>
       <section className={section}>
         <div className={wrap}>
-          <SectionHead main eyebrow={<L {...eyebrow} />} title={<L {...title} />}>
+          <SectionHead main title={<L {...title} />}>
             <p className="m-0">
               <L {...lead} />
             </p>

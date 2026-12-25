@@ -1,7 +1,7 @@
 /* ---- The first screen (DAN-287) ----
    Dan's red from side to side. An order slip hangs from the header with Dan's
-   line on it, the food stands in front of it, and the demo plays beside it.
-   On a phone the same things follow each other: slip, food, demo. */
+   line on it, the shop's counter stands under it, and the demo plays beside it.
+   On a phone the same things follow each other: slip, counter, demo. */
 
 .hero {
   position: relative;
@@ -71,16 +71,6 @@ html[lang="zh-Hant"] .hero-line {
   margin-top: 1.1rem;
 }
 
-.hero-qr {
-  display: none;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 11rem;
-  color: var(--color-ink-soft);
-  font-size: 0.875rem;
-  line-height: 1.35;
-}
-
 .hero-price {
   margin: 0.9rem 0 0;
   font-size: 1rem;
@@ -91,92 +81,64 @@ html[lang="zh-Hant"] .hero-line {
   display: none;
 }
 
-/* ---- The food ---- */
-.hero-food {
+/* ---- The counter: the QR card, and the things of the trade ---- */
+.hero-counter {
+  --tall: min(50vw, 15rem);
   position: relative;
   z-index: 2;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: min(54vw, 17rem);
-  margin-top: -2.5rem;
-  pointer-events: none;
+  gap: 0.75rem;
+  height: var(--tall);
+  margin-top: -2rem;
 }
 
-.hero-food > img {
-  flex: 0 1 auto;
-  width: auto;
-  min-width: 0;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  filter: drop-shadow(-14px 12px 10px rgb(60 8 4 / 0.42));
+.hero-counter .shop-item {
+  --shade: 60 8 4;
 }
 
-.hero-food[data-shop="takeaway"] {
-  gap: 0.25rem;
+.hero-counter [data-item="card-stand"] {
+  height: 88%;
+  font-size: min(3.1vw, 0.8125rem);
 }
 
-.hero-food[data-shop="takeaway"] > img:nth-child(odd) {
-  height: 91%;
+.hero-counter .qr-card {
+  font-size: inherit;
 }
 
-.hero-food[data-shop="stall"] {
-  height: min(56vw, 18rem);
+.hero-counter [data-item="printer"] {
+  height: 82%;
 }
 
-.hero-food[data-shop="stall"] > img {
-  transform: rotate(-3deg);
+.hero-counter [data-item="cloche"] {
+  height: 80%;
 }
 
-.hero-food[data-shop="cafe"] > img:nth-child(1) {
-  height: 100%;
+.hero-counter[data-shop="stall"] {
+  --tall: min(54vw, 16rem);
 }
 
-.hero-food[data-shop="cafe"] > img:nth-child(2) {
-  height: 62%;
-  margin-left: -1.5rem;
-}
+/* Three things on a phone: the bag stands behind the printer. */
+@media (max-width: 47.99rem) {
+  .hero-counter[data-shop="takeaway"] {
+    gap: 0;
+  }
 
-/* A table's own QR card, standing up */
-.table-card {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 0.35rem;
-  height: 100%;
-  aspect-ratio: 0.78;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  background: #fff;
-  box-shadow:
-    -6px 8px 10px rgb(60 8 4 / 0.32),
-    -26px 34px 40px -12px rgb(60 8 4 / 0.5);
-  color: #000;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  pointer-events: auto;
-}
+  .hero-counter[data-shop="takeaway"] [data-item="card-stand"] {
+    height: 74%;
+    margin-right: 0.25rem;
+  }
 
-.table-card p {
-  margin: 0;
-}
+  .hero-counter[data-shop="takeaway"] [data-item="printer"] {
+    z-index: 1;
+    height: 66%;
+  }
 
-.table-card b {
-  font-size: 2.25rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.table-card__qr {
-  width: 6.25rem;
-  height: 6.25rem;
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
+  .hero-counter[data-shop="takeaway"] [data-item="bag"] {
+    height: 92%;
+    margin-left: -0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -191,8 +153,8 @@ html[lang="zh-Hant"] .hero-line {
     }
   }
 
-  /* Another shop's food is put down, one thing after the other. */
-  .hero-food > * {
+  /* Another shop's things are put down, one after the other. */
+  .hero-counter > * {
     animation: put-down 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
     animation-delay: calc(var(--at, 0) * 60ms);
   }
@@ -247,8 +209,10 @@ html[lang="zh-Hant"] .hero-line {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.hero-type:hover {
-  background: rgb(255 255 255 / 0.12);
+@media (hover: hover) {
+  .hero-type:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
 }
 
 .hero-type[data-on] {
@@ -284,7 +248,7 @@ html[lang="zh-Hant"] .hero-line {
   margin: 1.25rem auto 0;
 }
 
-/* ---- The story in four steps: the shelf the food stands on, and it fills as the story goes ---- */
+/* ---- The story in four steps: the edge of the counter, and it fills as the story goes ---- */
 .hero-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -416,7 +380,7 @@ html[lang="zh-Hant"] .hero-line {
   }
 }
 
-/* A tablet: the food beside the slip */
+/* A tablet: the counter beside the slip */
 @media (min-width: 48rem) and (max-width: 74.99rem) {
   .hero-say {
     display: grid;
@@ -431,7 +395,7 @@ html[lang="zh-Hant"] .hero-line {
     font-size: min(8.4vw, 5.2rem);
   }
 
-  /* Beside the drinks the slip is narrow again: Dan's line breaks as it does on a phone. */
+  /* Beside the counter the slip is narrow again: Dan's line breaks as it does on a phone. */
   .hero-line br[data-at="wide"] {
     display: none;
   }
@@ -440,15 +404,31 @@ html[lang="zh-Hant"] .hero-line {
     display: inline;
   }
 
-  .hero-food {
+  /* There is room for one column: the card stands in front, and the thing behind it higher up, as on a counter seen from above. */
+  .hero-counter {
     align-self: end;
+    flex-direction: column-reverse;
+    align-items: center;
     justify-content: flex-start;
-    height: 19rem;
-    margin: 0 0 -1rem -4.5rem;
+    gap: 0;
+    height: auto;
+    margin: 0 0 1rem;
   }
 
-  .hero-food[data-shop="stall"] {
-    height: 16rem;
+  .hero-counter .shop-item {
+    height: min(24vw, 15rem);
+    margin: 0 3.5rem -3.25rem 0;
+  }
+
+  .hero-counter [data-item="card-stand"] {
+    z-index: 1;
+    height: min(26vw, 16rem);
+    margin: 0 0 0 4rem;
+    font-size: min(1.45vw, 0.875rem);
+  }
+
+  .hero-counter [data-item="bag"] {
+    display: none;
   }
 
   .hero-types > div {
@@ -471,7 +451,7 @@ html[lang="zh-Hant"] .hero-line {
     padding-inline: 2.5rem;
   }
 
-  /* The slip at the top, and the food on the shelf under it */
+  /* The slip at the top, and the counter under it: its edge is the line of the story */
   .hero-say {
     display: flex;
     flex-direction: column;
@@ -501,15 +481,24 @@ html[lang="zh-Hant"] .hero-line {
     display: none;
   }
 
-  .hero-food {
-    height: 15.5rem;
+  .hero-counter,
+  .hero-counter[data-shop="stall"] {
+    --tall: 16.5rem;
+    gap: 1.75rem;
+    justify-content: flex-start;
     margin-top: auto;
+    padding-left: 1.5rem;
   }
 
-  .hero-food[data-shop="stall"] {
-    height: 16.5rem;
+  .hero-counter[data-shop="takeaway"] {
+    --tall: 15rem;
+    gap: 0.25rem;
+    padding-left: 0.25rem;
   }
 
+  .hero-counter[data-shop="takeaway"] [data-item="printer"] {
+    height: 78%;
+  }
   /* Beyond the page's own column, so that both devices are at their full size */
   .hero-show {
     margin-right: calc(-1 * clamp(1.5rem, (100vw - 72rem) * 0.22, 4.25rem));
@@ -562,12 +551,6 @@ html[lang="zh-Hant"] .hero-line {
   .hero-more ul {
     justify-content: flex-end;
     column-gap: 1.375rem;
-  }
-}
-
-@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
-  .hero-qr {
-    display: flex;
   }
 }
 

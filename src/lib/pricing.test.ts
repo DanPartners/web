@@ -101,7 +101,8 @@ test("fallback matches the 26 Nov 2026 deal", () => {
 
 test("fallback copy states the new deal and drops the old tiers", () => {
   const copy = pricingCopy(FALLBACK_PRICING);
-  const text = Object.values(copy).join("\n");
+  // Without the marks that say where a Chinese title may break.
+  const text = Object.values(copy).join("\n").replaceAll("\u200b", "");
   for (const pattern of banned) {
     assert.equal(pattern.test(text), false, pattern.toString());
   }
@@ -123,10 +124,8 @@ test("fallback copy states the new deal and drops the old tiers", () => {
   assert.match(text, /payments in person or on a bank transfer made by hand/);
   assert.match(text, /1\.5% \+ 20p/);
   assert.match(text, /2\.5% \+ 20p/);
-  assert.match(text, /What a shop pays, and what that fee covers/);
-  assert.match(text, /店舖支付的費用，以及費用包括甚麼/);
-  assert.match(text, /beside your current till/);
-  assert.match(text, /marketplace commission/);
+  assert.match(text, /What you pay, and what you get/);
+  assert.match(text, /你支付的費用，以及你得到甚麼/);
 });
 
 test("Dan's fee is on every order paid online, not on cards alone (DAN-247)", () => {

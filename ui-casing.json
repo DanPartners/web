@@ -1,0 +1,11 @@
+{
+  "lang": "en",
+  "default": "sentence",
+  "roles": {},
+  "names": [
+    "Dan", "Dan Basic", "Dan Pro", "Dan MCP", "Stripe", "Square", "Apple Pay", "Google Pay", "Star", "CloudPRNT", "SumUp POS",
+    "Takoyaki Party", "Pearl Party", "Mill Lane Café", "Elm & Co", "The Oak Room", "Slashie Ltd", "Dan Partners",
+    "English", "Chinese", "Cantonese", "Mandarin"
+  ],
+  "ignore": ["src/lib/privacy-notice.ts", "src/lib/website-terms.ts", "src/stageshow/**"]
+}

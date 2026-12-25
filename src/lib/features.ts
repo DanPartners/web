@@ -150,7 +150,7 @@ export const features: Feature[] = [
     lineZh: "顧客在店舖自己的網頁下單付款，無需應用程式，亦無需開立帳戶。",
     briefEn: "Your own page for orders",
     briefZh: "店舖自己的點餐網頁",
-    headlineEn: "Your own page for orders, not a marketplace listing.",
+    headlineEn: "Your own page, not a marketplace listing.",
     headlineZh: "店舖自己的點餐網頁，而非外賣平台上的一個項目。",
     introEn:
       "Every shop gets an ordering page at an address such as order.dan.partners/yourshop. It leads with your colour and logo, and customers order on it from their phones with no app and no account.",
@@ -162,16 +162,16 @@ export const features: Feature[] = [
         zh: "只有訂單需要時，顧客才須提供姓名及電話。顧客無需註冊或登入。",
       },
       {
-        en: "The menu shows English, Chinese or both, with a photo for each item where you have one.",
-        zh: "餐牌可顯示英文、中文或兩者並列，並可為項目附上相片。",
+        en: "The menu shows English, Chinese or both, with a picture of each item you have added one for.",
+        zh: "餐牌可顯示英文、中文或兩者並列，並可為項目附上圖片。",
       },
       {
-        en: "The bill sits at the foot of the menu. Customers check the order, choose a way to pay, then pay, in three short steps.",
-        zh: "賬單置於餐牌底部。顧客依次核對訂單、選擇付款方式，然後付款，共三個簡短步驟。",
+        en: "The bill sits at the foot of the menu. Customers check the order, choose a way to pay, then pay, in 3 short steps.",
+        zh: "賬單置於餐牌底部。顧客依次核對訂單、選擇付款方式，然後付款，共 3 個簡短步驟。",
       },
       {
-        en: "A QR code card for the counter or the window comes from the dashboard.",
-        zh: "可從管理介面取得 QR 碼卡，放在櫃檯或櫥窗。",
+        en: "Print a QR card for the counter or the window, from the dashboard.",
+        zh: "可從管理介面列印二維碼卡，放在櫃檯或櫥窗。",
       },
     ],
     notes: [
@@ -200,15 +200,15 @@ export const features: Feature[] = [
     plan: "basic",
     nameEn: "Order ahead for collection",
     nameZh: "預先下單自取",
-    lineEn: "Customers skip the queue: they order and pay on their phone, then come back when it is ready.",
-    lineZh: "顧客無需排隊：用手機下單付款，準備好後再回來取。",
+    lineEn: "Customers order and pay on their phone, then come back when it is ready.",
+    lineZh: "顧客用手機下單付款，準備好後再回來取。",
     briefEn: "Order, pay, then collect",
     briefZh: "先下單付款，再來取餐",
-    headlineEn: "Skip the queue: order, pay, and collect when it is ready.",
-    headlineZh: "無需排隊：下單、付款，準備好再來取。",
+    headlineEn: "Order, pay, and collect when it is ready.",
+    headlineZh: "下單、付款，準備好再來取。",
     introEn:
-      "A customer scans your skip-the-queue QR code or opens your link, orders and pays, and gets on with something else. The order's page tells them when it is ready.",
-    introZh: "顧客掃描店舖的免排隊 QR 碼或開啟連結，下單付款後便可去做其他事情。訂單頁面會通知他們何時可取。",
+      "A customer scans your QR code or opens your link, orders and pays, and gets on with something else. The order's page says when it is ready.",
+    introZh: "顧客掃描你的二維碼或開啟連結，下單付款後便可去做其他事情。訂單頁面會顯示何時可取。",
     points: [
       {
         en: "A paid order reaches your orders board straight away.",
@@ -254,15 +254,15 @@ export const features: Feature[] = [
     nameEn: "Order at the table",
     nameZh: "餐桌點餐",
     lineEn: "Each table has its own QR card. Guests order together on one shared bill.",
-    lineZh: "每張餐桌都有專屬 QR 碼卡。客人可在同一張賬單上一起點餐。",
+    lineZh: "每張餐桌都有專屬二維碼卡。客人可在同一張賬單上一起點餐。",
     briefEn: "One QR card, one shared bill",
-    briefZh: "一張 QR 碼卡，一張共用賬單",
+    briefZh: "一張二維碼卡，一張共用賬單",
     headlineEn: "Guests scan the table's card and order together.",
     headlineZh: "客人掃描餐桌上的卡，一起點餐。",
     introEn:
-      "Every table on your floor plan has a QR card of its own. The first scan opens the table, the rest of the party join with the same card, and every phone adds to one bill for the table.",
+      "Every table on your floor plan has a QR card of its own. The first scan opens the table, and the rest of the party join with the same card. Every phone adds to one bill.",
     introZh:
-      "枱位圖上的每張餐桌都有專屬 QR 碼卡。第一次掃描即開啟餐桌，同桌其他客人用同一張卡加入，每部手機都加到同一張餐桌賬單。",
+      "枱位圖上的每張餐桌都有專屬二維碼卡。第一次掃描即開啟餐桌，同桌其他客人用同一張卡加入，每部手機都加到同一張餐桌賬單。",
     points: [
       {
         en: "Each line on the bill says who added it, and anyone at the table can send the order.",
@@ -306,11 +306,11 @@ export const features: Feature[] = [
     plan: "basic",
     nameEn: "Delivery by your own driver",
     nameZh: "由你的司機外送",
-    lineEn: "Turn on delivery with a fee and a minimum you set. Your own driver takes it out.",
-    lineZh: "開啟外送功能，費用及最低消費由你設定，並由你自己的司機送遞。",
+    lineEn: "You set the delivery fee and the minimum order. Your own driver takes it out.",
+    lineZh: "開啟外送功能，運費及最低消費由你設定，並由你自己的司機送遞。",
     briefEn: "You set the fee and the minimum",
     briefZh: "運費及最低消費由你設定",
-    headlineEn: "Delivery on your own terms, by your own driver.",
+    headlineEn: "Delivery on your terms, by your own driver.",
     headlineZh: "按你的條件，由你自己的司機外送。",
     introEn:
       "Delivery is a switch of its own, beside collection and table orders. You set a fixed fee and a minimum order, and the customer gives an address and a UK postcode.",
@@ -345,7 +345,7 @@ export const features: Feature[] = [
       width: 780,
       height: 1688,
       altEn: "Checkout on a phone with delivery chosen, showing its fee and the minimum order.",
-      altZh: "手機上的結賬頁面已選擇外送，列出外送費及最低消費。",
+      altZh: "手機上的結賬頁面已選擇外送，列出運費及最低消費。",
     },
     related: ["ways-to-pay", "order-ahead", "kitchen-printing"],
   },
@@ -391,7 +391,7 @@ export const features: Feature[] = [
         zh: "銀行卡訂單付款後才會出現在訂單板。若你拒絕訂單，Dan 會要求 Stripe 向顧客全數退款。如退款失敗，你須自行在 Stripe 退款。",
       },
       {
-        en: "Dan's fee applies to orders paid online only, by card or in a bank's app, not to payments at the counter or bank transfers made by hand.",
+        en: "Dan's fee applies only to orders paid online, by card or in a bank's app. Payments at the counter and bank transfers made by hand carry none.",
         zh: "Dan 的費用只適用於網上付款的訂單（以銀行卡或銀行應用程式付款），到櫃檯付款及手動銀行轉賬均不收取。",
       },
     ],
@@ -418,8 +418,8 @@ export const features: Feature[] = [
     headlineEn: "A menu that says what is in it.",
     headlineZh: "清楚列明內容的餐牌。",
     introEn:
-      "You keep the menu in the dashboard: items with your menu numbers, English and Chinese names, prices, photos and categories. An imported menu stays a draft until you publish it. An item you add or change yourself shows to customers at once.",
-    introZh: "你在管理介面管理餐牌：項目編號、中英文名稱、價錢、相片及類別。匯入的餐牌在發布前只是草稿。你自行新增或更改的項目，顧客即時可見。",
+      "You keep the menu in the dashboard: items with your menu numbers, English and Chinese names, prices, pictures and categories. An imported menu stays a draft until you publish it. An item you add or change yourself shows to customers at once.",
+    introZh: "你在管理介面管理餐牌：項目編號、中英文名稱、價錢、圖片及類別。匯入的餐牌在發布前只是草稿。你自行新增或更改的項目，顧客即時可見。",
     points: [
       {
         en: "An item can have choices, such as a size or a filling, and extras the customer can add.",
@@ -430,8 +430,8 @@ export const features: Feature[] = [
         zh: "整張賬單可設附加費或折扣。",
       },
       {
-        en: "Each item has a place for the UK's 14 allergens. The shop fills it in. A choice that brings one says so before it is chosen. In a food shop, the customer confirms the allergens before ordering, unless the shop switches that off.",
-        zh: "每個項目均可填寫英國法定的 14 種致敏原，由店舖填寫。若某個選項帶有致敏原，顧客選擇前會看到提示。在食品店舖，顧客須在下單前確認致敏原，除非店舖關閉此功能。",
+        en: "Each item has a place for the UK's 14 allergens, which you fill in. A choice that brings one says so before it is chosen. In a food shop, the customer confirms the allergens before ordering, unless you switch that off.",
+        zh: "每個項目均可填寫英國法定的 14 種致敏原，由你填寫。若某個選項帶有致敏原，顧客選擇前會看到提示。在食品店舖，顧客須在下單前確認致敏原，除非你關閉此功能。",
       },
       {
         en: "Sold out is one tap. The item stays on the menu but cannot be ordered.",
@@ -462,9 +462,9 @@ export const features: Feature[] = [
   {
     slug: "order-tracking",
     plan: "basic",
-    nameEn: "Following the order",
+    nameEn: "Order tracking",
     nameZh: "追蹤訂單",
-    lineEn: "Each order has a private page that shows where it has got to, live.",
+    lineEn: "Each order has a private page that shows its progress, live.",
     lineZh: "每張訂單都有專用頁面，即時顯示訂單進度。",
     briefEn: "A live page for each order",
     briefZh: "每張訂單都有即時進度",
@@ -497,8 +497,8 @@ export const features: Feature[] = [
         zh: "Dan 不會發送短訊。顧客如允許通知，即使已關閉頁面，訂單準備好時手機仍會收到通知；iPhone 的 Safari 暫未支援。",
       },
       {
-        en: "If the shop rejects or cancels a paid order, the page says so, and that a refund can take a few days to reach the card.",
-        zh: "若店舖拒絕或取消已付款的訂單，頁面會註明，並說明退款或需數天才會退回銀行卡。",
+        en: "If you reject or cancel a paid order, the page says so. It adds that a refund can take a few days to reach the card.",
+        zh: "若你拒絕或取消已付款的訂單，頁面會註明，並說明退款或需數天才會退回銀行卡。",
       },
     ],
     demo: "order",
@@ -525,12 +525,12 @@ export const features: Feature[] = [
     headlineEn: "Every order on one board, in the browser.",
     headlineZh: "所有訂單集中在瀏覽器中的訂單板。",
     introEn:
-      "The shop opens its orders in the browser on any phone, tablet or computer. There is nothing to install. Every order moves across the same four columns.",
-    introZh: "店舖可在任何手機、平板電腦或電腦的瀏覽器中開啟訂單，無需安裝任何軟件。每張訂單都在同樣的四欄之間移動。",
+      "Open your orders in the browser, on any phone, tablet or computer. There is nothing to install. Every order moves across the same 4 columns.",
+    introZh: "你可在任何手機、平板電腦或電腦的瀏覽器中開啟訂單，無需安裝任何軟件。每張訂單都在同樣的 4 欄之間移動。",
     points: [
       {
-        en: "An order to collect that is still to pay is greyed in New until you mark it Paid, so the ones to make stand out.",
-        zh: "尚待付款的自取訂單會在「新單」以灰色顯示，直至你標示為已付款，讓可以開始製作的訂單更清楚。",
+        en: "In New, a collection order that is not paid yet stays grey until you mark it Paid. The orders to make stand out.",
+        zh: "在「新單」中，尚未付款的自取訂單會以灰色顯示，直至你標示為已付款，讓可以開始製作的訂單更清楚。",
       },
       {
         en: "A sound plays when a new order arrives. Each device can mute it.",
@@ -547,8 +547,8 @@ export const features: Feature[] = [
     ],
     notes: [
       {
-        en: "Dan does not replace your till. Run it beside the till you already use.",
-        zh: "Dan 不會取代你的收銀機，可與現有收銀機並行使用。",
+        en: "Keep the dashboard open on one device while you are open. After 5 minutes with none, Dan closes the shop to new orders.",
+        zh: "營業時請在一部裝置上保持開啟管理介面。如 5 分鐘內沒有開啟，Dan 會暫停店舖接收新訂單。",
       },
     ],
     demo: "dashboard",
@@ -559,7 +559,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 300, y: 170, width: 620, height: 450 },
       altEn: "The orders board in the dashboard: a new order waiting for Accept, beside the ones being prepared.",
-      altZh: "控制台的訂單板：一張新單等待接受，旁邊是製作中的訂單。",
+      altZh: "管理介面的訂單板：一張新單等待接受，旁邊是製作中的訂單。",
     },
     related: ["kitchen-printing", "floor-plan", "sales"],
   },
@@ -572,24 +572,24 @@ export const features: Feature[] = [
     lineZh: "單據會在 Star 廚房打印機上自動列印，可選英文、中文或兩者。",
     briefEn: "Tickets print by themselves",
     briefZh: "單據自動列印",
-    headlineEn: "Tickets print in the kitchen as you accept orders.",
+    headlineEn: "Accept an order, and its ticket prints.",
     headlineZh: "接單後，單據即在廚房列印。",
     introEn:
-      "Add a Star printer that supports CloudPRNT and it collects tickets from Dan by itself, so the kitchen needs no phone or tablet beside the printer. Keep the dashboard open on one device, or Dan closes the shop after 5 minutes. A ticket prints when the shop accepts an order, or takes one itself.",
+      "Add a Star printer that supports CloudPRNT, and it collects its tickets from Dan by itself. The kitchen needs no phone or tablet beside it. A ticket prints when you accept an order, or take one yourself. Keep the dashboard open on one device, or Dan closes the shop after 5 minutes.",
     introZh:
-      "加入支援 CloudPRNT 的 Star 打印機後，打印機會自行從 Dan 取得單據，廚房的打印機旁無需放置手機或平板電腦。請在一部裝置上保持開啟管理介面，否則 5 分鐘後 Dan 會暫停店舖接單。店舖接單或自行輸入訂單時，單據即會列印。",
+      "加入支援 CloudPRNT 的 Star 打印機後，打印機會自行從 Dan 取得單據，旁邊無需放置手機或平板電腦。你接單或自行輸入訂單時，單據即會列印。請在一部裝置上保持開啟管理介面，否則 5 分鐘後 Dan 會暫停店舖接單。",
     points: [
       {
         en: "Each printer prints the whole order, or only the categories you choose, such as drinks.",
         zh: "每部打印機可列印整張訂單，或只列印你選擇的類別，例如飲品。",
       },
       {
-        en: "Words in English, Chinese or both, on 58 or 80 mm paper, with up to three copies.",
-        zh: "可選英文、中文或兩者，適用 58 或 80 毫米紙張，最多列印三份。",
+        en: "Words in English, Chinese or both, on 58 or 80 mm paper, with up to 3 copies.",
+        zh: "可選英文、中文或兩者，適用 58 或 80 毫米紙張，最多列印 3 份。",
       },
       {
         en: "The dashboard shows each printer's state, such as Online or Out of paper, and says when a ticket did not print.",
-        zh: "管理介面會顯示每部打印機的狀態，例如在線或缺紙，並在單據未能列印時提示。",
+        zh: "管理介面會顯示每部打印機的狀態，例如在線或無紙，並在單據未能列印時提示。",
       },
       {
         en: "A printer can open the cash drawer for an order paid at the shop.",
@@ -613,7 +613,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 303, y: 302, width: 600, height: 318 },
       altEn: "Printers in the dashboard's Settings, with a kitchen printer and a bar printer online.",
-      altZh: "控制台設定中的打印機，廚房及酒吧的打印機均在線。",
+      altZh: "管理介面設定中的打印機，廚房及酒吧的打印機均在線。",
     },
     related: ["orders-board", "kitchen-screens", "floor-plan"],
   },
@@ -662,7 +662,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 1090, y: 300, width: 600, height: 540 },
       altEn: "The floor plan in the dashboard, with one table's menu open: a new order, mark paid, move or print the bill.",
-      altZh: "控制台的枱位圖，打開了其中一張餐桌的選單，可新增訂單、標示已付款、轉桌或列印賬單。",
+      altZh: "管理介面的枱位圖，打開了其中一張餐桌的選單，可新增訂單、標示已付款、轉桌或列印賬單。",
     },
     related: ["table-ordering", "table-calls", "orders-board"],
   },
@@ -709,7 +709,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 300, y: 176, width: 600, height: 340 },
       altEn: "The Sales page in the dashboard: today's takings, and how they compare with last Saturday.",
-      altZh: "控制台的營業頁面：今日營業額，以及與上週六的比較。",
+      altZh: "管理介面的營業頁面：今日營業額，以及與上週六的比較。",
     },
     related: ["orders-board", "ai-assistant", "floor-plan"],
   },
@@ -777,23 +777,23 @@ export const features: Feature[] = [
     nameEn: "Your own web address",
     nameZh: "店舖專屬網址",
     lineEn: "Customers order at yourshop.dan.partners, or at your own domain.",
-    lineZh: "顧客可在 yourshop.dan.partners 或你自己的域名下單。",
+    lineZh: "顧客可在 yourshop.dan.partners 或你自己的網域下單。",
     briefEn: "Order at your own domain",
-    briefZh: "顧客可在你的域名下單",
+    briefZh: "顧客可在你的網域下單",
     headlineEn: "Your ordering page at your own address.",
     headlineZh: "點餐網頁使用店舖自己的網址。",
     introEn:
-      "Every shop orders at order.dan.partners/yourshop. On Dan Pro the same page also answers at yourshop.dan.partners and at up to three domains of your own, and you choose which one QR codes and links use.",
+      "Every shop takes orders at order.dan.partners/yourshop. On Dan Pro, the same page also answers at yourshop.dan.partners and at up to 3 domains of your own. You choose which one your QR codes and links use.",
     introZh:
-      "每間店舖的點餐網址為 order.dan.partners/yourshop。使用 Dan Pro 的店舖，同一網頁亦可使用 yourshop.dan.partners 及最多三個自己的域名，並由你選擇 QR 碼及連結使用哪一個。",
+      "每間店舖的點餐網址為 order.dan.partners/yourshop。使用 Dan Pro 的店舖，同一網頁亦可使用 yourshop.dan.partners 及最多 3 個自己的網域，並由你選擇二維碼及連結使用哪一個。",
     points: [
       {
         en: "Add your domain in Settings. The dashboard shows the one DNS record to add, and checks it for you.",
-        zh: "在設定中加入你的域名。管理介面會顯示需要加入的 DNS 記錄，並代為檢查。",
+        zh: "在設定中加入你的網域。管理介面會顯示需要加入的 DNS 記錄，並代為檢查。",
       },
       {
         en: "Once the record is right, Dan connects the domain and it goes live.",
-        zh: "記錄設定正確後，Dan 便會連接域名，網址隨即生效。",
+        zh: "記錄設定正確後，Dan 便會連接網域，網址隨即生效。",
       },
       {
         en: "Apple Pay and Google Pay work at your own address too.",
@@ -807,7 +807,7 @@ export const features: Feature[] = [
     notes: [
       {
         en: "For your own domain, you need a domain you already own.",
-        zh: "如要使用自己的域名，你需要已擁有該域名。",
+        zh: "如要使用自己的網域，你需要已擁有該網域。",
       },
     ],
     shot: {
@@ -817,7 +817,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 345, y: 20, width: 700, height: 436 },
       altEn: "The web address settings in the dashboard, with a shop's own domain and the DNS record to add.",
-      altZh: "控制台的網址設定，列出店舖自己的網域及需要加入的 DNS 記錄。",
+      altZh: "管理介面的網址設定，列出店舖自己的網域及需要加入的 DNS 記錄。",
     },
     related: ["ordering-page", "order-ahead", "menu-languages"],
   },
@@ -833,7 +833,7 @@ export const features: Feature[] = [
     headlineEn: "Know how many are left.",
     headlineZh: "掌握剩餘數量。",
     introEn:
-      "Type how many of an item you have. Every order takes off what it sold, at the counter, at a table or online, and at zero the item is sold out everywhere at once.",
+      "Type how many of an item you have. Every order takes off what it sold, at the counter, at a table or online. At zero, the item is sold out everywhere at once.",
     introZh: "輸入某個項目的數量。每張訂單（櫃檯、餐桌或網上）都會扣減售出的份數，數量為零時，該項目會即時在各處顯示售罄。",
     points: [
       {
@@ -870,7 +870,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 315, y: 260, width: 604, height: 545 },
       altEn: "The Menu page in the dashboard, showing how many of each item are left.",
-      altZh: "控制台的餐牌頁面，顯示每個項目尚餘多少。",
+      altZh: "管理介面的餐牌頁面，顯示每個項目尚餘多少。",
     },
     related: ["menu-and-allergens", "orders-board", "ai-assistant"],
   },
@@ -890,7 +890,7 @@ export const features: Feature[] = [
     introZh: "在餐牌頁面設立優惠碼，例如 LUNCH10。顧客結賬時輸入，折扣會在店舖自設的附加費及折扣之後，從食物價錢中扣除。",
     points: [
       {
-        en: "A percentage or an amount off, with a minimum spend, a first and last day, and the ways of ordering it is for, if you want them.",
+        en: "Take off a percentage or an amount. If you like, set a minimum spend, a first and last day, and the ways of ordering it is for.",
         zh: "可設百分比或定額折扣，並可按需要設定最低消費、開始及結束日期，以及適用的點餐方式。",
       },
       {
@@ -899,7 +899,7 @@ export const features: Feature[] = [
       },
       {
         en: "Each code shows how it stands, such as Live or Used up, and the orders that used it.",
-        zh: "每個優惠碼會顯示狀態，例如生效中或已用完，以及使用過的訂單。",
+        zh: "每個優惠碼會顯示狀態，例如使用中或已用完，以及使用過的訂單。",
       },
       {
         en: "Pause and resume a code at any time.",
@@ -923,7 +923,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 1345, y: 360, width: 555, height: 678 },
       altEn: "Promo codes in the dashboard, each with its state.",
-      altZh: "控制台中的優惠碼，每個都標示其狀態。",
+      altZh: "管理介面中的優惠碼，每個都標示其狀態。",
     },
     related: ["menu-and-allergens", "ways-to-pay", "sales"],
   },
@@ -932,8 +932,8 @@ export const features: Feature[] = [
     plan: "pro",
     nameEn: "Table bookings",
     nameZh: "訂座",
-    lineEn: "Guests book a table on your ordering site, and staff add phone bookings and walk-ins.",
-    lineZh: "顧客在你的點餐網站訂座，職員亦可加入電話訂座及即場入座的客人。",
+    lineEn: "Guests book a table on your ordering page, and staff add phone bookings and walk-ins.",
+    lineZh: "客人在你的點餐網頁訂座，職員亦可加入電話訂座及即場入座的客人。",
     briefEn: "Guests book a table online",
     briefZh: "顧客可在網上訂座",
     headlineEn: "Take bookings without answering the phone.",
@@ -955,8 +955,8 @@ export const features: Feature[] = [
         zh: "顧客會收到英文或中文的確認電郵，並可透過電郵內的連結查看或取消訂座。",
       },
       {
-        en: "A free table shows its next booking from two hours before. If nobody has come, it says Late.",
-        zh: "空桌會在訂座開始前兩小時顯示該訂座；客人逾時未到，則會標示「遲到」。",
+        en: "A free table shows its next booking from 2 hours before. If nobody has come, it says Late.",
+        zh: "空桌會在訂座開始前 2 小時顯示該訂座；客人逾時未到，則會標示「遲到」。",
       },
     ],
     notes: [
@@ -987,16 +987,16 @@ export const features: Feature[] = [
     slug: "table-calls",
     plan: "pro",
     nameEn: "Calls from tables",
-    nameZh: "餐桌召喚",
+    nameZh: "客人呼叫",
     lineEn: "Guests call staff from their phone for water, cutlery, napkins, someone to come over or the bill.",
-    lineZh: "客人可用手機召喚職員，要求清水、餐具、餐巾、職員到場或結賬。",
+    lineZh: "客人可用手機呼叫職員，要求清水、餐具、餐巾、職員到場或結賬。",
     briefEn: "Guests tap to call staff",
-    briefZh: "客人一按即可召喚職員",
+    briefZh: "客人一按即可呼叫職員",
     headlineEn: "Guests can call staff without waving.",
-    headlineZh: "客人無需揮手，也能召喚職員。",
+    headlineZh: "客人無需揮手，也能呼叫職員。",
     introEn:
       "A phone at a table has Call staff above the menu. The guest picks what they need, with nothing to type, and staff see it on the floor plan with a sound.",
-    introZh: "餐桌上的手機在餐牌上方設有「召喚職員」。客人選擇所需即可，無需輸入文字；職員會在枱位圖上看到召喚，並聽到提示聲。",
+    introZh: "餐桌上的手機在餐牌上方設有「呼叫店員」。客人選擇所需即可，無需輸入文字；職員會在枱位圖上看到呼叫，並聽到提示聲。",
     points: [
       {
         en: "Water, cutlery, napkins, someone to come over, or the bill.",
@@ -1004,21 +1004,21 @@ export const features: Feature[] = [
       },
       {
         en: "Waiting calls show at the top of the floor plan, oldest first, with a bell on the table.",
-        zh: "等候中的召喚會按先後顯示在枱位圖頂部，餐桌上亦會顯示鈴鐺。",
+        zh: "等候中的呼叫會按先後顯示在枱位圖頂部，餐桌上亦會顯示鈴鐺。",
       },
       {
         en: "Staff tap Seen, and the guest's phone says staff have seen it.",
-        zh: "職員按「已看到」後，客人的手機會顯示職員已收到。",
+        zh: "職員按「收到」後，客人的手機會顯示職員已看到。",
       },
       {
         en: "Turn calls off, or any one of them, in Settings.",
-        zh: "可在設定中關閉召喚功能，或個別關閉某一項。",
+        zh: "可在設定中關閉呼叫功能，或個別關閉某一項。",
       },
     ],
     notes: [
       {
         en: "Calls reach staff while someone has the floor plan open, so keep it open on a device staff can see.",
-        zh: "必須有人開啟枱位圖，職員才會收到召喚，請在職員看得到的裝置上保持開啟。",
+        zh: "必須有人開啟枱位圖，職員才會收到呼叫，請在職員看得到的裝置上保持開啟。",
       },
       {
         en: "Asking for the bill only tells staff. The table can keep ordering until the bill is printed.",
@@ -1040,11 +1040,11 @@ export const features: Feature[] = [
     slug: "kitchen-screens",
     plan: "pro",
     nameEn: "Kitchen screens",
-    nameZh: "廚房畫面",
+    nameZh: "廚房螢幕",
     lineEn: "A screen for each kitchen station with its own items, and late tickets in red.",
-    lineZh: "每個廚房工作站各有畫面，只顯示該站的項目，逾時單據以紅色顯示。",
+    lineZh: "每個廚房工作站各有螢幕，只顯示該站的項目，逾時單據以紅色顯示。",
     briefEn: "A screen for each station",
-    briefZh: "每個工作站各有畫面",
+    briefZh: "每個工作站各有螢幕",
     headlineEn: "Each station sees only what it makes.",
     headlineZh: "每個工作站只看到自己負責的項目。",
     introEn:
@@ -1066,17 +1066,17 @@ export const features: Feature[] = [
       },
       {
         en: "Recall brings back a station's last Done.",
-        zh: "「召回」可取回該站最近一次的「完成」。",
+        zh: "「取回」可還原該站最近一次的「完成」。",
       },
     ],
     notes: [
       {
-        en: "Up to eight stations. A station with no categories sees whole orders, as a pass.",
-        zh: "最多八個工作站。沒有指定類別的工作站會看到整張訂單，可作出餐檯使用。",
+        en: "Up to 8 stations. A station with no categories sees whole orders, as a pass.",
+        zh: "最多 8 個工作站。沒有指定類別的工作站會看到整張訂單，可作出餐檯使用。",
       },
       {
         en: "Kitchen printers work beside the screens, or instead of them.",
-        zh: "廚房打印機可與畫面同時使用，或代替畫面使用。",
+        zh: "廚房打印機可與螢幕同時使用，或代替螢幕使用。",
       },
     ],
     shot: {
@@ -1102,7 +1102,7 @@ export const features: Feature[] = [
     headlineEn: "Breakfast in the morning, dinner in the evening.",
     headlineZh: "早上供應早餐，晚上供應晚餐。",
     introEn:
-      "Make a menu for each part of your day, give it its hours for each weekday, and tick the categories it serves. Your ordering page changes over by itself, so guests see only what you are serving now.",
+      "Make a menu for each part of your day. Give it its hours for each weekday, and tick the categories it serves. Your ordering page changes over by itself, so guests see only what you are serving now.",
     introZh: "為每個時段建立餐牌，設定星期一至日的供應時間，並勾選供應的類別。點餐網頁會按時自動轉換，顧客只會看到現正供應的項目。",
     points: [
       {
@@ -1143,7 +1143,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 612, y: 390, width: 560, height: 432 },
       altEn: "Menus by time of day in the dashboard: breakfast, lunch and dinner, each with its hours and categories.",
-      altZh: "控制台的時段餐牌：早餐、午餐及晚餐，各有供應時間及類別。",
+      altZh: "管理介面的時段餐牌：早餐、午餐及晚餐，各有供應時間及類別。",
     },
     related: ["menu-and-allergens", "ordering-page", "menu-languages"],
   },
@@ -1152,10 +1152,10 @@ export const features: Feature[] = [
     plan: "pro",
     nameEn: "Menu languages",
     nameZh: "餐牌語言",
-    lineEn: "Guests read the menu's names in up to ten more languages.",
-    lineZh: "客人可以另外最多十種語言閱讀餐牌名稱。",
-    briefEn: "Names in ten more languages",
-    briefZh: "餐牌名稱另有十種語言",
+    lineEn: "Guests read the menu's names in up to 10 more languages.",
+    lineZh: "客人可以另外最多 10 種語言閱讀餐牌名稱。",
+    briefEn: "Names in 10 more languages",
+    briefZh: "餐牌名稱另有 10 種語言",
     headlineEn: "Your menu in your guests' languages.",
     headlineZh: "以客人的語言展示餐牌。",
     introEn:
@@ -1164,8 +1164,8 @@ export const features: Feature[] = [
       "除店舖的英文及中文外，客人亦可用簡體中文、日文、韓文、西班牙文、法文、德文、意大利文、葡萄牙文、波蘭文及羅馬尼亞文閱讀餐牌名稱。",
     points: [
       {
-        en: "Dan translates your menu's names once, when you send us your menu. They arrive as drafts for you to check and publish.",
-        zh: "你把餐牌交給我們時，Dan 會代為翻譯餐牌名稱一次，並以草稿形式交給你核對及發布。",
+        en: "We translate your menu's names once, when you send us your menu. They arrive as drafts for you to check and publish.",
+        zh: "你把餐牌交給我們時，我們會代為翻譯餐牌名稱一次，並以草稿形式交給你核對及發布。",
       },
       {
         en: "Simplified Chinese is filled from your Chinese names with one tap.",
@@ -1254,7 +1254,7 @@ export const features: Feature[] = [
       height: 1200,
       focus: { x: 1415, y: 20, width: 490, height: 470 },
       altEn: "The AI assistant in the dashboard, with a menu change waiting for Confirm.",
-      altZh: "控制台中的 AI 助手，一項餐牌更改正等待確認。",
+      altZh: "管理介面中的 AI 助手，一項餐牌更改正等待確認。",
     },
     related: ["menu-import", "sales", "stock-counts"],
   },

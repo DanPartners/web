@@ -30,24 +30,24 @@ The home page is a summary, about 11 phone screens long. Each part ends with a l
 
 | Home part | Drawn as | Code | Detail page |
 | --- | --- | --- | --- |
-| Dan's line, the food, and the demo by kind of shop (`#top`) | An order slip on red | `src/components/shop-picker` | the live demos |
+| Dan's line, the counter, and the demo by kind of shop (`#top`) | An order slip on red, with the shop's things under it | `src/components/shop-picker` | the live demos |
 | The kitchen (`#how`) | One order on the ticket rail, printed three ways | `kitchen.tsx` | `/how-it-works/` |
 | The price (`#pricing`) | The bill for one order, which the visitor sets | `bill.tsx`, `your-slip.tsx` | `/pricing/` |
 | What Dan does (`#features`) | A folded takeaway menu, with the launch offer as its coupon | `menu-list.tsx` | `/features/` |
-| Kinds of shop (`#business`) | Food from side to side | `kinds.tsx` | the business pages |
+| Kinds of shop (`#business`) | A wall of bays, each with the thing of that trade | `kinds.tsx` | the business pages |
 | Questions (`#faq`) | A list on the dashes of a bill | `questions.tsx` | `/pricing/` |
 | Contact and Get started (`#contact`) | A paper menu that becomes an ordering page | `menu-show.tsx` | `/contact/`, `/join/` |
 
 The parts are in `src/components/home`, with their styles in `home.css` there. See [The home page's look](#the-home-pages-look).
 
 - **`/how-it-works/`** (`src/app/how-it-works/page.tsx`) has the use cases, the four steps in full, Eat-in and counters, Payments and tills, and Getting started.
-- **`/pricing/`** (`src/app/pricing/page.tsx`) has the fee cards, the worked examples with Stripe's fee, the launch offer, card fees, and Dan Basic beside Dan Pro (`#plans`).
+- **`/pricing/`** (`src/app/pricing/page.tsx`) has the fee cards, the launch offer, a chart of Dan's and Stripe's fee by the amount of the order (`src/components/fee-chart.tsx`), the same in a table, and Dan Basic beside Dan Pro (`#plans`). The chart, the table and the home page's bill all use `feeExample` in `src/lib/pricing.ts`.
 - **`/features/`** also holds a short Dan MCP block (`#mcp`), which links to what the AI can and cannot do on `/features/ai-assistant/`.
 - The copy moved as it was. Nothing new is claimed.
 
-**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. **Get started** is its one filled button, on every page, and opens `/join/`; Log in is a plain link (DAN-222).
+**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. **Get started** is its one filled button, on every page, and opens `/join/`; Sign in is a plain link (DAN-222). On a computer, Features and Your business also open a panel (see [Motion](#motion)); the words themselves are still links to their pages.
 
-**On a phone or a tablet** (under 1024px) the five links are in a menu, `src/components/site-menu.tsx`. It is a `<details>`, so it opens before the page's code has arrived. Escape, a link, a tap anywhere else, or leaving it with the keyboard closes it. Under 640px Log in moves into the menu, and the language switch is one button that says the other language. The header stays one row, 64px tall, from 320px up in both languages: measure again after adding anything. On a phone it hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on or its menu is open.
+**On a phone or a tablet** (under 1024px) the five links are in a menu, `src/components/site-menu.tsx`. It is a `<details>`, so it opens before the page's code has arrived. Escape, a link, a tap anywhere else, or leaving it with the keyboard closes it. Under 640px Sign in moves into the menu, and the language switch is one button that says the other language. The header stays one row, 64px tall, from 320px up in both languages: measure again after adding anything. On a phone it hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on or its menu is open.
 
 **A wrong address** shows `src/app/not-found.tsx`: the site's own frame, in both languages, with a 404. It links to the home page, Pricing and the demo shop, and tells a customer to ask the shop for its link.
 
@@ -59,13 +59,13 @@ The parts are in `src/components/home`, with their styles in `home.css` there. S
 
 ## The home page's look
 
-The home page is made of what a shop has in its hands (DAN-287): an order slip, the kitchen's ticket rail, a bill, a folded menu, food, and a QR card. It is the look of Dan's posts (DAN-192), so the two read as one brand. Three rules keep it so:
+The site is made of what a shop has in its hands (DAN-287): an order slip, the kitchen's ticket rail, a bill, a folded menu, and the things that stand on its counter. It is the look of Dan's posts (DAN-192), so the two read as one brand. Three rules keep it so:
 
-- **Each part is drawn as the thing it is about.** No row of matching cards, no icon tiles, no small label over a heading, and nothing slides in as the page is read. A new part needs a thing of its own.
+- **Each part of the home page is drawn as the thing it is about.** No row of matching cards, no icon tiles, no small label over a heading, and nothing slides in as the page is read. A new part needs a thing of its own.
 - **The colours, type and corners are the brand's** (`src/app/globals.css`). Paper is `src/components/paper.tsx`: torn teeth, a small lean, and a low sun from the right, so every shadow falls down and to the left.
-- **The other pages are still in the look before it.** They share the header, the footer, the buttons and the paper colours.
+- **Every other page opens the same way** (`src/components/page-top.tsx`): a slip with the page's name in both languages, and beside it, in a bay of one of Dan's colours (`bay.css`), a drawn thing that the page is about. A page with a form to fill in keeps the form on its first screen instead (`/join/`).
 
-**Pictures.** `public/food` has food from the demo shops' own pictures, cut out or cropped, and `public/paper` the receipt paper of Dan's posts. All were made with AI, and the page says so under the kinds of shop: keep that line while any of them is shown. They have no words in them and are hidden from screen readers, because the words beside them say what they show.
+**Pictures.** `public/items` has eleven things from a shop's counter, drawn as one set with one light and one angle: a printer, a bell, a bag, a stall, a coffee machine, a card stand, a cloche, a mixer, a shop basket, an order pad and a moped. There is no food or drink on the pages outside the demo shops' own menus (RK, 25 Dec 2026). They are listed in `src/lib/items.ts` and drawn by `src/components/shop-item.tsx`, in two sizes. The card in the stand is blank in the picture: its words and its code are real, laid on it by `src/components/qr-stand.tsx`. `public/paper` has the receipt paper of Dan's posts. All were made with AI, and the home page says so under the kinds of shop: keep that line while any of them is shown. They have no words in them and are hidden from screen readers, because the words beside them say what they show.
 
 **The bill** (`your-slip.tsx`) works out one order with `feeExample` in `src/lib/pricing.ts`, the same sum as the Pricing page's examples. It opens at £20.
 
@@ -79,7 +79,7 @@ The home page has two StageShow stories. The first opens it: Dan's line, "One sl
 
 The second is beside "Send us your menu" (`src/components/home/menu-show.tsx`): a stall's paper menu is ticked off line by line as its items come up on the shop's ordering page, then their pictures, then the shop's QR card.
 
-A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picker.ts`), so there is a demo to see on landing. The button and the QR code open the live demo of the shop that is drawn, and the dashboard link opens the orders board, or for a restaurant Elm & Co's floor plan (`site.floorDemoUrl`). The codes are drawn on the server (`src/lib/qr.ts`, npm `qrcode`), and only a computer shows them. The food beside the slip is that shop's own. Elm & Co's menu has no pictures, so its table's QR card stands there.
+A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picker.ts`), so there is a demo to see on landing. The button and the QR code open the live demo of the shop that is drawn, and the dashboard link opens the orders board, or for a restaurant Elm & Co's floor plan (`site.floorDemoUrl`). The codes are drawn on the server (`src/lib/qr.ts`, npm `qrcode`). Under the slip is that shop's counter (`counter` in `src/lib/shop-picker.ts`): the card with its code, and the things of its trade.
 
 | Kind of shop | Live demo |
 | --- | --- |
@@ -88,13 +88,13 @@ A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picke
 | Cafe | Mill Lane Café (`order.dan.partners/mill-lane`) |
 | Restaurant | Elm & Co (`order.dan.partners/elm-and-co`), which is drawn and marked as the Dan Pro restaurant, and The Oak Room (`order.dan.partners/the-oak-room`) on Dan Basic |
 
-The copy, the links, the food and the orders already on the board live in `src/lib/shop-picker.ts`. The orders are items from that shop's demo menu, added up by the code.
+The copy, the links, what stands on the counter and the orders already on the board live in `src/lib/shop-picker.ts`. The orders are items from that shop's demo menu, added up by the code.
 
 The phone speaks the page's language (DAN-231). Dan's own words on it are in `src/lib/phone-words.ts`, each the ordering site's word for the same thing, and a shop's names are shown with the page's language first, as the ordering site shows them. A dish's description and a shop's address are the shop's own words and are shown as the demo shop has them. Switching the language starts the story again. The orders board and the floor plan on the tablet are drawn in English, with the Chinese name beside each heading and item.
 
 It has two designs and picks one from the width of its column: wide from 560px (the phone in front of the tablet) and compact below (the phone, and the tablet comes up in front of it when the slip arrives). `flow.tsx` is the story, `tablet.tsx` the tablet and its orders board, and `floor.tsx` the floor plan. What the phone and the board look like is in `src/components/counter-demo` (`parts.tsx` and `counter-demo.css`), so when the apps change, the drawing is changed once. The phone is drawn after the real ordering site (DanPartners/order), and the board and the floor plan after the real dashboard (DanPartners/dashboard) as it is under 768px, where New, Preparing, Ready and Completed are tabs.
 
-**What is on the first screen.** On a computer, Dan's line, the food and the demo. On a phone, Dan's line, the button, the price and the food; the demo is next. Before DAN-287 a phone's first screen had the demo and no food larger than a thumbnail.
+**What is on the first screen.** On a computer, Dan's line, the counter and the demo. On a phone, Dan's line, the button, the price and the counter; the demo is next.
 
 It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` in `src/components/counter-demo` records how both demos were checked, what is unresolved, and how to film them.
 
@@ -165,12 +165,12 @@ A restricted Stripe secret key with read access to Prices and Products. Set it i
 
 If `STRIPE_PRICING_KEY` is unset, or Stripe returns an error or an incomplete catalogue, the page uses the published fallback in `src/lib/pricing.ts` (the deal approved on 26 Nov 2026). The site and the build still render. The page revalidates hourly, so adding the key later is picked up without a code change.
 
-## Links: log in, demo, WhatsApp, email
+## Links: sign in, demo, WhatsApp, email
 
 All links live in `src/site.ts`:
 
 - `siteUrl`: this site's own address (`https://www.dan.partners`). The share image, `robots.txt` and `sitemap.xml` use it.
-- `loginUrl`: where the header "Log in" button goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
+- `loginUrl`: where the header's "Sign in" goes (`https://online.dan.partners`). Where the dashboard is named, the site reads `online.dan.partners | 網上單拍檔`.
 - `demoUrl`: where "View the demo" goes (`https://online.dan.partners/shop/orders?demo=1`, the demo on the orders board).
 - `floorDemoUrl`, `cafeDemoUrl`, `takeawayDemoUrl`: where "View the demo" goes on the pages for restaurants (Elm & Co's floor plan), cafés (Mill Lane Café's orders board) and takeaways (Pearl Party's). Bakeries and food shops have no demo shop of their own and open `demoUrl` (DAN-230).
 - `orderDemoUrl`: the Takoyaki Party demo (`https://order.dan.partners/demo`). It is the stall in the home page's demo. It is a collection order. Nothing is charged.
@@ -190,6 +190,39 @@ The contact button goes to `/contact`. Company details stay in the footer small 
 - **`robots.txt` and `sitemap.xml`:** `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap is `sitePaths()` in `src/lib/site-pages.ts`: the home page, `/how-it-works/`, `/features/` and each feature's page, `/pricing/`, each business page, `/join/`, `/contact/`, `/privacy/` and `/terms/`, each ending in a slash as the site serves them.
 - Chinese has no address of its own yet: it is a switch on the same page, so search engines see the English.
 
+## Words
+
+One name for each thing, the same on every page, in the posts and in the bio (DAN-287).
+
+| Say | In Chinese | Not |
+| --- | --- | --- |
+| sign in | 登入 | log in |
+| ordering page | 點餐網頁 | order page, online store. "Ordering site" is only the bespoke one of Dan Pro, 專屬點餐網站 |
+| orders board | 訂單板 | orders screen |
+| dashboard | 管理介面 | back office |
+| QR code, QR card | 二維碼, 二維碼卡 | QR Code in Chinese |
+| bill | 賬單 | basket, cart |
+| customer; at a table, guest | 顧客; 客人 | user |
+| staff | 職員 | |
+| picture (a "photo" only of a menu or a printed card) | 圖片 | photo |
+| item | 項目 | dish |
+| set-up (noun), set up (verb) | 設定 | setup |
+
+- **How it reads:** what the shop gets first, then how. One idea a sentence. Numbers as figures. "Do not" in full. No "please" on a button, and a button says what happens. Sentence case, except names (`ui-casing.json`).
+- **Chinese is written Chinese** (書面語), and says 店舖.
+- **Tests:** `src/lib/words.test.ts` reads every piece of copy and fails on another name for the same thing, on spoken Cantonese and on words of praise. The list is `ux-writing.json`.
+- **A title in Chinese** breaks between phrases: put `\u200b` where it may. In JSX that needs braces, `zh={"歡迎介紹\u200b你的店舖。"}`.
+
+### Type
+
+Copy is typed with the keys of a keyboard, and `src/lib/typeset.ts` puts in the marks of a printed page on its way to the screen: the apostrophe and the quotes, the dash between two numbers, and a space that keeps a number and its unit on one line. `L` does it, so nobody has to remember. Chinese is left as it is typed.
+
+DM Sans has no even-width figures: its 1 is half as wide as its 0. `src/app/fonts/dan-figures.woff2` (2 KB) is its own ten digits, each on the same width, and `--font-figures` uses it where amounts stand under each other or change: the bill, the chart and the fee table. A price on its own keeps DM Sans's spacing. To make it again:
+
+```bash
+python3 scripts/figures-font.py "DMSans[opsz,wght].ttf"
+```
+
 ## Language
 
 The page holds both languages and `<html lang>` picks one (`src/lib/lang.ts`). The EN / 中文 switch is remembered in `localStorage` (failures are ignored), and a choice made by hand always wins. With none saved, a device whose first language is any kind of Chinese starts in Traditional Chinese, and anything else in English (DAN-231). A script in `<head>` sets it before the first paint; the page as built, which search engines and link previews read, is English. Every link to the dashboard is a `<DashboardLink>`, which adds `?lang=zh` or `?lang=en`, the language being read, to the address; `src/lib/lang.test.ts` fails on a plain `<a>` to it. The Chinese copy is a draft and still needs checking by a Cantonese speaker.
@@ -207,4 +240,21 @@ python3 scripts/subset-zh-font.py "NotoSansTC[wght].ttf"
 
 ## Motion
 
-On the home page only the two demos move by themselves, and only while they are on screen. The rest answers the visitor: a ticket swings when it is pointed at, a picture of food widens, the bill follows its slider. The other pages arrive with CSS and a small IntersectionObserver (`src/components/motion.tsx`). Everything is under `prefers-reduced-motion: no-preference`; with reduced motion the pages are static and each demo shows its still.
+On the home page only the two demos move by themselves, and only while they are on screen. The rest answers the visitor. The curves are the apps' own (`--ease-travel`, `--ease-arrive`, `--ease-open` in `globals.css`), nothing bounces, and with reduced motion everything is simply there.
+
+| What | How | Code |
+| --- | --- | --- |
+| Another page | It comes in from the right, and going back from the left; the header stands still. A kind of shop's thing travels from its bay to its own page. Going back returns to the same place | `page-motion.tsx`, `trade-items.tsx`, `src/app/page-motion.css` |
+| The header's panels | They open when the mouse rests on the word, not when it passes; a cut across another word on the way to the panel keeps it open. A small button opens them from the keyboard and by touch | `src/lib/hover.ts`, `header-nav.tsx`, `header-panels.tsx` |
+| The phone's menu | A card grows out of its button, whose three lines become a cross | `site-menu.tsx` |
+| Buttons and forms | A press is felt at once. While a form is sent its button waits, and it can be sent once. A problem is said under its own field, and goes as soon as it is put right | `form.tsx`, `form.css` |
+| Numbers | The digits that changed roll, and the others stand still. While a slider moves they follow at once | `figure.tsx` |
+| The fee chart | Point, drag or use the arrow keys. Without Stripe's line the scale closes in on Dan's | `fee-chart.tsx` |
+| Dan's menu | The pointer is a red pencil, and the line it is on has its number ringed | `home/menu-list.tsx`, `public/cursors` |
+| An answer | It opens its own space | `.opens` in `globals.css` |
+
+The other pages arrive with CSS and a small IntersectionObserver (`src/components/motion.tsx`). Do not put `reveal` on a block taller than the screen: it waits until an eighth of it is in view.
+
+### The skills it was made with
+
+The words, the type and the motion follow twelve skills from [batuhankarasakal/Skills](https://github.com/batuhankarasakal/skills) (MIT): ux-writing, ui-casing, typography-details, text-motion, chart-motion, cursor-craft, hover-intent, interaction-states, surface-morph, icon-morphs, page-transitions and dimensional-icons. None of their code is in this repo. `skills-lock.json` records which version, and `npx skills add batuhankarasakal/Skills` installs them into `.agents/` (ignored by git). Where a skill and the brand differ, the brand wins.

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { demos, gbp } from "./demos.ts";
+import { itemPicture, items, type ItemName } from "./items.ts";
 import { firstShopType, pickerHrefs, shopTypeById, shopTypes } from "./shop-picker.ts";
 import { site } from "../site.ts";
 
@@ -109,20 +110,19 @@ test("every shop in the miniature has its own logo, two categories, and enough d
   }
 });
 
-test("the food beside each shop is in the repo, and only the restaurant has its table card instead", () => {
+test("what stands on each shop's counter is drawn, in both sizes, and no two shops have the same", () => {
   for (const type of shopTypes) {
     assert.equal(type.steps.length, 4, type.id);
-    if (type.id === "restaurant") {
-      assert.equal(type.food.length, 0);
-      assert.equal(type.dish, undefined);
-      continue;
+    assert.ok(type.counter.length >= 1, type.id);
+  }
+  const shown = shopTypes.flatMap((type) => type.counter);
+  assert.equal(new Set(shown).size, shown.length);
+  for (const name of Object.keys(items) as ItemName[]) {
+    for (const small of [false, true]) {
+      const path = itemPicture(name, small);
+      assert.ok(existsSync(new URL(`../../public${path}`, import.meta.url)), path);
     }
-    assert.ok(type.food.length >= 1, type.id);
-    assert.ok(type.dish, type.id);
-    for (const picture of [...type.food, type.dish]) {
-      assert.ok(picture.src.startsWith("/food/") && existsSync(new URL(`../../public${picture.src}`, import.meta.url)), picture.src);
-      assert.ok(picture.width > 0 && picture.height > 0, picture.src);
-    }
+    assert.ok(items[name].width > 0 && items[name].height > 0, name);
   }
 });
 

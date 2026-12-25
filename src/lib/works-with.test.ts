@@ -28,7 +28,7 @@ test("payments copy has no dash and does not call other tills supported", () => 
   assert.equal(other.status, "planned");
   assert.equal(other.statusEn, "Planned");
   assert.match(other.detailEn, /not available yet/i);
-  assert.equal(other.contactEn, "Talk to us about your setup");
+  assert.equal(other.contactEn, "Tell us which till you use");
   assert.doesNotMatch(`${other.statusEn} ${other.detailEn}`, /\b(live|supported|launching|soon)\b/i);
   assert.match(other.noteEn ?? "", /SumUp POS/);
   assert.doesNotMatch(worksWithStrings().join(" "), /launching soon/);

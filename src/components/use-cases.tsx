@@ -1,27 +1,29 @@
-import { Clock, QrCode, type LucideIcon } from "lucide-react";
 import { L } from "@/components/l";
+import { ShopItem } from "@/components/shop-item";
 import { SectionHead, deepSection, wrap } from "@/components/site-frame";
+import type { ItemName } from "@/lib/items";
+import "./use-cases.css";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
-const cases: { key: string; icon: LucideIcon; titleEn: string; titleZh: string; bodyEn: string; bodyZh: string }[] = [
+const cases: { key: string; thing: ItemName; titleEn: string; titleZh: string; bodyEn: string; bodyZh: string }[] = [
   {
     key: "queue",
-    icon: Clock,
-    titleEn: "Let your customers skip the queue and order ahead.",
-    titleZh: "讓顧客無須排隊，預先下單。",
+    thing: "bag",
+    titleEn: "Let customers order ahead.",
+    titleZh: "讓顧客預先下單。",
     bodyEn:
-      "Customers order and pay on your page before they arrive, then collect when the order is ready. Your team spends less time taking orders at the counter and more time on the food.",
-    bodyZh: "顧客到店前已在你的網頁下單及付款，準備好後到店領取。你的團隊少花時間在櫃檯接單，多些時間專注食物。",
+      "Customers order and pay on your page before they arrive, then collect when the order is ready. Nobody has to write it down at the counter.",
+    bodyZh: "顧客到店前已在你的網頁下單及付款，準備好後到店領取，職員無需在櫃檯抄寫訂單。",
   },
   {
     key: "table",
-    icon: QrCode,
-    titleEn: "Let your customers order from the QR code on their table, without waiting.",
-    titleZh: "讓顧客掃描餐桌上的二維碼點餐，無須等候。",
+    thing: "cloche",
+    titleEn: "Let guests order from their table.",
+    titleZh: "讓客人在餐桌點餐。",
     bodyEn:
-      "Each table has its own QR code. Customers order on their phones when they are ready, and pay by card on the phone or at the counter, as you set. Your staff can look after the room instead of taking orders.",
-    bodyZh: "每張餐桌各有二維碼。顧客準備好便以手機點餐，並按你的設定以手機用銀行卡付款，或到櫃檯付款。員工可專心招呼客人，無需逐桌落單。",
+      "Each table has its own card. Guests order when they are ready, then pay on the phone or at the counter, as you set. Your staff can look after the room instead of taking orders.",
+    bodyZh: "每張餐桌各有一張卡。客人準備好便以手機點餐，並按你的設定用手機付款或到櫃檯付款。職員可專心招呼客人，無需逐桌抄寫訂單。",
   },
 ];
 
@@ -30,28 +32,27 @@ export function UseCases() {
     <section id="uses" className={deepSection}>
       <div className={wrap}>
         <SectionHead
-          eyebrow={<L en="Use cases" zh="使用方式" />}
-          title={<L en="Dan saves you time, so you can run your business" zh="Dan 為你節省時間，讓你專心經營" />}
+          title={<L en="Customers place the order themselves" zh="由顧客自行下單" />}
         >
           <p className="m-0">
             <L
-              en="Dan takes the order, so the shop can spend its time on the food and the customers in front of it. Payments online go through Stripe, straight to the shop's own Stripe account."
-              zh="Dan 處理點餐，讓店舖把時間留給食物和眼前的顧客。網上付款則經 Stripe 直接存入店舖自己的 Stripe 帳戶。"
+              en="Your staff can spend their time on the food, and on the people in front of them. Payments online go through Stripe, straight to your own Stripe account."
+              zh="職員可把時間留給食物和眼前的顧客。網上付款則經 Stripe 直接存入你自己的 Stripe 帳戶。"
             />
           </p>
         </SectionHead>
         <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2">
           {cases.map((item, i) => (
-            <li key={item.key} className="card reveal m-0 flex h-full flex-col p-7 sm:p-9" style={{ ["--d" as string]: i }}>
-              <span aria-hidden className="tile">
-                <item.icon strokeWidth={1.75} />
-              </span>
-              <h3 className="m-0 mt-6 text-2xl font-semibold leading-tight tracking-[-0.02em]">
-                <L en={item.titleEn} zh={item.titleZh} />
-              </h3>
-              <p className="mb-0 mt-3 text-base leading-relaxed text-ink-soft">
-                <L en={item.bodyEn} zh={item.bodyZh} />
-              </p>
+            <li key={item.key} className="card use reveal m-0" style={{ ["--d" as string]: i }}>
+              <div>
+                <h3 className="m-0 text-2xl font-semibold leading-tight tracking-[-0.02em]">
+                  <L en={item.titleEn} zh={item.titleZh} />
+                </h3>
+                <p className="mb-0 mt-3 text-base leading-relaxed text-ink-soft">
+                  <L en={item.bodyEn} zh={item.bodyZh} />
+                </p>
+              </div>
+              <ShopItem name={item.thing} sizes="11rem" lazy />
             </li>
           ))}
         </ul>

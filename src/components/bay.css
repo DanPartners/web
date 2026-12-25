@@ -1,0 +1,36 @@
+/* ---- A bay: a wall in one of Dan's own colours, and the shadow that a drawn item throws on it ---- */
+/* What stands in it: a thing, or two. From a kind of shop's bay it travels to that shop's page. */
+.trade-items {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bay-seal {
+  --bay: var(--seal);
+}
+
+.bay-seal .shop-item,
+.bay-deep .shop-item {
+  --shade: 60 8 4;
+}
+
+.bay-ink {
+  --bay: var(--ink);
+}
+
+.bay-ink .shop-item {
+  --shade: 0 0 0;
+}
+
+.bay-deep {
+  --bay: var(--color-seal-deep);
+}
+
+.bay-paper {
+  --bay: var(--color-paper-deep);
+}
+
+.bay-card {
+  --bay: var(--color-card);
+}

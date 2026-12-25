@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Bill } from "@/components/home/bill";
-import { Kinds } from "@/components/home/kinds";
+import { YourBusiness } from "@/components/home/kinds";
 import { Kitchen } from "@/components/home/kitchen";
 import { MenuList } from "@/components/home/menu-list";
 import { MenuShow } from "@/components/home/menu-show";
@@ -96,7 +96,7 @@ export default async function Home() {
             <>
               <p className="hero-price">
                 <L en={copy.heroPriceEn} zh={copy.heroPriceZh} />{" "}
-                <Link className="link whitespace-nowrap" href="/pricing">
+                <Link className="link whitespace-nowrap" href="/pricing" transitionTypes={["deeper"]}>
                   <L en="See pricing" zh="查看價錢" />
                 </Link>
               </p>
@@ -111,7 +111,7 @@ export default async function Home() {
       <Kitchen />
       <Bill pricing={pricing} />
       <MenuList pricing={pricing} />
-      <Kinds />
+      <YourBusiness />
       <Questions />
 
       {/* The way in: the menu, what Dan does with it, and how to talk to us. */}
@@ -138,7 +138,7 @@ export default async function Home() {
           <MenuShow qr={qrs[shopTypes[0].id]} />
           <div className="talk__say">
             <div className="flex flex-wrap gap-3">
-              <Link className="btn btn-paper btn-lg" href="/join">
+              <Link className="btn btn-paper btn-lg" href="/join" transitionTypes={["deeper"]}>
                 <L en="Get started" zh="開始使用" />
                 <ArrowRight aria-hidden strokeWidth={2} />
               </Link>
@@ -152,14 +152,14 @@ export default async function Home() {
                   <L en="Email us" zh="電郵給我們" />
                 </a>
               ) : null}
-              <Link className="btn btn-ghost btn-lg" href="/contact">
+              <Link className="btn btn-ghost btn-lg" href="/contact" transitionTypes={["deeper"]}>
                 <L en="Contact us" zh="聯絡我們" />
               </Link>
             </div>
             <p className="m-0">
               <L
-                en="Small food businesses are welcome to get in touch. We are starting with takeaways. We work in Cantonese, Mandarin and English."
-                zh="歡迎小型食品店與我們聯絡。我們先由外賣店開始。我們以粵語、普通話及英語溝通。"
+                en="Set-up is free for now. We are starting with takeaways, and any small food business is welcome to write to us, in Cantonese, Mandarin or English."
+                zh="設定服務現時免費。我們先由外賣店開始，亦歡迎任何小型食品店以粵語、普通話或英語與我們聯絡。"
               />
             </p>
           </div>

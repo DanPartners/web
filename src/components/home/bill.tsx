@@ -34,10 +34,10 @@ export function Bill({ pricing }: { pricing: PublicPricing }) {
             <L en="You pay Dan only on orders paid online." zh="只有網上付款的訂單，才收取 Dan 的費用。" />
           </p>
           <p>
-            <L en="Money paid online settles to the shop. Dan does not hold it." zh="網上付款的款項結算至店舖。Dan 不代管款項。" />
+            <L en="Money paid online goes to your own Stripe account. Dan does not hold it." zh="網上付款的款項直接存入你自己的 Stripe 帳戶，Dan 不代管款項。" />
           </p>
-          <Link className="btn btn-seal" href="/pricing">
-            <L en="See full pricing" zh="查看完整價錢" />
+          <Link className="btn btn-seal" href="/pricing" transitionTypes={["deeper"]}>
+            <L en="See pricing" zh="查看價錢" />
             <ArrowRight aria-hidden strokeWidth={2} />
           </Link>
         </div>

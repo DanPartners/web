@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JoinForm } from "@/components/join-form";
 import { L } from "@/components/l";
+import { ShopItem } from "@/components/shop-item";
 import { SectionHead, SiteShell, section, wrap } from "@/components/site-frame";
 import { shareImage } from "@/lib/share-image";
 
@@ -9,7 +10,7 @@ import { shareImage } from "@/lib/share-image";
  * invite. It was on online.dan.partners before. DRAFT zh, as elsewhere.
  */
 
-const title = "Join Dan";
+const title = "Get started with Dan";
 const description = "Leave your email and Dan will send you an invite. Online orders and payments for small UK businesses. Set-up is free for now.";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ const next = [
     en: "You send us your menu. We build it online and make pictures of your items with AI.",
     zh: "你把餐牌交給我們。我們會建立網上餐牌，並以 AI 為你的項目製作圖片。",
   },
-  { en: "You check it all, then start taking orders.", zh: "你確認一切後，即可開始接單。" },
+  { en: "You check everything, then open your shop.", zh: "你核對一切後，即可開店接單。" },
 ];
 
 export default function JoinPage() {
@@ -33,7 +34,7 @@ export default function JoinPage() {
     <SiteShell page="join">
       <section className={section}>
         <div className={`${wrap} grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr]`}>
-          <SectionHead main eyebrow={<L en="Get started" zh="開始使用" />} title={<L en="Join Dan" zh="加入 Dan" />}>
+          <SectionHead main title={<L en="Get started with Dan" zh="開始使用 Dan" />}>
             <p className="m-0">
               <L
                 en="Leave your email and we will send you an invite. If you like, tell us about your shop too."
@@ -63,6 +64,10 @@ export default function JoinPage() {
             <p className="mb-0 mt-5 text-[0.9375rem] text-ink-soft">
               <L en="Set-up is free for now." zh="設定服務現時免費。" />
             </p>
+            {/* Your shop, open: only where there is room beside the form. A phone does not load it. */}
+            <div className="mt-14 h-80 pl-6 max-lg:hidden">
+              <ShopItem name="stall" sizes="18rem" lazy />
+            </div>
           </div>
         </div>
       </section>

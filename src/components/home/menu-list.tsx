@@ -2,6 +2,7 @@ import { ArrowRight, Scissors } from "lucide-react";
 import Link from "next/link";
 import { IntentLink } from "@/components/intent-link";
 import { L, Other } from "@/components/l";
+import { ShopItem } from "@/components/shop-item";
 import { wrap } from "@/components/site-frame";
 import { featureBySlug, featureGroups, type Feature } from "@/lib/features";
 import { formatGbp, pricingCopy, type PublicPricing } from "@/lib/pricing";
@@ -22,6 +23,10 @@ const panels = (() => {
  * What Dan does, as a folded takeaway menu (DAN-287): a number, the name in both
  * languages, dots, and what it costs. Each line opens its own page. The launch
  * offer is the coupon at its foot, and goes when the offer does (pricing.ts).
+ *
+ * With a mouse the pointer is a red pencil, and the line it is on has its number
+ * ringed, as on the menu that a household keeps by the phone. So has a line that
+ * the keyboard is on, or that a finger presses.
  */
 export function MenuList({ pricing }: { pricing: PublicPricing }) {
   const free = formatGbp(pricing.freeMonthlyPence);
@@ -31,16 +36,16 @@ export function MenuList({ pricing }: { pricing: PublicPricing }) {
       <div className={wrap}>
         <div className="carte__head">
           <h2 className="big">
-            <L en="Dan’s menu." zh="Dan 的餐牌" />
+            <L en="Dan's menu." zh="Dan 的餐牌" />
           </h2>
           <div>
             <p>
               <L
-                en={`Everything at ${free} is part of Dan Basic, which is ${free} a month. Dan Pro is a paid plan that adds more, and it is on the way.`}
-                zh={`標示 ${free} 的功能均屬於 Dan Basic，月費為 ${free}。Dan Pro 是功能更多的付費計劃，即將推出。`}
+                en={`Everything marked ${free} is in Dan Basic. Dan Pro is a paid plan that adds more, and it is on the way.`}
+                zh={`標示 ${free} 的功能均包括在 Dan Basic 內。Dan Pro 是功能更多的付費計劃，即將推出。`}
               />
             </p>
-            <Link className="btn btn-ink" href="/features">
+            <Link className="btn btn-ink" href="/features" transitionTypes={["deeper"]}>
               <L en="See all features" zh="查看所有功能" />
               <ArrowRight aria-hidden strokeWidth={2} />
             </Link>
@@ -57,7 +62,12 @@ export function MenuList({ pricing }: { pricing: PublicPricing }) {
                   {panel.rows.map(({ feature, number }) => (
                     <li key={feature.slug}>
                       <IntentLink href={`/features/${feature.slug}`}>
-                        <span className="leaflet__no">{number}</span>
+                        <span className="leaflet__no">
+                          {number}
+                          <svg aria-hidden viewBox="0 0 44 36">
+                            <path pathLength={1} d="M31 5.5C22 1.5 7 4 3.6 14.5 0 26 12 33.5 24 32.4 36 31.3 42.6 23 40 14 37.4 5.6 26 1.6 14.5 5.2" />
+                          </svg>
+                        </span>
                         <span className="leaflet__name">
                           <L en={feature.nameEn} zh={feature.nameZh} />
                           <Other en={feature.nameEn} zh={feature.nameZh} />
@@ -81,8 +91,7 @@ export function MenuList({ pricing }: { pricing: PublicPricing }) {
               </p>
             </div>
           ) : null}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="leaflet__food" src="/food/toastie.webp" alt="" width={760} height={583} loading="lazy" />
+          <ShopItem name="order-pad" className="leaflet__pad" sizes="(min-width: 64rem) 21rem, 60vw" lazy />
         </div>
       </div>
     </section>

@@ -9,18 +9,18 @@ export function Questions() {
       <div className={`${wrap} ask__in`}>
         <div>
           <h2 id="faq-title" className="big">
-            <L en="Straight answers." zh="先看答案" />
+            <L en="Before you contact us" zh="聯絡我們之前" />
           </h2>
           <p>
             <L
-              en="If Dan is not the right fit, we would rather say so here than waste your time on a call."
-              zh="如果 Dan 並不合適，我們寧願在此說明，也不願浪費你通話的時間。"
+              en="If your question is not here, write to us. We reply in Cantonese, Mandarin or English."
+              zh="如有其他問題，歡迎來信。我們以粵語、普通話或英語回覆。"
             />
           </p>
         </div>
         <div>
           {faqItems.map((item) => (
-            <details key={item.id}>
+            <details key={item.id} className="opens">
               <summary>
                 <L en={item.qEn} zh={item.qZh} />
               </summary>

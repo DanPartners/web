@@ -1,0 +1,21 @@
+{
+  "terms": {
+    "sign in": ["log in", "login", "log-in", "log on", "signin"],
+    "sign out": ["log out", "logout", "log-out", "signout"],
+    "email": ["e-mail"],
+    "ordering page": ["order page", "ordering website", "online store", "online shop page"],
+    "orders board": ["order board", "orders screen"],
+    "bill": ["basket", "cart"],
+    "picture": ["photograph"],
+    "set-up": ["setup"]
+  },
+  "names": [
+    "Dan", "Dan Basic", "Dan Pro", "Dan MCP", "Stripe", "Square", "Apple Pay", "Google Pay", "Pay By Bank App",
+    "Star", "CloudPRNT", "SumUp POS", "Uber Eats", "Just Eat", "Claude", "ChatGPT", "OpenAI", "Anthropic", "Google",
+    "Takoyaki Party", "Pearl Party", "Mill Lane Café", "Elm & Co", "The Oak Room",
+    "Slashie Ltd", "Dan Partners", "Paul Street", "Settings", "Pricing", "Menu", "Kitchen", "Sales", "Languages",
+    "New", "Preparing", "Ready", "Completed", "Paid", "To pay", "Accept", "Reject", "Create order", "Seen", "Done", "Recall", "Late", "Confirm",
+    "English", "Chinese", "Cantonese", "Mandarin"
+  ],
+  "ignore": ["src/lib/privacy-notice.ts", "src/lib/website-terms.ts", "src/stageshow/**", "src/lib/shop-picker.ts"]
+}

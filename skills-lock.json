@@ -1,12 +1,96 @@
 {
-  "version": 2,
   "skills": {
+    "chart-motion": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "288b0eb9e1e129513ca3a2d51a8f22c2dccfe665b7c0b58ddfb1d19e68d2a020",
+      "skillPath": "skills/chart-motion/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "cursor-craft": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "f2e82da2738f2d5a66e94a512fa8d08044d22d28897d2fecba574e70f2e7d14d",
+      "skillPath": "skills/cursor-craft/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "dimensional-icons": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "47688658887ffe5d5885db05ff2c1d3a9bc521a04a1d1fb1255347a0ebf13603",
+      "skillPath": "skills/dimensional-icons/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "hover-intent": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "94a2a7477341f74f30de74a86baa928e048fd25d5e6f8fc2c2c4d63e3296873e",
+      "skillPath": "skills/hover-intent/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "icon-morphs": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "c36f9a30124e92190b2b92a130b5a93d7865aa9f581653bd1ab889331fb0c6a9",
+      "skillPath": "skills/icon-morphs/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "interaction-states": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "2d68b3b6c7be0026d4b54538daa905c2d66deefb1b8cffc7a86cc09886ca22ad",
+      "skillPath": "skills/interaction-states/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "page-transitions": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "a6f350a08b5d64830881a9ffe1732faab56bcdbf07958efbc7e97348c2f76c64",
+      "skillPath": "skills/page-transitions/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
     "stageshow": {
-      "source": "benjitaylor/skills",
       "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
-      "sourceType": "github",
+      "computedHash": "faaf72b41c206b98da5788093eb07fcdceb80dee90b5dc6dd921048196279474",
       "skillPath": "stageshow/SKILL.md",
-      "computedHash": "faaf72b41c206b98da5788093eb07fcdceb80dee90b5dc6dd921048196279474"
+      "source": "benjitaylor/skills",
+      "sourceType": "github"
+    },
+    "surface-morph": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "976e98717f36d0886cbe191fcf712d957774707a638778e2b41cca6cb4d29627",
+      "skillPath": "skills/surface-morph/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "text-motion": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "a8719dd44c316e743a98f4194e3c7a086f6bc28837ed0b729f292f9a1e701333",
+      "skillPath": "skills/text-motion/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "typography-details": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "41bc960e20ac2866301fd3f9c210f9b97de5491887269734210fd61082ddb100",
+      "skillPath": "skills/typography-details/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "ui-casing": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "a7c555b5c782e48bd096d23323c1a8f17ea7daa824f2c5654662a2d449f3609b",
+      "skillPath": "skills/ui-casing/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
+    },
+    "ux-writing": {
+      "commit": "d8a6fce388d52d30c88a4e5844d225111c826bb8",
+      "computedHash": "850d593273f692a98289384b115e07adb898ae2b38cd5a3478efaa0fc999c6d7",
+      "skillPath": "skills/ux-writing/SKILL.md",
+      "source": "batuhankarasakal/Skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
