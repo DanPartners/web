@@ -142,16 +142,16 @@ export const privacyParts: readonly LegalPart[] = [
     title: { en: "If you try a demo shop", zh: "如你試用示範店舖" },
     blocks: [
       {
-        en: "Our demo shops are not real shops. We run them, so for them we are the controller. Please do not type real details. Other visitors can open the demo dashboard. Names, telephone numbers and addresses are hidden there, but notes are not.",
-        zh: "示範店舖並非真實店舖，由我們營運，因此我們是其資料控制者。請勿輸入真實資料。其他訪客可開啟示範管理介面。姓名、電話號碼及地址在該處會被隱藏，備註則不會。",
+        en: "Our demo shops are not real shops. We run them, so for them we are the controller. Please do not type real details. Other visitors can open the demo dashboard. Names, telephone numbers, addresses, email addresses and notes are hidden there.",
+        zh: "示範店舖並非真實店舖，由我們營運，因此我們是其資料控制者。請勿輸入真實資料。其他訪客可開啟示範管理介面。姓名、電話號碼、地址、電郵地址及備註在該處會被隱藏。",
       },
       {
         en: "We use what you type only to show you how Dan works. Our reason in law is our legitimate interest in showing our service.",
         zh: "我們使用你輸入的內容，只為向你展示 Dan 的運作。法律依據是我們在展示服務方面的正當利益。",
       },
       {
-        en: "A demo order is deleted after about two hours. A demo booking stays until 90 days after its day. If you change the name or number on a demo order, both stay in its record of changes, and a first name typed at a demo table stays in that table's record. Write to us, and we will delete them.",
-        zh: "示範訂單約兩小時後刪除。示範預訂會保留至預訂日期後 90 天。如你更改示範訂單上的姓名或電話號碼，更改前後的資料均會留在更改記錄中；在示範餐桌輸入的名字，亦會留在該餐桌的記錄中。如需刪除，請聯絡我們。",
+        en: "About two hours after you make it, a demo order is deleted with its record of changes, and so is a demo booking. A first name typed at a demo table is deleted after about two hours too. The demo shops send no emails.",
+        zh: "示範訂單及其更改記錄，以及示範預訂，均會在提交約兩小時後刪除。在示範餐桌輸入的名字，亦會在約兩小時後刪除。示範店舖不會發出任何電郵。",
       },
     ],
   },
