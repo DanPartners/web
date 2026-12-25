@@ -2,7 +2,8 @@ import { site } from "../site.ts";
 import { demoPicture, demos, gbp, type DemoShop, type DemoTab } from "./demos.ts";
 
 /**
- * The home page opens with a demo, and the visitor picks the kind of shop.
+ * The home page opens with a demo, and the visitor picks the kind of shop. Its
+ * food stands beside it (DAN-287), cut out of the demo shops' own pictures.
  *
  * The five demos are the ones Ryan named on 16 Dec 2026. Stall is Takoyaki
  * Party. Takeaway is Pearl Party. Cafe is Mill Lane Café. Restaurant is Elm &
@@ -77,6 +78,22 @@ export type FlowShop = {
   pro?: boolean;
 };
 
+/** Where an order is on the shop's screen: the columns of the orders board, which are tabs on a small tablet. */
+export type BoardTab = "new" | "prep" | "ready";
+
+export type BoardOrder = {
+  no: string;
+  at: string;
+  lines: readonly { number: number; nameEn: string; nameZh: string; qty: number }[];
+  total: string;
+};
+
+/** What is on the shop's screen before the story's order comes in: real items, in both languages. */
+export type Board = Record<BoardTab, readonly BoardOrder[]>;
+
+/** Food from the demo shop, cut out, in public/food. The sizes are the picture's own. */
+export type Food = { src: string; width: number; height: number };
+
 /** One table on the drawn floor plan, where it stands in the room, and what is said about it before the story starts. */
 export type DrawnTable = {
   name: string;
@@ -98,6 +115,8 @@ export type DrawnFloor = {
   count: number;
   tables: readonly DrawnTable[];
   kitchen: Pick<DrawnTable, "x" | "y" | "width" | "length">;
+  /** The collection orders under the room, as the dashboard lists them: what each comes to is a sum of the shop's own prices. */
+  collection: readonly { no: string; says: string; total: string }[];
   /** The table the phone is at. */
   story: string;
 };
@@ -111,8 +130,16 @@ export type ShopType = {
   demos: readonly PickerDemo[];
   /** The shop the flow follows. */
   flow: FlowShop;
-  /** Present only for a restaurant: its floor plan is drawn beside the phone, in place of the orders board. */
+  /** What stands beside the demo. A restaurant has none: its table's own QR card stands there, because its demo menu has no pictures. */
+  food: readonly Food[];
+  /** What the story's customer orders, and gets at its end. */
+  dish?: Food;
+  /** The orders on the shop's screen. A restaurant shows its floor plan instead. */
+  board?: Board;
+  /** Present only for a restaurant: its floor plan is on the shop's screen, in place of the orders board. */
   floor?: DrawnFloor;
+  /** The story in four steps, under the demo. The one that is playing is marked. */
+  steps: readonly { en: string; zh: string }[];
   /** The dashboard's page the drawing shows, in the demo that is drawn. The others open the orders board of the stall. */
   dashboard?: { href: string; en: string; zh: string };
 };
@@ -131,24 +158,93 @@ const drawn = (shop: DemoShop) => ({
 
 const [takoyakiParty, pearlParty] = demos;
 
+/** The orders that were in before the story: two in each tab, by the time each came in. */
+const BEFORE = {
+  new: [
+    { no: "#1856", at: "12:39 (2m)" },
+    { no: "#1855", at: "12:37 (4m)" },
+  ],
+  prep: [
+    { no: "#1854", at: "12:32 (9m)" },
+    { no: "#1853", at: "12:29 (12m)" },
+  ],
+  ready: [
+    { no: "#1852", at: "12:23 (18m)" },
+    { no: "#1851", at: "12:20 (21m)" },
+  ],
+} as const;
+
+type MenuRow = { number: number; nameEn: string; nameZh: string; pricePence: number };
+type Picks = readonly (readonly [number: number, qty: number])[];
+
+/** Fills those orders from the shop's own menu, by its item numbers, and adds each one up. */
+function boardOf(menu: readonly MenuRow[], picks: Record<BoardTab, readonly [Picks, Picks]>): Board {
+  const rows = (tab: BoardTab) =>
+    BEFORE[tab].map((order, at) => {
+      const lines = picks[tab][at].map(([number, qty]) => {
+        const row = menu.find((entry) => entry.number === number);
+        if (!row) throw new Error(`No item ${number} on this demo menu.`);
+        return { ...row, qty };
+      });
+      return {
+        ...order,
+        lines: lines.map(({ number, nameEn, nameZh, qty }) => ({ number, nameEn, nameZh, qty })),
+        total: gbp(lines.reduce((sum, line) => sum + line.pricePence * line.qty, 0)),
+      };
+    });
+  return { new: rows("new"), prep: rows("prep"), ready: rows("ready") };
+}
+
+/** Mill Lane Café's whole menu. The phone draws its first two categories. */
+const millLane: readonly MenuRow[] = [
+  { number: 1, nameEn: "Flat white", nameZh: "馥芮白", pricePence: 340 },
+  { number: 2, nameEn: "Cappuccino", nameZh: "卡布奇諾", pricePence: 350 },
+  { number: 3, nameEn: "English breakfast tea", nameZh: "英式早餐茶", pricePence: 280 },
+  { number: 4, nameEn: "Fresh orange juice", nameZh: "鮮榨橙汁", pricePence: 360 },
+  { number: 5, nameEn: "Bacon roll", nameZh: "煙肉卷", pricePence: 550 },
+  { number: 6, nameEn: "Eggs on toast", nameZh: "吐司配蛋", pricePence: 750 },
+  { number: 7, nameEn: "Cheese and ham toastie", nameZh: "芝士火腿多士", pricePence: 680 },
+  { number: 8, nameEn: "Carrot cake", nameZh: "紅蘿蔔蛋糕", pricePence: 420 },
+];
+
+/** The four steps of an order that is paid on the phone. */
+const paidSteps = [
+  { en: "They scan and choose", zh: "掃碼，選擇項目" },
+  { en: "They pay on their phone", zh: "用手機付款" },
+  { en: "The slip reaches your shop", zh: "單據送到店舖" },
+  { en: "Ready? Their phone says so", zh: "做好了，手機會顯示" },
+] as const;
+
+/** The four steps at a table, paid at the counter. */
+const tableSteps = [
+  { en: "Guests scan at the table", zh: "客人在餐桌掃碼" },
+  { en: "They send the order", zh: "送出訂單" },
+  { en: "It shows on your floor plan", zh: "訂單顯示在枱位圖上" },
+  { en: "They can call staff too", zh: "亦可召喚職員" },
+] as const;
+
 /**
- * Elm & Co's dining room as its live demo has it. The empty floor under the
- * tables is left out, so the kitchen stands beside them. The shop's other two
- * tables are in the bar.
+ * Elm & Co's dining room. The tables, their names and the kitchen are where its
+ * live demo has them, drawn closer together so that each table's words can be
+ * read at this size. The shop's other two tables are in the bar.
  */
 const elmFloor: DrawnFloor = {
-  width: 1600,
-  length: 520,
+  width: 1080,
+  length: 500,
   count: 8,
   tables: [
-    { name: "1", x: 80, y: 40, width: 160, length: 140, total: "£31.50" },
-    { name: "2", x: 320, y: 40, width: 160, length: 140 },
-    { name: "3", x: 560, y: 40, width: 200, length: 160, booked: "Booked 19:30 · 4" },
-    { name: "4", x: 840, y: 40, width: 200, length: 160, total: "£52.00" },
-    { name: "5", x: 80, y: 320, width: 200, length: 160 },
-    { name: "6", x: 400, y: 320, width: 240, length: 180, round: true, total: "£44.50" },
+    { name: "1", x: 0, y: 0, width: 240, length: 220, total: "£31.50" },
+    { name: "2", x: 280, y: 0, width: 240, length: 220 },
+    { name: "3", x: 560, y: 0, width: 240, length: 220, booked: "Booked 19:30 · 4" },
+    { name: "4", x: 840, y: 0, width: 240, length: 220, total: "£52.00" },
+    { name: "5", x: 0, y: 280, width: 240, length: 220 },
+    { name: "6", x: 280, y: 280, width: 240, length: 220, round: true, total: "£44.50" },
   ],
-  kitchen: { x: 1100, y: 280, width: 400, length: 220 },
+  kitchen: { x: 640, y: 300, width: 440, length: 180 },
+  collection: [
+    { no: "#1855", says: "Preparing 8 min", total: "£28.50" },
+    { no: "#1852", says: "Ready 14 min", total: "£24.00" },
+  ],
   story: "2",
 };
 
@@ -174,6 +270,23 @@ export const shopTypes: readonly ShopType[] = [
       whereEn: "Order for collection",
       pay: "card",
     },
+    food: [{ src: "/food/takoyaki.webp", width: 1031, height: 536 }],
+    dish: { src: "/food/takoyaki.webp", width: 1031, height: 536 },
+    board: boardOf(takoyakiParty.items, {
+      new: [
+        [[3, 1], [5, 1]],
+        [[2, 2]],
+      ],
+      prep: [
+        [[1, 1], [4, 1]],
+        [[6, 2]],
+      ],
+      ready: [
+        [[2, 1], [9, 1]],
+        [[1, 2]],
+      ],
+    }),
+    steps: paidSteps,
   },
   {
     id: "takeaway",
@@ -197,6 +310,28 @@ export const shopTypes: readonly ShopType[] = [
       whereEn: "Order for collection",
       pay: "card",
     },
+    food: [
+      { src: "/food/matcha-red-bean.webp", width: 310, height: 640 },
+      { src: "/food/pearl-milk-tea.webp", width: 323, height: 640 },
+      { src: "/food/mango-passion-tea.webp", width: 287, height: 640 },
+      { src: "/food/strawberry-yogurt.webp", width: 292, height: 640 },
+    ],
+    dish: { src: "/food/pearl-milk-tea.webp", width: 323, height: 640 },
+    board: boardOf(pearlParty.items, {
+      new: [
+        [[9, 1], [5, 1]],
+        [[2, 2]],
+      ],
+      prep: [
+        [[11, 1], [3, 1]],
+        [[7, 2]],
+      ],
+      ready: [
+        [[8, 1], [4, 1]],
+        [[1, 2]],
+      ],
+    }),
+    steps: paidSteps,
   },
   {
     id: "cafe",
@@ -236,6 +371,26 @@ export const shopTypes: readonly ShopType[] = [
       ],
       pay: "card",
     },
+    food: [
+      { src: "/food/toastie.webp", width: 760, height: 583 },
+      { src: "/food/flat-white.webp", width: 440, height: 396 },
+    ],
+    dish: { src: "/food/flat-white.webp", width: 440, height: 396 },
+    board: boardOf(millLane, {
+      new: [
+        [[7, 1], [4, 1]],
+        [[2, 2]],
+      ],
+      prep: [
+        [[6, 1], [3, 1]],
+        [[5, 2]],
+      ],
+      ready: [
+        [[8, 1], [1, 1]],
+        [[2, 1]],
+      ],
+    }),
+    steps: paidSteps,
   },
   {
     id: "restaurant",
@@ -284,7 +439,9 @@ export const shopTypes: readonly ShopType[] = [
       pay: "counter",
       pro: true,
     },
+    food: [],
     floor: elmFloor,
+    steps: tableSteps,
     dashboard: { href: site.floorDemoUrl, en: "See the floor plan", zh: "查看枱位圖" },
   },
 ];

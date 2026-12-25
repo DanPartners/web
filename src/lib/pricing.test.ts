@@ -4,6 +4,7 @@ import { faqItems } from "./faq.ts";
 import { featureBySlug } from "./features.ts";
 import {
   FALLBACK_PRICING,
+  feeExample,
   feeExamples,
   loadPricing,
   parseStripePriceList,
@@ -168,6 +169,28 @@ test("fee examples match the verified UK card table", () => {
       [20000, 100, 320, 420, 2.1, true],
     ],
   );
+});
+
+test("one order's bill on the home page adds up, and stops at the cap (DAN-287)", () => {
+  const reaches = (pence: number) => pence - feeExample(pence, FALLBACK_PRICING).totalPence;
+  assert.equal(reaches(500), 500 - 13 - 28);
+  assert.equal(reaches(2000), 1930);
+  assert.equal(reaches(10000), 10000 - 60 - 170);
+  assert.equal(feeExample(18000, FALLBACK_PRICING).danPence, 100);
+  assert.equal(feeExample(18000, FALLBACK_PRICING).danCapped, false);
+  assert.equal(feeExample(18100, FALLBACK_PRICING).danPence, 100);
+  assert.equal(feeExample(18100, FALLBACK_PRICING).danCapped, true);
+});
+
+test("the launch offer reads the same whole or in its two parts, and both go with it", () => {
+  const copy = pricingCopy(FALLBACK_PRICING);
+  assert.equal(copy.feePromoEn, `${copy.feePromoLineEn} ${copy.feePromoTermsEn}`);
+  assert.equal(copy.feePromoZh, `${copy.feePromoLineZh}${copy.feePromoTermsZh}`);
+  assert.match(copy.feePromoLineEn, /no Dan fee\.$/);
+  const over = pricingCopy({ ...FALLBACK_PRICING, promoDurationMonths: 0 });
+  for (const part of [over.feePromoEn, over.feePromoZh, over.feePromoLineEn, over.feePromoLineZh, over.feePromoTermsEn, over.feePromoTermsZh]) {
+    assert.equal(part, "");
+  }
 });
 
 test("parseStripePriceList reads lookup keys, product metadata and compare-at", () => {

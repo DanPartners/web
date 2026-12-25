@@ -79,9 +79,25 @@ html[lang="zh-Hant"] [data-l="en"] {
   display: none;
 }
 
+/* The other language, set small beside the first (Other, in l.tsx). */
+html:not([lang="zh-Hant"]) [data-o="en"],
+html[lang="zh-Hant"] [data-o="zh"] {
+  display: none;
+}
+
 [data-l="zh"],
 html[lang="zh-Hant"] body {
   font-family: var(--font-zh);
+}
+
+/* Beside English, Chinese is drawn in the device's own font: a page read in English need not fetch Dan's. */
+[data-o="zh"],
+html:not([lang="zh-Hant"]) .zh {
+  font-family: var(--font-dm-sans), "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+}
+
+[data-o="en"] {
+  font-family: var(--font-sans);
 }
 
 html[lang="zh-Hant"] body {
@@ -112,6 +128,11 @@ p {
 
 .on-ink :focus-visible {
   outline-color: var(--paper);
+}
+
+/* A slip of paper lying on ink or red is paper all the same. */
+.on-ink .paper :focus-visible {
+  outline-color: var(--ink);
 }
 
 @layer components {
@@ -237,6 +258,12 @@ p {
     transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
 
+  .btn-lg {
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    font-size: 1.125rem;
+  }
+
   .btn-sm {
     min-height: 2.75rem;
     padding: 0.25rem 1rem;
@@ -282,6 +309,17 @@ p {
     background: var(--color-card);
   }
 
+  /* On red or ink, for what is not the next step */
+  .btn-ghost {
+    border-color: rgb(255 255 255 / 0.5);
+    color: inherit;
+  }
+
+  .btn-ghost:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.1);
+  }
+
   .btn:active {
     transform: scale(0.97);
   }
@@ -314,6 +352,59 @@ p {
   }
 
   /* ---------- Surfaces ---------- */
+
+  /*
+   * A slip of paper (DAN-287, src/components/paper.tsx): cut square, torn at the
+   * foot like the product's tickets, leaning a little, in low sun from the right.
+   */
+  .paper {
+    position: relative;
+    transform: rotate(var(--lean, 0deg));
+    transform-origin: 50% 0;
+    color: var(--color-ink);
+  }
+
+  .paper::before,
+  .paper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(27 20 16);
+    pointer-events: none;
+  }
+
+  .paper::before {
+    opacity: 0.3;
+    filter: blur(22px);
+    transform: translate(-24px, 32px);
+  }
+
+  .paper::after {
+    opacity: 0.2;
+    filter: blur(5px);
+    transform: translate(-5px, 7px);
+  }
+
+  .paper__sheet {
+    --tooth: 1.125rem;
+    position: relative;
+    z-index: 1;
+    background: var(--color-card);
+  }
+
+  .paper[data-teeth="bottom"] > .paper__sheet {
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  }
+
+  .paper[data-teeth="both"] > .paper__sheet {
+    -webkit-mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+    mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+  }
 
   .card {
     border-radius: var(--radius-card);
@@ -438,9 +529,7 @@ p {
     top: 0;
     z-index: 40;
     border-bottom: 1px solid var(--color-line);
-    background: color-mix(in srgb, var(--color-bar) 88%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    backdrop-filter: saturate(1.4) blur(14px);
+    background: var(--color-bar);
   }
 
   @media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
@@ -451,16 +540,6 @@ p {
     .site-head--hidden {
       transform: translateY(-100%);
     }
-  }
-
-  .hero-trust {
-    display: grid;
-    gap: 0.35rem;
-    padding: 0;
-    list-style: none;
-    color: var(--color-ink-soft);
-    font-size: 0.875rem;
-    line-height: 1.5;
   }
 
   .faq {
@@ -720,50 +799,10 @@ p {
   }
 }
 
-/* The hero's head is short, so the demo under it is on the first screen. */
-.hero-head {
-  padding-block: 1.1rem 0;
-}
-
-.hero-head .display {
-  margin-top: 0.6rem;
-  font-size: clamp(1.34rem, 6.72vw, 2.875rem);
-  line-height: 1.12;
-}
-
-.hero-line {
-  margin-top: 0.35rem;
-}
-
-.hero-line .lead {
-  font-size: clamp(0.94rem, 4.35vw, 1.0625rem);
-  line-height: 1.45;
-}
-
-/* From 1020px the headline is one line */
-@media (min-width: 63.75rem) {
-  .hero-head {
-    padding-block: 1.75rem 0;
-  }
-
-  .hero-head .display {
-    font-size: min(3.7vw, 2.875rem);
-  }
-
-  /* Dan's line, and where Dan is today at the far end of the same row, so the demo is not pushed down. */
-  .hero-line {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-}
-
 /* ---------- Motion ----------
  * The settled state is the default. Every animation starts from a "before"
  * state set inside the no-preference query, so reduced motion (and no JS)
- * shows the finished page with nothing moving. The hero's demo leads; the
- * rest of the page only arrives.
+ * shows the finished page with nothing moving. The home page's demo leads.
  */
 @media (prefers-reduced-motion: no-preference) {
   .site-menu[open] .site-menu__panel {
@@ -774,18 +813,6 @@ p {
     from {
       opacity: 0;
       transform: translateY(-6px);
-    }
-  }
-
-  .hero-in {
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--d, 0) * 90ms);
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
     }
   }
 

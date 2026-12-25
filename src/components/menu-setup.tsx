@@ -3,25 +3,11 @@ import Link from "next/link";
 import { L } from "@/components/l";
 import { SendMenu } from "@/components/send-menu";
 import { SectionHead, deepSection, wrap } from "@/components/site-frame";
+import { setupPoints } from "@/lib/setup-points";
 
 /* DRAFT Chinese, as on the home page: formal written Chinese, to be checked before launch. */
 
-/** The three things Dan does to get a shop started. The home page's contact band lists them too (DAN-151). */
-export const setupPoints: { en: string; zh: string }[] = [
-  {
-    en: "The online menu, built from the one you send.",
-    zh: "根據你提供的餐牌建立網上餐牌。",
-  },
-  {
-    en: "Pictures of your items, made with AI.",
-    zh: "以 AI 為你的項目製作圖片。",
-  },
-  {
-    en: "QR codes and payments, ready for the shop.",
-    zh: "二維碼及付款，為店舖準備就緒。",
-  },
-];
-
+/** What Dan does to get a shop started, on How it works. The home page shows the same three points beside their own demo. */
 export function MenuSetup() {
   return (
     <section id="setup" className={deepSection}>

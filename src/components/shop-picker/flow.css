@@ -1,0 +1,736 @@
+/* ---- The demo's stage (flow.tsx) ----
+   What the phone and the board look like is in counter-demo.css (class `dc`).
+   What is here is where they stand, the shop's tablet, the slip on its way,
+   and what only some of the shops have: a menu without photos, the call from
+   the table, and the floor plan. Sizes inside a device are in that device's own
+   points, and the device scales them. A rule that changes one of those looks
+   names `.dc .sc` first, so it wins in any order. */
+
+.sc {
+  position: absolute;
+  inset: 0;
+}
+
+/* On a phone's width the tablet comes up from under the demo's foot, and the page's ground hides it until then. */
+.sc[data-layout="compact"] {
+  clip-path: inset(-60px -60px 0);
+}
+
+.sc-name {
+  position: absolute;
+  color: #fff;
+  font: 600 17px/24px var(--dc-font);
+  text-align: center;
+}
+
+.sc[data-layout="compact"] .sc-name {
+  display: none;
+}
+
+.sc-phone,
+.sc-tablet {
+  position: absolute;
+}
+
+/* The low sun of Dan's pictures: shadows fall down and to the left. */
+.sc-phone {
+  z-index: 10;
+}
+
+.sc-phone .ss-phone {
+  box-shadow:
+    -14px 20px 26px -10px rgba(45, 6, 2, 0.5),
+    -40px 56px 60px -30px rgba(45, 6, 2, 0.55);
+}
+
+.sc-tablet {
+  z-index: 5;
+}
+
+.sc[data-layout="compact"] .sc-phone {
+  z-index: 5;
+}
+
+.sc[data-layout="compact"] .sc-tablet {
+  z-index: 10;
+  transform: translateY(345px);
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0.75, 0.4);
+}
+
+.sc[data-layout="compact"]:is([data-slip="lifted"], [data-slip="flying"], [data-slip="shop"]) .sc-tablet {
+  transform: none;
+  transition: transform 0.62s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+/* What was ordered, put down in front of the phone once it is ready */
+.sc-dish {
+  position: absolute;
+  z-index: 20;
+  bottom: -4px;
+  left: 148px;
+  width: auto;
+  height: 238px;
+  max-width: none;
+  filter: drop-shadow(-12px 12px 9px rgb(60 8 4 / 0.42));
+  opacity: 0;
+  transform: translate(-50%, 26px);
+  transition:
+    transform 0.25s ease-in,
+    opacity 0.2s ease-in;
+}
+
+.sc-dish[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) 0.5s,
+    opacity 0.25s ease 0.5s;
+}
+
+/* A wide dish is as wide as the phone, a tall one stands. */
+.sc-dish[src*="takoyaki"] {
+  height: 164px;
+}
+
+.sc-dish[src*="flat-white"] {
+  height: 176px;
+}
+
+/* ---- The shop's small tablet ---- */
+.tb {
+  box-sizing: border-box;
+  border-radius: 30px;
+  background: #151412;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+    -12px 18px 24px -10px rgba(45, 6, 2, 0.45),
+    -34px 46px 54px -28px rgba(45, 6, 2, 0.5);
+}
+
+.sc[data-layout="compact"] .tb {
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+    0 -14px 30px -10px rgba(45, 6, 2, 0.45);
+}
+
+.tb__screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f4efe4;
+  isolation: isolate;
+}
+
+.tb__page {
+  transform-origin: 0 0;
+}
+
+/* ---- The slip on its way (flow.tsx, SlipOnItsWay) ---- */
+.fly__slip {
+  position: relative;
+}
+
+.fly__side {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: 50% 50%;
+}
+
+.fly__side > div {
+  transform-origin: 0 0;
+}
+
+.fly__bill {
+  filter: drop-shadow(-3px 5px 5px rgba(45, 6, 2, 0.28));
+}
+
+/* Its other side stays unseen until it has turned halfway. */
+.fly__ticket {
+  opacity: 0;
+}
+
+/* It is stamped already: the stamp does not come down again. */
+.dc .fly .dc-stamp {
+  animation: none;
+}
+
+/* The kit's own small lift is the arc's; the turn takes its place. */
+.dc .fly[data-go] .ss-fly__lift {
+  animation: none;
+}
+
+.fly[data-go] .fly__slip:not([data-to="table"]) .fly__bill {
+  animation: fly-away var(--flight) linear both;
+}
+
+.fly[data-go] .fly__ticket {
+  animation: fly-over var(--flight) linear both;
+}
+
+.fly[data-go] [data-to="table"] {
+  animation: fly-in var(--flight) linear both;
+}
+
+@keyframes fly-away {
+  0% { transform: perspective(900px) rotateY(0); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  46% { transform: perspective(900px) rotateY(90deg); opacity: 1; }
+  46.1%, 100% { transform: perspective(900px) rotateY(90deg); opacity: 0; }
+}
+
+@keyframes fly-over {
+  0%, 46% { transform: perspective(900px) rotateY(-90deg); opacity: 0; }
+  46.1% { transform: perspective(900px) rotateY(-90deg); opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.5, 0.3, 1); }
+  92%, 100% { transform: perspective(900px) rotateY(0); opacity: 1; }
+}
+
+/* A table's slip settles into its table and is gone as the table turns red. */
+@keyframes fly-in {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* The slip has left the phone: what is under it goes down with the sheet. */
+.op-slip[data-away] {
+  visibility: hidden;
+}
+
+/* One dish on the bill: the sheet is only as tall as what is on it, and the
+   stamp comes down beside the dish's name */
+.dc .sc .op-sheet,
+.dc .sc .op-sheet__paper {
+  height: auto;
+}
+
+.dc .sc .op-sheet__paper {
+  padding-bottom: 46px;
+}
+
+.dc .sc .dc-stamp {
+  top: 58%;
+  left: 55%;
+}
+
+/* The next category, coming into view under a short first one */
+.sp-next {
+  margin-top: 36px;
+}
+
+/* A menu without photos: rows on one card */
+.sp-rows {
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--op-card);
+  box-shadow: var(--op-card-shadow);
+  list-style: none;
+}
+
+.sp-rows li {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.sp-rows li + li {
+  border-top: 1px solid rgba(27, 25, 22, 0.07);
+}
+
+.sp-row__no {
+  width: 22px;
+  flex: none;
+  color: var(--op-shop-ink);
+}
+
+.sp-row__no,
+.sp-rows b {
+  font: 600 17px/1.35 var(--dc-display);
+  letter-spacing: -0.01em;
+}
+
+.sp-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sp-row__text > span {
+  color: var(--op-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Two lines at most, as on the ordering site: the − 1 + takes room from the
+   words when it comes, and the row keeps its height */
+.sp-row__text > .sp-row__says {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.dc .sc .sp-row__text > .op-dish__mark {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.sp-row__end {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* The + that becomes − 1 + once the dish is in the order */
+.sp-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 16px/1 var(--dc-display);
+}
+
+.sp-qty > :not(.op-plus) {
+  display: none;
+}
+
+.sp-qty[data-on] > * {
+  display: grid;
+  place-items: center;
+}
+
+.sp-qty__less {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--op-ink);
+  color: #fff;
+  font-size: 20px;
+}
+
+.dc .sc .sp-qty[data-on] .op-plus {
+  width: 40px;
+  height: 40px;
+}
+
+/* Call staff: the button beside the bill, what it has heard back, and the
+   sheet of choices */
+.dc .sc .sp-pro {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-callbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--op-card);
+  box-shadow: inset 0 0 0 1px rgba(27, 25, 22, 0.16);
+  font: 600 16px/1 var(--dc-display);
+  white-space: nowrap;
+}
+
+.sp-said {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.sp-said i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c98a1b;
+}
+
+/* Green is seen to */
+.sp-said[data-seen] {
+  color: var(--op-ok);
+}
+
+/* In reach at the foot, up beside the bill while it peeks, and away while it is
+   open: it comes back once the bill has gone down */
+.sp-dock {
+  position: absolute;
+  bottom: 34px;
+  left: 12px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1),
+    opacity 0.25s ease 0.3s;
+}
+
+.sp-dock[data-at="bill"] {
+  transform: translateY(-86px);
+}
+
+.sp-dock[data-at="away"] {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+/* What the phone has heard back rises over the button once the choices have gone */
+.sp-heard {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sp-heard[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s,
+    opacity 0.25s ease 0.3s;
+}
+
+.sp-dock .sp-said {
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--op-card);
+}
+
+.sp-dock .sp-said,
+.sp-dock .sp-callbtn {
+  box-shadow:
+    0 0 0 1px rgba(27, 25, 22, 0.05),
+    0 16px 32px -12px rgba(74, 52, 28, 0.3),
+    0 4px 10px -4px rgba(27, 25, 22, 0.12);
+}
+
+.sp-call {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 22px 20px 40px;
+  border-radius: 16px 16px 0 0;
+  background: var(--op-card);
+  transform: translateY(105%);
+  transition: transform 0.42s cubic-bezier(0.5, 0, 0.75, 0.3) 0.12s;
+}
+
+.sp-call[data-open] {
+  transform: none;
+}
+
+.sp-call__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sp-call__title {
+  font: 600 21px/1.25 var(--dc-display);
+  letter-spacing: -0.015em;
+}
+
+.sp-call p {
+  margin: 1px 0 0;
+  color: var(--op-soft);
+  font-size: 15px;
+}
+
+.sp-call ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-call li {
+  display: grid;
+  min-height: 72px;
+  place-items: center;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--op-tint);
+  font: 600 17px/1.25 var(--dc-display);
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.sp-call li[data-on] {
+  background: rgba(27, 25, 22, 0.17);
+}
+
+.sp-call__bill {
+  display: grid;
+  height: 54px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--shop);
+  color: #fff;
+  font: 600 18px/1 var(--dc-display);
+}
+
+.sp-call__bill + p {
+  margin-top: 8px;
+}
+
+/* ---- The restaurant's floor plan (floor.tsx) ----
+   Free is a soft tint, in use is ink, and red has something still to pay. */
+.dc .sc .fp .ss-collapse {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fp-calls-gap {
+  padding-bottom: 12px;
+}
+
+.fp-calls {
+  padding: 12px 12px 12px 16px;
+  border-radius: 14px;
+  background: #f7e4dd;
+}
+
+.fp-calls__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #8f2a20;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.fp-calls p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 0;
+  font-size: 16px;
+}
+
+.fp-calls p > b {
+  font-weight: 600;
+}
+
+.fp-seen {
+  display: inline-grid;
+  height: 40px;
+  margin-left: auto;
+  place-items: center;
+  padding: 0 20px;
+  border-radius: 11px;
+  background: var(--ss-surface);
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fp-card {
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--ss-surface);
+  box-shadow: 0 1px 2px rgba(74, 52, 28, 0.05), 0 10px 24px -14px rgba(74, 52, 28, 0.2);
+}
+
+.dc .sc .fp-filter {
+  width: fit-content;
+  margin-bottom: 14px;
+}
+
+.dc .sc .fp-filter .ss-seg__option {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fp-room {
+  position: relative;
+}
+
+.fp-table,
+.fp-kitchen {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.fp-kitchen {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+  color: var(--ss-text);
+  font-size: 14px;
+}
+
+.fp-table {
+  box-sizing: border-box;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--ss-ink-2);
+  color: var(--ss-text);
+  font-size: 13px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.fp-table[data-round] {
+  border-radius: 999px;
+}
+
+.fp-table b {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.fp-table[data-state="busy"] {
+  background: var(--ss-text-strong);
+  color: var(--ss-surface);
+}
+
+.fp-table[data-state="pay"] {
+  background: var(--ss-accent);
+  color: #fff;
+}
+
+/* The story's table has nothing to say until its order is in */
+.fp-table__says {
+  display: grid;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.15s ease;
+}
+
+.fp-table__says[data-on] {
+  max-height: 32px;
+  opacity: 1;
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease 0.2s;
+}
+
+.fp-badge {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--ss-accent);
+  box-shadow: 0 0 0 2.5px var(--ss-surface);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.2s ease,
+    opacity 0.15s ease;
+}
+
+.fp-badge[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.15s ease;
+}
+
+/* Orders to collect, under the room */
+.fp-collect {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 2px 8px;
+  color: var(--ss-text);
+  font-size: 14px;
+}
+
+.fp-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fp-card li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 9px 14px 10px;
+  border-radius: 10px;
+  background: var(--ss-ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.fp-card li > b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.fp-card li > :nth-child(2) {
+  font-size: 16px;
+}
+
+.fp-card li > :last-child {
+  grid-column: 1 / -1;
+  color: var(--ss-text);
+  font-size: 14px;
+}
+
+/* What is going on now, along the foot of the page */
+.fp-live {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 46px;
+  margin: 0;
+  padding: 0 18px;
+  background: #faf6ee;
+  box-shadow: 0 -6px 16px -10px rgba(74, 52, 28, 0.25);
+  color: var(--ss-text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fp-live__on {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ss-success-text);
+  font-weight: 600;
+}
+
+.fp-live__on i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ss-success);
+  animation: op-live 2s ease-in-out infinite;
+}

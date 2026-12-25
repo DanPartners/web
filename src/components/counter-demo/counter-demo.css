@@ -1,13 +1,12 @@
 /*
- * The frame is the column the demo sits in. The stage keeps a gutter of its
- * own for shadows, and the host is drawn out by exactly that gutter, so the
- * demo's own edges sit on the column's edges at any scale:
- *   wide     940px and up   a 40px gutter each side of 1160
- *   compact  under 940      a 12px gutter each side of 366, and from 560
- *                           up no wider than a phone's column, centred
+ * The frame is the column the demo sits in, and the stage fills it. Its shadows
+ * fall outside it, on the page's own ground.
+ *   wide     560px and up   640 x 668
+ *   compact  under 560      390 x 644
  */
 .dc-frame {
   container: dc / inline-size;
+  margin: 0;
 }
 
 .dc-host {
@@ -15,30 +14,22 @@
   /* The ordering site's face for what is read at a glance: names, prices, totals */
   --dc-display: var(--font-bricolage, 'Bricolage Grotesque'), var(--font-dm-sans, 'DM Sans'), system-ui, sans-serif;
   position: relative;
-  margin-inline: calc(-12 / 366 * 100%);
 }
 
 /* The stage's size, held until it is measured and its faces have loaded */
 .dc-hold {
-  aspect-ratio: 390 / 592;
+  aspect-ratio: 390 / 644;
 }
 
 @container dc (min-width: 560px) {
-  .dc-host {
-    max-width: 480px;
-    margin-inline: auto;
+  .dc-hold {
+    aspect-ratio: 640 / 668;
   }
 }
 
-@container dc (min-width: 940px) {
-  .dc-host {
-    max-width: none;
-    margin-inline: calc(-40 / 1160 * 100%);
-  }
-
-  .dc-hold {
-    aspect-ratio: 1240 / 620;
-  }
+/* The page goes on under this stage, so its shadows are not cut at its edge */
+.dc .ss-stage {
+  overflow: visible;
 }
 
 /* One glyph in each face and weight the demo uses, so they load before it mounts */
@@ -118,285 +109,253 @@
     color: var(--ss-text-strong);
   }
 
-  /* ---- The shop's orders board ---- */
+  /* ---- The shop's orders board, in the dashboard's own points (390 wide), as
+     it is on a small tablet: tabs, and one ticket under the other ---- */
 
-  /* The phone covers the sidebar: what is on it ends under the phone's edge */
-  .dc-side {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    gap: 2px;
-    width: 220px;
-    padding: 56px 30px 0 12px;
-    background: #ede7da;
-  }
-
-  .dc-nav {
-    display: flex;
-    align-items: center;
-    height: 32px;
+  .bd,
+  .fp {
+    position: relative;
+    height: 100%;
     padding: 0 12px;
-    border-radius: var(--ss-radius-sm);
-  }
-
-  .dc-nav[data-on] {
-    background: var(--dc-paper);
-  }
-
-  .dc-main {
-    flex: 1;
-    min-width: 0;
-    padding: 0 24px;
-  }
-
-  .dc-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 58px;
-  }
-
-  .dc-title {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    background: var(--ss-canvas);
+    color: var(--ss-text-strong);
+    font: 15px/1.375 var(--ss-font);
   }
 
   /* The other language, beside the first */
-  .dc-title i,
-  .dc-col__label i,
-  .dc-card__dish i {
+  .bd-head i,
+  .bd-ticket li i {
     font-style: normal;
     font-weight: 400;
     letter-spacing: 0;
     color: var(--ss-text);
   }
 
-  .dc-title i {
-    margin-left: 4px;
-    font-size: 15px;
+  .bd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
   }
 
-  .dc-view {
-    width: 136px;
+  .bd-head b {
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 
-  /* Where an order is, as a dot in its column's colour: on the column and on
-     every ticket in it */
-  [data-tone='new'] { --tone: var(--dc-new); }
-  [data-tone='prep'] { --tone: var(--dc-prep); }
-  [data-tone='ready'] { --tone: var(--dc-ready); }
+  .bd-head i {
+    margin-left: 5px;
+    font-size: 16px;
+  }
 
-  .dc-dot {
+  .bd-view .ss-seg__option {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+
+  .bd-tabs {
+    margin-bottom: 14px;
+  }
+
+  .bd-tabs .ss-seg__option {
+    height: 44px;
+    padding: 0;
+  }
+
+  .bd-tab {
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  .bd-tab > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Where an order is, as a dot in its tab's colour: on the tab and on every ticket in it */
+  [data-tab='new'] { --tone: var(--dc-new); }
+  [data-tab='prep'] { --tone: var(--dc-prep); }
+  [data-tab='ready'] { --tone: var(--dc-ready); }
+  [data-tab='done'] { --tone: #8f897d; }
+
+  .bd-dot {
     flex: none;
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: var(--tone);
     transition: background-color 0.3s ease;
   }
 
-  .dc-col__head {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 3px 9px;
+  .bd-tab .bd-dot {
+    width: 7px;
+    height: 7px;
   }
 
-  .dc-col__label {
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .bd-list {
+    position: relative;
   }
 
-  .dc-col__label i {
-    margin-left: 1px;
-    font-size: 12.5px;
-  }
-
-  .dc-col__count {
-    margin-left: auto;
-    font-size: 12.5px;
-    color: var(--ss-text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .dc-col {
-    min-width: 0;
-  }
-
-  .dc-col__list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* A card in an opening slot is as wide as its column, not as its longest line */
-  .dc-col .ss-collapse {
+  .bd-list .ss-collapse {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dc-col__list > .dc-slip {
-    margin-bottom: 12px;
-  }
-
-  /* The story's card carries its own gap, so the space it opens includes it */
-  .dc-gap {
-    padding-bottom: 12px;
-  }
-
-  .dc-gap[data-hidden] {
+  /* The place the slip comes down on: as tall as its ticket, and empty until it lands */
+  .bd-gap {
+    padding-bottom: 14px;
     visibility: hidden;
   }
 
-  /* An order opens its space first and is then simply there */
-  .ss-collapse[data-reveal='drop'][data-open] {
-    transition: grid-template-rows 0.5s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.18s ease 0.36s;
+  .bd-story {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    opacity: 0;
+  }
+
+  .bd-story[data-on] {
+    opacity: 1;
+  }
+
+  /* The orders that share its tab. The others wait where they are, unseen. */
+  .bd-rest {
+    display: grid;
+  }
+
+  .bd-rest > div {
+    display: grid;
+    grid-area: 1 / 1;
+    align-content: start;
+    gap: 14px;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+
+  .bd-rest > [data-on] {
+    opacity: 1;
+    transition: opacity 0.3s ease 0.14s;
   }
 
   /* A slip of paper: a card's corners at the top, a torn foot, no line, and a
      soft shadow that follows it */
-  .dc-slip {
-    filter: drop-shadow(0 1px 1px rgba(74, 52, 28, 0.06)) drop-shadow(0 8px 11px rgba(74, 52, 28, 0.09));
-    will-change: transform;
+  .bd-slip {
+    filter: drop-shadow(0 1px 1px rgba(74, 52, 28, 0.06)) drop-shadow(0 10px 14px rgba(74, 52, 28, 0.1));
   }
 
-  .dc-card {
-    --tooth: 8px;
-    padding: 12px 12px 18px;
-    border-radius: 12px 12px 0 0;
+  .bd-ticket {
+    --tooth: 14px;
+    padding: 16px 16px 25px;
+    border-radius: 16px 16px 0 0;
     background: var(--dc-paper);
     -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
     mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
   }
 
-  .dc-card__top {
+  .bd-ticket__top {
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-height: 24px;
+    gap: 10px;
+    min-height: 32px;
   }
 
-  .dc-card__no {
-    font-size: 19px;
+  .bd-ticket__no {
+    font-size: 27px;
     font-weight: 600;
     letter-spacing: -0.025em;
-    line-height: 1.2;
+    line-height: 1.15;
     font-variant-numeric: tabular-nums;
   }
 
   /* Green is paid */
-  .dc-paid {
-    height: 18px;
-    padding: 0 6px;
-    border-radius: 5px;
+  .bd-paid {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 14px;
     font-weight: 600;
   }
 
-  .dc-card__top > :last-child {
+  .bd-ticket__at {
     margin-left: auto;
-  }
-
-  .dc-card__age {
-    font-size: 10.5px;
-    letter-spacing: -0.01em;
+    font-size: 14px;
     color: var(--ss-text);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .dc-card__meta {
+  .bd-ticket__kind {
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-height: 17px;
-    margin-top: 2px;
-    font-size: 11.5px;
+    gap: 7px;
+    margin-top: 4px;
+    font-size: 14px;
     color: var(--ss-text);
   }
 
-  .dc-card__meta .dc-dot {
-    width: 7px;
-    height: 7px;
-  }
-
-  .dc-card__lines {
+  .bd-ticket ul {
     display: grid;
-    gap: 5px;
-    margin-top: 9px;
+    gap: 7px;
+    margin: 13px 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* Each item: its number, its name, how many */
-  .dc-card__line {
+  /* Each item: its number, its names, how many */
+  .bd-ticket li {
     display: grid;
-    grid-template-columns: 14px minmax(0, 1fr) auto;
-    gap: 4px;
-    font-size: 12.5px;
-    line-height: 16px;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 6px;
+    font-size: 15.5px;
   }
 
-  .dc-card__item {
+  .bd-ticket li > b {
     color: var(--ss-accent);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
 
-  .dc-card__dish {
-    min-width: 0;
+  .bd-ticket li > span:nth-child(2) {
     font-weight: 500;
   }
 
-  .dc-card__dish i {
+  .bd-ticket li i {
     display: inline-block;
-    margin-left: 1px;
-    font-size: 11.5px;
-    line-height: 15px;
+    margin-left: 2px;
+    font-size: 14.5px;
   }
 
-  .dc-card__qty {
+  .bd-ticket li > :last-child {
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Filler keeps the pitch of the words it stands for */
-  .dc-card__line[data-filler] {
-    align-items: center;
-  }
-
-  .dc-card__line[data-filler] > :nth-child(2) {
-    max-width: 100%;
-  }
-
-  .dc-card__line[data-filler] > :last-child {
-    justify-self: end;
   }
 
   /* One row: the total, and the step the order waits for */
-  .dc-card__foot {
+  .bd-ticket__foot {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-top: 11px;
-  }
-
-  .dc-amount {
-    font-size: 15px;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 19px;
     font-weight: 600;
     letter-spacing: -0.02em;
-    line-height: 1.3;
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
 
-  .dc-step {
-    flex: 1;
-    min-width: 0;
-    min-height: 32px;
+  .bd-step {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
+    font-size: 16px;
     font-weight: 600;
-  }
-
-  .dc-step--quiet {
-    border-radius: var(--ss-radius-sm);
-    background: var(--ss-ink-2);
+    letter-spacing: 0;
   }
 
   /* ---- The customer's phone ---- */

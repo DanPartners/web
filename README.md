@@ -26,39 +26,60 @@ npm test
 
 ## Pages
 
-The home page is a summary: 7.6 phone screens long, where it was 19.1 before DAN-151. Each part ends with a link to the page that has the detail:
+The home page is a summary, about 11 phone screens long. Each part ends with a link to the page that has the detail:
 
-| Home part | Detail page |
-| --- | --- |
-| Hero: the headline, the demo by kind of shop, the fee | |
-| How it works: the four steps, titles only (`<OrderFlow summary />`) | `/how-it-works/` |
-| Six feature cards (`homeHighlights` in `src/lib/site-pages.ts`) | `/features/` |
-| Pricing: the three fee cards and the launch offer (`<FeeBreakdown summary />`) | `/pricing/` |
-| Your business: a link for each kind of shop | the business pages |
-| Contact and Get started, with what we set up beside them | `/contact/`, `/join/` |
+| Home part | Drawn as | Code | Detail page |
+| --- | --- | --- | --- |
+| Dan's line, the food, and the demo by kind of shop (`#top`) | An order slip on red | `src/components/shop-picker` | the live demos |
+| The kitchen (`#how`) | One order on the ticket rail, printed three ways | `kitchen.tsx` | `/how-it-works/` |
+| The price (`#pricing`) | The bill for one order, which the visitor sets | `bill.tsx`, `your-slip.tsx` | `/pricing/` |
+| What Dan does (`#features`) | A folded takeaway menu, with the launch offer as its coupon | `menu-list.tsx` | `/features/` |
+| Kinds of shop (`#business`) | Food from side to side | `kinds.tsx` | the business pages |
+| Questions (`#faq`) | A list on the dashes of a bill | `questions.tsx` | `/pricing/` |
+| Contact and Get started (`#contact`) | A paper menu that becomes an ordering page | `menu-show.tsx` | `/contact/`, `/join/` |
+
+The parts are in `src/components/home`, with their styles in `home.css` there. See [The home page's look](#the-home-pages-look).
 
 - **`/how-it-works/`** (`src/app/how-it-works/page.tsx`) has the use cases, the four steps in full, Eat-in and counters, Payments and tills, and Getting started.
 - **`/pricing/`** (`src/app/pricing/page.tsx`) has the fee cards, the worked examples with Stripe's fee, the launch offer, card fees, and Dan Basic beside Dan Pro (`#plans`).
 - **`/features/`** also holds a short Dan MCP block (`#mcp`), which links to what the AI can and cannot do on `/features/ai-assistant/`.
 - The copy moved as it was. Nothing new is claimed.
 
-**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the six home cards, the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. **Get started** is its one filled button, on every page, and opens `/join/`; Log in is a plain link (DAN-222).
+**The page list** is in `src/lib/site-pages.ts`: the header's links (`headerNav`), the sitemap's paths (`sitePaths()`), and the old home anchors that moved (`movedHomeAnchors`). The header reads How it works, Features, Pricing, Your business (the home's `#business`), Contact, and marks the page you are on with `aria-current`. **Get started** is its one filled button, on every page, and opens `/join/`; Log in is a plain link (DAN-222).
 
-**On a phone or a tablet** (under 1024px) the five links are in a menu, `src/components/site-menu.tsx`. It is a `<details>`, so it opens before the page's code has arrived. Escape, a link, a tap anywhere else, or leaving it with the keyboard closes it. Under 640px Log in moves into the menu, and the language switch is one button that says the other language. The header stays one row, 64px tall, from 320px up in both languages: the demo on the first screen depends on it, so measure again after adding anything. On a phone it hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on or its menu is open.
+**On a phone or a tablet** (under 1024px) the five links are in a menu, `src/components/site-menu.tsx`. It is a `<details>`, so it opens before the page's code has arrived. Escape, a link, a tap anywhere else, or leaving it with the keyboard closes it. Under 640px Log in moves into the menu, and the language switch is one button that says the other language. The header stays one row, 64px tall, from 320px up in both languages: measure again after adding anything. On a phone it hides while the visitor scrolls down and returns on scroll up, unless reduced motion is on or its menu is open.
 
 **A wrong address** shows `src/app/not-found.tsx`: the site's own frame, in both languages, with a 404. It links to the home page, Pricing and the demo shop, and tells a customer to ask the shop for its link.
 
 **Old links still work.** A link to a home part that moved, such as `/#eat-in` or `/#mcp`, is sent on to its new place (`/how-it-works/#eat-in`, `/features/#mcp`) by a one-line script in the home page. `/#how`, `/#features`, `/#pricing`, `/#business` and `/#contact` still land on the home summary.
 
-**Feature cards pre-load on intent.** The cards link with `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to a card, not as soon as it scrolls into view, because each feature page carries a large screenshot.
+**Links to features pre-load on intent.** They use `IntentLink` (`src/components/intent-link.tsx`): the feature page is fetched when a visitor hovers, touches or tabs to its link, not as soon as it scrolls into view, because each feature page carries a large screenshot.
 
-`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, that the six home cards are real features, that every page says no shop uses Dan yet, that the pages which ask for a menu say where to send it, that a wrong address has its page, and that `<html>` says it scrolls softly, so that a link to another page opens it at its top.
+`src/lib/site-pages.test.ts` checks that each header page exists and is in the sitemap, that Get started and the privacy links lead to pages that are there, that each moved anchor's new page has that id, that each part that stays on the home page is on it once, that the home page's pictures are in the repo and it says how they are made, that the launch offer is never there without its terms, that every page says no shop uses Dan yet, that the pages which ask for a menu say where to send it, that a wrong address has its page, and that `<html>` says it scrolls softly, so that a link to another page opens it at its top.
+
+## The home page's look
+
+The home page is made of what a shop has in its hands (DAN-287): an order slip, the kitchen's ticket rail, a bill, a folded menu, food, and a QR card. It is the look of Dan's posts (DAN-192), so the two read as one brand. Three rules keep it so:
+
+- **Each part is drawn as the thing it is about.** No row of matching cards, no icon tiles, no small label over a heading, and nothing slides in as the page is read. A new part needs a thing of its own.
+- **The colours, type and corners are the brand's** (`src/app/globals.css`). Paper is `src/components/paper.tsx`: torn teeth, a small lean, and a low sun from the right, so every shadow falls down and to the left.
+- **The other pages are still in the look before it.** They share the header, the footer, the buttons and the paper colours.
+
+**Pictures.** `public/food` has food from the demo shops' own pictures, cut out or cropped, and `public/paper` the receipt paper of Dan's posts. All were made with AI, and the page says so under the kinds of shop: keep that line while any of them is shown. They have no words in them and are hidden from screen readers, because the words beside them say what they show.
+
+**The bill** (`your-slip.tsx`) works out one order with `feeExample` in `src/lib/pricing.ts`, the same sum as the Pricing page's examples. It opens at £20.
+
+**The menu** (`menu-list.tsx`) is `featureGroups` in `src/lib/features.ts`, numbered through. A new feature is on it by itself. Its coupon is the launch offer, always with its terms, and goes when the offer does.
+
+**Both languages on one page.** `<L>` shows the language that is being read. `<Other>` shows the other one, small beside it, as an order slip does; it repeats, so screen readers skip it. In English that Chinese is drawn by the device's own font (`.zh`, `[data-o]` in `globals.css`), so an English visitor still downloads only the small first font file.
 
 ## The demo
 
-The home page opens with one demo, straight under the headline and Dan's line (DAN-203). Dan's line, "One slip, from their phone to your shop." / 一張單，由顧客手機直達店舖。, is used word for word in both languages. The visitor picks stall, takeaway, cafe or restaurant (`src/components/shop-picker`), and that shop's story plays: a customer adds an item on the shop's ordering page, opens the paper bill and pays, the bill is stamped PAID, and the order lands on the shop's orders board, where staff accept it and mark it ready. A restaurant is Elm & Co, on Dan Pro, beside its floor plan in place of the orders board (DAN-229): the order is sent from the table, to pay at the counter, and the table turns red with its total; then the guest calls staff, and staff tap Seen. The end is held for a moment, then the story starts again. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. A caption for screen readers tells the same story in words.
+The home page has two StageShow stories. The first opens it: Dan's line, "One slip, from their phone to your shop." / 一張單，由顧客手機直達店舖。, word for word in both languages, on an order slip, and beside it the demo. The visitor picks stall, takeaway, cafe or restaurant (`src/components/shop-picker`), and that shop's story plays: a customer adds an item on the shop's ordering page, opens the paper bill and pays, the bill is stamped PAID, and that same slip lifts off the phone, turns over and comes down on the shop's tablet as its ticket, where staff accept it and mark it ready. A restaurant is Elm & Co, on Dan Pro, with its floor plan on the tablet (DAN-229): the order is sent from the table, to pay at the counter, and the table turns red with its total; then the guest calls staff, and staff tap Seen. The end is held for a moment, then the story starts again. Four lines under it say what each step is, and mark the one that plays. It is React in the page, not a video, and it only runs while it is on screen. With reduced motion it shows one still frame. A caption for screen readers tells the same story in words.
 
-A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picker.ts`), so there is a demo to see on landing. The button and the QR code open the live demo of the shop that is drawn, and the dashboard button opens the orders board, or for a restaurant Elm & Co's floor plan (`site.floorDemoUrl`). The codes are drawn on the server (`src/lib/qr.ts`, npm `qrcode`), and only a computer shows them.
+The second is beside "Send us your menu" (`src/components/home/menu-show.tsx`): a stall's paper menu is ticked off line by line as its items come up on the shop's ordering page, then their pictures, then the shop's QR card.
+
+A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picker.ts`), so there is a demo to see on landing. The button and the QR code open the live demo of the shop that is drawn, and the dashboard link opens the orders board, or for a restaurant Elm & Co's floor plan (`site.floorDemoUrl`). The codes are drawn on the server (`src/lib/qr.ts`, npm `qrcode`), and only a computer shows them. The food beside the slip is that shop's own. Elm & Co's menu has no pictures, so its table's QR card stands there.
 
 | Kind of shop | Live demo |
 | --- | --- |
@@ -67,15 +88,15 @@ A takeaway is picked when the page opens (`firstShopType` in `src/lib/shop-picke
 | Cafe | Mill Lane Café (`order.dan.partners/mill-lane`) |
 | Restaurant | Elm & Co (`order.dan.partners/elm-and-co`), which is drawn and marked as the Dan Pro restaurant, and The Oak Room (`order.dan.partners/the-oak-room`) on Dan Basic |
 
-The copy and the links live in `src/lib/shop-picker.ts`.
+The copy, the links, the food and the orders already on the board live in `src/lib/shop-picker.ts`. The orders are items from that shop's demo menu, added up by the code.
 
-The phone speaks the page's language (DAN-231). Dan's own words on it are in `src/lib/phone-words.ts`, each the ordering site's word for the same thing, and a shop's names are shown with the page's language first, as the ordering site shows them. A dish's description and a shop's address are the shop's own words and are shown as the demo shop has them. Switching the language starts the story again. The orders board and the floor plan beside the phone are drawn as before.
+The phone speaks the page's language (DAN-231). Dan's own words on it are in `src/lib/phone-words.ts`, each the ordering site's word for the same thing, and a shop's names are shown with the page's language first, as the ordering site shows them. A dish's description and a shop's address are the shop's own words and are shown as the demo shop has them. Switching the language starts the story again. The orders board and the floor plan on the tablet are drawn in English, with the Chinese name beside each heading and item.
 
-It has two designs and picks one from the width of its column: wide from 940px (the phone over the orders board, or the floor plan) and compact below (the phone alone, and for a restaurant a small card of its floor plan under it), shown centred and no wider than 480px from 560px. `flow.tsx` is the story, and `floor.tsx` the floor plan. What the phone and the board look like is in `src/components/counter-demo` (`parts.tsx` and `counter-demo.css`), so when the apps change, the drawing is changed once. The phone is drawn after the real ordering site (DanPartners/order), and the board and the floor plan after the real dashboard (DanPartners/dashboard), in the look of 22 Dec 2026 (DAN-191). The stage's gutter is drawn out past the column in `.dc-host` (`counter-demo.css`), and `.sp-demo` in `shop-picker.css` keeps the wide design from starting before the page's wide padding, at 1020px.
+It has two designs and picks one from the width of its column: wide from 560px (the phone in front of the tablet) and compact below (the phone, and the tablet comes up in front of it when the slip arrives). `flow.tsx` is the story, `tablet.tsx` the tablet and its orders board, and `floor.tsx` the floor plan. What the phone and the board look like is in `src/components/counter-demo` (`parts.tsx` and `counter-demo.css`), so when the apps change, the drawing is changed once. The phone is drawn after the real ordering site (DanPartners/order), and the board and the floor plan after the real dashboard (DanPartners/dashboard) as it is under 768px, where New, Preparing, Ready and Completed are tabs.
 
-**The demo is on the first screen.** The headline is kept short for that, and `.sp-demo` draws the demo smaller on a short screen, down to a size that still reads. It is whole at 390 by 844, 768 by 1024, and from 1440 by 790 up. An iPhone with Safari's bars showing sees the first 87% of it. Measure again after changing anything above it.
+**What is on the first screen.** On a computer, Dan's line, the food and the demo. On a phone, Dan's line, the button, the price and the food; the demo is next. Before DAN-287 a phone's first screen had the demo and no food larger than a thumbnail.
 
-It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` in `src/components/counter-demo` records how the demo was checked, what is unresolved, and how to film it.
+It is built with [StageShow](https://benji.org/stageshow). The kit parts it uses are vendored, unchanged, in `src/stageshow/kit` (MIT, see `src/stageshow/LICENSE`); ESLint skips that folder. `REHEARSAL.md` in `src/components/counter-demo` records how both demos were checked, what is unresolved, and how to film them.
 
 The skill itself is not in the repo. `skills-lock.json` records its source and commit; `npx skills add benjitaylor/skills --skill stageshow` installs it into `.agents/` (ignored by git).
 
@@ -111,7 +132,7 @@ The skill itself is not in the repo. `skills-lock.json` records its source and c
 - **On a phone a screen shows only the part its page is about** (under 640px): the whole of it would be too small to read. `focus` in `shot` is that part, in the picture's own pixels, at most 700 wide. The words under a picture must be true both of the whole and of that part.
 - **`src/lib/features.test.ts`** checks the list: each feature in one group, Dan Pro's last, both languages filled, lines short enough for a phone, related pages that exist, each screen's part for a phone, demo buttons only where allowed, the floor plan's name in Chinese as the dashboard has it (枱位圖), and no prices, em dashes, unbuilt features or AI model names in the copy.
 
-The six feature cards on the home page and the Eat-in section on `/how-it-works/` link to these pages, and the header and footer link to `/features/`. The header's five links fit on one line from 1024px; below 1200px they sit a little closer.
+The home page's menu and the Eat-in section on `/how-it-works/` link to these pages, and the header and footer link to `/features/`. The header's five links fit on one line from 1024px; below 1200px they sit a little closer.
 
 ## Deploy
 
@@ -175,7 +196,7 @@ The page holds both languages and `<html lang>` picks one (`src/lib/lang.ts`). T
 
 ### Chinese font
 
-The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 1,035 in six files, 309 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 440 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
+The Traditional Chinese font is a subset of [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) (weights 400 to 700), in `src/app/fonts/` under the SIL Open Font License (`OFL.txt`), with its `@font-face` rules in `src/app/zh-font.css`. It holds only the characters in the site's own source: 1,046 in six files, 312 KB in all. With `next/font/google`, the home page in Chinese downloaded 1.1 MB of fonts; it now downloads about 440 KB. Each file lists its characters in `unicode-range`, so a browser downloads a file only when the page shows one of them. The first file (2 KB) holds the Chinese an English page shows, the 單 in the hero and the 中文 switch, so an English visitor downloads only that one. A character the font does not have, such as the keyboard symbols in the vendored StageShow kit, falls back to the device's font.
 
 `src/lib/zh-font.test.ts` fails when the source has a character the files do not cover. After adding Chinese copy, rebuild them (fonttools and brotli; the font is `ofl/notosanstc` in github.com/google/fonts). A rebuild keeps every character already in the files and only adds:
 
@@ -186,4 +207,4 @@ python3 scripts/subset-zh-font.py "NotoSansTC[wght].ttf"
 
 ## Motion
 
-The demo leads. The rest of the page only arrives: CSS, plus a small IntersectionObserver for scroll reveals (`src/components/motion.tsx`). Everything is under `prefers-reduced-motion: no-preference`; with reduced motion the page is static and the demo shows its still.
+On the home page only the two demos move by themselves, and only while they are on screen. The rest answers the visitor: a ticket swings when it is pointed at, a picture of food widens, the bill follows its slider. The other pages arrive with CSS and a small IntersectionObserver (`src/components/motion.tsx`). Everything is under `prefers-reduced-motion: no-preference`; with reduced motion the pages are static and each demo shows its still.

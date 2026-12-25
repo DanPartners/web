@@ -39,42 +39,15 @@ function Actions({ demo }: { demo?: FeatureDemo }) {
   );
 }
 
-/**
- * A linked card for a feature, under "More features" on each feature's page.
- * `compact` (the home page, DAN-151) puts the icon beside the words.
- */
+/** A linked card for a feature, under "More features" on each feature's page. */
 export function FeatureCard({
   feature,
   headingLevel = 3,
-  compact = false,
 }: {
   feature: Feature;
   headingLevel?: 2 | 3;
-  compact?: boolean;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  if (compact) {
-    return (
-      <IntentLink
-        href={`/features/${feature.slug}`}
-        className="card group flex h-full items-start gap-4 p-5 no-underline"
-      >
-        <FeatureTile slug={feature.slug} small />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <Heading className="m-0 text-lg font-semibold leading-snug tracking-[-0.01em]">
-              <L en={feature.nameEn} zh={feature.nameZh} />
-            </Heading>
-            {feature.plan === "pro" ? <ProBadge /> : null}
-          </div>
-          <p className="mb-0 mt-1.5 text-[0.9375rem] leading-relaxed text-ink-soft">
-            <L en={feature.lineEn} zh={feature.lineZh} />
-          </p>
-        </div>
-        <ArrowRight aria-hidden strokeWidth={2} className="mt-1 size-4 shrink-0 text-seal transition-transform group-hover:translate-x-0.5" />
-      </IntentLink>
-    );
-  }
   return (
     <IntentLink
       href={`/features/${feature.slug}`}

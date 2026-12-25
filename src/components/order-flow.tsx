@@ -1,5 +1,4 @@
-import { ArrowRight, CreditCard, LayoutDashboard, QrCode, UtensilsCrossed, type LucideIcon } from "lucide-react";
-import Link from "next/link";
+import { CreditCard, LayoutDashboard, QrCode, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { L } from "@/components/l";
 import { SectionHead, section, wrap } from "@/components/site-frame";
@@ -55,28 +54,14 @@ const steps: { key: string; icon: LucideIcon; title: ReactNode; body: ReactNode 
   },
 ];
 
-/**
- * The four steps. `summary` (the home page, DAN-151) shows each step's title
- * only and links to /how-it-works, which shows them in full.
- */
-export function OrderFlow({ summary = false }: { summary?: boolean }) {
+/** The four steps in full, on /how-it-works. The home page names them under its demo (src/lib/shop-picker.ts). */
+export function OrderFlow() {
   return (
     <section id="how" className={section}>
       <div className={wrap}>
-        <SectionHead eyebrow={<L en="How it works" zh="運作方式" />} title={<L en="From the phone to the shop" zh="由手機到店舖" />}>
-          {summary ? (
-            <p className="m-0">
-              <L
-                en="A shop can take collection orders, table orders, or both at once."
-                zh="店舖可接受自取訂單、堂食訂單，或同時接受兩者。"
-              />
-            </p>
-          ) : null}
-        </SectionHead>
+        <SectionHead eyebrow={<L en="How it works" zh="運作方式" />} title={<L en="From the phone to the shop" zh="由手機到店舖" />} />
 
-        <ol
-          className={`m-0 grid list-none p-0 sm:grid-cols-2 lg:grid-cols-4 ${summary ? "mt-10 grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10" : "mt-12 grid-cols-1 gap-x-10 gap-y-10"}`}
-        >
+        <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-x-10 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.key} className="reveal m-0 border-t border-edge pt-6" style={{ ["--d" as string]: i }}>
               <div className="flex items-center gap-4">
@@ -86,26 +71,17 @@ export function OrderFlow({ summary = false }: { summary?: boolean }) {
                 <span className="text-sm font-semibold tabular-nums text-ink-soft">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <h3 className="m-0 mt-5 text-xl font-semibold leading-tight tracking-[-0.015em]">{step.title}</h3>
-              {summary ? null : <p className="mb-0 mt-2 text-base leading-relaxed text-ink-soft">{step.body}</p>}
+              <p className="mb-0 mt-2 text-base leading-relaxed text-ink-soft">{step.body}</p>
             </li>
           ))}
         </ol>
 
-        {summary ? (
-          <div className="reveal mt-12">
-            <Link className="btn btn-ink" href="/how-it-works">
-              <L en="How it works in full" zh="了解完整運作方式" />
-              <ArrowRight aria-hidden strokeWidth={2} />
-            </Link>
-          </div>
-        ) : (
-          <p className="reveal mb-0 mt-12 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
-            <L
-              en={`You open the orders board at ${dashboardName}. The shop needs its internet connection. If no dashboard is connected for 5 minutes, Dan closes the shop to new orders. Orders can still arrive in those 5 minutes.`}
-              zh={`訂單板網址為 ${dashboardName}。店舖需要自己的網絡連接。如連續 5 分鐘沒有管理介面連線，Dan 會暫停店舖接收新訂單。在這 5 分鐘內仍可能收到訂單。`}
-            />
-          </p>
-        )}
+        <p className="reveal mb-0 mt-12 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
+          <L
+            en={`You open the orders board at ${dashboardName}. The shop needs its internet connection. If no dashboard is connected for 5 minutes, Dan closes the shop to new orders. Orders can still arrive in those 5 minutes.`}
+            zh={`訂單板網址為 ${dashboardName}。店舖需要自己的網絡連接。如連續 5 分鐘沒有管理介面連線，Dan 會暫停店舖接收新訂單。在這 5 分鐘內仍可能收到訂單。`}
+          />
+        </p>
       </div>
     </section>
   );

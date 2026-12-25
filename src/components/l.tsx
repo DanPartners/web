@@ -17,3 +17,20 @@ export function L({ en, zh }: { en: string; zh: string }) {
     </>
   );
 }
+
+/**
+ * The same words in the language that is not being read, set small beside the
+ * first, as an order slip has both (DAN-287). It repeats, so it is not read out.
+ */
+export function Other({ en, zh }: { en: string; zh: string }) {
+  return (
+    <span aria-hidden>
+      <span data-o="en" lang="en">
+        {en}
+      </span>
+      <span data-o="zh" lang="zh-Hant">
+        {zh}
+      </span>
+    </span>
+  );
+}

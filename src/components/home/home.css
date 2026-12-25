@@ -1,0 +1,1130 @@
+/* ---- The home page's parts, after the first screen (DAN-287) ----
+   Each is drawn as the thing it is about. The type is one size larger than on
+   the other pages, and nothing slides in as the page is read. */
+
+.big {
+  margin: 0;
+  font-size: clamp(2.75rem, 1.1rem + 6.6vw, 6.25rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+/* Chinese breaks only where the words do: at punctuation, or where the source allows it. */
+html[lang="zh-Hant"] .big {
+  font-size: clamp(2.5rem, 1rem + 5.4vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+/* ---- The kitchen: one order on the ticket rail ---- */
+.kitchen {
+  overflow: clip;
+  padding-block: 4.5rem 5rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Steel, with the light on its top edge */
+.kitchen__rail {
+  position: relative;
+  z-index: 2;
+  height: 1.75rem;
+  margin-top: 2.5rem;
+  background: linear-gradient(#8a8478 0%, #cbc5b8 10%, #8a8478 24%, #5f5a50 58%, #3f3b34 88%, #24211d 100%);
+  box-shadow: 0 10px 18px rgb(0 0 0 / 0.55), 0 2px 0 rgb(0 0 0 / 0.4);
+}
+
+.kitchen__under {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.kitchen__tickets {
+  display: flex;
+  gap: 1rem;
+  margin: 0 -1.25rem;
+  padding: 0 1.25rem 0.75rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+
+.kitchen__tickets::-webkit-scrollbar {
+  display: none;
+}
+
+.kitchen__tickets > li {
+  container: ticket / inline-size;
+  flex: none;
+  width: min(17.5rem, 76vw);
+  scroll-snap-align: start;
+}
+
+/* Its top edge is under the rail */
+.ticket {
+  margin-top: -0.75rem;
+}
+
+.ticket::before {
+  opacity: 0.6;
+}
+
+.ticket__sheet {
+  padding: 2.25rem 1.25rem 2.5rem;
+}
+
+.ticket p {
+  margin: 0;
+}
+
+.ticket__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ticket__top b {
+  font-size: clamp(2.25rem, 16cqi, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.ticket__top span > span {
+  display: block;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ticket ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 2px dashed var(--color-line-strong);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+.ticket li > :first-child {
+  color: var(--seal);
+  font-weight: 600;
+}
+
+.ticket li b {
+  display: block;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.ticket li .zh {
+  font-size: 1.4375rem;
+  letter-spacing: 0;
+}
+
+.ticket li b + .zh {
+  font-size: 1.1875rem;
+}
+
+.ticket li > :last-child {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket__at {
+  padding-top: 0.75rem;
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket__name {
+  position: relative;
+  margin: 1.25rem 0 0;
+  color: rgb(244 239 228 / 0.85);
+  font-weight: 600;
+  text-align: center;
+}
+
+.kitchen__say {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+  color: rgb(244 239 228 / 0.85);
+}
+
+.kitchen__say p {
+  margin: 0;
+}
+
+.kitchen__say p:first-child {
+  color: var(--paper);
+  font-size: 1.3125rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.kitchen__say .btn {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A ticket hangs from the rail: it swings when it is pointed at, and comes to rest. */
+  .kitchen__tickets > li:hover .ticket {
+    animation: swing 1.1s cubic-bezier(0.3, 0, 0.3, 1);
+  }
+
+  @keyframes swing {
+    0%, 100% { transform: rotate(var(--lean)); }
+    22% { transform: rotate(calc(var(--lean) + 1.6deg)); }
+    52% { transform: rotate(calc(var(--lean) - 1.1deg)); }
+    78% { transform: rotate(calc(var(--lean) + 0.5deg)); }
+  }
+}
+
+@media (min-width: 48rem) {
+  .kitchen__tickets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    overflow: visible;
+  }
+
+  .kitchen__tickets > li {
+    width: auto;
+  }
+}
+
+/* The words on the left, and the tickets on towards the edge of the page. */
+@media (min-width: 75rem) {
+  .kitchen {
+    padding-block: 6.5rem 6rem;
+  }
+
+  .kitchen__rail {
+    height: 2.125rem;
+    margin-top: 3.5rem;
+  }
+
+  .kitchen__under {
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .kitchen__say {
+    order: -1;
+    padding-top: 3.25rem;
+  }
+
+  .kitchen__tickets {
+    grid-template-columns: repeat(3, minmax(0, 22rem));
+    justify-content: end;
+    margin: 0 min(0px, calc((72.5rem - 100vw) / 2 + 2.75rem)) 0 0;
+    padding: 0;
+  }
+
+  .ticket__sheet {
+    padding: 2.75rem 1.5rem 3rem;
+  }
+}
+
+/* ---- The bill, on Dan's picture of receipt paper ----
+   The picture is square: clean paper above, and the roll and the pencil in its
+   lower half. It stands on the foot of the section, and its top and left edges
+   fade into the same paper. */
+.bill {
+  position: relative;
+  overflow: clip;
+  background: #f3ecda;
+}
+
+.bill__paper {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 94rem);
+  max-width: none;
+  height: auto;
+  -webkit-mask: linear-gradient(transparent 12%, #000 46%);
+  mask: linear-gradient(transparent 12%, #000 46%);
+}
+
+/* Wider than the picture: its left edge fades too. */
+@media (min-width: 94rem) {
+  .bill__paper {
+    -webkit-mask:
+      linear-gradient(transparent 12%, #000 46%),
+      linear-gradient(90deg, transparent, #000 14%);
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(transparent 12%, #000 46%),
+      linear-gradient(90deg, transparent, #000 14%);
+    mask-composite: intersect;
+  }
+}
+
+.bill__in {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 4.5rem calc(52vw - 1.5rem);
+}
+
+.bill__price {
+  font-size: clamp(4.25rem, 21vw, 7rem);
+}
+
+html[lang="zh-Hant"] .bill__price {
+  font-size: clamp(3.75rem, 17vw, 6rem);
+}
+
+.bill__say {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 30rem;
+}
+
+.bill__say p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.bill__say .bill__lead {
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.bill__say .btn {
+  margin-top: 0.5rem;
+}
+
+.your-slip {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.your-slip__sheet {
+  padding: 2.5rem 1.5rem 2.5rem;
+}
+
+.your-slip__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.your-slip__line + .your-slip__line {
+  margin-top: 0.5rem;
+}
+
+.your-slip__line > :last-child {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.your-slip small {
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.your-slip .your-slip__order > output {
+  font-size: 2.25rem;
+  letter-spacing: -0.045em;
+}
+
+/* The slider: a pencil line, and the seal's red for what is set */
+.your-slip input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0 0 0.75rem;
+  background: linear-gradient(90deg, var(--seal) var(--set), rgb(27 25 22 / 0.16) 0) 0 50% / 100% 0.375rem no-repeat;
+  cursor: grab;
+}
+
+.your-slip input:active {
+  cursor: grabbing;
+}
+
+.your-slip input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0.375rem solid var(--color-card);
+  border-radius: 50%;
+  background: var(--seal);
+  box-shadow: 0 0 0 1px rgb(27 25 22 / 0.12), -2px 4px 8px rgb(27 25 22 / 0.35);
+}
+
+.your-slip input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  border: 0.375rem solid var(--color-card);
+  border-radius: 50%;
+  background: var(--seal);
+  box-shadow: 0 0 0 1px rgb(27 25 22 / 0.12), -2px 4px 8px rgb(27 25 22 / 0.35);
+}
+
+.your-slip__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--color-line-strong);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.your-slip__total [data-o] {
+  margin-left: 0.25rem;
+  color: var(--color-ink-soft);
+  font-weight: 400;
+}
+
+.your-slip__total b {
+  position: relative;
+  margin-left: auto;
+  color: var(--seal);
+  font-size: clamp(3.75rem, 19vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.your-slip__total svg {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.16em;
+  width: 104%;
+  height: 0.16em;
+  overflow: visible;
+}
+
+.your-slip__note {
+  margin: 2rem 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 22.5rem) {
+  .your-slip__sheet {
+    padding-inline: 1.125rem;
+  }
+
+  .your-slip__line {
+    font-size: 1.0625rem;
+  }
+
+  .your-slip .your-slip__order > output {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .bill__in {
+    padding-block: 5rem 22rem;
+  }
+
+  .your-slip__sheet {
+    padding: 2.75rem 2.25rem;
+  }
+}
+
+/* The slip lies on the roll's shadow, over the pencil, and the words are on the clean paper above the roll. */
+@media (min-width: 64rem) {
+  .bill__in {
+    grid-template-columns: minmax(0, 34rem) minmax(0, 27rem);
+    gap: 3.25rem 4rem;
+    padding-block: 6.5rem 13rem;
+  }
+
+  .bill__paper {
+    bottom: -6.5rem;
+  }
+
+  /* From one side of the page to the other */
+  .bill__price {
+    grid-column: 1 / -1;
+    font-size: clamp(8.5rem, 14.9vw, 13.5rem);
+    letter-spacing: -0.065em;
+    line-height: 0.84;
+    white-space: nowrap;
+  }
+
+  html[lang="zh-Hant"] .bill__price {
+    font-size: clamp(8rem, 14.4vw, 13rem);
+    line-height: 1;
+  }
+
+  .bill__say {
+    order: 1;
+    padding-top: 1rem;
+  }
+
+  .bill__say .bill__lead {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+}
+
+/* ---- Dan's menu: a folded leaflet ---- */
+.carte {
+  overflow: clip;
+  padding-block: 4.5rem;
+  background: var(--color-paper-deep);
+}
+
+.carte__head,
+.carte__head > div {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.carte__head p {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.leaflet {
+  position: relative;
+  margin-top: 2.5rem;
+}
+
+/* On a phone the panels are swiped along, one fold after the other. */
+.leaflet__panels {
+  display: flex;
+  margin: 0 -1.25rem;
+  padding: 0 1.25rem 3rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+
+.leaflet__panels::-webkit-scrollbar {
+  display: none;
+}
+
+/* Paper that was folded: each panel catches the light its own way, darkest in the fold. */
+.leaflet__panel {
+  flex: none;
+  width: min(20rem, 84vw);
+  padding: 1.75rem 1.25rem 1.5rem;
+  background: linear-gradient(90deg, #fffefb 60%, #efe8d8);
+  box-shadow: -6px 14px 18px -6px rgb(74 52 28 / 0.28), -20px 30px 36px -18px rgb(74 52 28 / 0.3);
+  scroll-snap-align: start;
+}
+
+.leaflet__panel + .leaflet__panel {
+  background: linear-gradient(90deg, #e9e1ce, #fffdf8 9%, #fffdf8 84%, #f1eadb);
+}
+
+.leaflet__panel:last-child {
+  background: linear-gradient(90deg, #e9e1ce, #fbf6ea 10%, #fffefb);
+}
+
+.leaflet h3 {
+  margin: 0;
+  color: var(--seal);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.leaflet h3 [data-o] {
+  margin-left: 0.15em;
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.leaflet ol {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leaflet li {
+  margin: 0;
+}
+
+.leaflet li a {
+  display: grid;
+  grid-template-columns: 1.875rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  min-height: 2.75rem;
+  padding: 0.4375rem 0;
+  color: inherit;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.leaflet__no {
+  color: var(--seal);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The dots run from the name to the price, as on any takeaway's menu. */
+.leaflet__name {
+  position: relative;
+  overflow: hidden;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.leaflet__name > [data-l]::after {
+  content: "";
+  position: absolute;
+  height: 1.05em;
+  width: 100%;
+  margin-left: 0.4em;
+  background: radial-gradient(circle, rgb(27 25 22 / 0.42) 1px, transparent 1.25px) 0 100% / 0.4375rem 0.375rem repeat-x;
+}
+
+.leaflet__name [data-o] {
+  display: block;
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+html:not([lang="zh-Hant"]) .leaflet__name [data-o="en"],
+html[lang="zh-Hant"] .leaflet__name [data-o="zh"] {
+  display: none;
+}
+
+.leaflet__price {
+  padding-left: 0.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.leaflet li a:hover .leaflet__name > [data-l],
+.leaflet li a:focus-visible .leaflet__name > [data-l] {
+  color: var(--seal);
+}
+
+/* The launch offer, to cut out */
+.coupon {
+  position: relative;
+  padding: 1.75rem 1.25rem 1.5rem;
+  border: 2px dashed var(--ink);
+  background: var(--color-card);
+}
+
+.coupon svg {
+  position: absolute;
+  top: -0.8125rem;
+  left: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: linear-gradient(var(--color-paper-deep) 50%, var(--color-card) 0);
+  box-shadow: -0.375rem 0 0 -0.01px transparent;
+}
+
+.coupon p {
+  margin: 0;
+}
+
+.coupon__line {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.coupon .coupon__terms {
+  margin-top: 0.75rem;
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.leaflet__food {
+  display: block;
+  width: min(86%, 21rem);
+  height: auto;
+  margin: -0.5rem 0 -1rem auto;
+  filter: drop-shadow(-10px 14px 10px rgb(74 52 28 / 0.32));
+}
+
+@media (min-width: 64rem) {
+  .carte {
+    padding-block: 6.5rem 9rem;
+  }
+
+  .carte__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: end;
+    gap: 3rem;
+  }
+
+  .leaflet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 3.5rem;
+    background: linear-gradient(
+      90deg,
+      #fffefb 20%,
+      #efe8d8 33.33%,
+      #e6ddc8 33.33%,
+      #fffdf8 36.5%,
+      #fffdf8 61%,
+      #f1eadb 66.67%,
+      #e6ddc8 66.67%,
+      #fbf6ea 70%,
+      #fffefb
+    );
+    filter: drop-shadow(-6px 10px 8px rgb(74 52 28 / 0.18)) drop-shadow(-26px 38px 30px rgb(74 52 28 / 0.24));
+  }
+
+  .leaflet__panels {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .leaflet__panel,
+  .leaflet__panel + .leaflet__panel,
+  .leaflet__panel:last-child {
+    width: auto;
+    padding: 2.5rem 1.75rem 2rem;
+    background: none;
+    box-shadow: none;
+  }
+
+  .coupon {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+    align-items: center;
+    gap: 2rem;
+    margin: 0 1.75rem 2rem;
+    padding: 1.5rem 1.75rem;
+    background: none;
+  }
+
+  .coupon svg {
+    background: #fffdf8;
+  }
+
+  .coupon__line {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .coupon .coupon__terms {
+    margin: 0;
+  }
+
+  /* On the corner of the menu, half off it */
+  .leaflet__food {
+    position: absolute;
+    right: -2.5rem;
+    bottom: -5.5rem;
+    width: 25rem;
+    margin: 0;
+    filter: drop-shadow(-14px 18px 12px rgb(74 52 28 / 0.34));
+  }
+}
+
+/* ---- The kinds of shop: food from side to side, each with its tag ---- */
+.kinds {
+  padding-block: 4.5rem 1.25rem;
+}
+
+.kinds > ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kinds li {
+  height: 11.5rem;
+}
+
+.kinds li[data-lead] {
+  grid-column: 1 / -1;
+  height: 16rem;
+}
+
+.kinds li a {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.kinds li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.kinds li a:focus-visible {
+  z-index: 1;
+  outline-offset: -4px;
+}
+
+/* A price tag, stuck in the food */
+.kinds__tag {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: grid;
+  padding: 0.5rem 0.875rem 0.5625rem;
+  background: var(--color-card);
+  box-shadow: -3px 5px 6px rgb(27 25 22 / 0.2), -14px 20px 24px -6px rgb(27 25 22 / 0.34);
+  line-height: 1.25;
+}
+
+.kinds__tag b {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.kinds__tag [data-o] {
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.kinds__lead {
+  margin-top: 0.25rem;
+  color: var(--color-seal-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.kinds__note {
+  margin-block: 1rem 0;
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 64rem) {
+  .kinds {
+    padding-block: 6.5rem 1.5rem;
+  }
+
+  .kinds > ul {
+    display: flex;
+    height: 33rem;
+    margin-top: 3.25rem;
+  }
+
+  .kinds li,
+  .kinds li[data-lead] {
+    flex: 1 1 0;
+    height: auto;
+    transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .kinds li[data-lead] {
+    flex-grow: 1.9;
+  }
+
+  .kinds li:hover,
+  .kinds li:focus-within {
+    flex-grow: 1.5;
+  }
+
+  .kinds li[data-lead]:hover,
+  .kinds li[data-lead]:focus-within {
+    flex-grow: 2.2;
+  }
+
+  .kinds__tag {
+    bottom: 1.75rem;
+    left: clamp(0.75rem, 1.7vw, 1.5rem);
+    padding: 0.75rem clamp(0.75rem, 1.25vw, 1.125rem) 0.8125rem;
+  }
+
+  .kinds__tag b {
+    font-size: clamp(1.1875rem, 1.8vw, 1.625rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinds li,
+  .kinds li img {
+    transition: none;
+  }
+}
+
+/* ---- Questions, on the dashes of a bill ---- */
+.ask {
+  padding-block: 4.5rem;
+}
+
+.ask__in {
+  display: grid;
+  gap: 2rem;
+}
+
+.ask__in > :first-child p {
+  max-width: 26rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.ask details {
+  border-top: 2px dashed var(--color-line-strong);
+}
+
+.ask details:last-child {
+  border-bottom: 2px dashed var(--color-line-strong);
+}
+
+.ask summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.125rem 0;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  list-style: none;
+}
+
+html[lang="zh-Hant"] .ask summary {
+  letter-spacing: 0;
+}
+
+.ask summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that becomes a minus */
+.ask summary::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  background:
+    linear-gradient(var(--seal) 0 0) 50% / 100% 0.1875rem no-repeat,
+    linear-gradient(var(--seal) 0 0) 50% / 0.1875rem 100% no-repeat;
+  transition: background-size 0.2s ease;
+}
+
+.ask details[open] summary::after {
+  background-size: 100% 0.1875rem, 0.1875rem 0;
+}
+
+.ask details > p {
+  max-width: 42rem;
+  margin: 0;
+  padding: 0 2.5rem 1.5rem 0;
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 64rem) {
+  .ask {
+    padding-block: 6.5rem 7.5rem;
+  }
+
+  .ask__in {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 4rem;
+  }
+
+  .ask .big {
+    font-size: clamp(3rem, 5.6vw, 5rem);
+  }
+}
+
+/* ---- The way in ---- */
+.talk {
+  position: relative;
+  overflow: clip;
+  background: var(--seal);
+  color: #fff;
+}
+
+.talk__in {
+  display: grid;
+  gap: 2.25rem;
+  padding-block: 4.5rem;
+}
+
+.talk__send {
+  margin: 1.5rem 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.talk__send a {
+  text-decoration-color: rgb(255 255 255 / 0.6);
+}
+
+.talk__points {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: point;
+}
+
+.talk__points li {
+  position: relative;
+  padding: 0.875rem 0 0.875rem 2.5rem;
+  border-top: 2px dashed rgb(255 255 255 / 0.4);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  counter-increment: point;
+}
+
+.talk__points li:last-child {
+  border-bottom: 2px dashed rgb(255 255 255 / 0.4);
+}
+
+.talk__points li::before {
+  content: counter(point);
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+}
+
+/* Marked as the demo gets to it */
+.talk__points li::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.talk__points li[data-on]::after {
+  transform: none;
+}
+
+.talk__show {
+  width: 100%;
+  max-width: 26.5rem;
+  margin: 0 auto;
+}
+
+.talk__say {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.talk__say > p {
+  max-width: 34rem;
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 47.99rem) {
+  .talk__say .btn {
+    flex: 1 1 auto;
+  }
+
+  /* The phone comes up from the foot of the page. */
+  .talk__in {
+    padding-bottom: 0;
+  }
+
+  .talk__show {
+    order: 1;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .talk__show {
+    max-width: 40rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  .talk__in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38.75rem);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 3.5rem;
+    padding-block: 7rem;
+  }
+
+  .talk .big {
+    font-size: clamp(3rem, 4.9vw, 4.5rem);
+  }
+
+  html[lang="zh-Hant"] .talk .big {
+    font-size: clamp(3rem, 4.7vw, 4.25rem);
+  }
+
+  .talk__show {
+    grid-area: 1 / 2 / span 3;
+    align-self: center;
+    margin-right: -1.5rem;
+  }
+}
