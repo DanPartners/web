@@ -103,6 +103,12 @@ test("the Coming list is what a shop cannot have yet, and has no page", () => {
   assert.deepEqual([own?.nameEn, own?.nameZh], ["your own ordering site", "專屬點餐網站"]);
 });
 
+test("a shop that sells food or drink always asks about allergens: no page says that it can be switched off (DAN-309)", () => {
+  const allergens = [...featureBySlug("menu-and-allergens")!.points, ...featureBySlug("menu-and-allergens")!.notes].filter((line) => /allergen/i.test(line.en));
+  assert.ok(allergens.some((line) => /every order/.test(line.en) && /每次下單前/.test(line.zh)));
+  for (const line of allergens) assert.doesNotMatch(`${line.en} ${line.zh}`, /switch|關閉/, line.en);
+});
+
 test("Sales is 營業 in Chinese, as the dashboard's page is; 銷售 is for sentences (RK, 23 Dec 2026, DAN-248)", () => {
   const sales = featureBySlug("sales")!;
   assert.equal(sales.nameZh, "營業");

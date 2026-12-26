@@ -430,8 +430,8 @@ export const features: Feature[] = [
         zh: "整張賬單可設附加費或折扣。",
       },
       {
-        en: "Each item has a place for the UK's 14 allergens, which you fill in. A choice that brings one says so before it is chosen. In a food shop, the customer confirms the allergens before ordering, unless you switch that off.",
-        zh: "每個項目均可填寫英國法定的 14 種致敏原，由你填寫。若某個選項帶有致敏原，顧客選擇前會看到提示。在食品店舖，顧客須在下單前確認致敏原，除非你關閉此功能。",
+        en: "Each item has a place for the UK's 14 allergens, which you fill in. A choice or an extra that brings one says so before it is chosen. In a shop that sells food or drink, customers confirm the allergens on every order.",
+        zh: "每個項目均可填寫英國法定的 14 種致敏原，由你填寫。若某個選項或附加項目帶有致敏原，顧客選擇前會看到提示。在售賣食物或飲品的店舖，顧客每次下單前均須確認致敏原。",
       },
       {
         en: "Sold out is one tap. The item stays on the menu but cannot be ordered.",
